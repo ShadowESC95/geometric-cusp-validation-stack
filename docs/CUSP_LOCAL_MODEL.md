@@ -677,10 +677,12 @@ there.
 propagator present step 1 still holds, in a stronger form (section 9), but
 the product structure of step 3 is lost. The passage from the full
 integral to the four cusp-local models is proved for the parametric
-integral (sections 3 and 6), not in position space. The
-iterated integral used here is the natural real-domain definition; its
-equality with the integral over the global contour of GATE_6_CONTOUR is
-not proved for the triangle.
+integral in sections 3 and 6; in position space it is the subject of
+sections 9 to 11 (two edge pieces, each equal to its two end terms up to
+a single pole). The iterated integral used here is the natural
+real-domain definition; its equality with the integral over the global
+contour of GATE_6_CONTOUR is not proved for the triangle (for the full
+integrand see section 13).
 
 **Review.** An independent review re-derived every step, found no wrong
 sign or constant, and asked for the hypotheses and the exchanges of order
@@ -1298,15 +1300,20 @@ $`\beta`$ against a three-dimensional position-space integral (ratio
 1.0000001), the remainder table with a fourth row at $`p=0.7`$, and the
 box identity at five points.
 
-Not established:
+Not established in sections 9 to 11, and where each point is taken up
+later:
 
-- (the benchmark weights are treated in section 12;)
-- a timelike diagonal: the table of half planes in section 9 and the
-  positivity used here change;
-- the limit $`\varepsilon\to0`$ taken after the outer integrals, and other
-  orders of integration;
+- the benchmark weights: section 12;
+- a timelike diagonal, where the table of half planes in section 9 and
+  the positivity used here change: section 14 (Theorem 14.T and the
+  paragraphs after it);
+- the limit $`\varepsilon\to0`$ taken after the outer integrals:
+  section 13 (Lemma 13.1 and Theorem 13.2). Other orders of integration at
+  $`\varepsilon=0`$ are not treated; at $`\varepsilon>0`$ the order is
+  immaterial wherever the integral converges absolutely;
 - the equality of this iterated integral with the integral over the global
-  contour of GATE_6_CONTOUR.
+  contour of GATE_6_CONTOUR: section 13 (Theorems 13.3 and 13.4), under the
+  conditions stated there.
 
 ## 12. General weights from the Lorentzian domain
 
@@ -1411,8 +1418,9 @@ benchmark weights without the global contour and its certificate, without
 Mellin–Barnes and without the phase bound on the contour. It uses the
 contour closing in $`\alpha`$, elementary integrals, and Lemma 3. That the
 iterated integral equals the integral over the global contour, or the
-parametric integral, is not proved; for $`z^p`$ the two agree numerically
-(section 11.4).
+parametric integral, is not proved in this section; for $`z^p`$ the two
+agree numerically (section 11.4), and section 13 proves it where the
+contour exists (Theorems 13.3, 13.4 and the box identity).
 
 **Numerical check.** For $`F=\log^2z+\pi^2`$ the edge piece is
 $`\partial_p^2A(p)|_{p=0}+\pi^2A(0)`$. With `edge_piece`,
@@ -1498,10 +1506,11 @@ re-derived the scaling, the Fubini step and the translation, and confirmed
 the identity to about $`10^{-29}`$ for five weights at two values of
 $`\beta`$.
 
-Not treated: a timelike diagonal; removing the displacement after the
-outer integrals; the order with the transverse integral first for the full
-integrand; and the equality of the iterated integral with the integral
-over the global contour.
+Not treated in this section: a timelike diagonal (section 14); removing
+the displacement after the outer integrals (section 13); the equality of
+the iterated integral with the integral over the global contour
+(section 13); and the order with the transverse integral first for the
+full integrand, which is not treated anywhere here at $`\varepsilon=0`$.
 
 An independent review re-derived this section, found no wrong constant,
 sign or exponent, and asked for the three additions now made (the contour

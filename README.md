@@ -59,7 +59,7 @@ here by an exact computation. The conditions are listed under
 | Cusp coefficients $`\Gamma^{(1)}, \Gamma^{(2)}, \Gamma^{(3)}`$ from the contour rule | Reproduced from published weights |
 | Lorentzian edge chain equals the unit-circle mean | Computed to $`10^{-8}`$ in every case tested |
 | Two-loop weight is regular at $`z=-1`$ | Proved |
-| Explicit integration contour, all kinematic regions | Constructed; conditions verified in interval arithmetic over a range of squares |
+| Explicit integration contour, all kinematic regions | Constructed; conditions verified in interval arithmetic for every light-like square |
 | Regulated integral of $`z^p`$ equals the Mellin–Barnes form | Written proof, for $`\vert\operatorname{Re}p\vert`$ below the regulator |
 | Double pole equals $`4M[F]`$ for the weights $`\bar F^{(0)},\bar F^{(1)},\bar F^{(2)}`$ | Written proof, at every square where the certificate passes; the certificate is verified in interval arithmetic for every light-like square, with constants scaled with the square near the degenerate ones |
 | Cusp-local model: a light-like triangle, double pole $`\sin\pi p/(\pi p)`$ | Exact closed form |
@@ -219,24 +219,27 @@ What supports it:
 - the two-loop weight continued onto its second sheet, giving
   $`-11\pi^4/15`$;
 - an explicit, continuously differentiable integration contour whose
-  properties reduce to inequalities evaluated by a certificate, for 90
-  squares across the three regions;
+  properties reduce to inequalities evaluated by a certificate, in
+  interval arithmetic for every light-like square in the three regions;
 - written proofs of absolute convergence (for polynomially bounded weights,
   and for $`z^p`$ with $`|\operatorname{Re}p|`$ below the regulator) and of
   the equality with the Mellin–Barnes form of the regulated integral.
 
 What it does not do:
 
-- The double pole of the full integral is not derived from the edge
-  statement in position space. It is proved from the parametric integral:
-  each cusp contributes one unit of $`M[z^p]`$, and the two poles belong to
-  the two edges at the cusp
-  ([CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md)), in all three regions. For
-  a general weight the cusp-local model, defined through its parametric
-  form, is given exactly by an integral along the path between the lips,
-  with an $`O(\eta)`$ correction, and is derived from the real Lorentzian
-  domain. What is missing is the position-space proof that the full
-  integral reduces to the four cusp terms.
+- The edge statement is four-dimensional and unregulated: it gives the
+  coefficient of a collinear singularity, not the double pole of the
+  regulated integral. The double pole is derived separately, by two
+  routes. From the parametric integral, each cusp contributes one unit of
+  $`M[z^p]`$ and the two poles belong to the two edges at the cusp, in all
+  three regions. In position space, the same contour closing splits the
+  regulated integral exactly into two edge pieces, each equal to its two
+  end terms up to a single pole, and the edge jump is the residue of the
+  collinear pole of that derivation; see
+  [The four-cusp decomposition](#the-four-cusp-decomposition) and
+  [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md). What the position-space
+  route does not treat is the integral at zero displacement in orders
+  other than the one used (the null coordinate first).
 - The three-loop value from the edge chain equals the circle mean by
   Cauchy's theorem, so it is not an independent check.
 - With a timelike diagonal, the bound $`|\arg z|\le2\pi`$ on the
