@@ -502,9 +502,12 @@ It also checks $`N_\eta(p)\to4\sin\pi p/(\pi p)`$ at a complex $`p`$.
 $`|\arg z|`$ on the integration contour of
 [GATE_6_CONTOUR.md](GATE_6_CONTOUR.md), and suppose $`W>\Phi`$. Choose
 $`\delta'<W-\Phi`$ and $`m`$ as in Lemma 3. Write $`I_\eta[F]`$ for the
-regulated integral with weight $`F`$ on that contour.
+regulated integral with weight $`F`$ on that contour, with the measure
+$`d^Dx_0/(-i\pi^{D/2})`$ and in units $`|t|=1`$. (With the plain measure,
+Proposition 8 gives
+$`\epsilon^2st\int z^p/\prod x_{0i}^2=-i\pi^{2+\eta}|t|^{\eta}N_\eta(p)`$.)
 
-*Step A (exchange of integrals).* Fix $`\eta`$ and take
+*Step A (exchange of integrals).* Fix $`0<\eta<\tfrac12`$ and take
 $`\sigma=\tfrac12\min(\eta,1/m)`$. On the contour
 $`|z^p|\le|z|^{\operatorname{Re}p}e^{\Phi|\tau|}`$, and the regulated
 integrand with weight $`|z|^{\pm\sigma}`$ is absolutely integrable because
@@ -524,7 +527,8 @@ $`\epsilon^2st\,I_\eta[z^p]=N_\eta(p)`$, the Mellin–Barnes form
 (GATE_6_CONTOUR, Proposition 8 and Lemmas 13 and 14).
 
 *Step C (moving the lines).* For fixed $`\eta`$, $`N_\eta(p)`$ is
-holomorphic for $`|\operatorname{Re}p|<1-\eta`$ (Lemma 13) and bounded there
+holomorphic for $`|\operatorname{Re}p|<1-\eta`$ (Lemma 13; its straight
+line in fact serves for $`|\operatorname{Re}p|<1-\eta/2`$) and bounded there
 by Lemma 4. So $`c_\pm(p)N_\eta(p)`$ is holomorphic between
 $`\operatorname{Re}p=\mp\sigma`$ and $`\operatorname{Re}p=\mp\sigma_0`$,
 $`\sigma_0=1/(2m)`$, and is at most $`C(1+|\tau|)^{12}e^{-(W-\delta'-\pi)|\tau|}`$
@@ -761,7 +765,11 @@ A consequence is that the coefficient of the single pole is also a linear
 functional of the weight, obtained from
 $`\int c(p)\,\partial_\eta N_\eta(p)|_{\eta=0}\,dp`$. Its value depends on
 conventions that do not affect the double pole: the form of Lemma 4 is in
-units $`t=1`$ with the measure $`d^Dx_0/(i\pi^{D/2})`$, and other choices
+units $`|t|=1`$ with the measure $`d^Dx_0/(-i\pi^{D/2})`$, the sign that
+goes with the prescription $`x^2-i0`$ used here (the measure
+$`d^Dx_0/(i\pi^{D/2})`$ of GATE_6_FUNCTIONAL goes with $`x^2+i0`$; an
+earlier version of this sentence had that sign, which with $`x^2-i0`$
+would give $`-4M[F]`$), and other choices
 multiply $`N_\eta`$ by an entire non-vanishing function of $`\eta`$, which
 shifts the single pole by a multiple of $`M[F]`$.
 
@@ -840,7 +848,15 @@ integrals. An internal review found gaps, which are repaired above; no step
 is now known to be unproved. A second internal review of the repairs found
 them correct in substance and asked for the qualifications now stated: the
 dependence on the certificate, the strip width for $`\bar F^{(2)}`$, and the
-scope of Proposition 8.
+scope of Proposition 8. A later review of steps A to D together with
+sections 11 and 12 of GATE_6_CONTOUR re-derived each step and found the
+ranges of $`p`$ and $`\eta`$, the lines of the $`p`$ integral and the use
+of $`\Phi`$ against $`W`$ consistent with what Proposition 8, Lemma 8′ and
+Lemmas 13 and 14 deliver; it corrected the sign of the measure
+normalisation ($`d^Dx_0/(-i\pi^{D/2})`$ with the prescription $`x^2-i0`$).
+The certificate on which the result depends is now verified for every
+light-like square, and the properties of the contour in $`D`$ dimensions
+are written out in full (GATE_6_CONTOUR section 13 and Appendix A).
 
 ## 8. Reproduce
 

@@ -90,8 +90,10 @@ integral (section 11.5) whose continuation to those kinematics converges
 absolutely and carries two units; the identification of the total with
 the Feynman integral is direct for $`z^p`$ and for the three benchmark
 weights (section 14). The link to the global contour rests on the
-certificate and on Proposition 7 of GATE_6_CONTOUR, a proof by inspection
-that the certificate's constants are those of every dimension. An
+certificate, which is verified for every square, and on Proposition 7 of
+GATE_6_CONTOUR, that the certificate's constants are those of every
+dimension, which is now written out in full (its Appendix A and
+GATE_6_PHASE section 9.8). An
 independent review of sections 13 and 14 found two wrong statements, both
 corrected: the range of powers in Lemma 13.1, and the scope of the second
 consequence in section 13.
@@ -1835,10 +1837,15 @@ $`F`$ be as in section 12 with $`W>2\pi+4e`$, where $`e`$ is the excursion
 bound of (D). Then the integral of $`F(z)/\prod x_{0i}^2`$ over that
 contour equals $`\lim_{\varepsilon\to0}I_\varepsilon[F]`$.
 
-The $`D`$-dimensional versions of those conditions are asserted in
-GATE_6_CONTOUR section 11 ("hold verbatim") and supported by a survey in
-$`4+1`$ dimensions; the certificate itself is four-dimensional. So this
-theorem is conditional on them. The three benchmark weights satisfy
+The $`D`$-dimensional versions of those conditions are proved in
+GATE_6_CONTOUR Appendix A and GATE_6_PHASE section 9.8, for the picture
+of $`D=4+2\eta`$ with $`0<\eta<\tfrac12`$ used here, with the constants of
+the four-dimensional certificate; and the certificate is verified in
+interval arithmetic for every light-like square (GATE_6_PHASE section
+7.1). So the hypothesis is met at every square with spacelike diagonals.
+(Earlier versions of this paragraph called the theorem conditional: the
+$`D`$-dimensional versions were then asserted by inspection and supported
+by a survey in $`4+1`$ dimensions.) The three benchmark weights satisfy
 $`W>2\pi+4e`$.
 
 *Proof.* Fix $`\varepsilon>0`$ and consider the family $`x_0+i\lambda V`$,

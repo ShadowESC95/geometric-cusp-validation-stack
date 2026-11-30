@@ -2537,15 +2537,15 @@ The programs for these checks are not part of the repository.
 - Of the conditions of GATE_6_CONTOUR section 9, 9.8 proves those that
   sections 1 to 6 use: (H1), (A), (C0) to (C2), (D), Proposition 6(3), with
   Lemma 5, and also (C3), which is not used; Lemma 6 and $`|V_{\rm in}|^2\le3\mu I_{\rm in}`$ are in 9.2 (c). The
-  remaining ones, (E), (F), (S), (I) and (Q), are not used here and still
-  rest on Proposition 7 of that document.
+  remaining ones, (E), (F), (S), (I) and (Q), are not used here; they
+  are written out for every $`k`$ in Appendix A of that document.
 - This section audits the proof of sections 1 to 6 for its dependence on
   the dimension. It is not a further review of that proof.
 
 ### 9.8 The conditions of GATE_6_CONTOUR in $`D`$ dimensions, written out
 
 Section 9 uses (D), (C1), (C2) and Proposition 6(3) of GATE_6_CONTOUR for
-the contour in $`\mathbb R^{1,3+k}`$. Proposition 7 of that document asserts
+the contour in $`\mathbb R^{1,3+k}`$. Proposition 7 of that document asserted
 them by inspection of the four-dimensional derivations. This subsection
 proves them from the definitions, for every $`k\ge0`$, with the constants
 that `feynman_contour.certificate` computes. The proofs also need (H1) and

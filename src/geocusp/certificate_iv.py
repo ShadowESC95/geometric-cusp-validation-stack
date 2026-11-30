@@ -210,7 +210,7 @@ def interval_certificate(region: str, angle_lo: float, angle_hi: float) -> dict:
     out["S2_near_invariants"] = le(a1 * Dmax * (1 + a1) + rho1, d0)
     far_lower = Dmin * (b0 - a1) - a1 * Dmax - rho1 - 2 * iv.sqrt(rho1 * Dmax * u_abs / Dmin)
     out["S1_frame_fully_on"] = le(2 * d0, far_lower)
-    out["S3_strips_inside"] = le(Delta + a1 * Pn + B * iv.sqrt(rho1), R)
+    out["S3_strips_inside"] = le(Delta + 2 * a1 * Pn + B * iv.sqrt(rho1), R)
 
     omega = _I(0.98 * ref["omega"])      # any omega with 2 omega <= c_u(omega) will do
     c_u = (tau0 - 2 * Delta) * (1 / r17 - Delta / (2 * R)) - Delta * iv.sqrt(omega / (2 * R))

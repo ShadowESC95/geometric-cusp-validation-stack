@@ -72,7 +72,7 @@ here by an exact computation. The conditions are listed under
 | Double pole of the full integral from the Lorentzian domain, weight $`z^p`$, spacelike diagonals | Written proof; independently checked. Iterated integral in a fixed order, $`-i0`$ removed first |
 | The same for the three benchmark weights: double pole $`4M[F]`$, spacelike diagonals | Written proof; independently checked. Same iterated integral; no contour, certificate or Mellin–Barnes |
 | The same with the $`-i0`$ removed last: the limit of the absolutely convergent real integral | Written proof; independently checked (one range corrected on review) |
-| The Feynman integral equals the integral over the global contour | Written proof, resting on the certificate and on an argument that the contour's properties hold in $`D`$ dimensions; independently checked |
+| The Feynman integral equals the integral over the global contour | Written proof, resting on the certificate (verified for every square) and on the properties of the contour in $`D`$ dimensions, which are now proved in full (GATE_6_CONTOUR Appendix A, GATE_6_PHASE section 9.8); independently checked |
 | The edge jump equals the residue of the collinear pole | Written proof; independently checked; numerically exact |
 | The two edge pieces add up to the box function; meromorphy in $`\eta`$ for $`z^p`$ | Follows from the contour link; independently checked; identity confirmed numerically to 12 digits |
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
@@ -88,8 +88,20 @@ The contour argument was written and machine-checked in one working
 session. An internal review found one substantial gap and several smaller
 ones, which are repaired in the documents. A second internal review of the
 repairs found them correct in substance and added qualifications, which are
-stated. It has not been read by a specialist. Treat it as a proposed
-proof.
+stated. Since then separate automated reviews, each with its own
+high-precision implementation of the contour, have gone through the
+contour document part by part: the properties of the contour, in four
+dimensions and written out in full for $`D`$ dimensions; the chain from
+the contour integral to the Mellin–Barnes form; and the phase bound. They
+found the argument correct in substance and a number of defects, all
+repaired: one certificate condition coded with a factor missing
+(harmless numerically; every cover was rerun), one bound in a limit
+lemma that did not hold where it was used, statements that were not
+precise, conditions used but not listed, a sign in a normalisation, and a
+claim about integer extra dimensions that is false (the argument uses
+$`4<D<5`$). The list is in
+[GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) section 13. It has not been read
+by a specialist. Treat it as a proposed proof.
 
 ## Quick start
 

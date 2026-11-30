@@ -21,7 +21,11 @@ For a finite weight $`F(z)`$ define
 3. the Lorentzian double pole $`L[F]`$, the coefficient of $`4/\epsilon^2`$
    in $`x_{13}^2x_{24}^2\int d^Dx_0\,F(z)/(i\pi^{D/2}\prod_j x_{0j}^2)`$
    with $`D=4-2\epsilon`$ and
-   $`z=x_{02}^2x_{04}^2x_{13}^2/(x_{01}^2x_{03}^2x_{24}^2)`$.
+   $`z=x_{02}^2x_{04}^2x_{13}^2/(x_{01}^2x_{03}^2x_{24}^2)`$. (This is the
+   convention of the literature on dual coordinates, where the invariants
+   carry $`+i0`$. With the position-space prescription $`x^2-i0`$ of
+   GATE_6_CONTOUR and GATE_6_BOUNDS the same number is obtained with the
+   measure $`d^Dx_0/(-i\pi^{D/2})`$.)
 
 All three are linear in $`F`$. The claim is $`R_B=M=L`$ on the stated family.
 

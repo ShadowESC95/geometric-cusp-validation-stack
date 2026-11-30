@@ -444,7 +444,7 @@ def scaled_certificate(region, end, box, fam=FAMILY, vals=None):
     out["S2_near_invariants"] = le(a1 * Dmax * (1 + a1) + rho1, d0, "S2")
     far_lower = Dmin * (b0 - a1) - a1 * Dmax - rho1 - 2 * ssqrt(rho1 * Dmax * u_abs / Dmin)
     out["S1_frame_fully_on"] = le(2 * d0, far_lower, "S1 far invariant >= 2 delta0")
-    out["S3_strips_inside"] = le(Delta + a1 * Pn + B * ssqrt(rho1), R, "S3")
+    out["S3_strips_inside"] = le(Delta + 2 * a1 * Pn + B * ssqrt(rho1), R, "S3")
 
     omega = S(fam["omega"])
     c_u = (tau0 - 2 * Delta) * (1 / r17 - Delta / (2 * R)) - Delta * ssqrt(omega / (2 * R))

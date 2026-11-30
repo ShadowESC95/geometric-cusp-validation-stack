@@ -442,7 +442,8 @@ def certificate(contour: Contour) -> dict:
     out["jacobian_bound"] = j_inner + j_outer + j_blend
     out["E_local_diffeomorphism"] = bool(out["jacobian_bound"] < 1)
 
-    # F: Lemma 6 needs theta <= 1
+    # G (the key is kept as F_theta_small): Lemma 6 needs theta <= 1. (F), the lower bound near a
+    # cusp, needs no condition of its own beyond (G) and (H1).
     out["theta"] = theta_constant(C)
     out["F_theta_small"] = bool(out["theta"] <= 1)
 
@@ -462,15 +463,18 @@ def certificate(contour: Contour) -> dict:
     out["S1_far_margin"] = far_lower - 2 * d0
     out["S1_frame_fully_on"] = bool(far_lower >= 2 * d0)
     # the strips lie in the inner zone
-    out["S3_strips_inside"] = bool(Delta + a1 * Pn + B * np.sqrt(rho1) <= R)
+    # on a strip with beta < 0 both beta p_j and alpha p_{j-1} lead away from the edge: 2 a1 P
+    out["S3_strips_inside"] = bool(Delta + 2 * a1 * Pn + B * np.sqrt(rho1) <= R)
 
     # I: Lemma 9, the bound at infinity
     omega = 0.0
     for _ in range(50):                                   # fixed point of omega = c_u / 2
         c_u = (tau0 - 2 * Delta) * (1 / np.sqrt(17) - Delta / (2 * R)) - Delta * np.sqrt(omega / (2 * R))
         omega = c_u / 2
+    # Lemma 9 uses 2 omega <= c_u(omega): recompute c_u at the final omega
+    c_u = (tau0 - 2 * Delta) * (1 / np.sqrt(17) - Delta / (2 * R)) - Delta * np.sqrt(max(omega, 0.0) / (2 * R))
     out["c_u"], out["omega"] = float(c_u), float(omega)
-    out["I0_c_u_positive"] = bool(c_u > 0)
+    out["I0_c_u_positive"] = bool(c_u > 0 and 2 * omega <= c_u * (1 + 1e-12))
     r0 = 2 * R
     # kappa'^2 (2 |n||u| + |u|^2) <= omega r / 4 for r >= 2R (the left side grows linearly, so check at 2R
     # and compare slopes)
@@ -543,8 +547,9 @@ def tuned_contour(region: str = "--", angle: float = 1.1, scale: float = 1.0,
     5. kappa = nu: small enough that the bound (E) on ||dV|| is
        `jacobian_target`, which also makes the frame excursion in (D) small.
 
-    `scale` multiplies every length; the constants scale with it so that the
-    conditions, which are homogeneous, are unaffected.
+    `scale` multiplies every length; the constants scale with it. All
+    conditions except (S) are homogeneous; (S), through rho1, has to be
+    evaluated for the rescaled contour.
     """
     base = Contour(region=region, angle=angle)
     eu = np.linalg.norm
