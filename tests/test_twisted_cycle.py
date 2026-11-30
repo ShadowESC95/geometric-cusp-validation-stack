@@ -64,6 +64,20 @@ def test_strip_width_is_needed():
     assert abs(b["regularised"] - b["real_chain"]) > 1e-3 * abs(b["real_chain"])
 
 
+@pytest.mark.parametrize("eta, R, T", [(0.3, 0.05, 1.7), (0.1, 0.03, 0.6)])
+def test_full_integrand_next_to_the_cusp(eta, R, T):
+    """Proposition T': with the far propagator and the exact cross-ratio, and the transverse angle
+    integrated, the regulated square still equals the torus term, although the value differs from
+    the model's by about one per cent."""
+    for f in (lambda L: L ** 2 + pi ** 2, lambda L: np.exp(0.2 * L)):
+        out = tc.full_near_end(f, eta, R, T, n=10)
+        assert out["bound"] < 1
+        assert abs(out["square"] - out["torus_over_factor_squared"]) < 1e-10 * abs(out["square"])
+        assert 1e-4 < abs(out["square"] - out["model_square"]) / abs(out["square"]) < 0.05
+    with pytest.raises(ValueError):
+        tc.full_near_end(lambda L: L, eta, 0.4, T)          # the far propagator can vanish
+
+
 def test_report_and_argument_checks():
     out = tc.report(etas=(0.1,), R=0.4)
     assert all(out["identities"].values()) and abs(out["circle_mean"] - 2 * pi ** 2 / 3) < 1e-12

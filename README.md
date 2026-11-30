@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **550 tests** and **63 worked example groups**, all passing
+- **552 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -78,7 +78,7 @@ here by an exact computation. The conditions are listed under
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
 | The double pole is uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ at every light-like square, all regions | Written proof (Theorem U of GATE_6_BOUNDS), from the Mellin–Barnes form and its reflection $`s\leftrightarrow t`$; independently checked, confirmed numerically for $`\vert s/t\vert`$ from $`10^{-12}`$ to $`10^{12}`$. The logarithm is the known $`\log(st)/\epsilon`$ of the box |
 | Geometric and Lorentzian cycles give the same functional on holomorphic weights after push-forward to $`\log z`$ | Theorem G of GATE_6_GLOBAL: at every light-like square, with a rate; this is Theorem U restated with two elementary lemmas; independently checked. No chain-level comparison of the two cycles: GATE_6_PROOF section 6 remains open, and an earlier claim that this document settles it was withdrawn on review |
-| In the cusp-local model, the reduced Lorentzian chain against a compact chain with the geometric period | Theorem T of GATE_6_GLOBAL section 7: an explicit polynomial map resolves the cusp, the regulated form becomes a product, and the reduced Lorentzian chain is homologous, by an explicit chain, to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ and, at $`\eta=0`$, the period of the capped cycle. Exact identities checked symbolically and to $`10^{-12}`$ numerically; independently checked. Model only: the compact chain is not shown to be the tube over the geometric cycle, and the same for the integral over the contour is open |
+| In the cusp-local model, the reduced Lorentzian chain against a compact chain with the geometric period | Theorem T of GATE_6_GLOBAL section 7: an explicit polynomial map resolves the cusp, the regulated form becomes a product, and the reduced Lorentzian chain is homologous, by an explicit chain, to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ and, at $`\eta=0`$, the period of the capped cycle. Exact identities checked symbolically and to $`10^{-12}`$ numerically; independently checked. The same local identity holds for the full integrand next to a cusp after the transverse integral (Proposition T′, not separately reviewed). The compact chain is not shown to be the tube over the geometric cycle, and a comparison chain for the integral over the contour is open: the far end of each edge piece and the region away from the cusps are missing |
 | A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Computed: agrees with the proved value to about $`10^{-3}`$, within its statistical error, in five runs: the weight $`1`$ at two squares, and $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at the first (GATE_6_CONTOUR section 12 D); independently checked. A paired comparison on the same lines resolves the displacement: the contour integral equals the residue sum to $`4\times10^{-6}`$, and leaving out the Jacobian is detected at five standard errors. Not done with a timelike diagonal |
 | The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
 | The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
@@ -131,7 +131,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 550 tests, about twenty minutes; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 552 tests, about twenty minutes; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -411,7 +411,7 @@ src/geocusp/      implementation
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            550 tests
+tests/            552 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

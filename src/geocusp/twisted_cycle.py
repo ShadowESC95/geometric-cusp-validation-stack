@@ -34,8 +34,9 @@ section 8 (s = -1, the far propagator frozen),
    P at eta = 0 is (2 pi i)^3 M[F], the period of the weighted-divisor form over the
    capped cycle.
 
-Everything here is the model. The full integrand and the contour of GATE_6_CONTOUR are
-not treated.
+Everything above is the model. `full_near_end` checks that the same identity holds for the
+full integrand next to the cusp after the transverse angle is integrated (Proposition T').
+The contour of GATE_6_CONTOUR and the far end of an edge piece are not treated.
 """
 from __future__ import annotations
 
@@ -163,6 +164,62 @@ def decomposition(f, eta: float, R: float = 0.5, n: int = 20) -> dict:
     return {"eta": eta, "R": R, "torus": P, "one_circle": [E_beta, E_y], "no_circle": G,
             "regularised": regularised, "real_chain": real_chain, "square": square,
             "torus_over_factor_squared": P / factor ** 2}
+
+
+def far_propagator_bound(R: float, T: float) -> float:
+    """An upper bound for |x04^2/t - 1| on |beta|, |y| <= R, |x| = 1 and every transverse angle
+    (s = -1, t = -T): x04^2/t = 1 - beta + alpha (1 + beta/T) + rho/T - (c/T) sqrt(rho) cos(vartheta),
+    c = 2 sqrt(T (1 + T)), with alpha = y (x + beta (1 - x)) and rho = beta (1 - beta)(1 - x) y."""
+    alpha, rho = R * (1 + 2 * R), 2 * R * R * (1 + R)
+    return R + alpha * (1 + R / T) + rho / T + 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho)
+
+
+def _full_part(beta, y, f, eta: float, T: float, n_phi: int = 60, n_theta: int = 24):
+    """The holomorphic part for the full integrand: as `_holomorphic_part`, with the weight
+    f(L + log r)/r, r = x04^2/t, averaged over the transverse angle with density sin^(2 eta)."""
+    v, wv = _legendre(n_phi, 0.0, 1.0)
+    phi = np.concatenate([-pi * (1 - v ** 6), pi * (1 - v ** 6)])
+    w_phi = np.concatenate([6 * pi * v ** 5 * wv] * 2)
+    theta, w_theta = _legendre(n_theta, 0.0, pi)
+    w_theta = w_theta * np.sin(theta) ** (2 * eta)
+    w_theta = w_theta / w_theta.sum()
+    x = -np.exp(-1j * phi)[:, None]
+    B, Y = beta[..., None, None], y[..., None, None]
+    alpha = Y * (x + B * (1 - x))
+    rho = B * (1 - B) * (1 - x) * Y
+    ratio = (1 - B) + alpha * (1 + B / T) + rho / T - 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho) * np.cos(theta)
+    L = 1j * phi[:, None] - np.log(1 - B) - np.log1p(Y) + np.log(ratio)
+    values = f(L) / ratio * (1 + np.exp(-1j * phi))[:, None] ** eta
+    inner = np.tensordot(values, w_theta, axes=([-1], [0]))
+    return (1 - beta) ** eta / (1 + y) * 1j * np.tensordot(inner, w_phi, axes=([-1], [0]))
+
+
+def full_near_end(f, eta: float, R: float, T: float, n: int = 14) -> dict:
+    """Proposition T' of GATE_6_GLOBAL section 7: the full integrand next to the cusp.
+
+    With the far propagator and the exact cross-ratio restored (s = -1, t = -T) and the
+    transverse angle integrated, the form is the model form times a function holomorphic in
+    (beta, y) near the corner, so the regulated square (0, R)^2 again equals the torus term.
+    Returns both, and the square of the model for comparison.
+    """
+    if not 0 < eta < 1 or not T > 0:
+        raise ValueError("need 0 < eta < 1 and T > 0")
+    if not 0 < R < 1 or far_propagator_bound(R, T) >= 1:
+        raise ValueError("R is too large: the bound on |x04^2/t - 1| must be below 1")
+    seg, w_seg = _segment(R, eta, n)
+    cir, w_cir = _circle(R, eta, n)
+
+    def integral(b, wb):
+        B, Y = np.meshgrid(b.astype(complex), b.astype(complex), indexing="ij")
+        return complex(np.einsum("i,j,ij->", wb, wb, _full_part(B, Y, f, eta, T)))
+
+    def model(b, wb):
+        B, Y = np.meshgrid(b, b, indexing="ij")
+        return complex(np.einsum("i,j,ij->", wb, wb, _holomorphic_part(B, Y, f, eta)))
+
+    return {"eta": eta, "R": R, "T": T, "bound": far_propagator_bound(R, T),
+            "square": integral(seg, w_seg), "torus_over_factor_squared": integral(cir, w_cir) / (np.exp(2j * pi * eta) - 1) ** 2,
+            "model_square": model(seg, w_seg)}
 
 
 def closed_form_power(p: float, eta: float) -> complex:

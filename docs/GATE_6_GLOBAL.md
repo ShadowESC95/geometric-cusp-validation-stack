@@ -462,20 +462,77 @@ $`6.474+0.41i`$ at $`\eta=0.01`$ and $`6.570+0.04i`$ at $`0.001`$,
 tending to $`M[F]=6.5797`$; and $`\eta^2\mathcal T^{\rm L}_\eta/2\pi i`$ is
 6.651 and 6.587.
 
+**Proposition T′ (the full integrand next to the cusp).** Keep the far
+propagator and the exact cross-ratio (CUSP_LOCAL_MODEL section 9, $`s=-1`$,
+$`t=-T<0`$):
+
+```math
+x_{04}^2=-T(1-\beta)-\alpha\,(T+\beta)-\rho+c\,\kappa,\qquad c=2\sqrt{T(1+T)},\qquad z=\frac{w\,x_{04}^2}{u_1u_3\,T},
+```
+
+where $`\kappa=\sqrt\rho\cos\vartheta`$ is the component of $`y_\perp`$ along
+the transverse part of the far edge and $`\vartheta`$ has the density
+proportional to $`\sin^{2\eta}\vartheta`$ on $`(0,\pi)`$ (the transverse
+space has $`2+2\eta`$ dimensions). Put
+
+```math
+r=\frac{x_{04}^2}{t}=1-\beta+\alpha\Big(1+\frac\beta T\Big)+\frac\rho T-\frac cT\sqrt\rho\,\cos\vartheta ,
+```
+
+and let $`\delta(R)`$ be the bound
+$`R+R(1+2R)(1+R/T)+2R^2(1+R)/T+(c/T)R\sqrt{2(1+R)}`$ for $`|r-1|`$ on
+$`|\beta|,|y|\le R`$, $`|x|=1`$. Suppose $`\delta(R)<1`$ and $`f`$ is
+holomorphic on
+$`|\operatorname{Im}L|<\pi+2\arcsin R+\arcsin\delta(R)+\delta_0`$, with the
+growth of Theorem T. Then $`t`$ times the full regulated form, integrated
+over $`\vartheta`$, pulls back under $`\Psi`$ to the form of Lemma T1 with
+$`f(L)`$ replaced by
+
+```math
+\tilde f(L;\beta,y,x)=\Big\langle\frac{f(L+\log r)}{r}\Big\rangle_\vartheta ,
+```
+
+which is holomorphic in $`(\beta,y)`$ for $`|\beta|,|y|\le R`$ and equals
+$`f(L)`$ at $`\beta=y=0`$. Hence the integral over $`(0,R]^2\times\ell`$
+equals $`(e^{2\pi i\eta}-1)^{-2}`$ times the integral over
+$`S_R\times S_R\times\ell`$, and the period of that torus at $`\eta=0`$ is
+again $`(2\pi i)^3M[F]`$.
+
+*Proof.* $`r`$ is a polynomial in $`\beta,y,x`$ and $`\sqrt\rho\cos\vartheta`$,
+equal to 1 at the corner, with $`|r-1|\le\delta(R)<1`$ on the region, so
+$`1/r`$ and $`f(L+\log r)`$ are holomorphic in those four quantities. The
+density of $`\vartheta`$ is symmetric under $`\vartheta\to\pi-\vartheta`$,
+so only even powers of $`\sqrt\rho\cos\vartheta`$ survive the average, and
+they are polynomials in $`\rho=\beta(1-\beta)(1-x)y`$. So $`\tilde f`$ is
+holomorphic in $`(\beta,y)`$ on the bidisc, and Lemma T2 applies in
+$`\beta`$ and in $`y`$ as in Theorem T. At the corner $`r=1`$.
+$`\blacksquare`$
+
+Numerically (`twisted_cycle.full_near_end`): at $`T=1.7`$, $`\eta=0.3`$,
+$`R=0.05`$ and at $`T=0.6`$, $`\eta=0.1`$, $`R=0.03`$, for the weights 1,
+$`\log^2z+\pi^2`$ and $`z^{0.2}`$, the square and the torus term agree to
+$`3\times10^{-15}`$, while their common value differs from that of the
+model by about one per cent (for example $`83.644i`$ against $`82.736i`$).
+
+So next to each cusp the leading compact chain and its period are the
+same for the full integrand as for the model. This is still a local
+statement about the reduced form. It has not been through a separate
+review.
+
 **What it does not cover.**
 
-- The model, not the integral over $`\Sigma`$. For the full integrand the
-  far propagator and the exact cross-ratio multiply the form by a
-  function of $`x_{04}^2/t`$, which is linear in $`y_\perp`$, that is in
-  $`\sqrt\rho\,e^{\pm i\theta}`$: holomorphic and equal to 1 at the cusp in
-  the weighted chart, but not in $`(\beta,y,x)`$ at fixed $`\theta`$, so
-  Lemma T2 does not apply as it stands. After the integral over the
-  transverse sphere the odd powers drop out, and the same regularisation
-  is expected near each cusp for $`R`$ small depending on $`t/s`$. This is
-  not written out. It needs that integral, $`x_{04}^2\ne0`$ on the sphere
-  over $`K`$, a wider strip for $`f`$, the next cusp at $`\beta\to1`$
-  (where $`E^y`$ and $`G`$ stop being finite), and the reduction of
-  CUSP_LOCAL_MODEL sections 9 to 12 as a statement about chains.
+- The integral over $`\Sigma`$. Proposition T′ carries the local identity
+  to the full integrand next to a cusp, after the transverse integral
+  (at fixed transverse angle the factor contains
+  $`\sqrt\rho\,e^{\pm i\theta}`$ and Lemma T2 does not apply). Three things
+  are missing for an edge piece of the full integral. First, the
+  reduction of its keyhole chain (CUSP_LOCAL_MODEL section 9) to
+  $`(0,R]^2\times\ell`$ next to the cusp. Second, the part with
+  $`|y|>R`$: there the chain cannot be $`Q`$, because the far propagator
+  vanishes on $`Q`$ at $`\beta=0`$, $`y=1`$, $`x=-1`$, the image of the
+  cusp $`x_1`$. Third, the far end $`\beta\to1`$, the next cusp, which
+  carries a double pole of its own with a different local structure
+  (CUSP_LOCAL_MODEL section 10) and needs its own resolution.
 - The passage from the real Lorentzian domain to $`Q`$ is the cited
   theorem, an identity of iterated integrals with spacelike kinematics at
   the cusp, and not a homology. With a timelike diagonal nothing here is
@@ -503,9 +560,11 @@ tending to $`M[F]=6.5797`$; and $`\eta^2\mathcal T^{\rm L}_\eta/2\pi i`$ is
 
 Whether the first item can be closed is not known. Section 7 shows that
 the mechanism works where the integrand is a power of the two divisor
-coordinates times a function holomorphic in them. The full integrand is
-expected to have that form near each cusp only after the transverse
-angular integral; this is not checked.
+coordinates times a function holomorphic in them, and Proposition T′
+that the full integrand has that form next to each cusp after the
+transverse integral. What is missing is listed at the end of section
+7: the reduction of the keyhole chain, the region away from the cusp,
+and the far end of each edge piece.
 
 The collisions of GATE_6_PROOF occur in its lift over the
 Feynman-parameter simplex. In position space the zeros that can pinch
