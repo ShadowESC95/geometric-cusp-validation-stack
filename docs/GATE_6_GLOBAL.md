@@ -6,8 +6,13 @@ with a comparison chain between them and every collision of moving poles
 accounted for? **This document does not answer that.** It proves a weaker
 statement: after push-forward to $`L=\log z`$ the two cycles define the
 same functional on holomorphic weights, in the leading infrared term, at
-every light-like square and with a rate. No comparison chain is given.
-GATE_6_PROOF section 6, items 1 and 2, stay open as written.
+every light-like square and with a rate. For the integral over the
+contour no comparison chain is given, and GATE_6_PROOF section 6, items 1
+and 2, stay open as written. Section 7 gives a comparison chain in the
+cusp-local model: there the reduced Lorentzian chain is homologous to a
+regularised chain whose leading part is a compact chain around the two
+exceptional divisors, with the period of the capped cycle at $`\eta=0`$
+(it is not shown to be the tube over the cycle of example 36).
 
 The weaker statement is Theorem U of
 [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, together with two
@@ -15,7 +20,7 @@ elementary lemmas (G1, G2) and one piece of bookkeeping (G3). An earlier
 draft of this document claimed more: that the identification on the line
 of $`\log z`$ settles the global question, and that no chain between the
 two cycles can exist. A separate review found both claims unsupported,
-and the second false. They are withdrawn; section 7 says what is open.
+and the second false. They are withdrawn; section 8 says what is open.
 
 In all three kinematic regions the Lorentzian side rests on the
 computer-verified certificate of
@@ -236,45 +241,271 @@ formula of CUSP_LOCAL_MODEL section 7 ("regulated circle") is a second
 representation of the same model, as $`F`$ integrated over the circles
 $`|z|=e^{\mp x}`$ with $`x`$ distributed with mean about $`\eta\pi^2/6`$.
 
-**A remark on the factor in $`a`$.** One exact identity goes part of the
-way from the interpretation to a statement about chains. For $`h`$
-holomorphic on $`|\beta|\le R`$ and $`\eta>0`$ not an integer,
+Section 7 turns the correspondence for $`\beta`$ and $`y`$ into an exact
+statement about chains, in the model.
+
+## 7. A comparison chain in the cusp-local model
+
+In the cusp-local model the Lorentzian chain can be compared with a
+compact chain around the two divisors, exactly and at the level of
+chains. This is the standard regularisation of a twisted cycle. It is
+done here for the model only (the far propagator frozen), with spacelike
+kinematics at the cusp. Code: `src/geocusp/twisted_cycle.py`.
+
+**Setting** (CUSP_LOCAL_MODEL section 8, $`s=-1`$). With
+$`x_0=x_2+\alpha p_1+\beta p_2+y_\perp`$ and $`\rho=|y_\perp|^2`$,
 
 ```math
-\int_0^R\beta^{\eta-1}h(\beta)\,d\beta=\frac1{e^{2\pi i\eta}-1}\oint_{|\beta|=R}\beta^{\eta-1}h(\beta)\,d\beta ,
+w=x_{02}^2=-\alpha\beta-\rho,\qquad u_1=x_{01}^2=w-\beta,\qquad u_3=x_{03}^2=w+\alpha,\qquad z=-\frac{w}{u_1u_3},
 ```
 
-the circle starting at $`\beta=R`$ with the power continued along it. (For
-$`h=\beta^n`$ both sides are $`R^{n+\eta}/(n+\eta)`$; sum the series.)
-This is the regularisation of a twisted cycle: with the local system of
-$`\beta^\eta`$, the segment ending at the puncture is the circle around
-it divided by $`e^{2\pi i\eta}-1=2\pi i\eta\,(1+O(\eta))`$. In the model
-above the integrand is $`\beta^{\eta-1}`$ times a function holomorphic in
-$`|\beta|<1`$, and the same holds in $`y`$ for $`|y|<1`$. So in the
-model the part of the integral over $`(0,R)^2`$ equals the integral over
-the torus $`|\beta|=|y|=R`$ divided by $`(e^{2\pi i\eta}-1)^2`$, exactly,
-and the rest has at most a single pole. This is a statement in the model
-and in these coordinates. It has not been carried to $`\Sigma`$, to the
-coordinates of the weighted chart, or through a review.
+and the regulated form is
+$`\Omega_\eta=\rho^\eta f(\log z)\,d\alpha\wedge d\rho\wedge d\beta/(w\,u_1u_3)`$
+on the complexified space of $`(\alpha,\beta,\rho)`$; the transverse angle
+is a trivial circle. Its polar divisor is $`\{w\,u_1u_3=0\}`$, the three
+cones, and it is multivalued around $`\rho=0`$.
 
-## 7. What is open
+**Lemma T1 (resolution).** The polynomial map
 
-- **The comparison chain.** Any chain-level comparison of the two cycles:
-  on the weighted blow-up of position space (GATE_6_CLOSURE sections 3
-  and 6), or in the capped lift of GATE_6_PROOF sections 2 to 5 with its
-  rim collisions and grouped meridians. GATE_6_PROOF section 6, items 1
-  and 2, are open as written.
-- **The circle in $`a`$.** Its identification with the regulated real
-  line of $`a`$ on $`\Sigma`$, beyond the remark above.
+```math
+\Psi(\beta,y,x)=(\alpha,\beta,\rho)=\big(y\,(x+\beta-\beta x),\ \beta,\ \beta(1-\beta)(1-x)\,y\big)
+```
+
+satisfies
+
+```math
+w=-\beta y,\qquad u_1=-\beta(1+y),\qquad u_3=(1-\beta)\,x\,y,\qquad z=-\frac{1}{(1-\beta)(1+y)\,x},
+```
+
+has Jacobian $`\partial(\alpha,\rho,\beta)/\partial(\beta,y,x)=-\beta(1-\beta)y`$, is invertible where
+$`\beta(1-\beta)y\ne0`$ (with $`y=-w/\beta`$, $`x=u_3/((1-\beta)y)`$), and
+
+```math
+\Psi^*\Omega_\eta=-\,\beta^{\eta-1}(1-\beta)^{\eta}\;y^{\eta-1}(1+y)^{-1}\;(1-x)^{\eta}\,f(L)\;d\beta\wedge dy\wedge\frac{dx}{x},
+\qquad L=\log\!\Big(\!-\frac1x\Big)-\log(1-\beta)-\log(1+y).
+```
+
+*Proof.* Substitution; `twisted_cycle.resolution_identities` checks every
+identity in exact arithmetic. $`\blacksquare`$
+
+The divisor $`y=0`$ is mapped to the line $`\alpha=\rho=0`$, the null
+line through $`x_2`$ and $`x_3`$, and $`\beta=0`$ to the line
+$`\beta=\rho=0`$, the null line through $`x_1`$ and $`x_2`$. So
+$`(\beta,y,x)`$ is a chart of the blow-up of position space along the two
+null lines through the cusp. The two exceptional divisors meet over the
+cusp, the three cones and $`\rho=0`$ become the coordinate planes
+$`\beta=0`$, $`y=0`$, $`x=0`$, $`x=1`$ (and $`\beta=1`$, $`y=-1`$), and the
+form becomes a product. In the weighted chart of GATE_6_CLOSURE section
+3, $`a\propto u_1`$ vanishes on $`\beta=0`$ and the radius of the blow-up
+on $`y=0`$.
+
+**The Lorentzian chain.** By the theorem "Lorentzian derivation" of
+CUSP_LOCAL_MODEL section 8, the model integral, taken as an iterated
+integral over the real domain with $`-i0`$, equals the integral of
+$`\Psi^*\Omega_\eta`$ over
+
+```math
+Q=(0,1)_\beta\times(0,\infty)_y\times\ell ,
+```
+
+where $`\ell`$ is the unit circle of $`x`$ from $`x=1`$ clockwise back to
+$`x=1`$ (with $`x=-e^{-i\phi}`$ this is the formula of section 6). The
+steps from the real domain to $`Q`$ are identities between iterated
+integrals: the $`\alpha`$ integral vanishes for $`\beta`$ outside
+$`(0,1)`$, the $`\alpha`$ contour is closed around a cut, the $`\rho`$ ray
+is rotated at fixed $`u_3/\rho`$, and the $`x`$ contour is moved at fixed
+$`(\beta,y)`$, with two exchanges of order. The integral over the real
+domain is not absolutely convergent, so this is not a homology: the
+statement about chains starts at $`Q`$, which is why $`Q`$ is called the
+reduced Lorentzian chain below. $`\ell`$ begins and ends on $`x=1`$, that
+is on $`\rho=0`$, where the form vanishes.
+
+**Lemma T2 (a segment and a circle).** Let $`0<R<1`$, $`\eta>0`$ not an
+integer, and $`h`$ holomorphic on $`|\beta|\le R`$. Let $`S_R`$ be the
+circle from $`\beta=R`$ counterclockwise back to $`R`$, with
+$`\beta^{\eta-1}`$ continued along it, and $`D_R`$ the disc slit along
+$`[0,R]`$ with the branch that is real on the upper lip. As chains
+carrying a branch of $`\beta^\eta`$,
+
+```math
+\partial D_R=S_R-\big(e^{2\pi i\eta}-1\big)\,(0,R],\qquad\text{so}\qquad
+\int_0^R\beta^{\eta-1}h\,d\beta=\frac1{e^{2\pi i\eta}-1}\oint_{S_R}\beta^{\eta-1}h\,d\beta .
+```
+
+*Proof.* The boundary of the slit disc is the circle, the lower lip from
+$`R`$ to 0 with the branch $`e^{2\pi i\eta}\beta^\eta`$, and the upper lip
+from 0 to $`R`$. The form $`\beta^{\eta-1}h\,d\beta`$ is closed on the
+slit disc and integrable at 0 because $`\eta>0`$, so its integral over
+the boundary vanishes. $`\blacksquare`$
+
+**Theorem T.** Let $`0<\eta<1`$, $`0<R<1`$, and let $`f`$ be holomorphic
+on $`|\operatorname{Im}L|<\pi+2\arcsin R+\delta`$ with
+$`|f(L)|\le Ae^{\sigma|\operatorname{Re}L|}`$, $`\sigma<1-\eta`$
+(polynomial growth and $`z^p`$ with $`|\operatorname{Re}p|<1-\eta`$
+included). Write $`\tau_\beta=(R,1)`$, $`\tau_y=(R,\infty)`$ and
+$`A_\beta=(e^{2\pi i\eta}-1)^{-1}S_R+\tau_\beta`$, likewise $`A_y`$. Then
+
+```math
+Q=A_\beta\times A_y\times\ell+\partial K,\qquad
+K=\frac{-D_R\times A_y\times\ell+(0,1)\times D_R\times\ell}{e^{2\pi i\eta}-1},
+```
+
+as chains carrying the branches of $`\beta^\eta y^\eta(1-x)^\eta`$ and of
+$`f`$, and therefore
+
+```math
+\int_Q\Psi^*\Omega_\eta=\frac{P_\eta}{(e^{2\pi i\eta}-1)^2}+\frac{E^\beta_\eta+E^y_\eta}{e^{2\pi i\eta}-1}+G_\eta ,
+```
+
+If $`f`$ is also holomorphic on $`-2\pi-\delta<\operatorname{Im}L<\pi+\delta`$,
+as the cited theorem requires, the left side is
+$`\mathcal T^{\rm L}_\eta[F]`$. Here
+
+$`P_\eta`$ is the integral of $`\Psi^*\Omega_\eta`$ over the compact
+chain $`S_R\times S_R\times\ell`$, $`E^\beta_\eta`$ over
+$`S_R\times\tau_y\times\ell`$, $`E^y_\eta`$ over
+$`\tau_\beta\times S_R\times\ell`$ and $`G_\eta`$ over
+$`\tau_\beta\times\tau_y\times\ell`$. All four are analytic for
+$`|\operatorname{Re}\eta|<1-\sigma`$, and
+
+```math
+P_0=(2\pi i)^3\,M[F]=\int_CF\,\omega ,
+```
+
+the period of the weighted-divisor form over the capped cycle.
+
+*Proof.* Write $`c=(e^{2\pi i\eta}-1)^{-1}`$. By Lemma T2,
+$`(0,R]=c\,(S_R-\partial D_R)`$, so $`(0,1)=A_\beta-c\,\partial D_R`$, and
+the same in $`y`$. Hence
+
+```math
+Q=(0,1)\times(A_y-c\,\partial D_R)\times\ell
+=A_\beta\times A_y\times\ell-c\,\partial D_R\times A_y\times\ell-c\,(0,1)\times\partial D_R\times\ell .
+```
+
+Chains are locally finite in the complement of the six planes. The
+chains $`(0,1)`$, $`A_y`$ and $`\ell`$ have no boundary there: their ends
+are at the punctures $`\beta=0`$, $`y=0`$, at $`\beta\to1`$ and
+$`y\to\infty`$, or at the zero $`x=1`$ of the form, and
+$`\partial A_y=0`$ at $`y=R`$ because
+$`\partial S_R=(e^{2\pi i\eta}-1)[R]`$. (Truncating $`K`$: the faces at
+$`\beta\to1`$, $`y\to\infty`$ and $`x\to1`$ have one coordinate constant,
+so the 3-form restricts to zero on them, and the faces $`|\beta|=\varepsilon`$,
+$`|y|=\varepsilon`$ contribute $`O(\varepsilon^\eta)`$.) With
+$`\partial(a\times b)=\partial a\times b+(-1)^{\dim a}a\times\partial b`$,
+$`\partial(D_R\times A_y\times\ell)=\partial D_R\times A_y\times\ell`$ and
+$`\partial((0,1)\times D_R\times\ell)=-(0,1)\times\partial D_R\times\ell`$,
+which gives the first identity. The coefficient of the form is $`\beta^{\eta-1}y^{\eta-1}`$
+times a function holomorphic for $`|\beta|,|y|\le R`$ (the argument of
+$`f`$ moves by at most $`2\arcsin R`$ in imaginary part), so the form is
+closed on $`K`$ and integrable at the slits, and its integral over
+$`\partial K`$ vanishes. Expanding $`A_\beta\times A_y`$ gives the four
+terms. Each is an integral of a function analytic in $`\eta`$ over a
+chain on which every factor is integrable, with ends at $`\beta\to1`$ and
+$`y\to\infty`$ that converge uniformly for $`\eta`$ near 0. At
+$`\eta=0`$ the torus integral is two residues,
+$`P_0=(2\pi i)^2\cdot i\int_{-\pi}^{\pi}f(i\phi)\,d\phi=(2\pi i)^3M[F]`$, and
+$`\int_CF\omega=(2\pi i)^3M[F]`$ by Lemma G1. $`\blacksquare`$
+
+**What it says.** In the model the reduced Lorentzian chain $`Q`$ is
+homologous, by the explicit chain $`K`$, to its regularisation
+$`A_\beta\times A_y\times\ell`$. The leading part of the regularisation
+is the compact chain $`S_R\times S_R\times\ell`$: a circle around the
+exceptional divisor $`\beta=0`$, a circle around the exceptional divisor
+$`y=0`$, and the loop between the lips, with coefficient
+$`(e^{2\pi i\eta}-1)^{-2}=(2\pi i\eta)^{-2}(1+O(\eta))`$. At $`\eta=0`$ its
+period is that of the capped cycle, $`P_0=\int_CF\omega`$; this equates
+two numbers, with the constant of the measure and the transverse circle
+dropped from $`\Omega_\eta`$. The remaining three chains have one circle
+or none and contribute at most a single pole. So
+
+```math
+\int_Q\Psi^*\Omega_\eta=\frac{1}{(2\pi i\,\eta)^2}\int_CF\,\omega+O\Big(\frac1\eta\Big).
+```
+
+This has the shape asked for in GATE_6_PROOF section 6, item 2, in the
+model: $`Q`$ minus $`(e^{2\pi i\eta}-1)^{-2}`$ times the compact chain is
+$`\partial K`$ plus three explicit locally finite chains whose periods
+are analytic at $`\eta=0`$. They are not relative faces, and the compact
+chain is not identified with the tube over $`C`$. For the segment
+$`0<\beta<R`$ next to the cusp, Lemma T2 makes exact what GATE_6_CLOSURE
+calls an interpretation.
+
+**The twisted cycle of the model is unique.** For $`F=z^p`$ the form
+$`\Psi^*\Omega_\eta`$ is a product of powers of the six linear functions
+$`\beta`$, $`1-\beta`$, $`y`$, $`1+y`$, $`x`$, $`1-x`$. The complement of
+the six planes has Poincaré polynomial $`(1+2t)^3`$, and its cohomology
+with coefficients in the local system of the form is one-dimensional, in
+degree 3 (computed with Sage from the Aomoto complex of the
+Orlik–Solomon algebra at $`\eta=3/10`$, $`p=1/5`$, where the exponents
+are non-resonant: `external/sage/twisted_cohomology.py`; by Künneth the
+same holds for every $`\eta\notin\mathbb Z`$). So up to a factor there is
+one locally finite twisted cycle in the resolved model, and it comes from
+a compact one when $`\eta`$, $`p`$, $`\eta-p`$ and $`2\eta-p`$ are not
+integers. The regularised chain $`A_\beta\times A_y\times\ell`$ is it.
+The torus $`S_R\times S_R\times\ell`$ alone is not a twisted cycle for
+$`\eta\ne0`$, so this uniqueness says nothing about $`C`$.
+
+**Numerical checks** (`tests/test_twisted_cycle.py`). For $`z^{0.2}`$,
+$`z^{-0.3}`$ and $`z^0`$ at $`\eta`$ from 0.3 to 0.001 the integral over
+$`Q`$ agrees with the closed form of CUSP_LOCAL_MODEL section 8 to
+$`10^{-13}`$, and with the sum of the four terms to $`10^{-12}`$. With
+$`f=1/(L-3.9i)`$, whose pole lies inside the strip needed for $`R=0.5`$
+and outside the one for $`R=0.3`$, the identity holds at $`R=0.3`$ and
+fails by 2 per cent at $`R=0.5`$: the width in the hypothesis is needed.
+A review recomputed the four terms for $`z^{0.2}`$ in 25-digit
+arithmetic and the Aomoto complex with its own code. For
+$`\log^2z+\pi^2`$, which does not factorise, the part of $`Q`$ over
+$`(0,R)^2`$ equals the torus term to $`10^{-12}`$ of the total at
+$`\eta=0.3,0.1,0.01,0.001`$ with $`R=0.5`$; $`P_\eta/(2\pi i)^3`$ is
+$`6.474+0.41i`$ at $`\eta=0.01`$ and $`6.570+0.04i`$ at $`0.001`$,
+tending to $`M[F]=6.5797`$; and $`\eta^2\mathcal T^{\rm L}_\eta/2\pi i`$ is
+6.651 and 6.587.
+
+**What it does not cover.**
+
+- The model, not the integral over $`\Sigma`$. For the full integrand the
+  far propagator and the exact cross-ratio multiply the form by a
+  function of $`x_{04}^2/t`$, which is linear in $`y_\perp`$, that is in
+  $`\sqrt\rho\,e^{\pm i\theta}`$: holomorphic and equal to 1 at the cusp in
+  the weighted chart, but not in $`(\beta,y,x)`$ at fixed $`\theta`$, so
+  Lemma T2 does not apply as it stands. After the integral over the
+  transverse sphere the odd powers drop out, and the same regularisation
+  is expected near each cusp for $`R`$ small depending on $`t/s`$. This is
+  not written out. It needs that integral, $`x_{04}^2\ne0`$ on the sphere
+  over $`K`$, a wider strip for $`f`$, the next cusp at $`\beta\to1`$
+  (where $`E^y`$ and $`G`$ stop being finite), and the reduction of
+  CUSP_LOCAL_MODEL sections 9 to 12 as a statement about chains.
+- The passage from the real Lorentzian domain to $`Q`$ is the cited
+  theorem, an identity of iterated integrals with spacelike kinematics at
+  the cusp, and not a homology. With a timelike diagonal nothing here is
+  done.
+- The capped cycle of the model is capped on $`\rho=0`$, which in the
+  model is $`x=1`$ and differs from $`z=-1`$ by the frozen propagator.
+  That it is the cycle $`C`$ of example 36, and not only a cycle with the
+  same period, is not shown.
+- The uniqueness statement is for powers.
+- A separate review checked this section and the code; its corrections
+  are in the text. It did not check the proof of the cited theorem.
+
+## 8. What is open
+
+- **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
+  cusp-local model. For the integral over $`\Sigma`$ itself, on the
+  weighted blow-up of position space (GATE_6_CLOSURE sections 3 and 6),
+  it is not constructed; nor is anything done in the capped lift of
+  GATE_6_PROOF sections 2 to 5 with its rim collisions and grouped
+  meridians. GATE_6_PROOF section 6, items 1 and 2, are open as written.
 - **The model and $`\Sigma`$.** That the cusp-local model is a piece of
   $`\Sigma`$ as a chain, and not only in the value of the leading pole.
+  This is now the main missing step.
 - **Weights singular inside the strip**, and **subleading poles**.
 
-Whether the first item can be closed is not known. The remark in section
-6 suggests a route: twisted homology on the blow-up, with the local
-system of the regulator, in which the locally finite chain $`\Sigma`$
-would be compared with the regularised tube over $`C`$. Nothing of that
-is done here.
+Whether the first item can be closed is not known. Section 7 shows that
+the mechanism works where the integrand is a power of the two divisor
+coordinates times a function holomorphic in them. The full integrand is
+expected to have that form near each cusp only after the transverse
+angular integral; this is not checked.
 
 The collisions of GATE_6_PROOF occur in its lift over the
 Feynman-parameter simplex. In position space the zeros that can pinch
@@ -283,9 +514,10 @@ diagonals, and the certificate states that $`\Sigma`$ passes all of them
 at every square. That removes the collisions from the proof of
 Theorem G. It does not resolve them in the lift.
 
-## 8. What is not claimed
+## 9. What is not claimed
 
-- No comparison chain in any space.
+- No comparison chain for the integral over $`\Sigma`$; the one of
+  section 7 is in the cusp-local model.
 - $`F`$ is an input. The geometry gives the cycle, not the weight.
 - The class of weights is that of Lemma 3: holomorphic in $`\log z`$ on a
   strip wider than $`\Phi`$, with polynomial growth.
@@ -300,7 +532,7 @@ Theorem G. It does not resolve them in the lift.
   Feynman side and the value; a paired comparison tests the displacement
   and its Jacobian (GATE_6_CONTOUR section 12 D).
 
-## 9. Gluon amplitudes, polygons and spin chains
+## 10. Gluon amplitudes, polygons and spin chains
 
 These came up as possible extensions. The statements about the
 literature below are from general knowledge and were not checked against
@@ -345,7 +577,7 @@ the papers.
   three-loop weight with them is a separate and large computation and is
   not attempted.
 
-## 10. The narrower questions
+## 11. The narrower questions
 
 | Question | Status |
 | --- | --- |
@@ -355,16 +587,18 @@ the papers.
 | Independent reproduction of the three-loop weight and its behaviour at $`z=-1`$ | The behaviour at $`z=-1`$ is exact, from the published files, by a method that does not use their numerics (THREE_LOOP_WEIGHT). The weight itself is not re-derived |
 | Reproducibility of the test suite | Run repeatedly on one machine with the result stated in BENCHMARK_VALIDATION. Not yet run by anyone else or on another system |
 
-## 11. Reproduce
+## 12. Reproduce
 
 ```bash
 PYTHONPATH=src python -m geocusp.solver equivalence                       # log^2 z + pi^2 at s = t
 PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376 --etas 0.1 0.01 0.001
 PYTHONPATH=src python -m geocusp.solver equivalence --logs 0 --amplitude 1 --exponent 0.3
 PYTHONPATH=src pytest -q tests/test_solver.py -k equivalence
+PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01   # section 7: the four terms and the limit
+PYTHONPATH=src pytest -q tests/test_twisted_cycle.py
 ```
 
-The command gives the geometric period on the capped cycle, the same
+The first commands give the geometric period on the capped cycle, the same
 period along three paths between the lips, and the regulated Lorentzian
 functional at several $`\eta`$ with its distance from the period divided
 by $`\eta(1+|\log(s/t)|)`$. The Lorentzian numbers are the Mellin–Barnes

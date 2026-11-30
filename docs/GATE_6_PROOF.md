@@ -8,8 +8,14 @@ for the completed suite are recorded in [benchmark validation](BENCHMARK_VALIDAT
 **Update 2.** [GATE_6_GLOBAL.md](GATE_6_GLOBAL.md) proves that, pushed
 forward to $`\log z`$, the leading infrared term of the Lorentzian cycle
 and four copies of the geometric cycle define the same functional on
-holomorphic weights, at every light-like square. It gives no comparison
-chain; items 1 and 2 of section 6 remain open as stated.
+holomorphic weights, at every light-like square. For the integral over
+the contour it gives no comparison chain, and items 1 and 2 of section 6
+remain open as stated. Its section 7 gives a comparison chain in the
+cusp-local model, in position space and without the capped lift: there
+the reduced Lorentzian chain is homologous to a regularised chain whose
+leading part is a compact chain around the two exceptional divisors with
+the period of the capped cycle at $`\eta=0`$ (not shown to be the tube
+over the cycle of example 36).
 
 **Update.** [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md) compares the two chains by
 a different route, in position space at a light-like edge, without the

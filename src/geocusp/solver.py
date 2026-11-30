@@ -1016,6 +1016,13 @@ def main(argv=None) -> None:
     dct.add_argument("--seed", type=int, default=0)
     dct.add_argument("--angle", type=float, default=1.1)
 
+    twi = sub.add_parser("twisted", help="the cusp-local Lorentzian chain as a regularised twisted cycle")
+    twi.add_argument("--logs", type=float, nargs="*", default=[pi**2, 0, 1])
+    twi.add_argument("--amplitude", type=float, default=0.)
+    twi.add_argument("--exponent", type=float, default=0.)
+    twi.add_argument("--etas", type=float, nargs="+", default=[.3, .1, .01])
+    twi.add_argument("--radius", type=float, default=.5)
+
     prd = sub.add_parser("paired", help="does the contour integral depend on the displacement? a paired comparison")
     prd.add_argument("--eta", type=float, default=.45)
     prd.add_argument("--scale", type=float, default=1., help="factor on the frame-field constants kappa and nu")
@@ -1088,6 +1095,12 @@ def main(argv=None) -> None:
         elif args.command == "direct":
             result = direct_contour_integral(args.exponent, args.eta, args.lines, args.replicates,
                                              args.processes, args.seed, args.angle, args.logs)
+        elif args.command == "twisted":
+            from . import twisted_cycle
+
+            if not -.5 <= args.exponent <= .5 or not all(0 < e < .5 for e in args.etas):
+                raise ValueError("need |exponent| <= 1/2 and 0 < eta < 1/2")
+            result = twisted_cycle.report(tuple(args.logs) or (0.,), args.amplitude, args.exponent, args.etas, args.radius)
         elif args.command == "paired":
             from . import contour_integral
 

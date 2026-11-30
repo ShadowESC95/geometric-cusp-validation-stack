@@ -40,4 +40,10 @@
 
 20. JAX: automatic differentiation. https://github.com/jax-ml/jax. Used in `geocusp.contour_integral.jacobian_autodiff` to check the Jacobian of the contour map.
 
+21. K. Aomoto, M. Kita, *Theory of Hypergeometric Functions*, Springer (2011). Twisted cycles and their regularisation, used in GATE_6_GLOBAL section 7.
+
+22. H. Esnault, V. Schechtman, E. Viehweg, *Cohomology of local systems on the complement of hyperplanes*, Invent. Math. 109 (1992) 557. The Aomoto complex computes the twisted cohomology for generic exponents.
+
+23. SageMath, in the modular distribution passagemath (version 10.8.14). https://github.com/passagemath/passagemath. Used in `external/sage/twisted_cohomology.py` for the Orlik–Solomon algebra and the Aomoto complex.
+
 The software adapters in this repository are capability mappings, not claims that each package is a direct proof tool for the amplituhedron itself.

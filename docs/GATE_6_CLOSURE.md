@@ -303,7 +303,10 @@ $`E`$ is $`\{a\ \text{real}\}\times\gamma\times S^1_\theta`$. The factor in
 $`z`$ is identified above. The circle in $`a`$ is the residue at the cusp
 $`a=0`$, which is the coefficient of the second logarithm from
 $`\int da/a`$ (section 7); this identification of the $`a`$ factor is an
-interpretation, not a proved equality of chains. The $`\theta`$ factor is the compact circle in
+interpretation, not a proved equality of chains. (In the cusp-local model
+it has since been made exact: the regulated segment in $`a`$ next to the
+cusp is homologous, by the slit disc, to the circle divided by
+$`e^{2\pi i\eta}-1`$; GATE_6_GLOBAL section 7.) The $`\theta`$ factor is the compact circle in
 both. The overall constant, including the order-two quotient in $`\theta`$,
 is fixed by $`F=1`$.
 
