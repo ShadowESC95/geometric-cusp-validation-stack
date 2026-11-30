@@ -41,11 +41,11 @@ def enclose_double_pole(p, eta, ratio, Y: int = 30, prec: int = 160):
         p = acb(*p) if isinstance(p, (tuple, list)) else acb(p)
         eta, x = arb(eta), arb(ratio)
         half = eta / 2
-        tau = abs(float(p.imag.mid())) + float(p.imag.rad())
+        tau = p.imag.abs_upper()                         # an upper bound for |Im p|, as a ball
         sigma1, sigma2 = 1 + p.real - half, 1 - p.real - half
         if not (eta > 0 and eta < 1 and sigma1 > 0 and sigma2 > 0 and x > 0):
             raise ValueError("need 0 < eta < 1, |Re p| + eta/2 < 1 and ratio > 0")
-        if Y < tau + 10:
+        if not arb(Y) >= tau + 10:
             raise ValueError("need Y >= |Im p| + 10")
         log_x, i = x.log(), acb(0, 1)
 
@@ -56,7 +56,7 @@ def enclose_double_pole(p, eta, ratio, Y: int = 30, prec: int = 160):
         body = acb.integral(G, -Y, Y)
         K = x ** half * half.gamma() ** 4 * sigma1.gamma() * sigma2.gamma() * (arb("4.02") * arb.pi()) ** 3
         cut = arb(Y)
-        tail = 2 * K * (arb.pi() * arb(tau)).exp() * (cut + arb(tau)) ** 9 * (-3 * arb.pi() * cut).exp() / (3 * arb.pi() - 9 / cut)
+        tail = 2 * K * (arb.pi() * tau).exp() * (cut + tau) ** 9 * (-3 * arb.pi() * cut).exp() / (3 * arb.pi() - 9 / cut)
         bound = tail.upper()
         integral = body + acb(arb(0, bound), arb(0, bound))
         front = eta ** 2 * (2 * eta).rgamma() * ((1 + p).rgamma() * (1 - p).rgamma()) ** 2

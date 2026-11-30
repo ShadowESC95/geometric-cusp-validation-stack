@@ -4,6 +4,9 @@
 $`|\Re p|<1`$, and on every polynomial in $`\log z`$. This covers
 $`\bar F^{(0)}`$ and $`\bar F^{(1)}`$ exactly. The chain-level identity in
 [GATE_6_PROOF.md](GATE_6_PROOF.md) is a stronger statement and stays open.
+[GATE_6_GLOBAL.md](GATE_6_GLOBAL.md) extends the functional statement to
+the class of weights of GATE_6_BOUNDS at every square, and says what a
+chain-level comparison would still need.
 The argument below is the standard Mellin derivation of the contour rule in
 [Arkani-Hamed, Henn and Trnka, arXiv:2112.06956](https://arxiv.org/abs/2112.06956),
 written out in this repository's conventions and checked numerically in
@@ -122,7 +125,7 @@ Mellin–Barnes double pole, and the Lorentzian edge chain of
 [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md). It also handles the two-loop weight
 $`\bar F^{(2)}`$, surveys the integration contour of
 [GATE_6_CONTOUR.md](GATE_6_CONTOUR.md), integrates the CD weight at a complex
-$`z`$, and reports the roots and meridian periods on a rim slice. Six
+$`z`$, and reports the roots and meridian periods on a rim slice. Seven
 further commands report results proved elsewhere in these documents:
 `phase`, the bound on $`|\arg z|`$ on the contour with a timelike diagonal
 and its conditions, for one square or in interval arithmetic over a range
@@ -134,6 +137,9 @@ $`\mathbb R^D`$ at positive displacement; `uniform`, the regulated
 integral of $`z^p`$ against its limit for $`|s/t|`$ from $`10^{-12}`$ to
 $`10^{12}`$ in any of the three regions, with the ratio bounded in
 GATE_6_BOUNDS Theorem U and the reflection $`s\leftrightarrow t`$; and
+`equivalence`, the geometric period, the same period along three paths
+between the lips of $`z=-1`$, and the regulated Lorentzian functional
+tending to it (GATE_6_GLOBAL);
 `direct`, a numerical integral of $`z^p`$ or of a polynomial in
 $`\log z`$ over the contour itself, with its statistical error and the
 proved value (GATE_6_CONTOUR section 12 D; spacelike diagonals); and
@@ -161,6 +167,7 @@ PYTHONPATH=src python -m geocusp.solver phase --region=-+ --low 2.2 --high 2.21 
 PYTHONPATH=src python -m geocusp.solver box --exponent 0.2 --eta 1e-4 --ratio 2.5 --timelike
 PYTHONPATH=src python -m geocusp.solver uniform --exponent 0.1+1.5j --eta 0.01 --region=-+
 PYTHONPATH=src python -m geocusp.solver direct --exponent 0.2 --eta 0.45 --lines 256 --processes 4
+PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1 --region=-+
 PYTHONPATH=src python -m geocusp.solver holomorphy --anc /path/to/anc
 PYTHONPATH=src python -m geocusp.solver cd 0.35+0.8j

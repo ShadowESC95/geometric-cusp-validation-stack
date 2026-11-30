@@ -980,8 +980,9 @@ computed here from the form continued through $`\eta=0`$
 | $`s>0`$, $`p=0`$ | $`4.0000000000`$ | $`4.6207387761-6.2831853087i`$ | $`-10.9692390962-10.3320913724i`$ | $`6\times10^{-9}`$ |
 
 The numbers shown are pySecDec's; the last column is the largest
-difference from the proved coefficients, and is within pySecDec's own
-error estimate in every case. The double pole is
+difference from the proved coefficients. Every difference is within
+pySecDec's own error estimate, except that two of the double poles
+differ by $`10^{-15}`$, the rounding of double precision. The double pole is
 $`4\sin\pi p/(\pi p)`$, to 15 digits. With a timelike diagonal pySecDec
 gives the invariants $`+i\delta`$ where these documents give $`x^2`$ the
 prescription $`-i0`$, so for real $`p`$ its values are the complex

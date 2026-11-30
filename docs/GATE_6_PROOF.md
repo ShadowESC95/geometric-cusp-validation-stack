@@ -5,6 +5,12 @@ global identity between the independently constructed weighted-divisor chain
 and the Lorentzian Feynman chain remains open. The scope, baseline, and commands
 for the completed suite are recorded in [benchmark validation](BENCHMARK_VALIDATION.md).
 
+**Update 2.** [GATE_6_GLOBAL.md](GATE_6_GLOBAL.md) proves that, pushed
+forward to $`\log z`$, the leading infrared term of the Lorentzian cycle
+and four copies of the geometric cycle define the same functional on
+holomorphic weights, at every light-like square. It gives no comparison
+chain; items 1 and 2 of section 6 remain open as stated.
+
 **Update.** [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md) compares the two chains by
 a different route, in position space at a light-like edge, without the
 regulated complex cap used below. It does not resolve the rim collisions of

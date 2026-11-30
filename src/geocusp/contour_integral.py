@@ -32,8 +32,9 @@ Three things make this possible although the displacement is of order 1e-8.
 
 Limits. Diagonals spacelike only: with a timelike diagonal the time integral
 has a further singularity on an ellipsoid, which this sampler does not treat.
-float64 cannot resolve the poles on lines closer than about 1e-4 to an edge;
-lines closer than 3e-3 are done in extended precision (numpy longdouble, 80
+float64 cannot resolve the poles on lines closer than about 1e-4 to an edge
+or to its prolongation beyond a cusp; lines closer than 3e-3 are done in
+extended precision (numpy longdouble, 80
 bits on x86), which holds down to about 1e-6, and lines closer than 3e-6 in
 arbitrary precision with the contour of `contour_mp` (a few seconds each;
 they carry 5e-5 of the total at eta = 0.45 and about 4e-3 at eta = 0.3).
@@ -444,6 +445,14 @@ class Sampler:
         return best
 
 
+def _line_distance(sampler: Sampler, Q):
+    """Distance from (x, z, rho) to the nearest of the four full lines through the edges."""
+    best = np.full(len(Q), np.inf)
+    for k in range(4):
+        best = np.minimum(best, np.hypot((Q[:, :2] - sampler.A[k]) @ sampler.n[k], Q[:, 2]))
+    return best
+
+
 def _replicate(args):
     """One randomisation: per line, the distance to the nearest edge and the weighted value."""
     contour, eta, power, lines, seed, step, chunk, logs = args
@@ -460,21 +469,92 @@ def _replicate(args):
     for channel in range(5):
         Q = sampler.draw(channel, lines, seeds[channel])
         distance = sampler.edge_distance(Q)
+        # the arithmetic is chosen by the distance to the full null lines: two zeros on the same
+        # side also come close together next to the prolongation of an edge beyond a cusp
+        precision = np.minimum(distance, _line_distance(sampler, Q))
         value = np.empty(lines, dtype=complex)
-        far = np.flatnonzero(distance >= (near_edge if extended else deep_edge))
+        far = np.flatnonzero(precision >= (near_edge if extended else deep_edge))
         for i in range(0, len(far), chunk):
             pick = far[i:i + chunk]
             value[pick] = reduced.line_integral(Q[pick], eta, power, step=step, logs=logs)
-        close = np.flatnonzero((distance < near_edge) & (distance >= deep_edge)) if extended else np.arange(0)
+        close = np.flatnonzero((precision < near_edge) & (precision >= deep_edge)) if extended else np.arange(0)
         for i in range(0, len(close), chunk):
             pick = close[i:i + chunk]
             value[pick] = reduced.line_integral(Q[pick].astype(np.longdouble), eta, power, U=26.0, step=step,
                                                 low=-55.0, logs=logs).astype(complex)
-        for pick in np.flatnonzero(distance < deep_edge):
+        for pick in np.flatnonzero(precision < deep_edge):
             value[pick] = line_integral_mp(contour, Q[pick], eta, power, logs)
         distances.append(distance)
         values.append(value * Q[:, 2] ** (2 * eta) / sampler.q_total(Q) * norm * (sampler.w[channel] * 5))
     return np.concatenate(distances), np.concatenate(values)
+
+
+def _paired_replicate(args):
+    """One randomisation of the paired comparison: the same lines three ways."""
+    contour, eta, lines, seed, step, chunk = args
+    reduced = ReducedContour(contour)
+    sampler = Sampler(reduced, eta)
+    norm = eta ** 2 * reduced.s * reduced.t / (-1j * pi ** (2 + eta) * (-reduced.t) ** eta) * solid_angle(eta)
+    near_edge = NEAR_EDGE * float(np.clip(np.sqrt(1.5e-7 / reduced.nu), 1.0, 30.0))
+    seeds = [np.random.default_rng(child) for child in np.random.SeedSequence(seed).spawn(5)]
+    sums = np.zeros(3, dtype=complex)
+    for channel in range(5):
+        Q = sampler.draw(channel, lines, seeds[channel])
+        far = np.flatnonzero(np.minimum(sampler.edge_distance(Q), _line_distance(sampler, Q)) >= near_edge)
+        weight = Q[far, 2] ** (2 * eta) / sampler.q_total(Q[far]) * norm * (sampler.w[channel] * 5)
+        full, bare = np.empty(len(far), dtype=complex), np.empty(len(far), dtype=complex)
+        for i in range(0, len(far), chunk):
+            pick = slice(i, i + chunk)
+            full[pick] = reduced.line_integral(Q[far[pick]], eta, step=step)
+            bare[pick] = reduced.line_integral(Q[far[pick]], eta, step=step, jacobian=False)
+        limit = reduced.residue_limit(Q[far])
+        sums += [np.sum(full * weight), np.sum((full - limit) * weight), np.sum((bare - limit) * weight)]
+    return sums / (5 * lines)
+
+
+def paired_comparison(contour: fc.Contour | None = None, eta: float = 0.45, lines_per_channel: int = 256,
+                      replicates: int = 8, seed: int = 0, processes: int = 1, scale: float = 1.0,
+                      step: float = 0.1) -> dict:
+    """Does the integral over the contour depend on the displacement? A paired comparison.
+
+    `direct_integral` has a statistical error of 1e-3 or so and cannot see the displacement,
+    whose effect on a line is 1e-6 of a residue. Here the same lines are integrated three ways
+    and only differences are averaged, so the sampling error cancels: over the displaced
+    contour with its Jacobian; over the displaced contour without the Jacobian; and as the
+    residue sum of the integrand with -i0 on the real line. If the contour is admissible the
+    first and the third have the same integral over all lines (Stokes), and the second does not.
+    `scale` multiplies the frame-field constants kappa and nu, to make the displacement large
+    (scale > 1 is not covered by the certificate). Weight 1, spacelike diagonals, and lines at
+    least NEAR_EDGE from the edges and their prolongations, in float64.
+    """
+    contour = fc.Contour(region="--") if contour is None else contour
+    if contour.region != "--":
+        raise ValueError("spacelike diagonals only")
+    if not 0 < eta < 0.5:
+        raise ValueError("need 0 < eta < 1/2")
+    if replicates < 2 or lines_per_channel < 1 or processes < 1 or not scale > 0:
+        raise ValueError("need at least two replicates and positive lines, processes and scale")
+    scaled = fc.Contour(kappa=contour.kappa * scale, nu=contour.nu * scale, kappa_far=contour.kappa_far,
+                        delta0=contour.delta0, radius=contour.radius, tau0=contour.tau0,
+                        angle=contour.angle, region=contour.region)
+    lines = 1 << int(np.ceil(np.log2(lines_per_channel)))
+    jobs = [(scaled, eta, lines, [seed, r], step, 12) for r in range(replicates)]
+    if processes > 1:
+        from concurrent.futures import ProcessPoolExecutor
+
+        with ProcessPoolExecutor(processes) as pool:
+            rows = np.array(list(pool.map(_paired_replicate, jobs)))
+    else:
+        rows = np.array([_paired_replicate(job) for job in jobs])
+    mean = rows.mean(axis=0)
+    error = np.sqrt((rows.real.var(axis=0, ddof=1) + rows.imag.var(axis=0, ddof=1)) / replicates)
+    size = abs(mean[0])
+    pair = lambda k: {"relative": [float(mean[k].real / size), float(mean[k].imag / size)],
+                      "error": float(error[k] / size), "in_errors": float(abs(mean[k]) / error[k])}
+    return {"eta": eta, "scale": scale, "kappa": scaled.kappa, "nu": scaled.nu, "lines": int(replicates * 5 * lines),
+            "certificate": bool(fc.certificate(scaled)["all"]),
+            "value_away_from_edges": [float(mean[0].real), float(mean[0].imag)], "value_error": float(error[0]),
+            "contour_minus_residue_sum": pair(1), "without_jacobian_minus_residue_sum": pair(2)}
 
 
 def exact_value(eta: float, ratio: float, power=0.0, logs=None, points: int = 16, radius: float = 0.2) -> complex:

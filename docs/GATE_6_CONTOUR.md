@@ -1746,7 +1746,11 @@ $`y=0`$, and the field is equivariant under rotations of $`(y,e)`$: its
 components along $`y`$ and $`e`$ are $`\sigma y`$ and $`\sigma e`$ with the
 same $`\sigma`$, and $`V`$ and $`\sigma`$ depend on $`(y,e)`$ through
 $`\rho^2=y^2+e\!\cdot\!e`$ only. The reduction of Appendix A.9, with $`y`$
-counted among the extra coordinates, gives
+counted among the extra coordinates, gives the formula below. (Appendix
+A.9 covers integer $`k`$. For $`k=2\eta`$ this is the definition of 12 C
+after $`(y,m)=\rho(\cos\theta,\sin\theta)`$:
+$`dz_y\wedge dw=W\,dW\wedge d\theta`$ and
+$`\Omega_{2\eta}\int_0^\pi\sin^{2\eta-1}\theta\,d\theta=\Omega_{1+2\eta}`$.)
 
 ```math
 \int d^Dx_0\,h=\Omega\int dt\,dx\,dz\int_0^\infty d\rho\;\rho^{2\eta}\,(1+i\sigma)^{2\eta}\,{\det}_4\;h,
@@ -1766,12 +1770,15 @@ intervals and two half-lines. On an interval $`(a,b)`$ put
 $`t=a+(b-a)/(1+e^{-2u})`$. A zero of an invariant at distance $`w`$ from
 the real line is then a feature of unit width near
 $`u=\tfrac12\log(w/(b-a))`$, however small $`w`$ is, and the trapezoidal
-rule in $`u`$ converges geometrically; on the half-lines $`t=b+e^v`$ does
-the same. With step 0.1 and $`|u|\le18`$ the integral along a line changes
-by less than $`2\times10^{-3}`$ when the step is halved, and by about
-$`10^{-6}`$ of a single residue. The Jacobian is a forward difference of
-the field; it agrees to $`3\times10^{-8}`$ with the exact derivatives from
-automatic differentiation (JAX, `jacobian_autodiff`).
+rule in $`u`$ would converge geometrically for an analytic integrand; on
+the half-lines $`t=b+e^v`$ does the same. The field is only $`C^1`$, the
+Jacobian has kinks, and the error stays near $`10^{-6}`$ of a single
+residue for steps from 0.2 to 0.025. With step 0.1 and $`|u|\le18`$ that
+is below $`2\times10^{-3}`$ of the integral on the twelve test lines;
+single lines of a large sample change by up to 60 per cent when the step
+is halved, the total by $`3\times10^{-7}`$. The Jacobian is a forward
+difference of the field; it agrees to $`3\times10^{-8}`$ with the exact
+derivatives from automatic differentiation (JAX, `jacobian_autodiff`).
 
 Call the result $`G(x,z,\rho)`$. It is not the residue sum of the integrand
 with $`-i0`$ on the real line: the two differ by derivatives of $`V`$
@@ -1779,9 +1786,38 @@ times single residues, and the residues can be a thousand times their
 sum. On most lines the difference is below $`10^{-3}`$; on one of twelve
 test lines, where two zeros on the same side are 0.006 apart, it is 34
 per cent, and stable under refinement. Only the integral over all lines
-is the same, and without the Jacobian that fails as well. This is what
-makes the computation a test of the contour and not of a formula for
-$`G`$.
+is the same. The five runs below do not resolve that difference: their
+statistical errors are $`10^{-3}`$, and the displacement changes a total
+by far less. What those runs test is the reduction and its
+normalisation, that the contour as implemented passes every zero on the
+Feynman side, and the equality of that integral with $`N_\eta`$.
+
+*A paired comparison for the displacement.* The displacement and its
+Jacobian can be tested all the same, by integrating the same lines three
+ways and averaging only the differences, so that the sampling error
+cancels (`paired_comparison`): over the contour with its Jacobian; over
+the contour without the Jacobian; and as the residue sum with $`-i0`$. If
+the contour is admissible the first and the third have the same integral
+over all lines, and the second does not. With 12 800 lines at
+$`\eta=0.45`$, lines at least $`3\times10^{-3}`$ from the edges and their
+prolongations, and the frame-field constants $`\kappa,\nu`$ multiplied by
+a factor:
+
+| Factor | Certificate | Contour minus residue sum, relative | Without the Jacobian, relative |
+| --- | --- | --- | --- |
+| 1 | passes | $`(-1.8-4.2i)\times10^{-6}\pm3.5\times10^{-6}`$ | $`-1.7\times10^{-4}\pm3.0\times10^{-5}`$ |
+| 100 | fails | $`(-0.1-2.9i)\times10^{-4}\pm3.8\times10^{-4}`$ | $`-1.5\times10^{-2}\pm2.7\times10^{-3}`$ |
+| 1000 | fails | $`(0.2+1.8i)\times10^{-3}\pm2.2\times10^{-3}`$ | $`-5.2\times10^{-2}\pm1.0\times10^{-2}`$ |
+| 3000 | fails | $`(-0.1+2.9i)\times10^{-3}\pm2.6\times10^{-3}`$ | $`-7.7\times10^{-2}\pm1.2\times10^{-2}`$ |
+
+At the certified constants the integral over the contour equals the
+residue sum to $`4\times10^{-6}`$, and the Jacobian is resolved: without
+it the total is off by $`1.7\times10^{-4}`$, more than five standard
+errors. With the displacement a thousand times larger the Jacobian
+changes the total by 5 per cent, and with it the integral is unchanged
+within the error. The larger factors are outside the certificate (its
+conditions are sufficient, not necessary) and are a numerical
+observation only.
 
 *The other three variables.* A zero at $`t_i+r_i`$ and one at
 $`t_j-r_j`$ lie on opposite sides of the path. They meet where
@@ -1816,8 +1852,8 @@ independent randomisations.
 $`\nu\rho_\perp^2/2r`$ from the real line. That is below the spacing of
 float64 numbers for $`\rho_\perp<10^{-4}`$, where float64 returns a wrong
 $`G`$, and below that of 80-bit numbers for $`\rho_\perp<10^{-6}`$. So
-lines at least $`3\times10^{-3}`$ from every edge are computed in
-float64, lines between $`3\times10^{-6}`$ and $`3\times10^{-3}`$ in
+lines at least $`3\times10^{-3}`$ from every edge and from its
+prolongation beyond the cusps are computed in float64, lines between $`3\times10^{-6}`$ and $`3\times10^{-3}`$ in
 80-bit arithmetic, and lines closer than $`3\times10^{-6}`$ in 40-digit
 arithmetic with the field of `geocusp.contour_mp`, whose edges are null
 to the working precision (the thresholds scale with $`\nu^{-1/2}`$). The
@@ -1846,7 +1882,9 @@ integral gives the same digits).
 | default, 1.1 | 0.45 | $`\log^2z+\pi^2`$ | 122 880 | $`21.1779+0.0041i\pm0.0172`$ | 21.147209 |
 
 The differences are 1.3, 0.7, 1.6, 0.1 and 1.8 standard errors, and
-between $`2\times10^{-4}`$ and $`1.5\times10^{-3}`$ of the value. The
+between $`2\times10^{-4}`$ and $`1.5\times10^{-3}`$ of the value; errors
+estimated from 6 to 24 randomisations are themselves uncertain by 15 to
+30 per cent. The
 complex power tests the phase of $`z`$ on the contour: $`|z^p|`$ varies by
 $`e^{-0.4\arg z}`$ with $`\arg z`$ between $`-2\pi`$ and $`2\pi`$. The
 last row is the benchmark weight $`\bar F^{(1)}`$ itself, with
@@ -1854,19 +1892,31 @@ $`\log z=\log(s/t)+\sum_i\pm\log(-X_i)`$ on the contour; its proved
 value is $`\partial_p^2N_\eta+\pi^2N_\eta`$ at $`p=0`$. It was run in two
 batches of twelve randomisations, which gave $`21.1996\pm0.0239`$ and
 $`21.1563\pm0.0241`$; the first alone is 2.2 standard errors high. The
-proved values are also enclosed rigorously by Arb ball arithmetic
+second batch was run because of that, after the first was seen; both are
+in the row and nothing was discarded. The proved values of the first
+four rows are also enclosed rigorously by Arb ball arithmetic
 (`geocusp.rigorous`, to $`10^{-24}`$) and agree with the quadrature in all
-digits. The first three rows were computed with the prototype of the
-module (same method), the last two with the module as it is in the
-repository. Replicate values are in `docs/data/direct_integral_runs.json`.
+digits. Rows 1 to 3 were computed with a prototype of the module: time
+step 0.15 in rows 2 and 3, and lines closer than $`10^{-6}`$ to an edge in
+80-bit arithmetic, which is unreliable there (3 lines in row 1). The last
+two rows were computed with the module in the repository, before lines
+next to the prolongation of an edge were moved to higher precision; a
+review found that change to alter the totals by less than $`10^{-6}`$.
+Replicate values are in `docs/data/direct_integral_runs.json`.
 
 ![The five runs against the proved values](figures/direct_integral.png)
 
-*What it shows, and what it does not.* At two squares, the integral of
-the actual integrand over the contour as implemented is the proved value
-to about $`10^{-3}`$, for the weight 1, two powers and
-$`\bar F^{(1)}`$. It is a check on the chain from Proposition 7 to
-Lemma 14 as a whole, with a statistical error, and not a proof. It has
+*What it shows, and what it does not.* In five runs (the weight 1 at two
+squares, with $`\eta=0.45`$ and $`0.3`$; $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and
+$`\bar F^{(1)}`$ at the first square only) the integral of the actual
+integrand over the contour as implemented is the proved value to about
+$`10^{-3}`$. It is a check on the chain from Proposition 7 to Lemma 14 as
+a whole, with a statistical error, and not a proof. A separate review
+re-derived the reduction and the normalisation, checked every sampling
+density against closed forms, reproduced line integrals with its own
+quadrature and the table from the replicate values, and ran three
+samples of its own (within 0.4, 1.5 and 0.7 standard errors). Its
+corrections are in the text above. It has
 not been done with a timelike diagonal: there a zero from above and one
 from below also meet on an ellipsoid with the two timelike-separated
 cusps as foci, $`G`$ is not integrable in modulus across it except
@@ -1878,6 +1928,7 @@ $`\bar F^{(2)}`$.
 PYTHONPATH=src pytest -q tests/test_contour_integral.py                           # about one minute
 PYTHONPATH=src python -m geocusp.solver direct --lines 4096 --replicates 10 --processes 10
 PYTHONPATH=src python -m geocusp.solver direct --logs 9.8696044 0 1 --lines 1024 --replicates 12 --processes 12
+PYTHONPATH=src python -m geocusp.solver paired --scale 1000 --lines 256 --replicates 10 --processes 10
 PYTHONPATH=src python scripts/make_gate6_figures.py                               # the figures
 ```
 
@@ -2030,9 +2081,12 @@ document part by part.
   every square).
 - *A direct numerical integral over the contour exists for spacelike
   diagonals only* (section 12 D): it agrees with the proved value to
-  $`10^{-3}`$, within its statistical error, for five weights and
-  squares. Section 12 D and its code have not been through a separate
-  review: one was started and did not finish. With a timelike diagonal no
+  $`10^{-3}`$, within its statistical error, in five runs (the weight 1
+  at two squares; two powers and $`\bar F^{(1)}`$ at one). It tests that
+  the contour passes every zero on the Feynman side and the value of the
+  integral. The displacement and its Jacobian are tested by a paired
+  comparison in the same section, which was added after the review of
+  that section and has not itself been reviewed. With a timelike diagonal no
   integral over the contour has been computed; what was integrated
   numerically there is formula $`(*)`$ at $`\varphi>0`$, the
   Feynman-parameter form and the Mellin–Barnes form, and the steps between

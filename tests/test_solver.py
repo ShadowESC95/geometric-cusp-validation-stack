@@ -338,6 +338,24 @@ def test_uniform_command_over_twenty_four_decades():
             solver.uniformity(**bad)
 
 
+def test_equivalence_command_puts_both_cycles_on_the_line_of_log_z():
+    """GATE_6_GLOBAL: the geometric period is the same along any path between the lips of z = -1,
+    and the regulated Lorentzian functional tends to it at the rate eta (1 + |log(s/t)|)."""
+    out = solver.global_equivalence(solver.Weight((pi ** 2, 0.0, 1.0)), ratio=0.376, etas=(0.1, 0.01, 0.001))
+    assert abs(out["circle_mean"] - 2 * pi ** 2 / 3) < 1e-12 and out["path_spread"] < 1e-15
+    assert abs(out["geometric_period"][0] - 2 * pi ** 2 / 3) < 1e-6
+    differences = [row["difference"] for row in out["lorentzian"]]
+    assert differences[0] > differences[1] > differences[2] and differences[2] < 5e-3
+    assert all(row["difference_over_bound_shape"] < 3 for row in out["lorentzian"])
+    assert out["tends_to_the_geometric_period"]
+    power = solver.global_equivalence(solver.Weight((0.0,), 1.0, 0.3), ratio=2.0, etas=(0.01,))
+    assert abs(power["circle_mean"] - np.sin(0.3 * pi) / (0.3 * pi)) < 1e-12 and power["path_spread"] < 1e-15
+    assert power["lorentzian"][0]["difference"] < 0.05
+    for bad in (dict(ratio=-1.0), dict(etas=(0.6,)), dict(etas=())):
+        with pytest.raises(ValueError):
+            solver.global_equivalence(solver.Weight((1.0,)), **bad)
+
+
 def test_direct_command_integrates_over_the_contour():
     """A small run: 640 lines of the certified contour against the Mellin-Barnes value."""
     out = solver.direct_contour_integral(0.0, 0.45, 64, 2, seed=3)

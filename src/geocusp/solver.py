@@ -663,6 +663,59 @@ def uniformity(p: complex = .15, eta: float = .01, region: str = "--",
         mp.mp.dps = old
 
 
+def global_equivalence(weight: Weight, ratio: float = 1., etas=(.1, .01, .001), radius: float = 1.3) -> dict:
+    """The two cycles on the line of L = log z (docs/GATE_6_GLOBAL.md).
+
+    The geometric cycle pushes forward to the arc from L = -i pi to L = i pi with the form
+    dL / 2 pi i. Its period depends only on the two ends (the lips of z = -1): three different
+    paths between them are integrated here. The regulated Lorentzian functional
+    eta^2 s t I_eta[F] / 4 is evaluated at several eta for the square with s/t = `ratio` > 0
+    and compared with it; Theorem U bounds the difference by C eta (1 + |log(s/t)|).
+    """
+    import mpmath as mp
+
+    from . import contour_integral as ci
+
+    if not ratio > 0:
+        raise ValueError("ratio is s/t for spacelike diagonals and must be positive")
+    etas = [float(e) for e in etas]
+    if not etas or not all(0 < e < .5 - abs(weight.exponent) for e in etas):
+        raise ValueError("each eta must satisfy 0 < eta < 1/2 - |p|")
+    old = mp.mp.dps
+    mp.mp.dps = 20
+    try:
+        lips = (-1j * mp.pi, 1j * mp.pi)
+        routes = {"unit circle arc": [lips[0], lips[1]],
+                  "through L = 1 - i pi and 1 + i pi": [lips[0], lips[0] + 1, lips[1] + 1, lips[1]],
+                  "through L = -2 and L = 0.7 + i": [lips[0], mp.mpf(-2), mp.mpc(.7, 1), lips[1]]}
+        periods = {name: mp.quad(weight.of_log, corners) / (2j * mp.pi) for name, corners in routes.items()}
+        arc = periods["unit circle arc"]
+        spread = max(abs(v - arc) for v in periods.values())
+    finally:
+        mp.mp.dps = old
+    cycle = cycle_period(weight, radius=radius)
+    logs = tuple(weight.logs) if any(weight.logs) else None
+    rows = []
+    for eta in etas:
+        value = 0j
+        if logs is not None:
+            value += ci.exact_value(eta, ratio, logs=logs)
+        if weight.amplitude:
+            value += weight.amplitude * ci.exact_value(eta, ratio, weight.exponent)
+        value /= 4
+        difference = abs(value - complex(arc))
+        rows.append({"eta": eta, "lorentzian_over_4": [value.real, value.imag], "difference": difference,
+                     "difference_over_bound_shape": difference / (eta * (1 + abs(np.log(ratio))))})
+    return {"weight": weight.describe(), "ratio": ratio,
+            "circle_mean": float(mp.re(arc)), "closed_mean": closed_mean(weight),
+            "geometric_period": [cycle.real, cycle.imag],
+            "paths_between_the_lips": {name: [float(mp.re(v)), float(mp.im(v))] for name, v in periods.items()},
+            "path_spread": float(spread),
+            "lorentzian": rows,
+            "tends_to_the_geometric_period": bool(rows[-1]["difference"] <= rows[0]["difference"] + 1e-9
+                                                  and spread < 1e-10 and abs(cycle - complex(arc)) < 1e-3)}
+
+
 def direct_contour_integral(p: complex = 0., eta: float = .45, lines: int = 128, replicates: int = 4,
                             processes: int = 1, seed: int = 0, angle: float = 1.1, logs=None) -> dict:
     """eta^2 s t I_eta[F] from a numerical integral over the contour itself (GATE_6_CONTOUR 12 D).
@@ -946,6 +999,13 @@ def main(argv=None) -> None:
     uni.add_argument("--decades", type=float, nargs="+", default=[-12, -6, -2, 0, 2, 6, 12],
                      help="values of log10 |s/t|")
 
+    glo = sub.add_parser("equivalence", help="the geometric and the Lorentzian cycle on the line of log z")
+    glo.add_argument("--logs", type=float, nargs="*", default=[pi**2, 0, 1])
+    glo.add_argument("--amplitude", type=float, default=0.)
+    glo.add_argument("--exponent", type=float, default=0.)
+    glo.add_argument("--ratio", type=float, default=1., help="s/t > 0")
+    glo.add_argument("--etas", type=float, nargs="+", default=[.1, .01, .001])
+
     dct = sub.add_parser("direct", help="numerical integral over the contour itself, against the proved value")
     dct.add_argument("--exponent", type=complex, default=0., help="p with |Re p| < eta, real or complex")
     dct.add_argument("--logs", type=float, nargs="*", default=[], help="instead of a power: coefficients of 1, log z, log^2 z, ...")
@@ -955,6 +1015,14 @@ def main(argv=None) -> None:
     dct.add_argument("--processes", type=int, default=1)
     dct.add_argument("--seed", type=int, default=0)
     dct.add_argument("--angle", type=float, default=1.1)
+
+    prd = sub.add_parser("paired", help="does the contour integral depend on the displacement? a paired comparison")
+    prd.add_argument("--eta", type=float, default=.45)
+    prd.add_argument("--scale", type=float, default=1., help="factor on the frame-field constants kappa and nu")
+    prd.add_argument("--lines", type=int, default=64)
+    prd.add_argument("--replicates", type=int, default=4)
+    prd.add_argument("--processes", type=int, default=1)
+    prd.add_argument("--seed", type=int, default=0)
 
     cvg = sub.add_parser("converge", help="absolute convergence over R^D at positive displacement")
     cvg.add_argument("--powers", type=float, nargs=4, default=[1.3, .7, 1.3, .7])
@@ -1014,9 +1082,19 @@ def main(argv=None) -> None:
             result = box_three_ways(args.exponent, args.eta, args.ratio, args.timelike)
         elif args.command == "uniform":
             result = uniformity(args.exponent, args.eta, args.region, args.decades)
+        elif args.command == "equivalence":
+            result = global_equivalence(Weight(tuple(args.logs) or (0.,), args.amplitude, args.exponent),
+                                        args.ratio, args.etas)
         elif args.command == "direct":
             result = direct_contour_integral(args.exponent, args.eta, args.lines, args.replicates,
                                              args.processes, args.seed, args.angle, args.logs)
+        elif args.command == "paired":
+            from . import contour_integral
+
+            if not 1 <= args.lines <= 1 << 20 or not 2 <= args.replicates <= 1000 or not 1 <= args.processes <= 256:
+                raise ValueError("lines, replicates or processes out of range")
+            result = contour_integral.paired_comparison(None, args.eta, args.lines, args.replicates, args.seed,
+                                                        args.processes, args.scale)
         elif args.command == "converge":
             result = convergence_condition(args.powers, args.eta, args.region)
         elif args.command == "holomorphy":

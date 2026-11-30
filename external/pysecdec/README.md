@@ -34,22 +34,23 @@ analytic through `eta = 0`. The leading coefficient must be the double pole
 
 ## Results (pySecDec 1.6.6, |s| = 1.0928, |t| = 2.9072)
 
-| Region, p | Coefficient | pySecDec | Proved | Difference |
-| --- | --- | --- | --- | --- |
-| s, t < 0, p = 0 | double pole | 4.0000000000 | 4 | 3e-27 |
-| | single pole | 4.6207387769 | 4.6207387769 | 2e-11 |
-| | finite part | -10.9692390934 | -10.9692390934 | 3e-11 |
-| s, t < 0, p = 1/5 | double pole | 3.7419571352 | 3.7419571352 | 4e-16 |
-| | single pole | 4.5090331307 | 4.5090331307 | 1e-11 |
-| | finite part | -10.8741132238 | -10.8741132238 | 6e-11 |
-| t > 0, p = 0 | double pole | 4.0000000000 | 4 | 3e-16 |
-| | single pole | 4.6207387783 - 6.2831853081i | 4.6207387769 - 6.2831853072i | 2e-9 |
-| | finite part | -10.9692390856 - 4.1843876178i | -10.9692390934 - 4.1843876174i | 8e-9 |
-| s > 0, p = 0 | double pole | 4.0000000000 | 4 | 9e-16 |
-| | single pole | 4.6207387761 - 6.2831853087i | 4.6207387769 - 6.2831853072i | 2e-9 |
-| | finite part | -10.9692390962 - 10.3320913724i | -10.9692390934 - 10.3320913781i | 6e-9 |
+| Region, p | Coefficient | pySecDec | Its error estimate | Proved | Difference |
+| --- | --- | --- | --- | --- | --- |
+| s, t < 0, p = 0 | double pole | 4.0000000000 | 2e-16 | 4 | 3e-27 |
+| | single pole | 4.6207387769 | 4e-11 | 4.6207387769 | 2e-11 |
+| | finite part | -10.9692390934 | 3e-10 | -10.9692390934 | 3e-11 |
+| s, t < 0, p = 1/5 | double pole | 3.7419571352 | 8e-17 | 3.7419571352 | 4e-16 |
+| | single pole | 4.5090331307 | 4e-11 | 4.5090331307 | 1e-11 |
+| | finite part | -10.8741132238 | 2e-10 | -10.8741132238 | 6e-11 |
+| t > 0, p = 0 | double pole | 4.0000000000 | 4e-16 | 4 | 3e-16 |
+| | single pole | 4.6207387783 - 6.2831853081i | 3e-9 | 4.6207387769 - 6.2831853072i | 2e-9 |
+| | finite part | -10.9692390856 - 4.1843876178i | 1e-8 | -10.9692390934 - 4.1843876174i | 8e-9 |
+| s > 0, p = 0 | double pole | 4.0000000000 | 4e-16 | 4 | 9e-16 |
+| | single pole | 4.6207387761 - 6.2831853087i | 5e-9 | 4.6207387769 - 6.2831853072i | 2e-9 |
+| | finite part | -10.9692390962 - 10.3320913724i | 2e-8 | -10.9692390934 - 10.3320913781i | 6e-9 |
 
-Every difference is within pySecDec's own error estimate.
+Every difference is within pySecDec's own error estimate, except two of
+the double poles, which differ by 1e-15, the rounding of double precision.
 
 ## The convention with a timelike diagonal
 

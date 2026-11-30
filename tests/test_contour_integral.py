@@ -170,6 +170,21 @@ def test_direct_integral_over_the_contour_agrees_with_the_proof():
     assert abs(out["value"][1]) < 0.01
 
 
+def test_paired_comparison_resolves_the_jacobian():
+    """The same lines three ways, differences only. With the displacement a thousand times the
+    default, the integral over the contour still equals the residue sum within the error, and
+    leaving out the Jacobian changes it by about five per cent. (At the default constants the same
+    comparison on 12 800 lines gives 4e-6 and 1.7e-4 with an error of 3e-5.)"""
+    out = ci.paired_comparison(eta=0.45, lines_per_channel=64, replicates=4, seed=2, scale=1000.0)
+    assert out["lines"] == 1280 and not out["certificate"]
+    same, bare = out["contour_minus_residue_sum"], out["without_jacobian_minus_residue_sum"]
+    assert same["in_errors"] < 3 and abs(complex(*same["relative"])) < 0.01
+    assert bare["relative"][0] < -0.02 and bare["in_errors"] > 2.5
+    for bad in (dict(eta=0.7), dict(replicates=1), dict(scale=0.0), dict(contour=fc.Contour(region="-+"))):
+        with pytest.raises(ValueError):
+            ci.paired_comparison(**bad)
+
+
 def test_weights_polynomial_in_log_z(reduced):
     """log z on the contour is the derivative of z^p at p = 0, and the proved value of a polynomial
     in log z is the same combination of derivatives of the Mellin-Barnes function."""
