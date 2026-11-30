@@ -324,3 +324,78 @@ def test_outer_zone_real_part_in_lemma_10c():
                 checked += 1
                 assert fc.mdot(n, n) - fc.mdot(v, v) < 0
     assert checked > 500
+
+
+def _transverse_basis(C, j):
+    pm, pp = C.p[(j - 1) % 4], C.p[j]
+    D = 2 * fc.mdot(pm, pp)
+    basis = []
+    for seed_vec in np.eye(4):
+        v = seed_vec - 2 * fc.mdot(seed_vec, pp) / D * pm - 2 * fc.mdot(seed_vec, pm) / D * pp
+        for e in basis:
+            v = v + fc.mdot(v, e) * e
+        norm = -fc.mdot(v, v)
+        if norm > 1e-12:
+            basis.append(v / np.sqrt(norm))
+        if len(basis) == 2:
+            return basis
+    raise AssertionError("no transverse basis")
+
+
+@pytest.mark.parametrize("make", [lambda: fc.Contour(region="--"), lambda: fc.Contour(region="+-"),
+                                  lambda: fc.tuned_contour("-+", 2.6), lambda: fc.tuned_contour("--", 0.4)])
+def test_strips_lie_in_the_inner_zone_with_the_corrected_bound(make):
+    """(S), fourth condition: Delta + 2 a1 P + B sqrt(rho1) <= R. On a strip with beta < 0 both
+    beta p_j and alpha p_{j-1} lead away from the edge, so the earlier expression, with a1 P
+    once, is exceeded at the corners of the strips (GATE_6_CONTOUR, section 9 and Appendix A.5)."""
+    C = make()
+    cert = fc.certificate(C)
+    a1, b0, rho1 = cert["a1"], cert["b0"], cert["rho1"]
+    B = max(fc.transverse_norm(C, j) for j in range(4))
+    corrected = cert["Delta"] + 2 * a1 * cert["P"] + B * np.sqrt(rho1)
+    earlier = cert["Delta"] + a1 * cert["P"] + B * np.sqrt(rho1)
+    assert cert["S3_strips_inside"] and corrected <= C.radius
+    farthest = 0.0
+    for j in range(4):
+        pm, pp = C.p[(j - 1) % 4], C.p[j]
+        e1, e2 = _transverse_basis(C, j)
+        corners = [(al, be) for al in (-a1, a1) for be in (-a1, 1 - b0)]          # S_j^+
+        corners += [(al, be) for al in (-(1 - b0), a1) for be in (-a1, a1)]       # S_j^-
+        for alpha, beta in corners:
+            for th in np.linspace(0, 2 * np.pi, 180, endpoint=False):
+                x0 = C.x[j] + alpha * pm + beta * pp + np.sqrt(rho1) * (np.cos(th) * e1 + np.sin(th) * e2)
+                farthest = max(farthest, np.linalg.norm(x0 - C.centre))
+    assert farthest <= corrected
+    assert farthest > earlier                    # the factor 2 is needed
+
+
+def test_radial_reduction_of_the_jacobian_in_extra_dimensions():
+    """Lemma A.8 of GATE_6_CONTOUR: at a point with e = (m, 0, ..., 0),
+    det_{4+k}(1 + i dV) = (1 + i sigma)^(k-1) det_5(1 + i dV^(1)), with V_e = sigma e."""
+    rng = np.random.default_rng(11)
+
+    def jacobian(f, z, h):
+        n = len(z)
+        J = np.zeros((n, n))
+        for a in range(n):
+            d = np.zeros(n)
+            d[a] = h
+            J[:, a] = (f(z + d) - f(z - d)) / (2 * h)
+        return J
+
+    for C in (fc.Contour(region="+-"), fc.Contour(region="--")):
+        field = lambda z: np.concatenate(fc.field_extended(C, z[:4], z[4:]))
+        worst, largest = 0.0, 0.0
+        for _ in range(40):
+            scale = C.radius * 10 ** rng.uniform(-1.2, 0.8)                       # inner, blend and outer zones
+            x0 = C.centre + rng.normal(size=4) * scale
+            m = scale * 10 ** rng.uniform(-2, 0.3)
+            h = 1e-6 * (1 + scale)
+            J6 = jacobian(field, np.concatenate([x0, [m, 0.0]]), h)
+            J5 = jacobian(field, np.concatenate([x0, [m]]), h)
+            sigma = fc.field_extended(C, x0, np.array([m]))[1][0] / m
+            lhs = np.linalg.det(np.eye(6) + 1j * J6)
+            rhs = (1 + 1j * sigma) * np.linalg.det(np.eye(5) + 1j * J5)
+            worst = max(worst, abs(lhs - rhs))
+            largest = max(largest, np.linalg.norm(J5, 2))
+        assert worst < 1e-7 and 1e-4 < largest < fc.certificate(C)["jacobian_bound"]

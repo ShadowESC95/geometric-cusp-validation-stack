@@ -382,3 +382,28 @@ def test_parameter_quadratures_do_not_depend_on_the_rotation_or_the_window():
     for eta in (0.0, -0.1):
         with pytest.raises(ValueError):
             le.parametric_double_pole(0.2, eta, 2.5)
+
+
+def test_double_pole_is_uniform_in_the_square():
+    """Theorem U of GATE_6_BOUNDS: |N_eta(p; x) - 4 sin(pi p)/(pi p)| <= C eta (1 + |log|x||) e^(pi|tau|)
+    times a power of tau, for every |x| = |s/t| and both signs of s/t; and the reflection
+    N_eta(p; x) = x^eta N_eta(-p; 1/x) on which the case |x| < 1 rests."""
+    mp.mp.dps = 20
+    try:
+        for theta in (0.0, float(mp.pi)):
+            for p in (mp.mpf("0.15"), mp.mpc("-0.1", "1.5")):
+                limit = 4 * mp.sin(mp.pi * p) / (mp.pi * p)
+                for eta in (mp.mpf("0.1"), mp.mpf("0.001")):
+                    for lg in (-6, -2, 0, 2, 6):
+                        x = mp.mpf(10) ** lg
+                        value = le.box_continued(p, eta, x, theta)
+                        ratio = abs(value - limit) / (eta * (1 + abs(mp.log(x))) * mp.exp(mp.pi * abs(mp.im(p))))
+                        assert ratio < 8, (theta, p, eta, lg, ratio)
+                        mirror = le.box_continued(-p, eta, 1 / x, -theta)
+                        assert abs(value - mp.exp(eta * (mp.log(x) + 1j * theta)) * mirror) < mp.mpf("1e-10") * abs(value)
+        # the logarithm cannot be removed: at p = 0, d N/d eta at eta = 0 is 2 log x + const
+        slope = lambda x: (le.box_continued(0, mp.mpf("1e-6"), x, 0) - 4) / mp.mpf("1e-6")
+        constants = [slope(mp.mpf(10) ** lg) - 2 * mp.log(mp.mpf(10) ** lg) for lg in (1, 3, 6)]
+        assert max(abs(c - constants[0]) for c in constants) < 1e-3 and abs(constants[0] - 2.309) < 1e-2
+    finally:
+        mp.mp.dps = 15

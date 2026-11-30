@@ -94,8 +94,10 @@ with the bound at most $`2\pi+0.1908`$ for a suitable contour at each
 square.
 
 **Not covered:** the degenerate squares themselves ($`|s/t|=0,\infty`$,
-which are not squares); a bound on the integral uniform as the square
-degenerates (the constants of the contour vanish there); the region
+which are not squares); any bound on the contour that is uniform as the
+square degenerates (its constants vanish there; the integral itself is
+bounded uniformly in GATE_6_BOUNDS, Theorem U, without the contour); the
+region
 $`(-,-)`$, where $`2\pi+4e`$ is already proved.
 
 Code: `src/geocusp/phase_bound.py`, `src/geocusp/phase_bound_iv.py`,
@@ -1978,10 +1980,14 @@ the ends only.
   $`\kappa=\nu\propto d^4`$, $`\kappa'\propto d`$), and with them the
   quantitative lower bounds that scale with them: Lemma 6, the strips of
   Lemma 7, and Lemma 9. Nothing here bounds the integral uniformly as
-  $`d\to0`$.
+  $`d\to0`$; that is done without the contour, from the Mellin–Barnes
+  form (GATE_6_BOUNDS, Theorem U).
 - The float64 implementation of the field is still not an accurate
   realisation of the contour near the end (section 7). The statement
-  concerns the mathematical contour.
+  concerns the mathematical contour. That contour can be evaluated with
+  `geocusp.contour_mp`: at $`d=10^{-9}`$, in 90-digit arithmetic, every
+  near-cone imaginary part sampled is negative and the largest phase is
+  $`2\pi-2\nu`$ (`tests/test_contour_mp.py`).
 - $`D`$ dimensions. By section 9.4 the conditions are the same numbers. The
   scaled evaluation was not repeated separately for them.
 - *Why the graded cover stopped at $`d=1.1\times10^{-8}`$.* With the
@@ -2055,6 +2061,16 @@ $`10^{-15}`$ of a null line through two adjacent cusps, and a float64 survey
 shows spurious values of $`K_c`$ up to 0.06 there. The surveys in
 `tests/test_phase_bound.py` therefore skip points where an invariant is
 within rounding error of zero.
+
+The programs behind the table above are not part of the repository. The
+repository has its own arbitrary-precision field, `geocusp.contour_mp`,
+and `tests/test_contour_mp.py` repeats three checks with it at 40 to 90
+digits: agreement with the float64 field at generic points, also with
+one and two extra coordinates; the counterexample of section 6
+($`\arg z-2\pi=3.5371884\times10^{-7}=5.895\,\nu`$); and Proposition R5′
+at about 400 points beyond the two cusps with a timelike diagonal, at offsets
+from $`10^{-3}`$ down to $`10^{-25}`$, where the largest $`K_c`$ is the
+bound to eight digits and float64 returns values of order one.
 
 ```bash
 PYTHONPATH=src pytest -q tests/test_phase_bound.py

@@ -1824,10 +1824,35 @@ document part by part.
   $`10^{-30}`$ from the edges, and every near-cone imaginary part is
   negative, in all three regions. Near the degenerate squares the float64
   field is not an accurate realisation of the contour at all; the
-  statements there concern the mathematical contour.
-- *Nothing is uniform as the square degenerates.* The constants of the
-  contour vanish with the small diagonal, and with them the quantitative
-  bounds of Lemmas 6, 7 and 9. Every statement is for a fixed square.
+  statements there concern the mathematical contour. For these regions
+  the repository has the same field in arbitrary precision, in four
+  dimensions and with extra coordinates (`geocusp.contour_mp`, with edges
+  null to the working precision). It agrees with the float64 field to
+  $`3\times10^{-14}`$ at generic points. Next to a cusp with a timelike
+  diagonal, at offsets down to $`10^{-25}`$ from the null lines, it attains
+  the sharp bound of GATE_6_PHASE Proposition R5′ to eight digits, where
+  float64 returns phases that are wrong by order one. And for the scaled
+  family of GATE_6_PHASE section 7.1 at distance $`10^{-9}`$ from the
+  degenerate square ($`|D'|=10^{-18}`$, $`\delta_0=5\times10^{-20}`$,
+  $`\kappa=\nu=4\times10^{-44}`$), every near-cone imaginary part sampled
+  is negative and the phase stays below $`2\pi`$
+  (`tests/test_contour_mp.py`).
+- *The contour is not uniform as the square degenerates.* Its constants
+  vanish with the small diagonal, and with them the quantitative bounds
+  of Lemmas 6, 7 and 9; every statement about the contour is for a fixed
+  square. The result it is used for is uniform all the same: the
+  regulated integral equals the Mellin–Barnes form at every square,
+  whatever contour is used there, and that form is bounded directly
+  (GATE_6_BOUNDS, Theorem U:
+  $`|\epsilon^2st\,I_\eta[F]-4M[F]|\le C_F\,\eta\,(1+|\log|s/t||)`$ for
+  every square).
+- *No integral over the certified contour has been computed numerically.*
+  With $`\kappa,\nu`$ of order $`10^{-8}`$ the integrand on the contour is
+  within $`10^{-7}`$ of a singular one near every cone, which is out of
+  reach of quadrature. What was integrated numerically is formula $`(*)`$
+  at $`\varphi>0`$, the Feynman-parameter form and the Mellin–Barnes form;
+  the steps between them and the contour (Lemmas 10 to 12 and 15) are
+  proofs.
 - *Review* by someone who works with these integrals. All the reviews
   above are automated.
 
@@ -2850,5 +2875,12 @@ The programs are not part of the repository.
   no integral over the contour was computed.
 - Nothing here bounds the integral uniformly as the square degenerates;
   the constants of Lemma 7, Lemma 9 and (A.3) depend on the square.
+- The programs behind the figures of A.11 are not part of the repository.
+  Two of the checks are repeated by repository tests on the float64
+  field: the corrected (S3′) at the corners of the strips, with the
+  earlier expression exceeded
+  (`test_strips_lie_in_the_inner_zone_with_the_corrected_bound`), and the
+  factorisation of Lemma A.8 for $`k=2`$
+  (`test_radial_reduction_of_the_jacobian_in_extra_dimensions`).
 - The review described in the status paragraph is automated; no
   specialist has read this appendix.

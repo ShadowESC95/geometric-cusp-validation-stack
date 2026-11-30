@@ -505,7 +505,10 @@ $`\delta'<W-\Phi`$ and $`m`$ as in Lemma 3. Write $`I_\eta[F]`$ for the
 regulated integral with weight $`F`$ on that contour, with the measure
 $`d^Dx_0/(-i\pi^{D/2})`$ and in units $`|t|=1`$. (With the plain measure,
 Proposition 8 gives
-$`\epsilon^2st\int z^p/\prod x_{0i}^2=-i\pi^{2+\eta}|t|^{\eta}N_\eta(p)`$.)
+$`\epsilon^2st\int z^p/\prod x_{0i}^2=-i\pi^{2+\eta}(-t+i0)^{\eta}N_\eta(p;s/t)`$,
+where $`(-t+i0)^\eta=|t|^\eta`$ for $`t<0`$ and $`|t|^\eta e^{i\pi\eta}`$ for
+$`t>0`$, and $`s/t`$ carries the $`-i0`$ of both diagonals: its argument is
+$`0`$ for spacelike diagonals, $`\pi`$ for $`s>0`$ and $`-\pi`$ for $`t>0`$.)
 
 *Step A (exchange of integrals).* Fix $`0<\eta<\tfrac12`$ and take
 $`\sigma=\tfrac12\min(\eta,1/m)`$. On the contour
@@ -523,8 +526,15 @@ The condition $`\sigma<\eta`$ is necessary: for $`|\operatorname{Re}p|\ge\eta`$
 the integral of $`|z^p|`$ over the contour diverges near the cusps.
 
 *Step B (each power).* For $`|\operatorname{Re}p|<\eta`$,
-$`\epsilon^2st\,I_\eta[z^p]=N_\eta(p)`$, the Mellin–Barnes form
-(GATE_6_CONTOUR, Proposition 8 and Lemmas 13 and 14).
+$`\epsilon^2st\,I_\eta[z^p]=u_\eta N_\eta(p;s/t)`$, the Mellin–Barnes form
+(GATE_6_CONTOUR, Proposition 8 and Lemmas 13 and 14), with $`u_\eta=1`$
+for $`t<0`$ and $`u_\eta=e^{i\pi\eta}`$ for $`t>0`$. The factor $`u_\eta`$ is
+entire, of modulus one and equal to 1 at $`\eta=0`$, so steps C and D and
+Theorem M are unchanged by it, and it is not written below. (An earlier
+version omitted it, and gave the argument of $`s/t`$ as $`+\pi`$ in both
+timelike regions. The double pole is not affected; the single pole in the
+region $`t>0`$ is: without the phase its absorptive part at $`p=0`$ comes
+out with the wrong sign. A review found this.)
 
 *Step C (moving the lines).* For fixed $`\eta`$, $`N_\eta(p)`$ is
 holomorphic for $`|\operatorname{Re}p|<1-\eta`$ (Lemma 13; its straight
@@ -551,8 +561,8 @@ with weight $`F`$ is $`4M[F]`$.
 
 | Region | Bound on $`\Phi`$ proved | $`\Phi`$ measured |
 | --- | --- | --- |
-| $`(-,-)`$ | $`2\pi+4e`$, $`e\le0.108`$ | $`2\pi`$ |
-| $`(+,-)`$, $`(-,+)`$ | $`3\pi-0.3`$ (Lemma Q) | $`2\pi`$ |
+| $`(-,-)`$ | $`2\pi+4e`$, with $`e<0.2`$ required by (D) and $`e\le0.108`$ at the contours evaluated | $`2\pi`$ |
+| $`(+,-)`$, $`(-,+)`$ | $`2\pi+0.1908`$ (GATE_6_PHASE); $`3\pi-0.3`$ by Lemma Q alone | $`2\pi`$ on the contours surveyed |
 
 - $`\bar F^{(0)}`$ and $`\bar F^{(1)}`$: any $`W`$ is allowed.
 - $`\bar F^{(2)}`$: $`W=3\pi-\delta`$ (section 2 and Lemma 3′), which exceeds
@@ -568,9 +578,10 @@ the ranges were $`0.00076`$ to $`1341`$ and $`1.0001`$ to $`1342`$ before a
 graded cover extended them), and by GATE_6_PHASE section 7.1, with
 constants scaled with the square, for every square: every $`s/t>0`$ in
 $`(-,-)`$ and every square with a timelike diagonal. So the conclusion holds
-at every light-like square. It is a statement at each fixed square; the
-constants of the contour, and with them the quantitative estimates on the
-contour, degenerate as the square does.
+at every light-like square. The constants of the contour, and with them
+the quantitative estimates on the contour, degenerate as the square does;
+the conclusion does not: Theorem U below makes it uniform in the square,
+with a remainder that grows only like $`\log|s/t|`$.
 
 **What "double pole" means.** The statement proved is the limit of
 $`\epsilon^2st\,I_\eta[F]`$ as $`\eta\to0`$. For spacelike diagonals there is
@@ -589,6 +600,10 @@ been checked by an independent review. Meromorphy in $`\eta`$ is
 Theorem M below. With a timelike diagonal the same rate holds, by section 6 of
 CUSP_LOCAL_MODEL, with $`W-\delta'>2\pi+\gamma'`$; that section and the
 exact formula of its section 7 have been checked by an independent review.
+Theorem U below supersedes both statements: in all three regions
+$`I_\eta[F]=4M[F]/(\eta^2st)+O\big((1+|\log|s/t||)/\eta\big)`$ with a
+constant independent of the square, and with no condition beyond
+$`W>\Phi`$.
 
 **Theorem M (meromorphy in $`\eta`$).** Let $`F`$ satisfy the hypothesis
 of Lemma 3 with $`W>\Phi`$ and $`W>\pi`$, at a square where steps A to C
@@ -773,6 +788,160 @@ would give $`-4M[F]`$), and other choices
 multiply $`N_\eta`$ by an entire non-vanishing function of $`\eta`$, which
 shifts the single pole by a multiple of $`M[F]`$.
 
+**Theorem U (uniformity in the square).** Let $`F`$ satisfy the hypothesis
+of Lemma 3 with $`W>2\pi+0.8`$, let $`\sigma_0=1/(2m)`$ and fix
+$`\eta_0<\tfrac12-\sigma_0`$. There is a constant $`C_F`$ such that for
+every light-like square, in each of the three regions, and every
+$`0<\eta\le\eta_0`$,
+
+```math
+\big|\epsilon^2st\,I_\eta[F]-4\,M[F]\big|\ \le\ C_F\,\eta\,\Big(1+\big|\log|s/t|\big|\Big),
+```
+
+with $`I_\eta`$ normalised as in step A. The three benchmark weights and
+the published three-loop weight satisfy the hypothesis.
+
+So the double pole is $`4M[F]/(st)`$ uniformly in the square, and the
+single pole grows at most like $`\log|s/t|`$ as the square degenerates.
+The logarithm cannot be removed: for $`F=1`$,
+$`\partial_\eta N_\eta|_{\eta=0}=2\log(s/t)+{\rm const}`$, the familiar
+$`-2\log(st)/\epsilon`$ of the box. The condition on $`W`$ makes
+$`W>\Phi`$ at every square: with spacelike diagonals
+$`\Phi\le2\pi+4e`$ and (D) requires $`e<0.2`$; with a timelike diagonal
+$`\Phi\le2\pi+0.1908`$ (GATE_6_PHASE).
+
+*Proof.* Write $`x=s/t=|x|e^{i\theta}`$ with $`\theta=0`$ (spacelike
+diagonals), $`\theta=\pi`$ ($`s>0`$) or $`\theta=-\pi`$ ($`t>0`$),
+$`N_\eta(p;x)`$ for the function of Lemma 4 and
+$`N_0(p)=4\sin\pi p/(\pi p)`$. Let $`p=\sigma+i\tau`$, $`|\sigma|\le\sigma_0`$,
+$`0<\eta\le\eta_0`$. Constants $`C`$ and $`a`$ depend on $`\sigma_0,\eta_0`$
+only.
+
+(a) *Reflection.* In the integral of Theorem M (i) substitute
+$`\zeta\to\eta-\zeta`$, which maps the line $`\operatorname{Re}\zeta=\eta/2`$
+to itself. Since
+$`G(\eta-\zeta;p,x)=x^{\eta}\,G(\zeta;-p,1/x)`$, with $`x^\eta=e^{\eta\log x}`$,
+$`\log x=\log|x|+i\theta`$ and $`(1/x)^\zeta=e^{-\zeta\log x}`$, and since
+the prefactor is even in $`p`$,
+
+```math
+N_\eta(p;x)=x^{\eta}\,N_\eta(-p;1/x).
+```
+
+Here $`1/x`$ has the argument $`-\theta`$; the formulas of Theorem M (i)
+and the estimate below hold for $`|\theta|\le\pi`$.
+
+(b) *$`|x|\ge1`$.* By Theorem M (i), $`N_\eta=c_\eta(R+J)`$ with
+$`c_\eta=\eta^2/(\Gamma(2\eta)\Gamma(1+p)^2\Gamma(1-p)^2)`$. Using
+$`\eta^2\Gamma(\eta)^2/\Gamma(2\eta)=2\eta\,a_\eta`$,
+$`a_\eta=\Gamma(1+\eta)^2/\Gamma(1+2\eta)`$, and
+$`-2\psi(\eta)=2/\eta-2\psi(1+\eta)`$,
+
+```math
+c_\eta R=\frac{a_\eta\,b_\eta(p)}{\Gamma(1+p)\Gamma(1-p)}\,\big[4+2\eta\,\Lambda\big],\qquad
+b_\eta(p)=\frac{\Gamma(1-p-\eta)}{\Gamma(1-p)},\quad
+\Lambda=\log x-2\psi(1+\eta)-2\gamma_E-\psi(1+p)+\psi(1-p-\eta).
+```
+
+Now $`|a_\eta-1|\le C\eta`$. For $`\operatorname{Re}z\ge a_0:=\tfrac12-\sigma_0-\eta_0>0`$,
+$`\operatorname{Re}\psi(z)\ge\psi(a_0)`$, because
+$`\operatorname{Re}\psi(a+i\tau)=\psi(a)+\sum_{n\ge0}\tau^2/[(n+a)((n+a)^2+\tau^2)]`$,
+and $`|\psi(z)|\le C(1+\log(1+|\operatorname{Im}z|))`$ for
+$`\operatorname{Re}z`$ in a compact subset of $`(0,\infty)`$. Since
+$`\log b_\eta=-\int_0^\eta\psi(1-p-t)\,dt`$, this gives
+$`|b_\eta|\le e^{C\eta}`$ and $`|b_\eta-1|\le C\eta(1+\log(1+|\tau|))`$;
+also $`|\Lambda|\le\log|x|+C(1+\log(1+|\tau|))`$. With
+$`|\Gamma(1+p)\Gamma(1-p)|^{-1}=|\sin\pi p/(\pi p)|\le Ce^{\pi|\tau|}/(1+|\tau|)`$,
+
+```math
+|c_\eta R-N_0|\le C\,\eta\,\big(1+\log|x|\big)\,e^{\pi|\tau|}.
+```
+
+For the other term, $`\eta^2/\Gamma(2\eta)\le2.3\,\eta^3`$,
+$`|\Gamma(1+p)\Gamma(1-p)|^{-2}\le Ce^{2\pi|\tau|}`$, and
+$`|J|\le C|x|^{-1/2}(1+|\tau|)^{a}e^{-\pi|\tau|}`$: this is the estimate of
+Theorem M (ii), in which $`|x^\zeta|=|x|^{-1/2}e^{-\theta y}\le|x|^{-1/2}e^{\pi|y|}`$
+on $`\operatorname{Re}\zeta=-\tfrac12`$, and which for $`J`$ alone is
+uniform for $`0\le\eta\le\eta_0`$, the integrand of $`J`$ having no
+singularity at $`\eta=0`$ (the real parts of the arguments of its Gamma
+functions are $`-\tfrac12`$, $`\eta+\tfrac12`$, $`\tfrac32+\sigma`$ and
+$`\tfrac12-\sigma-\eta\ge a_0`$). So
+$`|c_\eta J|\le C\eta^3(1+|\tau|)^{a}e^{\pi|\tau|}`$, and
+
+```math
+\big|N_\eta(p;x)-N_0(p)\big|\le C\,\eta\,\big(1+\log|x|\big)\,(1+|\tau|)^{a}\,e^{\pi|\tau|}\qquad(|x|\ge1).
+```
+
+(c) *$`|x|\le1`$.* By (a), and because $`N_0`$ is even,
+
+```math
+N_\eta(p;x)-N_0(p)=x^{\eta}\big[N_\eta(-p;1/x)-N_0(-p)\big]+\big(x^{\eta}-1\big)N_0(p).
+```
+
+$`|x^\eta|=|x|^{\eta}\le1`$, and
+$`|x^\eta-1|\le\eta|\log x|\le\eta(|\log|x||+\pi)`$ because
+$`\operatorname{Re}(\eta\log x)\le0`$. With (b) applied to $`(-p,1/x)`$,
+the bound of (b) holds for $`|x|\le1`$ with $`|\log|x||`$ in place of
+$`\log|x|`$.
+
+(d) *The weight.* At every square the certificate holds for a suitable
+contour (GATE_6_CONTOUR section 9, GATE_6_PHASE section 7.1) and
+$`\Phi<W`$, so by steps A to C
+$`\epsilon^2st\,I_\eta[F]=\sum_\pm\int_{\operatorname{Re}p=\mp\sigma_0}c_\pm(p)\,u_\eta N_\eta(p;x)\,dp`$,
+and by step D $`4M[F]`$ is the same expression with $`N_0`$. In the region
+$`t>0`$ the integrand has $`u_\eta=e^{i\pi\eta}`$; since
+$`|e^{i\pi\eta}-1|\le\pi\eta`$ and $`|N_\eta|\le|N_0|+|N_\eta-N_0|`$, the
+bound of (b) and (c) holds for $`u_\eta N_\eta-N_0`$ with a larger
+constant. The lines $`\mp\sigma_0`$ and the coefficients $`c_\pm`$ depend
+on $`F`$ only; the contour, and the lines of step A that depend on
+$`\eta`$, enter only through the identity. Subtracting,
+with $`|c_\pm|\le Ce^{-(W-\delta')|\tau|}`$ and $`W-\delta'>\pi`$,
+
+```math
+\big|\epsilon^2st\,I_\eta[F]-4M[F]\big|\le C\,\eta\,\big(1+|\log|x||\big)\int(1+|\tau|)^{a}e^{-(W-\delta'-\pi)|\tau|}\,d\tau .
+\qquad\blacksquare
+```
+
+Three remarks. The integral $`I_\eta[F]`$ does not depend on which
+admissible contour is used at a square; the constants of the contour,
+which vanish as the square degenerates, do not enter the bound. The
+bound has $`e^{\pi|\tau|}`$ where the rate quoted under "What double pole
+means" has $`e^{2\pi|\tau|}`$. That adds nothing to the hypotheses, since
+step A already needs $`W-\delta'>\Phi\ge2\pi`$; the gain is that the
+extra condition $`W-\delta'>2\pi+\gamma'`$ for a timelike diagonal is not
+needed, and that the constant is uniform. And by (a) the statement is
+symmetric under the exchange of $`s`$ and $`t`$, although the
+normalisation ($`|t|=1`$) is not: in units $`|s|=1`$ the quantity is a
+phase times $`N_\eta(-p;1/x)`$, to which (b) and (c) apply. The two
+normalisations differ by $`|x|^\eta`$, which is consistent because the
+bound is informative only for $`\eta|\log|x||\lesssim1`$.
+
+Numerically, with `box_continued` at 30 digits: for $`|s/t|`$ from
+$`10^{-12}`$ to $`10^{12}`$, $`\eta`$ from 0.3 to $`10^{-4}`$ and
+$`p=0`$, $`0.15`$, $`-0.1+1.5i`$, $`0.16-4i`$, the ratio
+$`|N_\eta-N_0|/[\eta(1+|\log|s/t||)e^{\pi|\tau|}]`$ is on this range at
+most 2.4 with spacelike diagonals (attained at the edge of the range; for
+$`|x|\to\infty`$ it tends to $`2a_\eta b_\eta|N_0|/4`$, about 2.5 at
+$`p=0.15`$, $`\eta=0.3`$) and 6.7 with a timelike diagonal (this is
+$`|4\gamma_E+2\pi i|=6.694`$, attained at $`p=0`$, $`|x|=1`$,
+$`\eta\to0`$); the reflection (a) holds to $`10^{-15}`$ at every one of
+those points; and at $`p=0`$,
+$`(N_\eta-4)/\eta=2\log(s/t)+2.309`$ at $`s/t=10,10^3,10^6`$, the constant
+being $`4\gamma_E`$ (`test_double_pole_is_uniform_in_the_square` repeats a
+part of this).
+
+An independent review re-derived (a) to (d): the estimate on
+$`N_\eta(p;x)`$ is correct as written, uniformly in $`x`$ and $`\eta`$,
+and nothing in (d) depends on the square. With its own Mellin–Barnes code
+it reproduced the three numbers above (2.380, 6.694, 2.30886) and the
+reflection to $`5\times10^{-15}`$ for $`\theta=0,\pm\pi`$. It found one
+error, in the identification used in (d) and in step B: the phase
+$`u_\eta`$ and the argument $`-\pi`$ of $`s/t`$ in the region $`t>0`$ were
+missing. It confirmed them against the Feynman-parameter integral with
+$`T=e^{i\pi}`$ at two points (agreement $`3\times10^{-9}`$; without the
+phase the two differ by a factor of order one). They are now in the
+text; the theorem and its bound are not affected.
+
 **What this argument does and does not use.** Steps A to D use the contour,
 the Mellin–Barnes evaluation and the identity
 $`M[z^p]=\sin\pi p/(\pi p)`$. They do not use the edge statement of
@@ -836,6 +1005,7 @@ section 2.
 | $`L[z^p]=M[z^p]`$ for the whole integral | Mellin–Barnes (GATE_6_FUNCTIONAL) |
 | Uniform bound $`e^{\pi\vert {\rm Im}\,p\vert }`$ times a power, on the regulated integral (Lemma 4) | Proved for both signs of $`s/t`$ |
 | Growth of $`\bar F^{(2)}`$ on its cover (Lemma 3′) | Proved |
+| Double pole uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ for every square, all regions (Theorem U) | Proved from the Mellin–Barnes form, given the identity at each square; independently checked. The logarithm is necessary |
 | The published three-loop weight, planar and non-planar: holomorphic for $`\vert {\rm Im}L\vert <3\pi`$ with growth $`(1+\vert L\vert )^6`$ | Proved (THREE_LOOP_WEIGHT: exact expansion at $`z=-1`$ in rational arithmetic) |
 | Extension to $`\bar F^{(0)},\bar F^{(1)},\bar F^{(2)}`$ (Lemma 3, steps A to D) | Proved at every square where the certificate passes: verified in interval arithmetic over the ranges of $`s/t`$ given in section 5 |
 | The edge statement implies the double pole | Proved for the cusp-local model, from the Lorentzian domain (CUSP_LOCAL_MODEL section 8). For the full integral the reduction to four cusp-local models is proved for the parametric integral. In position space the integrand reduces exactly to two edge pieces, each equal to its two end terms up to a single pole (CUSP_LOCAL_MODEL sections 9 to 11): this gives the double pole $`4M[F]`$ for $`z^p`$ and for the three benchmark weights with spacelike diagonals, as an iterated integral and as the limit $`\varepsilon\to0`$ of the real integral (CUSP_LOCAL_MODEL sections 12 and 13). With a timelike diagonal both edge pieces are derived in position space for $`z^p`$, $`|\operatorname{Re}p|<1-\eta`$, with the displacement removed last (as an iterated integral, equal to the unordered integral where that converges absolutely, CUSP_LOCAL_MODEL Lemma 13.1), and by superposition for the three benchmark weights (CUSP_LOCAL_MODEL sections 11.5 and 14) |
