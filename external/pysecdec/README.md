@@ -1,12 +1,74 @@
-# pySecDec handoff
+# pySecDec: the regulated box by sector decomposition
 
-Use pySecDec only after the geometric derivation has produced a regulated Feynman/parameter integral.
-The intended workflow is:
+pySecDec evaluates dimensionally regulated parameter integrals as Laurent
+series in the regulator. It is used here as an outside check on the
+regulated integral of `docs/GATE_6_CONTOUR.md` Proposition 8, by a method
+that shares nothing with the Mellin–Barnes form: the massless box with
+propagator powers `(1+p, 1-p, 1+p, 1-p)` in `D = 4 - 2 eps`, `eps = -eta`.
 
-1. derive the exact parameter representation in `src/geocusp`;
-2. export a sector-decomposition input;
-3. compute the Laurent expansion in the regulator;
-4. identify the coefficient that corresponds to the cusp observable;
-5. compare against the geometric period.
+It is not a dependency of this package and is not exercised by the test
+suite. It needs a C++ compiler; generating and compiling one integral takes
+a few minutes.
 
-Do not use sector decomposition to define the missing geometric residue prescription.
+```bash
+pip install pySecDec
+python external/pysecdec/box_laurent.py generate box_p0 0
+python external/pysecdec/box_laurent.py generate box_p15 1/5
+python external/pysecdec/box_laurent.py generate box_p0c 0 deform
+PYTHONPATH=src python external/pysecdec/box_laurent.py compare box_p0 0
+PYTHONPATH=src python external/pysecdec/box_laurent.py compare box_p15 1/5
+PYTHONPATH=src python external/pysecdec/box_laurent.py compare box_p0c 0 -1.0928077571488455 2.9071922428511545
+PYTHONPATH=src python external/pysecdec/box_laurent.py compare box_p0c 0 1.0928077571488455 -2.9071922428511545
+```
+
+## What is compared
+
+With `P = P_-2/eps^2 + P_-1/eps + P_0` from pySecDec and `N_eta(p; s/t)` the
+Mellin–Barnes function of `docs/GATE_6_BOUNDS.md`,
+
+    (-t + i0)^eta N_eta(p; s/t) = s t (s/t)^p (P_-2 - eta P_-1 + eta^2 P_0 + ...).
+
+The left side is expanded with `lorentzian_edges.box_continued`, which is
+analytic through `eta = 0`. The leading coefficient must be the double pole
+`4 sin(pi p)/(pi p)`.
+
+## Results (pySecDec 1.6.6, |s| = 1.0928, |t| = 2.9072)
+
+| Region, p | Coefficient | pySecDec | Proved | Difference |
+| --- | --- | --- | --- | --- |
+| s, t < 0, p = 0 | double pole | 4.0000000000 | 4 | 3e-27 |
+| | single pole | 4.6207387769 | 4.6207387769 | 2e-11 |
+| | finite part | -10.9692390934 | -10.9692390934 | 3e-11 |
+| s, t < 0, p = 1/5 | double pole | 3.7419571352 | 3.7419571352 | 4e-16 |
+| | single pole | 4.5090331307 | 4.5090331307 | 1e-11 |
+| | finite part | -10.8741132238 | -10.8741132238 | 6e-11 |
+| t > 0, p = 0 | double pole | 4.0000000000 | 4 | 3e-16 |
+| | single pole | 4.6207387783 - 6.2831853081i | 4.6207387769 - 6.2831853072i | 2e-9 |
+| | finite part | -10.9692390856 - 4.1843876178i | -10.9692390934 - 4.1843876174i | 8e-9 |
+| s > 0, p = 0 | double pole | 4.0000000000 | 4 | 9e-16 |
+| | single pole | 4.6207387761 - 6.2831853087i | 4.6207387769 - 6.2831853072i | 2e-9 |
+| | finite part | -10.9692390962 - 10.3320913724i | -10.9692390934 - 10.3320913781i | 6e-9 |
+
+Every difference is within pySecDec's own error estimate.
+
+## The convention with a timelike diagonal
+
+pySecDec gives the invariants `+i delta` (momentum space). The documents
+give `x^2` the prescription `-i0` (position space). For real `p` the two
+results are complex conjugates, and the table above is in pySecDec's
+convention. In the convention of the documents the left side is
+
+    |t|^eta N_eta(p; |s/t| e^(i pi))                    for s > 0,
+    |t|^eta e^(i pi eta) N_eta(p; |s/t| e^(-i pi))      for t > 0.
+
+The two timelike regions agree in the double and the single pole and differ
+in the finite part by `2 pi i log|s/t|`. An earlier version of
+`GATE_6_BOUNDS` had the first expression for both regions; a review
+corrected it, and pySecDec confirms the correction (finite part
+`-4.18439i` for `t > 0`, not `-10.33209i`).
+
+## What it does not check
+
+The contour, the certificate, or anything in position space: only the
+parametric integral and its continuation. Weights other than powers are not
+compared, and with a timelike diagonal only `p = 0` was run.

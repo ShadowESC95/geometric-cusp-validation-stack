@@ -20,7 +20,7 @@
 
 10. QuTiP 5.4 documentation: unitary, Lindblad, stochastic, Bloch-Redfield and non-Markovian dynamics. https://qutip.readthedocs.io/
 
-11. pySecDec: numerical calculation of dimensionally regulated parameter integrals by sector decomposition. https://github.com/secdec-research/secdec
+11. pySecDec: numerical calculation of dimensionally regulated parameter integrals by sector decomposition. https://github.com/secdec-research/secdec. Used in `external/pysecdec/box_laurent.py` (version 1.6.6) as an independent evaluation of the regulated box, with spacelike and timelike diagonals; results in GATE_6_BOUNDS section 5.
 
 12. OpenFOAM Foundation: OpenFOAM 14 released 14 July 2026. https://openfoam.org/release/14/
 
@@ -35,5 +35,9 @@
 17. K. Ihara, M. Kaneko, D. Zagier, *Derivation and double shuffle relations for multiple zeta values*, Compositio Math. 142 (2006) 307. The regularised double shuffle relations solved in `geocusp.hpl_exact`.
 
 18. K.-T. Chen, *Iterated path integrals*, Bull. Amer. Math. Soc. 83 (1977) 831; F. Brown, *Iterated integrals in quantum field theory*, in Geometric and Topological Methods for Quantum Field Theory, Cambridge University Press, 2013. Composition of paths and tangential base points.
+
+19. Arb / python-flint: ball arithmetic with rigorous error bounds. https://flintlib.org/ and https://github.com/flintlib/python-flint. Used in `geocusp.rigorous` (version 0.9.0) to enclose the Mellin–Barnes values.
+
+20. JAX: automatic differentiation. https://github.com/jax-ml/jax. Used in `geocusp.contour_integral.jacobian_autodiff` to check the Jacobian of the contour map.
 
 The software adapters in this repository are capability mappings, not claims that each package is a direct proof tool for the amplituhedron itself.

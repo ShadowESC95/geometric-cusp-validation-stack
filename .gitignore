@@ -12,6 +12,7 @@ __pycache__/
 # Generated campaign outputs
 /results/
 /figures/
+*.log
 /external/openfoam/generated/
 
 # private drafts, not for the public repository

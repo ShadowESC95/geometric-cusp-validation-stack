@@ -601,11 +601,19 @@ def box_three_ways(p: float = .2, eta: float = .01, ratio: float = 2.5, timelike
     barnes = complex(le.regulated_double_pole_complex(p, eta, ratio, theta))
     continued = complex(le.box_continued(p, eta, ratio, theta))
     pair = lambda z: [z.real, z.imag]
-    return {"p": p, "eta": eta, "ratio": ratio, "timelike": timelike,
-            "feynman_parameters": pair(parameter), "mellin_barnes": pair(barnes),
-            "continued": pair(continued), "limit_eta_to_0": 4 * sinc(p),
-            "largest_difference": max(abs(parameter - barnes), abs(parameter - continued),
-                                      abs(barnes - continued))}
+    out = {"p": p, "eta": eta, "ratio": ratio, "timelike": timelike,
+           "feynman_parameters": pair(parameter), "mellin_barnes": pair(barnes),
+           "continued": pair(continued), "limit_eta_to_0": 4 * sinc(p),
+           "largest_difference": max(abs(parameter - barnes), abs(parameter - continued),
+                                     abs(barnes - continued))}
+    if not timelike:
+        try:                                  # a ball that contains the value, if python-flint is installed
+            from . import rigorous
+
+            out["rigorous_enclosure"] = rigorous.enclosure_report(p, eta, ratio)
+        except ImportError:
+            out["rigorous_enclosure"] = None
+    return out
 
 
 def uniformity(p: complex = .15, eta: float = .01, region: str = "--",
@@ -653,6 +661,36 @@ def uniformity(p: complex = .15, eta: float = .01, region: str = "--",
                 "largest_ratio": float(largest), "reflection_defect": float(defect)}
     finally:
         mp.mp.dps = old
+
+
+def direct_contour_integral(p: complex = 0., eta: float = .45, lines: int = 128, replicates: int = 4,
+                            processes: int = 1, seed: int = 0, angle: float = 1.1, logs=None) -> dict:
+    """eta^2 s t I_eta[F] from a numerical integral over the contour itself (GATE_6_CONTOUR 12 D).
+
+    F = z^p, or with `logs` = (c_0, c_1, ...) the polynomial sum c_k log^k z. No Feynman
+    parameters and no Mellin-Barnes form: the field of the contour, its Jacobian, a graded
+    quadrature in time and importance sampling over the other coordinates. `lines` is the
+    number of lines per sampling channel and replicate (five channels); one line costs about
+    15 ms. Spacelike diagonals only.
+    """
+    from . import contour_integral as ci
+    from . import feynman_contour as fc
+
+    if not .3 <= angle <= 2.8:
+        raise ValueError("angle must lie between 0.3 and 2.8")
+    if not 1 <= lines <= 1 << 20:
+        raise ValueError("lines must lie between 1 and 2^20")
+    if not 2 <= replicates <= 1000:
+        raise ValueError("replicates must lie between 2 and 1000")
+    if not 1 <= processes <= 256:
+        raise ValueError("processes must lie between 1 and 256")
+    contour = fc.Contour(region="--", angle=angle)
+    if not fc.certificate(contour)["all"]:
+        contour = fc.tuned_contour("--", angle)
+    out = ci.direct_integral(contour, eta, p, lines, replicates, seed, processes, logs=tuple(logs) if logs else None)
+    out["certificate"] = bool(fc.certificate(contour)["all"])
+    out["angle"] = angle
+    return out
 
 
 def convergence_condition(powers=(1.3, .7, 1.3, .7), eta: float = .1, region: str = "--") -> dict:
@@ -908,6 +946,16 @@ def main(argv=None) -> None:
     uni.add_argument("--decades", type=float, nargs="+", default=[-12, -6, -2, 0, 2, 6, 12],
                      help="values of log10 |s/t|")
 
+    dct = sub.add_parser("direct", help="numerical integral over the contour itself, against the proved value")
+    dct.add_argument("--exponent", type=complex, default=0., help="p with |Re p| < eta, real or complex")
+    dct.add_argument("--logs", type=float, nargs="*", default=[], help="instead of a power: coefficients of 1, log z, log^2 z, ...")
+    dct.add_argument("--eta", type=float, default=.45)
+    dct.add_argument("--lines", type=int, default=128, help="lines per channel and replicate; about 15 ms each")
+    dct.add_argument("--replicates", type=int, default=4)
+    dct.add_argument("--processes", type=int, default=1)
+    dct.add_argument("--seed", type=int, default=0)
+    dct.add_argument("--angle", type=float, default=1.1)
+
     cvg = sub.add_parser("converge", help="absolute convergence over R^D at positive displacement")
     cvg.add_argument("--powers", type=float, nargs=4, default=[1.3, .7, 1.3, .7])
     cvg.add_argument("--eta", type=float, default=.1)
@@ -966,6 +1014,9 @@ def main(argv=None) -> None:
             result = box_three_ways(args.exponent, args.eta, args.ratio, args.timelike)
         elif args.command == "uniform":
             result = uniformity(args.exponent, args.eta, args.region, args.decades)
+        elif args.command == "direct":
+            result = direct_contour_integral(args.exponent, args.eta, args.lines, args.replicates,
+                                             args.processes, args.seed, args.angle, args.logs)
         elif args.command == "converge":
             result = convergence_condition(args.powers, args.eta, args.region)
         elif args.command == "holomorphy":

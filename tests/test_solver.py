@@ -338,6 +338,16 @@ def test_uniform_command_over_twenty_four_decades():
             solver.uniformity(**bad)
 
 
+def test_direct_command_integrates_over_the_contour():
+    """A small run: 640 lines of the certified contour against the Mellin-Barnes value."""
+    out = solver.direct_contour_integral(0.0, 0.45, 64, 2, seed=3)
+    assert out["certificate"] and out["lines"] == 640
+    assert out["relative_difference"] < 0.15 and abs(out["exact"][0] - 2.850891) < 1e-6
+    for bad in (dict(eta=0.7), dict(p=0.5, eta=0.45), dict(lines=0), dict(replicates=1), dict(angle=4.0)):
+        with pytest.raises(ValueError):
+            solver.direct_contour_integral(**bad)
+
+
 def test_convergence_condition_command():
     # powers z^p: exponents 1 + sigma on cusps 1, 3 and 1 - sigma on 2, 4; eta = 0.1
     spacelike = lambda sigma, region="--": solver.convergence_condition(

@@ -162,6 +162,14 @@ $`\delta_0`$.
   quarter of the spatial distance, in the future or the past.
 - In between the two are blended.
 
+![The size of the displacement on a slice through the square](figures/contour_field.png)
+
+The figure shows the size of $`V`$ on the plane $`x=0`$, $`\rho=10^{-3}`$
+for the default contour with spacelike diagonals: of order $`10^{-7}`$
+where the frame fields act, growing like $`\kappa'|x_0|`$ in the far
+field, and zero outside the ball in the directions where no cone has to
+be avoided.
+
 **Why something is always switched on.** Near the cone of $`x_i`$ the usable
 frames are $`j=i-1,i,i+1`$, with weights
 $`\chi(|x_{0,i+1}^2|/\delta_0)`$, $`\chi(|x_{0,i+2}^2|/\delta_0)`$,
@@ -1723,6 +1731,156 @@ measure already used in section 10. The
 test `test_extended_field_is_radial_in_the_extra_dimensions` checks the
 rotation invariance and that $`|\sigma|<0.01`$.
 
+### D. A direct numerical integral over the contour
+
+Everything above reaches the Mellin–Barnes form by proof; the contour
+itself is never integrated over. With a displacement of order $`10^{-8}`$
+the integrand is within $`10^{-7}`$ of a singular one on four cones, and
+sampling it in position space is hopeless. Earlier versions of this
+document therefore said that a direct numerical integral was out of
+reach. Organised as follows it can be done, for spacelike diagonals
+(`src/geocusp/contour_integral.py`).
+
+*Reduction to four variables.* The square lies in the hyperplane
+$`y=0`$, and the field is equivariant under rotations of $`(y,e)`$: its
+components along $`y`$ and $`e`$ are $`\sigma y`$ and $`\sigma e`$ with the
+same $`\sigma`$, and $`V`$ and $`\sigma`$ depend on $`(y,e)`$ through
+$`\rho^2=y^2+e\!\cdot\!e`$ only. The reduction of Appendix A.9, with $`y`$
+counted among the extra coordinates, gives
+
+```math
+\int d^Dx_0\,h=\Omega\int dt\,dx\,dz\int_0^\infty d\rho\;\rho^{2\eta}\,(1+i\sigma)^{2\eta}\,{\det}_4\;h,
+\qquad\Omega=\frac{2\pi^{(1+2\eta)/2}}{\Gamma\big(\tfrac{1+2\eta}{2}\big)},
+```
+
+where $`\det_4`$ is the Jacobian of
+$`(t,x,z,\rho)\mapsto(t+iV_t,\,x+iV_x,\,z+iV_z,\,\rho(1+i\sigma))`$ and
+$`h`$ is evaluated at the displaced point. The reduced field agrees with
+`field_extended` to $`10^{-14}`$, and $`\det_5=(1+i\sigma)\det_4`$ to the
+accuracy of the differences.
+
+*The time integral first.* At fixed $`(x,z,\rho)`$ the four invariants
+vanish close to the eight real points $`t_i\pm r_i`$, $`r_i`$ the distance
+in $`(x,z,\rho)`$ to the cusp $`x_i`$. They cut the line into seven
+intervals and two half-lines. On an interval $`(a,b)`$ put
+$`t=a+(b-a)/(1+e^{-2u})`$. A zero of an invariant at distance $`w`$ from
+the real line is then a feature of unit width near
+$`u=\tfrac12\log(w/(b-a))`$, however small $`w`$ is, and the trapezoidal
+rule in $`u`$ converges geometrically; on the half-lines $`t=b+e^v`$ does
+the same. With step 0.1 and $`|u|\le18`$ the integral along a line changes
+by less than $`2\times10^{-3}`$ when the step is halved, and by about
+$`10^{-6}`$ of a single residue. The Jacobian is a forward difference of
+the field; it agrees to $`3\times10^{-8}`$ with the exact derivatives from
+automatic differentiation (JAX, `jacobian_autodiff`).
+
+Call the result $`G(x,z,\rho)`$. It is not the residue sum of the integrand
+with $`-i0`$ on the real line: the two differ by derivatives of $`V`$
+times single residues, and the residues can be a thousand times their
+sum. On most lines the difference is below $`10^{-3}`$; on one of twelve
+test lines, where two zeros on the same side are 0.006 apart, it is 34
+per cent, and stable under refinement. Only the integral over all lines
+is the same, and without the Jacobian that fails as well. This is what
+makes the computation a test of the contour and not of a formula for
+$`G`$.
+
+*The other three variables.* A zero at $`t_i+r_i`$ and one at
+$`t_j-r_j`$ lie on opposite sides of the path. They meet where
+$`r_i+r_j=t_j-t_i`$, which needs $`x_j-x_i`$ timelike or null. With both
+diagonals spacelike that happens only for adjacent cusps, on the edge
+between them. So $`G`$ is smooth away from the four edges, and next to the
+edge between $`x_i`$ and $`x_{i+1}`$, by the residue of the two zeros that
+pinch,
+
+```math
+G\simeq-\,\frac{i\pi}{L\,\rho_\perp^{2}\,X_kX_l},
+```
+
+where $`\rho_\perp`$ is the distance to the edge in $`(x,z,\rho)`$,
+$`L`$ the length of the edge in time, and $`X_k,X_l`$ the other two
+invariants at the foot of the perpendicular. This is the collinear
+singularity, integrable against $`\rho_\perp^{1+2\eta}d\rho_\perp`$ only
+because $`\eta>0`$. Computed with the contour in 40-digit arithmetic,
+$`\rho_\perp^2G`$ equals $`-i\pi/(LX_kX_l)`$ to five digits at
+$`\rho_\perp=10^{-5}`$ and to seven at $`10^{-7}`$ (first figure
+below).
+The integral over $`(x,z,\rho)`$ is done by importance sampling, with one
+channel for each edge (distance with density $`r^{2\eta-1}`$ or
+$`r^{2\eta-1}\log(1/r)`$, position along the edge uniform or
+logarithmic at either cusp) and one channel for the rest, on scrambled
+Sobol points. The sampling densities reproduce known integrals within
+their statistical errors of about $`10^{-3}`$, also for a function
+concentrated at an edge or at a cusp. The error is the spread of
+independent randomisations.
+
+*Precision: three arithmetics.* Next to an edge the zeros are about
+$`\nu\rho_\perp^2/2r`$ from the real line. That is below the spacing of
+float64 numbers for $`\rho_\perp<10^{-4}`$, where float64 returns a wrong
+$`G`$, and below that of 80-bit numbers for $`\rho_\perp<10^{-6}`$. So
+lines at least $`3\times10^{-3}`$ from every edge are computed in
+float64, lines between $`3\times10^{-6}`$ and $`3\times10^{-3}`$ in
+80-bit arithmetic, and lines closer than $`3\times10^{-6}`$ in 40-digit
+arithmetic with the field of `geocusp.contour_mp`, whose edges are null
+to the working precision (the thresholds scale with $`\nu^{-1/2}`$). The
+last group matters: the float64 square is light-like only to $`10^{-16}`$,
+so below $`\rho_\perp\approx10^{-8}`$ the float64 contour is not the
+contour. Lines closer than $`10^{-6}`$ are few, 3 in 204 800 at
+$`\eta=0.45`$ and 38 in 61 440 at $`\eta=0.3`$, but at $`\eta=0.3`$ they
+carry $`2\times10^{-3}`$ of the total. A first run at $`\eta=0.3`$ that
+left them to 80-bit arithmetic gave $`4.460-0.040i\pm0.045`$: a spurious
+imaginary part and an inflated error, both from those 38 lines. With
+them in 40 digits the same sample gives the fourth row below.
+
+![The time integral next to an edge in three arithmetics](figures/collinear_law.png)
+
+*Results.* The quantity is $`\eta^2st\,I_\eta[z^p]`$ with the measure
+$`d^Dx_0/(-i\pi^{D/2})`$ in units $`|t|=1`$, to be compared with
+$`N_\eta(p;s/t)`$ from the Mellin–Barnes form (the Feynman-parameter
+integral gives the same digits).
+
+| Contour, angle | $`\eta`$ | Weight | Lines | Direct integral over the contour | Proved value |
+| --- | --- | --- | --- | --- | --- |
+| default, 1.1 | 0.45 | 1 | 204 800 | $`2.84891+0.00001i\pm0.00152`$ | 2.850891 |
+| default, 1.1 | 0.45 | $`z^{0.2}`$ | 122 880 | $`2.66408-0.00015i\pm0.00255`$ | 2.662357 |
+| default, 1.1 | 0.45 | $`z^{0.1+0.4i}`$ | 122 880 | $`3.35902-0.43157i\pm0.00201`$ | $`3.362320-0.431414i`$ |
+| tuned, 2.0 | 0.3 | 1 | 61 440 | $`4.45219+0.00001i\pm0.00595`$ | 4.452931 |
+| default, 1.1 | 0.45 | $`\log^2z+\pi^2`$ | 122 880 | $`21.1779+0.0041i\pm0.0172`$ | 21.147209 |
+
+The differences are 1.3, 0.7, 1.6, 0.1 and 1.8 standard errors, and
+between $`2\times10^{-4}`$ and $`1.5\times10^{-3}`$ of the value. The
+complex power tests the phase of $`z`$ on the contour: $`|z^p|`$ varies by
+$`e^{-0.4\arg z}`$ with $`\arg z`$ between $`-2\pi`$ and $`2\pi`$. The
+last row is the benchmark weight $`\bar F^{(1)}`$ itself, with
+$`\log z=\log(s/t)+\sum_i\pm\log(-X_i)`$ on the contour; its proved
+value is $`\partial_p^2N_\eta+\pi^2N_\eta`$ at $`p=0`$. It was run in two
+batches of twelve randomisations, which gave $`21.1996\pm0.0239`$ and
+$`21.1563\pm0.0241`$; the first alone is 2.2 standard errors high. The
+proved values are also enclosed rigorously by Arb ball arithmetic
+(`geocusp.rigorous`, to $`10^{-24}`$) and agree with the quadrature in all
+digits. The first three rows were computed with the prototype of the
+module (same method), the last two with the module as it is in the
+repository. Replicate values are in `docs/data/direct_integral_runs.json`.
+
+![The five runs against the proved values](figures/direct_integral.png)
+
+*What it shows, and what it does not.* At two squares, the integral of
+the actual integrand over the contour as implemented is the proved value
+to about $`10^{-3}`$, for the weight 1, two powers and
+$`\bar F^{(1)}`$. It is a check on the chain from Proposition 7 to
+Lemma 14 as a whole, with a statistical error, and not a proof. It has
+not been done with a timelike diagonal: there a zero from above and one
+from below also meet on an ellipsoid with the two timelike-separated
+cusps as foci, $`G`$ is not integrable in modulus across it except
+through the displacement, and importance sampling in $`(x,z,\rho)`$ is
+not enough. Nor has it been done near the degenerate squares, or for
+$`\bar F^{(2)}`$.
+
+```bash
+PYTHONPATH=src pytest -q tests/test_contour_integral.py                           # about one minute
+PYTHONPATH=src python -m geocusp.solver direct --lines 4096 --replicates 10 --processes 10
+PYTHONPATH=src python -m geocusp.solver direct --logs 9.8696044 0 1 --lines 1024 --replicates 12 --processes 12
+PYTHONPATH=src python scripts/make_gate6_figures.py                               # the figures
+```
+
 ## 13. What remains
 
 **Reviews.** An internal review of this document found gaps, which are
@@ -1870,13 +2028,15 @@ document part by part.
   (GATE_6_BOUNDS, Theorem U:
   $`|\epsilon^2st\,I_\eta[F]-4M[F]|\le C_F\,\eta\,(1+|\log|s/t||)`$ for
   every square).
-- *No integral over the certified contour has been computed numerically.*
-  With $`\kappa,\nu`$ of order $`10^{-8}`$ the integrand on the contour is
-  within $`10^{-7}`$ of a singular one near every cone, which is out of
-  reach of quadrature. What was integrated numerically is formula $`(*)`$
-  at $`\varphi>0`$, the Feynman-parameter form and the Mellin–Barnes form;
-  the steps between them and the contour (Lemmas 10 to 12 and 15) are
-  proofs.
+- *A direct numerical integral over the contour exists for spacelike
+  diagonals only* (section 12 D): it agrees with the proved value to
+  $`10^{-3}`$, within its statistical error, for five weights and
+  squares. Section 12 D and its code have not been through a separate
+  review: one was started and did not finish. With a timelike diagonal no
+  integral over the contour has been computed; what was integrated
+  numerically there is formula $`(*)`$ at $`\varphi>0`$, the
+  Feynman-parameter form and the Mellin–Barnes form, and the steps between
+  them and the contour (Lemmas 10 to 12 and 15) are proofs.
 - *Review* by someone who works with these integrals. All the reviews
   above are automated.
 

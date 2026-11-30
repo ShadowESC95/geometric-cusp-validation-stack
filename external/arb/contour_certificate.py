@@ -1,19 +1,18 @@
-"""python-flint/Arb certification hook for contour moments."""
-from __future__ import annotations
+"""Arb (python-flint) enclosures of the Mellin-Barnes values used as references in the documents.
 
+    pip install python-flint
+    PYTHONPATH=src python external/arb/contour_certificate.py
 
-def unit_circle_z(k, n=4096):
-    try:
-        from flint import acb, pi
-    except Exception as exc:
-        raise RuntimeError('python-flint unavailable') from exc
-    twopi=2*pi
-    return [acb.exp(acb(0, twopi*k/n)) for k in range(n)]
+Each line is a ball that contains N_eta(p; s/t); see geocusp.rigorous for the tail bound.
+The squares are those of docs/GATE_6_CONTOUR.md section 12 D.
+"""
+from geocusp import feynman_contour as fc
+from geocusp import rigorous
 
-
-def contour_mean_constant(value, n=4096):
-    try:
-        from flint import arb
-    except Exception as exc:
-        raise RuntimeError('python-flint unavailable') from exc
-    return arb(value)
+if __name__ == "__main__":
+    first = fc.Contour(region="--", angle=1.1)
+    second = fc.tuned_contour("--", 2.0)
+    for label, p, eta, contour in (("weight 1", 0, "0.45", first), ("z^0.2", "0.2", "0.45", first),
+                                   ("z^(0.1+0.4i)", ("0.1", "0.4"), "0.45", first), ("weight 1", 0, "0.3", second)):
+        ratio = float(contour.s / contour.t)
+        print(f"{label:14s} eta = {eta:5s} s/t = {ratio:.15f}   {rigorous.enclose_double_pole(p, eta, ratio).str(25)}")

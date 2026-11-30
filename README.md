@@ -27,8 +27,8 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **525 tests** and **63 worked example groups**, all passing
-- Core dependencies: NumPy, SciPy, SymPy, mpmath
+- **539 tests** and **63 worked example groups**, all passing
+- Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
 ## Contents
@@ -77,6 +77,9 @@ here by an exact computation. The conditions are listed under
 | The two edge pieces add up to the box function; meromorphy in $`\eta`$ for $`z^p`$ | Follows from the contour link; independently checked; identity confirmed numerically to 12 digits |
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
 | The double pole is uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ at every light-like square, all regions | Written proof (Theorem U of GATE_6_BOUNDS), from the Mellin–Barnes form and its reflection $`s\leftrightarrow t`$; independently checked, confirmed numerically for $`\vert s/t\vert`$ from $`10^{-12}`$ to $`10^{12}`$. The logarithm is the known $`\log(st)/\epsilon`$ of the box |
+| A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Computed: agrees with the proved value to about $`10^{-3}`$, within its statistical error, for the weights $`1`$, $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at two squares (GATE_6_CONTOUR section 12 D). Not done with a timelike diagonal |
+| The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
+| The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
 | Three-loop weight from the literature: circle mean against the known four-loop coefficient, planar and non-planar | Agrees to $`10^{-13}`$ and $`10^{-10}`$. A check on a known value, not a prediction. The hypotheses of the theorem are proved for this weight: holomorphy at $`z=-1`$ is an exact identity in $`\mathbb Q[i\pi,\zeta_3,\zeta_5]`$, computed in rational arithmetic (`geocusp.hpl_exact`), and the growth bound follows |
 | A timelike diagonal in position space | Exact slab and keyhole structure; each edge piece is a one-dimensional integral whose continuation converges absolutely with a proved $`O(1/\eta)`$ remainder, and the two add up to the continued box to $`10^{-16}`$. Derived in timelike kinematics, with no global contour in $`x_0`$ and no Mellin–Barnes: for $`z^p`$, $`|\operatorname{Re}p|<1-\eta`$, both signs, in both timelike regions, the integral with the displacement removed last (taken as an iterated integral at positive displacement, where every step converges absolutely) is the sum of the two continued pieces. The iterated integral with the displacement removed first exists only for one sign of $`\operatorname{Re}p`$ in each region (two opposite light cones meet) and equals the same sum there. By superposition the double pole is $`4M[F]`$ for the three benchmark weights, without the contour. Four independent reviews, no error found in the final form. The iterated integral is the unordered integral over $`\mathbb R^D`$ wherever that converges absolutely, which is proved for $`-(1-2\eta)<\operatorname{Re}p<\tfrac12-\eta`$ in the region $`s<0<t`$ and the mirror interval in the other (CUSP_LOCAL_MODEL Lemma 13.1, a complete estimate that replaces the earlier power counting). A direct computation organised differently reproduces the total to $`10^{-6}`$–$`10^{-8}`$ at eight points |
 | Phase of the cross-ratio on the contour, timelike diagonal | Proved: $`\vert\arg z\vert\le2\pi+0.1908`$ for every square, with a suitable contour at each square, and exactly $`2\pi`$ outside the ball of radius $`2R`$, under explicit conditions on the constants checked in interval arithmetic (GATE_6_PHASE); also for the contour in $`D`$ dimensions. Seven rounds of automated review. The exact value $`2\pi`$ inside that ball is false in general: a review found admissible constants with an excess of order $`10^{-7}`$ |
@@ -84,6 +87,16 @@ here by an exact computation. The conditions are listed under
 | Absolute convergence over $`\mathbb R^D`$ at positive displacement | Proved, with the exact range of powers: a criterion for arbitrary exponents that is necessary and sufficient (CUSP_LOCAL_MODEL Lemmas 13.1′, 13.1″) |
 | Each edge piece as a single integral of a $`{}_2F_1`$ | Exact: agrees with the cube integral and the box to $`10^{-15}`$ |
 | Review by a specialist | **Not done** |
+
+![A numerical integral over the contour itself against the proved values](docs/figures/direct_integral.png)
+
+![The phase of the cross-ratio on the contour reaches plus and minus two pi](docs/figures/phase_map.png)
+
+The first figure compares a numerical integral over the contour itself
+with the proved value, for five weights and squares. The second shows the
+phase of $`z`$ on a slice through the square. Three more figures are in
+GATE_6_CONTOUR and GATE_6_BOUNDS; `scripts/make_gate6_figures.py` draws
+all of them.
 
 The contour argument was written and machine-checked in one working
 session. An internal review found one substantial gap and several smaller
@@ -101,7 +114,10 @@ lemma that did not hold where it was used, statements that were not
 precise, conditions used but not listed, a sign in a normalisation, and a
 claim about integer extra dimensions that is false (the argument uses
 $`4<D<5`$). The list is in
-[GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) section 13. It has not been read
+[GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) section 13. Two checks that do
+not go through the argument have been added: a numerical integral over
+the contour itself, and an evaluation of the regulated box by an outside
+code. Both agree with the proved values. It has not been read
 by a specialist. Treat it as a proposed proof.
 
 ## Quick start
@@ -113,7 +129,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 525 tests, about twenty minutes; three are skipped without the files of arXiv:1911.10174
+make test        # 539 tests, about twenty minutes; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -135,6 +151,7 @@ PYTHONPATH=src python -m geocusp.solver phase --region=+-     # proved bound on 
 PYTHONPATH=src python -m geocusp.solver phase --region=-+ --low 2.2 --high 2.21  # the same in interval arithmetic
 PYTHONPATH=src python -m geocusp.solver box --eta 1e-4        # the box three ways, valid for small eta
 PYTHONPATH=src python -m geocusp.solver uniform --region=-+ --eta 1e-3   # the double pole from |s/t| = 1e-12 to 1e12
+PYTHONPATH=src python -m geocusp.solver direct --lines 256 --processes 4  # a numerical integral over the contour itself
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1   # convergence over R^D
 PYTHONPATH=src python -m geocusp.solver holomorphy            # exact expansion of the weights at z = -1
 PYTHONPATH=src python -m examples.lorentzian_all_cusps        # one example group
@@ -382,14 +399,16 @@ src/geocusp/      implementation
   phase_bound.py, phase_bound_iv.py     the phase of the cross-ratio on the contour, timelike diagonal
   scaled_limit.py                       both certificates up to the degenerate squares, in scaled variables
   contour_mp.py                         the contour in arbitrary precision, for the regions where float64 fails
+  contour_integral.py                   a numerical integral over the contour itself
+  rigorous.py                           Arb enclosures of the Mellin–Barnes values (optional python-flint)
   cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            525 tests
-docs/             derivations and status
-scripts/          runners for the wider campaign
-external/         adapter templates for other packages (untested)
+tests/            539 tests
+docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
+scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
+external/         pysecdec and arb: working checks with outside packages; the rest are untested templates
 ```
 
 ## Scope and limits
@@ -430,8 +449,15 @@ link between them:
   not use the construction. The `canonical_proxy` weight is a visual aid,
   not the canonical form.
 - `physics_maps.py`: declared ansätze, not results.
-- `external/`: short adapter templates for FEniCSx, Firedrake, deal.II, Meep,
-  QuTiP and others. None is exercised by the tests.
+- `external/`: two of the adapters are now used for the cusp calculation.
+  `external/pysecdec` evaluates the regulated box by sector decomposition
+  and compares it with the proved expansion; it is run by hand and its
+  results are recorded there. `external/arb` prints rigorous enclosures of
+  the Mellin–Barnes values, and the code behind it is tested when
+  python-flint is installed. The others (FEniCSx, Firedrake, deal.II, Meep,
+  QuTiP, OpenFOAM and so on) are short templates for partial differential
+  equations, electromagnetism and quantum dynamics. They have no bearing on
+  this integral and none is exercised by the tests.
 
 `make full` runs that wider campaign.
 

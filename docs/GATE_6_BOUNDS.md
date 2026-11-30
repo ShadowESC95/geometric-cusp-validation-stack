@@ -90,6 +90,13 @@ The sheets visited differ between cusps and regions:
 
 In every case $`|\arg z|\le2\pi`$. This bound is used in section 5.
 
+![The phase of z on a slice through the square](figures/phase_map.png)
+
+The figure shows $`\arg z`$ on the contour of GATE_6_CONTOUR on the plane
+$`x=0`$, with spacelike diagonals. It changes by $`\pi`$ across each
+light cone and reaches $`\pm2\pi`$ between two of them, next to the edge
+$`x_1x_2`$ (heavy line).
+
 **The two-loop weight is regular at $`z=-1`$ (Proposition 1).** Put
 $`e=1+z`$ with $`\operatorname{Im}e>0`$ and $`\lambda=\log e`$. The inversion
 relations
@@ -953,6 +960,37 @@ exchange of $`s`$ and $`t`$: $`e^{i\pi\eta}N_\eta(p;|x|e^{-i\pi})`$ from the
 Mellin–Barnes form against $`|x|^\eta`$ times the Feynman-parameter
 value at $`(-p,1/|x|)`$ with $`s>0`$
 (`test_region_with_t_timelike_carries_a_phase`).
+
+![The ratio bounded in Theorem U over 24 decades](figures/uniformity.png)
+
+**An outside check by sector decomposition.** The parametric integral of
+Proposition 8 is the massless box with propagator powers
+$`(1+p,1-p,1+p,1-p)`$ in $`D=4-2\epsilon`$, $`\epsilon=-\eta`$, which
+pySecDec evaluates as a Laurent series in $`\epsilon`$ by a method that
+shares nothing with the Mellin–Barnes form. Its three coefficients are
+the Taylor coefficients in $`\eta`$ of $`(-t+i0)^\eta N_\eta(p;s/t)`$,
+computed here from the form continued through $`\eta=0`$
+(`external/pysecdec/box_laurent.py`; $`s=\mp1.0928`$, $`t=\mp2.9072`$):
+
+| Region, $`p`$ | Double pole | Single pole | Finite part | Largest difference |
+| --- | --- | --- | --- | --- |
+| $`s,t<0`$, $`p=0`$ | $`4.0000000000`$ | $`4.6207387769`$ | $`-10.9692390934`$ | $`3\times10^{-11}`$ |
+| $`s,t<0`$, $`p=\tfrac15`$ | $`3.7419571352`$ | $`4.5090331307`$ | $`-10.8741132238`$ | $`6\times10^{-11}`$ |
+| $`t>0`$, $`p=0`$ | $`4.0000000000`$ | $`4.6207387783-6.2831853081i`$ | $`-10.9692390856-4.1843876178i`$ | $`8\times10^{-9}`$ |
+| $`s>0`$, $`p=0`$ | $`4.0000000000`$ | $`4.6207387761-6.2831853087i`$ | $`-10.9692390962-10.3320913724i`$ | $`6\times10^{-9}`$ |
+
+The numbers shown are pySecDec's; the last column is the largest
+difference from the proved coefficients, and is within pySecDec's own
+error estimate in every case. The double pole is
+$`4\sin\pi p/(\pi p)`$, to 15 digits. With a timelike diagonal pySecDec
+gives the invariants $`+i\delta`$ where these documents give $`x^2`$ the
+prescription $`-i0`$, so for real $`p`$ its values are the complex
+conjugates; the table is in pySecDec's convention. The two timelike
+regions have the same double and single pole and differ in the finite
+part, by $`2\pi i\log|s/t|`$: this is the term of order $`\eta^2`$
+discussed in step B, and pySecDec reproduces the corrected
+identification for $`t>0`$ ($`-4.18439i`$) and not the earlier one
+($`-10.33209i`$).
 
 **What this argument does and does not use.** Steps A to D use the contour,
 the Mellin–Barnes evaluation and the identity
