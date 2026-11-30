@@ -1828,15 +1828,39 @@ document part by part.
   the repository has the same field in arbitrary precision, in four
   dimensions and with extra coordinates (`geocusp.contour_mp`, with edges
   null to the working precision). It agrees with the float64 field to
-  $`3\times10^{-14}`$ at generic points. Next to a cusp with a timelike
-  diagonal, at offsets down to $`10^{-25}`$ from the null lines, it attains
-  the sharp bound of GATE_6_PHASE Proposition R5′ to eight digits, where
-  float64 returns phases that are wrong by order one. And for the scaled
-  family of GATE_6_PHASE section 7.1 at distance $`10^{-9}`$ from the
-  degenerate square ($`|D'|=10^{-18}`$, $`\delta_0=5\times10^{-20}`$,
-  $`\kappa=\nu=4\times10^{-44}`$), every near-cone imaginary part sampled
-  is negative and the phase stays below $`2\pi`$
-  (`tests/test_contour_mp.py`).
+  $`3\times10^{-14}`$ on the test sample and to better than $`10^{-12}`$
+  on larger ones. Next to a cusp with a timelike diagonal, at offsets down
+  to $`10^{-25}`$ from the null lines and in every transverse direction,
+  the largest $`K_c`$ is $`2\nu`$ to eleven digits, which is the bound of
+  GATE_6_PHASE Proposition R5′ up to its $`\kappa^2`$ term; float64
+  returns values that are wrong by order one at about a quarter of those
+  points. And for the scaled family of GATE_6_PHASE section 7.1 at
+  distance $`10^{-9}`$ from a degenerate square ($`|D'|=10^{-18}`$,
+  $`\delta_0=5\times10^{-20}`$, $`\kappa=\nu=4\times10^{-44}`$), every
+  near-cone imaginary part sampled is negative, in all three regions and
+  with extra coordinates. The phase stays below $`2\pi`$, by $`2\nu`$, in
+  the regions with a timelike diagonal; in the region $`(-,-)`$ it
+  exceeds $`2\pi`$, by at most $`10^{-24}`$ in the samples, far inside
+  the proved $`2\pi+4e`$ (`tests/test_contour_mp.py`). These are samples,
+  not covers.
+
+  A separate review compared the module with the float64 code line by
+  line and with an implementation of its own (agreement to $`10^{-47}`$
+  on 7,200 points, with up to three extra coordinates), and found that
+  eight deliberate alterations of the field are all detected by the
+  comparison test. It repeated the check at $`d=10^{-9}`$ with 53,000
+  points in each case, aimed at the cutoff shells, at the null lines on
+  and beyond the segments, and at the set where the phase at the real
+  point is $`2\pi`$, in all three regions and at both ends of
+  $`(-,-)`$; and again at 120 digits and at $`d=10^{-12}`$ in the region
+  $`(+,-)`$. No near-cone imaginary part was positive and no phase was
+  above a proved bound. It found two defects in the module outside the
+  tested paths (a rescaled contour was silently replaced by the unit
+  one; the far-field weights were undefined at the centre) and two weak
+  tests (a single transverse direction, which leaves out the term behind
+  the counterexample of GATE_6_PHASE section 6, and a tolerance looser
+  than the stated one). All four are repaired. It did not check the
+  proofs, and none of this is exhaustive.
 - *The contour is not uniform as the square degenerates.* Its constants
   vanish with the small diagonal, and with them the quantitative bounds
   of Lemmas 6, 7 and 9; every statement about the contour is for a fixed

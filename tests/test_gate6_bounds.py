@@ -407,3 +407,32 @@ def test_double_pole_is_uniform_in_the_square():
         assert max(abs(c - constants[0]) for c in constants) < 1e-3 and abs(constants[0] - 2.309) < 1e-2
     finally:
         mp.mp.dps = 15
+
+
+def test_region_with_t_timelike_carries_a_phase():
+    """GATE_6_BOUNDS step B: for t > 0 the regulated integral is exp(i pi eta) N_eta(p; |x| e^(-i pi)).
+
+    Exchanging s and t turns the square into one with s > 0, the weight z^p into z^(-p) and
+    the units |t| = 1 into |s| = 1, so the same number is |x|^eta times the Feynman-parameter
+    value at (-p, 1/|x|) with s > 0. The expression of an earlier version, N_eta(p; |x| e^(i pi)),
+    differs at order eta^2 only: -2 pi i eta^2 log|x| at p = 0."""
+    mp.mp.dps = 20
+    try:
+        p, eta, x = mp.mpf("0.15"), mp.mpf("0.1"), mp.mpf(3)
+        value = mp.exp(1j * mp.pi * eta) * le.box_continued(p, eta, x, -mp.pi)
+        mirror = x ** eta * complex(le.parametric_double_pole_rotated(-0.15, 0.1, 1 / 3, np.pi, 0.5))
+        assert abs(value - mirror) < 1e-8
+        assert abs(le.box_continued(p, eta, x, -mp.pi) - mirror) > 1.0        # argument -pi without the phase
+        assert 0.02 < abs(le.box_continued(p, eta, x, mp.pi) - mirror) < 0.05  # the earlier expression
+        for x in (mp.mpf(3), mp.mpf("0.01")):
+            small = mp.mpf("1e-4")
+            earlier = le.box_continued(0, small, x, mp.pi)
+            correct = mp.exp(1j * mp.pi * small) * le.box_continued(0, small, x, -mp.pi)
+            assert abs((earlier - correct) / small**2 + 2j * mp.pi * mp.log(x)) < 0.02 * (1 + abs(mp.log(x)))
+        p = mp.mpf("0.15")
+        predicted = -1j * mp.pi * 2 * mp.sin(mp.pi * p) / (mp.pi * p) * (mp.log(3) + mp.pi * mp.cot(mp.pi * p) - 1 / p)
+        earlier = le.box_continued(p, small, 3, mp.pi)
+        correct = mp.exp(1j * mp.pi * small) * le.box_continued(p, small, 3, -mp.pi)
+        assert abs((earlier - correct) / small**2 - predicted) < 0.02
+    finally:
+        mp.mp.dps = 15

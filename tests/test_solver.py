@@ -325,6 +325,19 @@ def test_box_three_ways_command_at_small_eta():
             solver.box_three_ways(**bad)
 
 
+def test_uniform_command_over_twenty_four_decades():
+    """Theorem U: the ratio stays bounded from |s/t| = 1e-12 to 1e12 in all three regions."""
+    for region, ceiling in (("--", 2.5), ("+-", 7.0), ("-+", 7.0)):
+        out = solver.uniformity(0.15, 1e-3, region)
+        assert len(out["rows"]) == 7 and out["largest_ratio"] < ceiling
+        assert out["reflection_defect"] < 1e-12
+    out = solver.uniformity(-0.1 + 1.5j, 0.1, "-+", (-6, 0, 6))
+    assert out["largest_ratio"] < 7.0 and out["p"] == [-0.1, 1.5]
+    for bad in (dict(eta=0.6), dict(p=0.45, eta=0.1), dict(region="++"), dict(decades=())):
+        with pytest.raises(ValueError):
+            solver.uniformity(**bad)
+
+
 def test_convergence_condition_command():
     # powers z^p: exponents 1 + sigma on cusps 1, 3 and 1 - sigma on 2, 4; eta = 0.1
     spacelike = lambda sigma, region="--": solver.convergence_condition(

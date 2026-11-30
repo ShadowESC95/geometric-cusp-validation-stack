@@ -1985,9 +1985,11 @@ the ends only.
 - The float64 implementation of the field is still not an accurate
   realisation of the contour near the end (section 7). The statement
   concerns the mathematical contour. That contour can be evaluated with
-  `geocusp.contour_mp`: at $`d=10^{-9}`$, in 90-digit arithmetic, every
-  near-cone imaginary part sampled is negative and the largest phase is
-  $`2\pi-2\nu`$ (`tests/test_contour_mp.py`).
+  `geocusp.contour_mp`: at $`d=10^{-9}`$ in the region $`(+,-)`$, in
+  90-digit arithmetic, every near-cone imaginary part sampled is negative
+  and the largest phase is $`2\pi-2\nu`$ (`tests/test_contour_mp.py`; a
+  review with a larger sample found the same in both regions with a
+  timelike diagonal, GATE_6_CONTOUR section 13).
 - $`D`$ dimensions. By section 9.4 the conditions are the same numbers. The
   scaled evaluation was not repeated separately for them.
 - *Why the graded cover stopped at $`d=1.1\times10^{-8}`$.* With the
@@ -2064,13 +2066,17 @@ within rounding error of zero.
 
 The programs behind the table above are not part of the repository. The
 repository has its own arbitrary-precision field, `geocusp.contour_mp`,
-and `tests/test_contour_mp.py` repeats three checks with it at 40 to 90
+and `tests/test_contour_mp.py` repeats three checks with it at 40 to 50
 digits: agreement with the float64 field at generic points, also with
 one and two extra coordinates; the counterexample of section 6
 ($`\arg z-2\pi=3.5371884\times10^{-7}=5.895\,\nu`$); and Proposition R5′
-at about 400 points beyond the two cusps with a timelike diagonal, at offsets
-from $`10^{-3}`$ down to $`10^{-25}`$, where the largest $`K_c`$ is the
-bound to eight digits and float64 returns values of order one.
+at 400 points beyond the two cusps with a timelike diagonal, at offsets
+from $`10^{-3}`$ down to $`10^{-25}`$ and in every transverse direction,
+where the largest $`K_c`$ is $`2\nu`$ to eleven digits (the bound up to
+its $`\kappa^2`$ term, a relative $`5\times10^{-9}`$; no sampled value
+exceeds $`2\arctan\nu`$, which a review gives as the supremum, so the
+bound is approached and not attained) and float64 returns values of
+order one at about a quarter of the points.
 
 ```bash
 PYTHONPATH=src pytest -q tests/test_phase_bound.py

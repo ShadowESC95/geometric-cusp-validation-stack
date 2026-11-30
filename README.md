@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **521 tests** and **63 worked example groups**, all passing
+- **525 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath
 - MIT licensed
 
@@ -113,7 +113,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 521 tests, about twenty minutes
+make test        # 525 tests, about twenty minutes; three are skipped without the files of arXiv:1911.10174
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -134,6 +134,7 @@ PYTHONPATH=src python -m geocusp.solver interval --low 1.0 --high 1.2           
 PYTHONPATH=src python -m geocusp.solver phase --region=+-     # proved bound on |arg z|, timelike diagonal
 PYTHONPATH=src python -m geocusp.solver phase --region=-+ --low 2.2 --high 2.21  # the same in interval arithmetic
 PYTHONPATH=src python -m geocusp.solver box --eta 1e-4        # the box three ways, valid for small eta
+PYTHONPATH=src python -m geocusp.solver uniform --region=-+ --eta 1e-3   # the double pole from |s/t| = 1e-12 to 1e12
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1   # convergence over R^D
 PYTHONPATH=src python -m geocusp.solver holomorphy            # exact expansion of the weights at z = -1
 PYTHONPATH=src python -m examples.lorentzian_all_cusps        # one example group
@@ -385,7 +386,7 @@ src/geocusp/      implementation
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            521 tests
+tests/            525 tests
 docs/             derivations and status
 scripts/          runners for the wider campaign
 external/         adapter templates for other packages (untested)

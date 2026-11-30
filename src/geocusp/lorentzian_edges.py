@@ -769,7 +769,10 @@ def box_continued(p, eta, modulus=1, theta=0):
     J is analytic for Re eta > -1/2, and the zero of eta^2/Gamma(2 eta) cancels
     the triple pole of R at eta = 0, so N is analytic in the whole region,
     including eta = 0, where it equals 4 sin(pi p)/(pi p). S/T = modulus *
-    exp(i theta), 0 <= theta <= pi; theta = pi is a timelike diagonal.
+    exp(i theta), |theta| <= pi: theta = pi is s > 0, and theta = -pi is t > 0,
+    where the regulated integral is exp(i pi eta) times this function
+    (GATE_6_BOUNDS, step B). The two are related by the reflection
+    N_eta(p; x) = x^eta N_eta(-p; 1/x).
     """
     p, eta = mp.mpmathify(p), mp.mpmathify(eta)
     log_ratio = mp.log(mp.mpf(modulus)) + 1j * mp.mpf(theta)

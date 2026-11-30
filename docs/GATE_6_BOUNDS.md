@@ -532,9 +532,15 @@ for $`t<0`$ and $`u_\eta=e^{i\pi\eta}`$ for $`t>0`$. The factor $`u_\eta`$ is
 entire, of modulus one and equal to 1 at $`\eta=0`$, so steps C and D and
 Theorem M are unchanged by it, and it is not written below. (An earlier
 version omitted it, and gave the argument of $`s/t`$ as $`+\pi`$ in both
-timelike regions. The double pole is not affected; the single pole in the
-region $`t>0`$ is: without the phase its absorptive part at $`p=0`$ comes
-out with the wrong sign. A review found this.)
+timelike regions. For $`t>0`$ that expression, $`N_\eta(p;|x|e^{i\pi})`$,
+agrees with the correct one through the single pole and differs from it at
+order $`\eta^2`$: the difference is
+$`-i\pi\eta^2\,\tfrac12N_0(p)\,[\log|x|+\pi\cot\pi p-1/p]+O(\eta^3)`$,
+which is $`-2\pi i\,\eta^2\log|s/t|`$ at $`p=0`$. So the double and the
+single pole were right and the finite part was not. The two corrections
+belong together: with the argument $`-\pi`$ and without the phase, the
+absorptive part of the single pole would have the wrong sign. A review
+found this.)
 
 *Step C (moving the lines).* For fixed $`\eta`$, $`N_\eta(p)`$ is
 holomorphic for $`|\operatorname{Re}p|<1-\eta`$ (Lemma 13; its straight
@@ -665,7 +671,7 @@ $`\Omega\setminus\{0\}`$ and $`p=\sigma+i\tau`$, $`|\sigma|\le\sigma_0`$:
 on $`\operatorname{Re}\zeta=-\tfrac12`$, by Stirling's bound,
 $`|\Gamma(\zeta)^2\Gamma(\eta-\zeta)^2|\le C(1+|y|)^ae^{-2\pi|y|}`$,
 $`|(s/t)^\zeta|\le Ce^{\pi|y|}`$ (the case of a timelike diagonal,
-$`\arg(s/t)=\pi`$, included) and
+$`\arg(s/t)=\pm\pi`$, included) and
 $`|\Gamma(1+p-\zeta)\Gamma(1-p-\eta+\zeta)|\le C(1+|\tau-y|)^{a}e^{-\pi|\tau-y|}`$.
 As in Lemma 4, $`e^{-\pi|y|-\pi|\tau-y|}\le e^{-\pi|\tau|}`$ with exponential
 decay away from the interval between 0 and $`\tau`$, so
@@ -938,9 +944,15 @@ reflection to $`5\times10^{-15}`$ for $`\theta=0,\pm\pi`$. It found one
 error, in the identification used in (d) and in step B: the phase
 $`u_\eta`$ and the argument $`-\pi`$ of $`s/t`$ in the region $`t>0`$ were
 missing. It confirmed them against the Feynman-parameter integral with
-$`T=e^{i\pi}`$ at two points (agreement $`3\times10^{-9}`$; without the
-phase the two differ by a factor of order one). They are now in the
-text; the theorem and its bound are not affected.
+$`T=e^{i\pi}`$ at two points, with $`\eta=0.4`$ and $`0.3`$ (agreement
+$`3\times10^{-9}`$; with the argument $`-\pi`$ but without the phase the
+relative difference is of order one, and with the earlier expression it
+is 0.01 and 0.14). They are now in the text; the theorem and its bound
+are not affected. The repository repeats the comparison through the
+exchange of $`s`$ and $`t`$: $`e^{i\pi\eta}N_\eta(p;|x|e^{-i\pi})`$ from the
+Mellin–Barnes form against $`|x|^\eta`$ times the Feynman-parameter
+value at $`(-p,1/|x|)`$ with $`s>0`$
+(`test_region_with_t_timelike_carries_a_phase`).
 
 **What this argument does and does not use.** Steps A to D use the contour,
 the Mellin–Barnes evaluation and the identity

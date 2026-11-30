@@ -13,7 +13,9 @@ line by line; `tests/test_contour_mp.py` compares the two at generic points.
 
 Vectors are lists of mpmath numbers, (t, x, y, z); the extra coordinates e of
 dimensional regularisation are a list of any length (empty for four
-dimensions). The working precision is mpmath's: set `mp.mp.dps` before use.
+dimensions). The working precision is mpmath's: set `mp.mp.dps` before
+constructing the contour, because the edges are computed then and are null
+only to the precision in force at that moment.
 """
 from __future__ import annotations
 
@@ -91,12 +93,19 @@ class ContourMP:
     """The displacement x0 -> x0 + i V(x0), and e -> e + i V_e, in mpmath."""
 
     def __init__(self, region="--", angle=1.1, kappa=2e-8, nu=1.5e-7, kappa_far=2e-3,
-                 delta0=0.025, radius=8.0, tau0=8.0):
+                 delta0=0.025, radius=8.0, tau0=8.0, scale=1):
+        """`scale` multiplies the edges of the square; delta0, radius and tau0 are taken as
+        given, in the units of the rescaled square (as in `feynman_contour.tuned_contour`)."""
         self.region = region
         self.angle = mp.mpf(angle)
+        self.scale = mp.mpf(scale)
+        if not self.scale > 0:
+            raise ValueError("scale must be positive")
         self.kappa, self.nu, self.kappa_far = mp.mpf(kappa), mp.mpf(nu), mp.mpf(kappa_far)
         self.delta0, self.radius, self.tau0 = mp.mpf(delta0), mp.mpf(radius), mp.mpf(tau0)
-        self.p, self.s, self.t = square(region, self.angle)
+        p, s, t = square(region, self.angle)
+        self.p = [_scale(self.scale, edge) for edge in p]
+        self.s, self.t = self.scale**2 * s, self.scale**2 * t
         self.x = [[mp.mpf(0)] * 4]
         for k in range(3):
             self.x.append(_add(self.x[-1], self.p[k]))
@@ -108,16 +117,28 @@ class ContourMP:
 
     @classmethod
     def from_contour(cls, contour):
-        """The same contour as a `feynman_contour.Contour` (its float constants are taken exactly)."""
-        return cls(contour.region, contour.angle, contour.kappa, contour.nu, contour.kappa_far,
-                   contour.delta0, contour.radius, contour.tau0)
+        """The same contour as a `feynman_contour.Contour` (its float constants are taken exactly).
+
+        A contour rescaled by `tuned_contour(scale=...)` is reproduced with that scale. Any
+        other change to the edges of the float contour is refused."""
+        scale = abs(float(contour.p[0][0]))
+        out = cls(contour.region, contour.angle, contour.kappa, contour.nu, contour.kappa_far,
+                  contour.delta0, contour.radius, contour.tau0, scale)
+        worst = max(abs(a - float(b)) for pm, pf in zip(out.p, contour.p) for a, b in zip(pm, pf))
+        offset = max(abs(a - float(b)) for a, b in zip(out.c_past, contour.c_past))
+        if worst > 1e-12 * scale or offset > 1e-12 * max(scale, float(out.tau0)):
+            raise ValueError("from_contour: the float contour is not light_like_square up to a scale")
+        return out
 
     @classmethod
     def scaled_family(cls, region: str, d, end: str = "pi"):
         """The family of GATE_6_PHASE section 7.1 at distance d from a degenerate end:
         delta0 = (3/64)|D'|, kappa = nu = 2^-20 delta0 |D'|, kappa' = 2^-9 |D'|^(1/2),
-        R = tau0 = 9, with |D'| = 4 sin^2(d/2) the small diagonal."""
+        R = tau0 = 9, with |D'| = 4 sin^2(d/2) the small diagonal. The certificates of
+        `scaled_limit` cover d <= 0.1."""
         d = mp.mpf(d)
+        if not 0 < d < mp.pi / 2:
+            raise ValueError("need 0 < d < pi/2 (the family is certified for d <= 0.1)")
         if end == "pi":
             angle = mp.pi - d
         elif end == "0" and region == "--":
@@ -166,7 +187,10 @@ class ContourMP:
         """(Theta_+, Theta_-): the weights of the far fields about c_past and c_future."""
         y = _sub(x0, self.centre)
         space = mp.sqrt(sum(c * c for c in y[1:]) + sum(c * c for c in e))
-        theta = y[0] / space if space > 0 else mp.sign(y[0]) * mp.inf
+        if space > 0:
+            theta = y[0] / space
+        else:                                        # on the time axis; at the centre both vanish
+            theta = mp.inf if y[0] > 0 else -mp.inf if y[0] < 0 else mp.mpf(0)
         quarter = mp.mpf(1) / 4
         return smoothstep((theta - quarter) / quarter), smoothstep((-theta - quarter) / quarter)
 

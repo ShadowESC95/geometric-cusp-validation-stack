@@ -608,6 +608,53 @@ def box_three_ways(p: float = .2, eta: float = .01, ratio: float = 2.5, timelike
                                       abs(barnes - continued))}
 
 
+def uniformity(p: complex = .15, eta: float = .01, region: str = "--",
+               decades=(-12, -6, -2, 0, 2, 6, 12)) -> dict:
+    """Theorem U of GATE_6_BOUNDS: the double pole is uniform in the square.
+
+    For x = s/t of modulus 10^k, the quantity eps^2 s t I_eta[z^p] = u N_eta(p; x)
+    (u = 1, or exp(i pi eta) in the region t > 0, where arg x = -pi) against its
+    limit 4 sin(pi p)/(pi p): the difference divided by
+    eta (1 + |log|x||) exp(pi |Im p|) stays bounded over all squares. Also the
+    reflection N_eta(p; x) = x^eta N_eta(-p; 1/x) on which the case |x| < 1 rests.
+    """
+    import mpmath as mp
+
+    from . import lorentzian_edges as le
+
+    if region not in REGIONS:
+        raise ValueError("region must be one of " + ", ".join(REGIONS))
+    p = complex(p)
+    if not 0 < eta < .5 - abs(p.real):
+        raise ValueError("need 0 < eta < 1/2 - |Re p|")
+    decades = [float(k) for k in decades]
+    if not decades or max(abs(k) for k in decades) > 300:
+        raise ValueError("give at least one decade, each between -300 and 300")
+    old = mp.mp.dps
+    mp.mp.dps = 20
+    try:
+        theta = {"--": mp.mpf(0), "+-": mp.pi, "-+": -mp.pi}[region]
+        unit = mp.exp(1j * mp.pi * eta) if region == "-+" else mp.mpf(1)
+        q, e = mp.mpmathify(p), mp.mpf(eta)
+        limit = 4 * mp.sin(mp.pi * q) / (mp.pi * q) if q != 0 else mp.mpf(4)
+        rows, largest, defect = [], mp.mpf(0), mp.mpf(0)
+        for k in decades:
+            x = mp.mpf(10) ** k
+            value = le.box_continued(q, e, x, theta)
+            mirror = mp.exp(e * (mp.log(x) + 1j * theta)) * le.box_continued(-q, e, 1 / x, -theta)
+            ratio = abs(unit * value - limit) / (e * (1 + abs(mp.log(x))) * mp.exp(mp.pi * abs(mp.im(q))))
+            largest = max(largest, ratio)
+            defect = max(defect, abs(value - mirror) / abs(value))
+            total = complex(unit * value)
+            rows.append({"log10_ratio": k, "value": [total.real, total.imag], "ratio": float(ratio)})
+        limit = complex(limit)
+        return {"p": [p.real, p.imag], "eta": eta, "region": region,
+                "limit_eta_to_0": [limit.real, limit.imag], "rows": rows,
+                "largest_ratio": float(largest), "reflection_defect": float(defect)}
+    finally:
+        mp.mp.dps = old
+
+
 def convergence_condition(powers=(1.3, .7, 1.3, .7), eta: float = .1, region: str = "--") -> dict:
     """Does the integral of prod |x_0i^2 - i eps|^(-a_i) over R^D converge (eps > 0)?
 
@@ -854,6 +901,13 @@ def main(argv=None) -> None:
     box.add_argument("--ratio", type=float, default=2.5, help="|s/t|")
     box.add_argument("--timelike", action="store_true")
 
+    uni = sub.add_parser("uniform", help="the double pole over squares from |s/t| = 1e-12 to 1e12 (Theorem U)")
+    uni.add_argument("--exponent", type=complex, default=.15, help="p, real or complex, for example 0.1+1.5j")
+    uni.add_argument("--eta", type=float, default=.01)
+    uni.add_argument("--region", choices=tuple(REGIONS), default="--")
+    uni.add_argument("--decades", type=float, nargs="+", default=[-12, -6, -2, 0, 2, 6, 12],
+                     help="values of log10 |s/t|")
+
     cvg = sub.add_parser("converge", help="absolute convergence over R^D at positive displacement")
     cvg.add_argument("--powers", type=float, nargs=4, default=[1.3, .7, 1.3, .7])
     cvg.add_argument("--eta", type=float, default=.1)
@@ -910,6 +964,8 @@ def main(argv=None) -> None:
             result = phase_bound_report(args.region, args.angle, args.low, args.high, args.boxes)
         elif args.command == "box":
             result = box_three_ways(args.exponent, args.eta, args.ratio, args.timelike)
+        elif args.command == "uniform":
+            result = uniformity(args.exponent, args.eta, args.region, args.decades)
         elif args.command == "converge":
             result = convergence_condition(args.powers, args.eta, args.region)
         elif args.command == "holomorphy":
