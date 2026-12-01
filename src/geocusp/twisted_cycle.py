@@ -1160,15 +1160,19 @@ def near_34_region(p: float, eta: float, T: float, R: float = 0.05, c_window=(0.
     """Proposition R, part 2, next to x_3 near the direction of the edge (3,4), outside its tube.
 
     In the coordinates (c, theta', x) of Proposition T2 at the second far corner the keyhole loop, the
-    boundary of the tube and the end of the lips do not depend on b, also where the tube boundary
-    crosses the keyhole (c near R_Y (2 - 2 centre) on the far side of the loop). The form is
-    b^(2 eta - 1) times a function holomorphic in b, so the segment equals the circle over
-    e^(4 pi i eta) - 1. The default window of c contains the crossing.
+    boundary of the tube and the joining point x = 1 - c/Y_max with the lips do not depend on b, also
+    where the tube boundary crosses the keyhole (c near R_Y (2 - 2 centre) on the far side of the loop).
+    The form is b^(2 eta - 1) times a function holomorphic in b, so the segment equals the circle over
+    e^(4 pi i eta) - 1. The default window of c contains the crossing. The lips beyond the cut, whose
+    end alpha/b = A_3 moves with b (Lemma M), are not included. The window must satisfy c_b < Y_max
+    and (sqrt(T/(T+1)) - sqrt(c_b))^2 > c_b/2 + R_Y (the zero of x02^2 outside the unit disc of x).
     """
     if not -1 < p < 1 - eta or abs(p) < 1e-9 or not 0 < eta < 0.5 or not T > 0 or not 0 < R <= 0.1:
         raise ValueError("need -1 < p < 1 - eta, p not 0, 0 < eta < 1/2, T > 0 and 0 < R <= 0.1")
     if not 0 < c_window[0] < c_window[1] or not 0 <= centre < 0.5 or not 0 < R_Y < Y_max or R * Y_max >= 0.5:
         raise ValueError("need 0 < c_a < c_b, 0 <= centre < 1/2, 0 < R_Y < Y_max and R Y_max < 1/2")
+    if c_window[1] >= Y_max or (np.sqrt(T / (T + 1)) - np.sqrt(c_window[1])) ** 2 <= c_window[1] / 2 + R_Y:
+        raise ValueError("need c_b < Y_max and (sqrt(T/(T+1)) - sqrt(c_b))^2 > c_b/2 + R_Y")
     fibre = lambda z: _x34_fibre(complex(z), p, eta, T, c_window, R_Y, Y_max, centre, n)
     seg, w_seg = _segment(R, 2 * eta, 12)
     seg = seg.copy()

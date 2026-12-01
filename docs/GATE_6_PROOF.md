@@ -24,12 +24,15 @@ pole of the edge piece. Away from the tubes the chain is treated one
 divisor at a time, with the circle of the keyhole kept where it cannot
 be shrunk (GATE_6_GLOBAL Propositions R and R′, written out in full
 and reviewed), and
-the faces reproduce the exact single pole of the edge piece. The passage
-from the contour to the keyhole chain is an equality of integrals, not a
-homology. In terms of section 6 below: condition 2 asks for a
-comparison chain of this kind; in position space it is supplied in the
-tubes and divisor by divisor outside them, but not between the contour and the keyhole chain, so condition 2
-remains open. Condition 1 concerns the capped lift of sections 2 to 5,
+the faces reproduce the exact single pole of the edge piece. With
+spacelike diagonals a homology from the contour to the keyhole chain is
+constructed (GATE_6_GLOBAL, Proposition H). One step is checked only
+numerically near the null lines through the cusps along $`p_1`$, and
+integrability on the swept chains is not written out. In terms of
+section 6 below: condition 2 asks for a comparison chain of this kind.
+In position space and with spacelike diagonals it is now supplied up to
+those two items; with a timelike diagonal it is not, so condition 2
+remains open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done
 on it.
 

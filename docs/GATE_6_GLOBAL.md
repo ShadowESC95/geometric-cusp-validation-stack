@@ -22,9 +22,12 @@ piece. Away from the tubes the chain is treated one divisor at a time,
 with the circle of the keyhole kept where it cannot be shrunk
 (Propositions R and R′ with Lemma M, written out in full and
 reviewed with corrections), and the faces
-reproduce the exact single pole of the edge piece. The passage from
-$`\Sigma`$ to the keyhole chain is an equality of integrals, not a
-homology.
+reproduce the exact single pole of the edge piece. With spacelike
+diagonals a homology from $`\Sigma`$ to the keyhole chain is constructed
+(Proposition H). Its second step is proved away from the null lines
+through the cusps along $`p_1`$ and checked numerically near them, and
+integrability on the swept chains is not written out. It was reviewed,
+with corrections. With a timelike diagonal it is not available.
 
 The weaker statement is Theorem U of
 [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, together with two
@@ -1019,22 +1022,44 @@ $`c=(1-x)Y_2=(T+1)|v-v_*|^2/\big(b^2(T+1-b)\big)`$ and $`\vartheta'`$ the
 angle of $`v-v_*`$, and its fibre is the loop $`H`$ in $`x`$ of
 Proposition A″ (the keyhole at fixed base, with $`Y_2=c/(1-x)`$), cut at
 $`|Y_2|=Y_{\max}`$, that is $`|1-x|=c/Y_{\max}`$, and joined there to the
-two lips along that circle. In these coordinates the boundary of the
+two lips along that circle. For a weight that is not entire in $`L`$
+(Proposition R′, part 2) $`H`$ is taken along the lips outside the tube
+(the two lips of $`(0,1-c/Y_{\max})`$ closed by a small circle round
+$`x=0`$), so that the excursion of $`\operatorname{Im}L`$ beyond $`\pm\pi`$
+on the fibre comes from complex $`b`$ only; on the circle through 1 with
+centre 0.3 it reaches about 1.3 where $`|Y_2|`$ nears $`Y_{\max}`$. In these coordinates the boundary of the
 tube is $`|1-x|=c/R_Y`$, and $`H`$, the cut and the joining arcs are
 the same for every $`b`$. Beyond the cut the lips run on to the end
 $`\alpha/b=A_3`$ of the $`b`$-chart, $`Y_2=A_3+c-(1-b)P`$, which moves
 with $`b`$ and is treated as the end of a lip above (Lemma M); this
 needs $`Y_{\max}\le A_3-A_1`$, so that the end lies beyond the cut. For
-complex $`b`$ the zero of $`x_{01}^2`$ is at $`|1-x|\approx c|b|`$, beyond
-the cut when $`R_xY_{\max}<1`$. The base points where the tube boundary
+complex $`b`$ the zero of $`x_{01}^2`$ is at $`Y_2=c-P-1/b`$, beyond the
+end of the lips when $`R_x(A_3+A_1)`$ is small, as in part 2. The base points where the tube boundary
 crosses $`H`$ form a fixed set, and the form is $`b^{2\eta-1}`$ times the
 form of Proposition T″, holomorphic in $`b`$ for $`|b|\le R_x`$ when
 $`R_xY_{\max}`$ is small. So Lemma T2 applies to this region directly,
 and the tube part is that of Proposition A″, part 3, in the same
 coordinates. The region is joined to the $`b`$-chart region along
-$`c=c_1`$, with $`c_1>2R_Y`$ so that for $`c\ge c_1`$ the whole of $`H`$
-lies outside the tube, and $`(\sqrt{T/(T+1)}+\sqrt{c_1})^2<(1-R_x)A_1`$,
-so that the disc $`c\le c_1`$ lies in $`P<A_1`$. In the $`b`$-chart, with the scaled transverse
+$`c=c_1`$, with four conditions:
+
+- $`c_1>2R_Y`$, so that for $`c\ge c_1`$ the whole of $`H`$ lies outside
+  the tube;
+- $`c_1<Y_{\max}`$, so that for $`c\le c_1`$ the cut circle
+  $`|1-x|=c/Y_{\max}`$ meets the lips at $`x=1-c/Y_{\max}`$ in $`(0,1)`$
+  and does not enclose $`x=0`$;
+- $`(\sqrt{T/(T+1)}+\sqrt{c_1})^2<(1-R_x)A_1`$, so that the disc
+  $`c\le c_1`$ lies in $`P<A_1`$;
+- $`(\sqrt{T/(T+1)}-\sqrt{c_1})^2>c_1/2+R_Y`$, with a margin for
+  $`|b|\le R_x`$, so that $`P>c/2+R_Y`$ on that disc.
+
+The closed unit disc of $`x`$ is $`\operatorname{Re}U\ge-c/2`$, with
+$`U=cx/(1-x)`$. So the last condition keeps $`H`$ outside the tube around
+$`(2,3)`$, and keeps the zero of $`x_{02}^2`$, at $`x=P/(P-c)`$, outside
+the disc. It is sufficient because $`P\ge(k-\sqrt c)^2`$ and
+$`(k-\sqrt c)^2-c/2`$ decreases in $`c`$; at $`T=1.7`$ it holds for
+$`c_1\le0.15`$. Without it the claim below fails: at $`c_1=0.3`$ the two
+fibres differ (a review found $`+178.8i`$ against $`-143.1i`$ at one base
+point). In the $`b`$-chart, with the scaled transverse
 variable $`\tilde v`$ ($`|\tilde v|^2=P`$, $`v=b\sqrt\beta\,\tilde v`$),
 that surface is the circle
 $`|\sqrt\beta\,\tilde v-ke|^2=c_1(T+1-b)/(T+1)`$, $`k=\sqrt{T/(T+1)}`$,
@@ -1043,15 +1068,19 @@ with $`\phi_a`$ that affine map, cut off away from the interface, with
 the radius of the keyhole circle carried along. On the interface no
 tube boundary meets the fibre; the two fibres (this one, and the lips
 with the circle $`|U|=r_0(1+P)`$) have the same end $`\alpha/b=A_3`$ and
-no zero lies between them, so they give the same fibre integral by
+no zero lies between them (that of $`x_{02}^2`$ is outside the unit disc
+by the last condition, those of $`x_{01}^2`$ and $`x_{04}^2`$ are at real
+$`x>1`$ and at $`x=\infty`$), so they give the same fibre integral by
 Cauchy's theorem.
 
 Numerically (`twisted_cycle.near_34_region`, $`\eta=0.3`$, $`T=1.7`$,
 $`R_Y=0.02`$, a window of $`c`$ through the crossing): the segment and
 the circle over $`e^{4\pi i\eta}-1`$ agree to $`10^{-15}`$ for
 $`p=-0.3`$, $`0.2`$ and $`0.45`$, with the loop joined to the lips at
-the cut. At a base point beyond the interface two different loops $`H`$
-give the same fibre integral, and the integrand of this chart equals
+the cut (the lips beyond the cut, whose end moves with $`b`$, are not
+included in that check). Where the whole loop lies outside the tube,
+$`c>2(1-\text{centre})R_Y`$, two different loops $`H`$ give the same fibre
+integral, and the integrand of this chart equals
 the one computed from $`(\alpha,\beta,\rho,u_3)`$, at real and complex
 $`b`$. A review confirmed the chart, the exponents of the table below
 (numerically for six rows) and $`D_0`$ against the original integrand
@@ -1267,12 +1296,17 @@ $`2\pi r\max|g|/|1-e^{2\pi ip}|`$ over the circle, which is $`D_0`$ with
 $`p`$ replaced by $`\operatorname{Re}p`$ on the lips and a term of order
 $`r^{-\operatorname{Re}p}`$ times the other factors at $`u_3\approx0`$.
 The cap does not act in the charts of part 2, where
-$`r_0(b^2+\tilde\rho)\le r_0(1+A_1)R_x^2\le R_x^2R_Y/5`$; without it the
-radius grows like $`r_0\rho/\beta`$ as $`\beta\to0`$, and near the edge
-$`(3,4)`$ the circle would enclose the zero of $`x_{04}^2`$ at
-$`u_3=-b^2c`$ at base points outside the tube. With it, a point of the
-circle outside a tube stays within a quarter of the distance to the
-other zeros, as in part 2. Outside the tubes and the regions of parts 1
+$`r_0(b^2+\tilde\rho)\le r_0(1+A_1)R_x^2\le R_x^2R_Y/5`$. Without it the
+radius grows like $`r_0\rho/\beta`$ as $`\beta\to0`$, and the circle
+would enclose the zero of $`x_{04}^2`$ at $`u_3=-b^2c`$ at every
+transverse position with $`(T+1)|v-v_*|^2/(T+1-b)<r_0\rho/\beta`$, also
+outside the tube. With it, a point of the circle outside a tube stays
+within a quarter of the distance to the other zeros, as in part 2. Since
+the bracket does not depend on the radius, the bound may use
+$`r_0(b^2+\tilde\rho)`$ wherever that is admissible; otherwise the
+circle term at large $`\rho`$ is of order
+$`\rho^{-3+\eta_0+\operatorname{Re}p}`$ for $`\operatorname{Re}p>0`$,
+still integrable. Outside the tubes and the regions of parts 1
 and 2 each factor of $`D_0`$ is bounded below by a positive multiple of
 its size on the scale of the region, so the bound is a product of
 one-dimensional functions near each end, and the exponents are:
@@ -1312,8 +1346,9 @@ review recomputed the three fibre integrals from the original variables
 with its own quadrature (agreement $`10^{-15}`$ to $`10^{-7}`$), and
 repeated the Lemma T2 check at $`T=0.6`$, $`\eta=0.15`$ and with a
 moving boundary of the tube around $`(3,4)`$ where the circle lies
-inside the tube ($`3\times10^{-13}`$); the case where the circle crosses
-that boundary was not computed.
+inside the tube ($`3\times10^{-13}`$). The case where the keyhole crosses
+that boundary is now treated in the coordinates of Proposition T″
+(after Lemma M), and was checked there by a later review.
 
 The densities: on the prolongation of $`(1,2)`$, $`r=1+yx`$ and
 $`\int_0^1x^{-1-p}(1+yx)^{p-1}dx=(1+y)^p/|p|`$; on $`(2,3)`$,
@@ -1613,11 +1648,13 @@ keyhole chain is homologous to the three regularised local chains plus
 chains with one circle or none (Proposition A″, as chains); and the
 rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
 12, as an integral; Propositions R and R′ give it one divisor at a
-time, as chains, with the open steps listed above). For a fixed power the first step is not available
+time, as chains). For a fixed power the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
-theorem about chains throughout is a homology in place of the first
-two equalities.
+theorem about chains throughout is, with spacelike diagonals, a proof
+of step 2 of Proposition H near the null lines through the cusps along
+$`p_1`$ and integrability on its swept chains; with a timelike
+diagonal, a chain for the piece with the pinch.
 
 On those two equalities. For every $`\varepsilon>0`$ they can be read
 as statements about chains, for the form with $`x^2-i\varepsilon`$: the
@@ -1631,29 +1668,179 @@ $`\varepsilon\to0`$ is then taken on the integrals, on $`\Sigma`$ by
 dominated convergence and on the keyholes inside the edge pieces. At
 $`\varepsilon=0`$ the real domain is not a chain in the complement of
 the cones, so a homology between $`\Sigma`$ and the keyhole chain has to
-avoid it: it would be a deformation of $`\Sigma`$ that closes the
-$`\alpha`$ contour directly, kept off the cones all the way. A remark,
-not proved: to first order in the displacement the straight path from
-the field $`V`$ to a displacement in $`\alpha`$ alone appears to keep
-the sign of the imaginary parts near the zeros, but near the edges,
-where every displacement must vanish, that would need a certificate of
-its own. It has not been attempted. Two things such a homology has to
-respect are now explicit. The keyhole chain meets the divisors at the
-edges and cusps, so the homology is one of twisted chains relative to
-those divisors, as in Theorem T and Propositions A″, R and R′, not of
-chains in the complement of the cones. And with a timelike diagonal the
-deformation cannot end on a chain over the real transverse domain for
-the piece in which the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch on
-$`\rho=\beta(1-\beta)`$: there the chain must keep an imaginary
-transverse part.
+avoid it: a deformation of $`\Sigma`$ that closes the $`\alpha`$ contour
+directly, kept off the cones all the way. With spacelike diagonals such
+a deformation exists, as follows.
+
+**Proposition H (from the contour to the keyhole chain, spacelike
+diagonals).** Fix $`\eta>0`$ and a weight $`f(L)`$, holomorphic and
+polynomially bounded on $`|\operatorname{Im}L|<W`$ with
+$`W>2\pi+4e+4\arctan(h_0/w)`$ ($`h_0`$ the size and $`w`$ the width of
+the null field below), for which the form is absolutely integrable on
+$`\Sigma`$ and on the keyhole chain $`K`$. Let $`p_1=x_2-x_1`$ and
+$`a_i(x)=2p_1\cdot(x-x_i)`$, the coefficient of $`\alpha`$ in
+$`x_{0i}^2`$. Then $`\Sigma-K`$ is the boundary of the chain swept by
+three deformations, up to chains at infinity and tubes around the edges
+and around the null lines $`L_{12}=x_1+\mathbb Rp_1`$,
+$`L_3=x_3+\mathbb Rp_1`$, $`L_4=x_4+\mathbb Rp_1`$, whose integrals are
+expected to vanish (not written out):
+
+1. *Shrink.* $`x+i\sigma(x)V(x)`$, $`\sigma`$ going from 1 to a
+   function with $`0<\sigma\le1`$ and $`|\sigma V|\le v_{\max}`$.
+2. *A null field.* The straight homotopy
+   $`x+i\big((1-t)\sigma V+tW\big)`$ to $`W=h\,p_1`$, where $`h`$ has, at
+   the zero of each $`x_{0i}^2`$ on the line $`x+s\,p_1`$, the sign of
+   $`-a_i`$.
+3. *Closing.* At fixed $`(\beta,y_\perp)`$ the contour
+   $`\alpha+ih(\alpha)`$ is closed onto the keyholes (the "two edges"
+   theorem).
+
+*Proof, and what each step rests on.* (1) At each point the chain stays
+in the family $`x+i\lambda V(x)`$, $`0<\lambda\le1`$. A zero of a
+displaced invariant needs $`x_{0i}^2=\lambda^2V^2`$ and
+$`V\cdot(x-x_i)=0`$. Near the cones the field is admissible, strictly
+except where $`V=0`$. Near the cone of $`x_i`$ that happens only on flat
+triangles of active frames, whose points on that cone are edges. A zero
+needs $`|x_{0i}^2|=\lambda^2|V^2|<\delta_0`$ in the inner and blend
+zones, and $`n^2(1+\lambda^2\kappa'^2\vartheta^2)=\lambda^2\kappa'^2\vartheta^2u^2<\delta_0`$
+in the outer zone, so the point is near the cone, where (A), (C1) and
+(C2) apply. This is the argument of Proposition 6 (1),(3) of
+GATE_6_CONTOUR with $`V`$ replaced by $`\lambda V`$; every condition it
+uses is monotone in $`\lambda`$. The shrink factor
+$`\min(1,v_{\max}/|V|)`$ is Lipschitz, not $`C^1`$: smooth it, or use
+Stokes for Lipschitz maps.
+
+(2) Since $`p_1`$ is null,
+$`x_{0i}^2(x+iW)=x_{0i}^2(x)+i\,h\,a_i`$: the null field has no real
+shift, and it is admissible as soon as $`h\,a_i<0`$ at the zero of
+$`x_{0i}^2`$ itself, not in a neighbourhood of it. The required signs
+are consistent: for $`0<\beta<1`$ the only zero that needs $`h<0`$ is
+that of $`x_{03}^2`$, and it lies to the right of all the others, with
+equality only on the edges ($`\alpha_4\le\alpha_3`$ is the positivity
+of $`(T+1)|y_\perp-y_*|^2+(T+\beta)u_3`$ in CUSP_LOCAL_MODEL section
+11.1); for $`-T<\beta<0$ the same holds with $`x_{04}^2`$ on the left;
+outside $`[-T,1]`$ all signs agree. So $`h`$ can change sign once,
+between the two groups. At each zero $`h`$ is non-zero except on the
+edges $`(2,3)`$, $`(3,4)`$ and $`(4,1)`$, where the gap closes. On the
+edge $`(1,2)`$ the gap does not close: there $`a_1=a_2=0`$, and $`h`$
+tends to $`\pm h_0`$ from $`\beta\gtrless0`$. $`h`$ is discontinuous on
+$`L_{12}\supset(1,2)`$, $`L_3`$ and $`L_4`$, where some $`a_i=0`$. Since
+$`x_i+\mathbb Cp_1`$ lies in the cone of $`x_i`$, the end chain
+$`x+iW`$ meets the cones on these lines.
+
+Along the homotopy the imaginary part of $`x_{0i}^2`$ at a zero $`x'`$
+of its real part is
+$`(1-t)\,2\sigma V(x')\cdot(x'-x_i)+t\,h(x')\,a_i`$.
+
+- The first term is non-positive, since $`x'`$ is within the real shift
+  of the cone, and strictly negative unless $`V(x')=0`$.
+- The second is negative if the zero moves by less than the distance
+  from $`s_i`$ to the sign change of $`h`$, which is at least half the
+  gap.
+- The move is the real shift, at most
+  $`|\sigma V|^2+\sigma|h||V\cdot p_1|/2`$, divided by $`|a_i|`$.
+
+Away from the hyperplanes $`a_i=0`$ the move is small against the gap.
+Near the edges $`(2,3)`$, $`(3,4)`$ and $`(4,1)`$ both scale like the
+squared distance, with a ratio of order $`\nu^2`$.
+
+Near the hyperplanes it is not: near $`L_3`$ the ratio is unbounded
+(1.4 at $`1-\beta=10^{-12}`$). There the second term is itself small.
+If $`h(x')a_i\ge0`$ then $`|a_i|\le|\text{shift}|/d_i`$, so
+$`t\,h\,a_i\le t(1-t)h_0(\sigma|V|^2+2h_0|V\cdot p_1|)/d_i`$. The first
+term dominates this wherever $`|V\cdot(x'-x_i)|`$ is not small against
+$`|V|^2`$ and $`|V\cdot p_1|`$ ($`|V|^2\le\mu|V\cdot n|`$ near the
+cones, proof of Lemma Q). Near the cusps the two estimates must be
+combined; this is not written out.
+
+So for $`0\le t<1`$ no invariant vanishes off the edges, and at $`t=1`$
+none vanishes off the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. The step
+for $`t<1`$ is proved away from those lines and checked numerically
+near them.
+
+(3) On $`\alpha+ih(\alpha)`$ the zeros that need $`h<0`$ lie above the
+contour and the others below. For $`0<\beta<1`$ the contour closes
+upward onto the keyhole around the zero of $`x_{03}^2`$; for
+$`-T<\beta<0`$ it closes downward onto the keyhole around the zero of
+$`x_{04}^2`$; outside $`[-T,1]`$ it closes with no zero. The regions
+swept contain no zero, and the result is $`K`$. (Closing on the other
+side for $`-T<\beta<0`$ gives three keyholes, homologous to the same
+line.) The arc at
+infinity carries no integral, because the integrand decays like
+$`|\alpha|^{-4}`$.
+
+What is proved and what is not:
+
+- Step (1) and the sign pattern are proved; step (3) is the "two
+  edges" theorem. Step (2) is proved away from the hyperplanes
+  $`a_i=0`$; near $`L_{12}`$, $`L_3`$ and $`L_4`$ the half-gap bound
+  fails and the second estimate is not written out.
+- Numerically, with $`v_{\max}=10^{-6}`$ and $`|h|\le10^{-6}`$:
+  - `contour_homology.survey` (n = 200, seed 0, points on the four
+    cones out to the far zone): no interleaving; $`h\,a_i<0`$
+    everywhere; at the moving zero, a margin of at least
+    $`1.4\times10^{-3}`$ in the imaginary part relative to its scale,
+    and a shift of at most $`4\times10^{-9}`$ of half the gap. These
+    are sample values (seed 5 gives $`4\times10^{-5}`$ and
+    $`2\times10^{-5}`$); no sampled point lies within $`0.005`$ of an
+    edge. Near the lines the margin tends to 0 with $`a_i`$.
+  - Within $`10^{-3}`$ of an edge the margin is small only at $`t=0`$,
+    which is the contour itself; it is at least $`0.1`$ for $`t\ge0.1`$.
+  - The review followed the actual zeros of the displaced invariants by
+    four-dimensional Newton on about 13 000 (point, invariant, $`t`$)
+    triples. The points included the cusps, the edges, the three lines,
+    the flat triangles, and the far zone out to radius $`10^4`$. It
+    found $`\operatorname{Im}\le0`$ at every zero for $`t<1`$, with a
+    smallest relative margin of 0.83.
+  - Without step (1) the far field's $`|V|^2`$ moves the zero by up to
+    40 half-gaps at radius 1000. So the half-gap argument needs the
+    shrink, though no zero was found without it.
+- Step (3) is the "two edges" theorem. At four slices the
+  $`\alpha`$-only contour equals the keyhole sum extrapolated to
+  $`\varepsilon=0`$ (`contour_homology.alpha_only_slice`).
+- Not written out:
+  - absolute integrability of the form on the swept chains near the
+    edges and near $`L_{12}`$ (which contains the edge $`(1,2)`$), $`L_3`$
+    and $`L_4`$, where they touch the cones on sets of codimension
+    three. It looks plausible for $`\eta>0`$: one propagator on $`L_3`$
+    and $`L_4`$, two on $`L_{12}`$, about $`\int r^{2\eta-1}dr`$.
+  - the tubes around $`L_{12}`$, $`L_3`$, $`L_4`$, where $`W`$ is
+    discontinuous and its Jacobian has terms of order
+    $`h_0|\partial_{p_1}V|/\text{dist}`$.
+  - the face $`m=0`$ in non-integer dimension.
+  - the decay of the swept chains at infinity, needed for Stokes.
+
+  Both are of the kind of Lemma 13.1 and the side estimate of Theorem
+  13.3.
+- A proof of step 2 near the three lines, and a certificate in interval
+  arithmetic like that of GATE_6_CONTOUR, would make (2) rigorous.
+
+So, for spacelike diagonals, the passage from $`\Sigma`$ to the keyhole
+chain can be made a homology rather than only an equality of integrals,
+for fixed $`\eta>0`$, up to the open items just listed. The regularisation of $`K`$ near the divisors,
+which gives the poles, is then that of Propositions A″, R and R′.
+
+*Timelike diagonals.* The construction stops at step (2). With $`s=1`$,
+$`t=-T`$, $`0<T<1`$ and $`0<\beta<1`$, the zeros of $`x_{01}^2`$ (which
+needs $`h<0`$) and of $`x_{03}^2`$ (which needs $`h>0`$) coincide on
+$`\rho=\beta(1-\beta)`$, away from the edges. There no null field is
+admissible, and no deformation in $`\alpha`$ at real $`(\beta,y_\perp)`$
+avoids the pinch: the chain must keep an imaginary transverse part, as
+$`\Sigma`$ does. The keyhole chain over the real transverse domain is
+therefore not the right target for that piece. With a single change of
+sign the field fails on the whole region $`\rho<\beta(1-\beta)`$, where
+the zeros of $`x_{01}^2`$, $`x_{03}^2`$ and $`x_{02}^2`$ alternate. With
+several changes it would fail only on the pinch surface; such a field
+is not constructed here. (`tests/test_contour_homology.py` checks the
+pinch on the surface, for $`\beta`$ below and above $`T`$.)
 
 **What it does not cover.**
 
-- A comparison chain for the integral over $`\Sigma`$. What is missing
-  is listed under "Where the attachment stops": the rest of the keyhole
-  chain away from the tubes as a chain, beyond what Propositions R and R′ give, and the passage from $`\Sigma`$
-  to the keyhole chain as a homology and not only as an equality of
-  integrals.
+- A complete comparison chain for the integral over $`\Sigma`$. With
+  spacelike diagonals the passage from $`\Sigma`$ to the keyhole chain is
+  constructed (Proposition H). A proof of step 2 near the null lines
+  through the cusps along $`p_1`$ and integrability on the swept chains
+  are not written out. With a timelike diagonal it is not available.
 - On the whole real domain the passage to $`Q`$ is an identity of
   iterated integrals. It is a homology on slabs (Theorem A), in the
   model.
@@ -1696,9 +1883,9 @@ transverse part.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Not proved: an equality of integrals only | "On those two equalities" |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals: constructed (Proposition H). Shrink, straight homotopy to a null field along $`p_1`$, closing in $`\alpha`$. Steps 1 and 3 proved. Step 2 proved away from the hyperplanes $`a_i=0`$, and checked numerically near the null lines $`L_{12}`$, $`L_3`$, $`L_4`$ through the cusps, where the end chain meets the cones. Integrability and Stokes on the swept chains not written out. Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
-| Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; not fixed in the coordinates of Proposition T″ near $`(3,4)`$; reviewed | Proposition R′ |
+| Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
@@ -1713,12 +1900,13 @@ transverse part.
   the collisions are the pinches at the collinear lines, and they are
   resolved by the blow-up, not by grouping contours. GATE_6_PROOF
   section 6, items 1 and 2, are open as written.
-- **The rest of the keyhole chain in full detail, and the passage from
-  $`\Sigma`$ to the keyhole chain as a homology.** These are now the
-  missing steps. The attachment in the tubes around the edges is
-  Proposition A″, and Proposition R treats the rest one divisor at a
-  time, for powers with $`p<0`$, with part of the argument only
-  sketched.
+- **The passage from $`\Sigma`$ to the keyhole chain as a homology.**
+  With spacelike diagonals it is constructed (Proposition H). Open are a
+  proof of step 2 near the null lines through the cusps along $`p_1`$
+  and integrability on its swept chains; with a timelike diagonal it is
+  not available. The attachment
+  in the tubes around the edges is Proposition A″, and Propositions R
+  and R′ treat the rest one divisor at a time, written out in full.
 - **Weights singular inside the strip**, and **subleading poles**.
 
 Whether the first item can be closed is not known. Section 7 shows that
@@ -1820,6 +2008,7 @@ PYTHONPATH=src python -m geocusp.solver attachment                    # the thre
 PYTHONPATH=src python -m geocusp.solver attachment --eta 0.05 --edge-piece   # and the whole edge piece (a minute)
 PYTHONPATH=src python -m geocusp.solver singlepole --exponent -0.3         # the single pole: closed form, the box, the faces
 PYTHONPATH=src pytest -q tests/test_single_pole.py                           # about three minutes
+PYTHONPATH=src pytest -q tests/test_contour_homology.py                      # Proposition H, a few seconds
 PYTHONPATH=src python scripts/make_gate6_figures.py single_pole               # the figure of section 7
 PYTHONPATH=src pytest -q tests/test_twisted_cycle.py
 ```

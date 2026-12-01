@@ -347,6 +347,8 @@ def test_region_near_the_edge_34_where_the_tube_crosses_the_keyhole():
     assert max(abs(v - loops[0]) for v in loops) < 1e-10 * abs(loops[0]) and abs(loops[0]) > 0.1
     with pytest.raises(ValueError):
         tc.near_34_region(0.2, 0.3, 1.7, R=0.05, Y_max=20.0)
+    with pytest.raises(ValueError):                    # the zero of x02^2 would enter the unit disc of x
+        tc.near_34_region(0.2, 0.3, 1.7, c_window=(0.005, 0.3))
 
 
 @pytest.mark.parametrize("b", [0.02, 0.02 * np.exp(2.3j)])
