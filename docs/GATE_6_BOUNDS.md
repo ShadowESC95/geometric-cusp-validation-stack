@@ -1138,6 +1138,10 @@ section 2.
 | Only the edges pinch the contour (Proposition 5) | Algebra exact; displacement constructed |
 | Global absolutely convergent contour (Proposition 6) | Constructed for every square in all three regions; proved with explicit constants; absolute integrability proved for polynomially bounded weights and for $`z^p`$ with $`\vert {\rm Re}\,p\vert <\eta`$ |
 | Regulated integral of $`z^p`$ on the contour equals the Mellin–Barnes form | Proved for $`\vert {\rm Re}\,p\vert <\eta`$, where the certificate passes (GATE_6_CONTOUR sections 11 and 12) |
+| Meromorphy in $`\eta`$ near 0, a pole of order at most two (Theorem M) | Proved for the weights of Lemma 3, all regions, where steps A to C apply; independently checked |
+| The single pole: $`\epsilon^2st\,I_\eta[F]=4M[F]+2\eta[(\log(s/t)+2\gamma_E)M[F]+M_{\log}[F]]+O(\eta^2)`$ (Corollary M′) | Proved from the proof of Theorem M, all regions; independently checked. It is the sum of the two edge pieces, each with no single pole beyond that of the regulated circle functional, proved separately from the one-dimensional form (CUSP_LOCAL_MODEL section 11.5) |
+| The regulated box by sector decomposition (pySecDec, an outside code) | Double pole, single pole and finite part agree with the expansion to $`10^{-10}`$ (spacelike) and $`10^{-8}`$ (timelike); its single poles are those of Corollary M′ (`external/pysecdec`) |
+| The two cycles as chains | Not in this document: GATE_6_GLOBAL section 7, where they are compared in the cusp-local model, in tubes around the edges, and one divisor at a time outside them, but not globally |
 
 **What would complete it.** Review by someone who works with these
 integrals. An internal review found gaps, which are repaired above; no step
@@ -1158,5 +1162,9 @@ are written out in full (GATE_6_CONTOUR section 13 and Appendix A).
 
 ```bash
 PYTHONPATH=src pytest -q tests/test_gate6_bounds.py      # about 3.5 minutes
+PYTHONPATH=src pytest -q tests/test_single_pole.py       # Corollary M' and the edge pieces, about three minutes
 PYTHONPATH=src python -m examples.lorentzian_all_cusps
+PYTHONPATH=src python -m geocusp.solver uniform --region=-+ --eta 1e-3   # Theorem U over 24 decades of |s/t|
+PYTHONPATH=src python -m geocusp.solver singlepole --exponent -0.3 --T 1.7   # the single pole, three ways
+PYTHONPATH=src python scripts/make_gate6_figures.py uniformity
 ```

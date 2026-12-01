@@ -1,6 +1,6 @@
 """Figures for the Gate 6 documents, written to docs/figures.
 
-    PYTHONPATH=src python scripts/make_gate6_figures.py            # all five, about four minutes
+    PYTHONPATH=src python scripts/make_gate6_figures.py            # all six, about five minutes
     PYTHONPATH=src python scripts/make_gate6_figures.py uniformity # one of them
 
 direct_integral   the integral over the contour itself against the proved value (docs/data)
@@ -8,6 +8,7 @@ collinear_law     the time integral next to an edge in three arithmetics
 uniformity        Theorem U of GATE_6_BOUNDS: the double pole over 24 decades of |s/t|
 contour_field     the size of the displacement on a slice through the square
 phase_map         arg z on the contour on the same slice
+single_pole       an edge piece has the same single pole at every square; the faces of its chain
 """
 from __future__ import annotations
 
@@ -259,8 +260,72 @@ def phase_map():
     save(fig, "phase_map")
 
 
+def single_pole():
+    """Left: eta (J - j2/eta^2) for the edge piece of z^p at three squares; it tends to the same j1.
+    Right: j1 as a sum over the faces of the regularised keyhole chain (Proposition R)."""
+    import mpmath as mp
+
+    from geocusp import cusp_local as cl
+    from geocusp import twisted_cycle as tc
+
+    p = -0.3
+    j2 = 2 / abs(p)
+    exact = 2 * float(mp.digamma(1) - mp.digamma(1 - p)) / abs(p)
+    etas = np.geomspace(0.2, 0.002, 11)
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4), gridspec_kw={"width_ratios": [1.15, 1]})
+    ax = axes[0]
+    style(ax)
+    mp.mp.dps = 20
+    for T, colour, marker in ((0.25, BLUE, "o"), (1.7, ORANGE, "s"), (10.0, AQUA, "D")):
+        values = []
+        for eta in etas:
+            A = cl.edge_piece_one_dim(mp.mpf(p), mp.mpf(eta), mp.mpf(T) / (mp.mpf(T) + 1), dps=20)
+            kappa = -mp.pi ** (1 + eta) / mp.gamma(1 + eta)
+            J = A / (kappa * (-2j * mp.sin(mp.pi * p)))
+            values.append(float(mp.re(eta * (J - j2 / eta ** 2))))
+        ax.plot(etas, values, color=colour, linewidth=2, marker=marker, markersize=6, markeredgecolor="white",
+                markeredgewidth=1.2, label=f"T = t/s = {T:g}")
+    ax.axhline(exact, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
+    ax.set_xscale("log")
+    ax.invert_xaxis()
+    ax.set_ylim(None, exact + 0.35)
+    ax.annotate("j₁ = 2(ψ(1) − ψ(1 − p)) / |p|", (0.19, exact + 0.06), fontsize=9, color=INK, va="bottom")
+    ax.set_xlabel("η", fontsize=9, color=MUTED)
+    ax.set_ylabel("η (J − j₂/η²)", fontsize=9, color=MUTED)
+    ax.legend(frameon=False, fontsize=9, loc="lower right", labelcolor=INK)
+    ax.set_title("The single pole of an edge piece does not depend on the square", fontsize=10, color=INK, loc="left")
+
+    ax = axes[1]
+    style(ax, grid="x")
+    faces = tc.single_pole_from_faces(p, 1.7)
+    rows = [("the three corners, 1 + ½ + ½", faces["corners"]),
+            ("prolongation of the edge (1,2)", faces["edge_12"]),
+            ("edge (2,3)", faces["edge_23"]),
+            ("edge (3,4), from x₃ to β = 0", faces["edge_34"]),
+            ("divisor over x₃, two halves", faces["divisor_over_x3"]),
+            ("sum of the faces", faces["total"])]
+    y = np.arange(len(rows))[::-1]
+    for (label, value), yy in zip(rows, y):
+        last = label.startswith("sum")
+        ax.barh(yy, value, height=0.56, color=INK if last else BLUE, edgecolor="white", linewidth=2)
+        ax.annotate("0" if abs(value) < 5e-5 else f"{value:+.4f}", (2.55, yy), va="center", ha="right",
+                    fontsize=9, color=INK)
+    ax.axvline(0, color=MUTED, linewidth=1)
+    ax.axvline(exact, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
+    ax.annotate("exact j₁", (exact, len(rows) - 0.55), xytext=(4, 0), textcoords="offset points", fontsize=9,
+                color=MUTED, va="center")
+    ax.set_yticks(y)
+    ax.set_yticklabels([r[0] for r in rows], fontsize=9, color=INK)
+    ax.set_xlim(-3.4, 2.6)
+    ax.set_xlabel("contribution to j₁  (p = −0.3, T = 1.7)", fontsize=9, color=MUTED)
+    ax.set_title("j₁ as a sum over the faces of the keyhole chain", fontsize=10, color=INK, loc="left")
+    fig.suptitle("Edge piece of zᵖ:  J = j₂/η² + j₁/η + O(1),  j₂ = 2/|p|", fontsize=11, color=INK, x=0.012, ha="left")
+    fig.tight_layout()
+    save(fig, "single_pole")
+
+
 FIGURES = {"direct_integral": direct_integral, "collinear_law": collinear_law, "uniformity": uniformity,
-           "contour_field": contour_field, "phase_map": phase_map}
+           "contour_field": contour_field, "phase_map": phase_map, "single_pole": single_pole}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGURES)

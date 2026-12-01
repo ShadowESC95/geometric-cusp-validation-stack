@@ -1929,7 +1929,7 @@ PYTHONPATH=src pytest -q tests/test_contour_integral.py                         
 PYTHONPATH=src python -m geocusp.solver direct --lines 4096 --replicates 10 --processes 10
 PYTHONPATH=src python -m geocusp.solver direct --logs 9.8696044 0 1 --lines 1024 --replicates 12 --processes 12
 PYTHONPATH=src python -m geocusp.solver paired --scale 1000 --lines 256 --replicates 10 --processes 10
-PYTHONPATH=src python scripts/make_gate6_figures.py                               # the figures
+PYTHONPATH=src python scripts/make_gate6_figures.py                               # the six figures of the Gate 6 documents
 ```
 
 ## 13. What remains

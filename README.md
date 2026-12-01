@@ -97,9 +97,9 @@ here by an exact computation. The conditions are listed under
 
 The first figure compares a numerical integral over the contour itself
 with the proved value, in five runs. The second shows the
-phase of $`z`$ on a slice through the square. Three more figures are in
-GATE_6_CONTOUR and GATE_6_BOUNDS; `scripts/make_gate6_figures.py` draws
-all of them.
+phase of $`z`$ on a slice through the square. Four more figures are in
+GATE_6_CONTOUR, GATE_6_BOUNDS and GATE_6_GLOBAL; `scripts/make_gate6_figures.py`
+draws all of them.
 
 The contour argument was written and machine-checked in one working
 session. An internal review found one substantial gap and several smaller
@@ -378,14 +378,14 @@ command line as shown in [Quick start](#quick-start).
 | Document | Contents |
 | --- | --- |
 | [GATE_6_CLOSURE](docs/GATE_6_CLOSURE.md) | The edge statement and the comparison of the two integration chains |
-| [GATE_6_BOUNDS](docs/GATE_6_BOUNDS.md) | All cusps and regions, error bounds, the regulator, and a status table |
+| [GATE_6_BOUNDS](docs/GATE_6_BOUNDS.md) | All cusps and regions, error bounds, the regulator, the expansion through first order in $`\eta`$, and a status table |
 | [GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) | The explicit contour, its certificate, convergence, and the regulated integral; in an appendix, its properties in $`D`$ dimensions written out; section 13 lists the reviews and what remains |
-| [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md) | The cusp-local triangle, and the double pole as a sum over cusps without Mellin–Barnes |
+| [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md) | The cusp-local triangle, and the double pole as a sum over cusps without Mellin–Barnes; the edge pieces and their single pole |
 | [GATE_6_FUNCTIONAL](docs/GATE_6_FUNCTIONAL.md) | The functionals on the Mellin family, and the solver |
 | [FROM_GEOMETRY](docs/FROM_GEOMETRY.md) | The two-loop form from its inequalities; the membership test for the sampler |
 | [GATE_6_PHASE](docs/GATE_6_PHASE.md) | The phase of the cross-ratio on the contour with a timelike diagonal: a bound close to $`2\pi`$, with its conditions |
 | [THREE_LOOP_WEIGHT](docs/THREE_LOOP_WEIGHT.md) | The published three-loop function: its circle mean against the four-loop coefficient, and whether the theorem applies to it |
-| [GATE_6_GLOBAL](docs/GATE_6_GLOBAL.md) | The two cycles pushed forward to the line of $`\log z`$: what is proved (the same functional), what is open (any comparison chain), and the relation to gluon amplitudes, polygons and spin chains |
+| [GATE_6_GLOBAL](docs/GATE_6_GLOBAL.md) | The two cycles: the same functional on the line of $`\log z`$; as chains, a comparison in the cusp-local model, in tubes around the edges and one divisor at a time outside them, with what is still open (a global homology); and the relation to gluon amplitudes, polygons and spin chains |
 | [GATE_6_PROOF](docs/GATE_6_PROOF.md) | The earlier regulated-cap approach and its obstruction |
 | [MATHEMATICAL_MODEL](docs/MATHEMATICAL_MODEL.md) | Charts, forms and integrands used by the code |
 | [BENCHMARK_VALIDATION](docs/BENCHMARK_VALIDATION.md) | How to reproduce the suite, and what each check establishes |
@@ -409,8 +409,8 @@ src/geocusp/      implementation
   contour_mp.py                         the contour in arbitrary precision, for the regions where float64 fails
   contour_integral.py                   a numerical integral over the contour itself
   rigorous.py                           Arb enclosures of the Mellin–Barnes values (optional python-flint)
-  twisted_cycle.py                      the cusp-local Lorentzian chain as a regularised twisted cycle; the corners of an edge piece
-  cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics
+  twisted_cycle.py                      the Lorentzian chain as a regularised twisted cycle: the model, the corners and tubes of an edge piece, the faces of its chain
+  cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics, the single pole of an edge piece
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
@@ -440,6 +440,13 @@ external/         pysecdec, arb and sage: working checks with outside packages; 
   is not evidence for any identification.
 - **The earlier regulated-cap programme** of GATE_6_PROOF is bypassed, not
   resolved.
+- **The two cycles are not shown to be homologous globally.** They give
+  the same functional (GATE_6_GLOBAL, Theorem G), and as chains they are
+  compared in the cusp-local model, in tubes around the edges, and one
+  divisor at a time outside them for powers with $`p<0`$ (partly
+  argued). The step from the contour to the keyhole chain is an equality
+  of integrals, not a homology, and with a timelike diagonal one of the
+  two edge pieces is not treated as a chain.
 - **No specialist review.**
 
 ## Other components

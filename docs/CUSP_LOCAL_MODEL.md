@@ -1327,7 +1327,10 @@ converges in the same way. Richardson extrapolation of the
 one-dimensional form in 30-digit arithmetic gives the coefficient of
 $`1/\eta`$ in $`A/\kappa_\eta`$ as
 $`4i\sin(\pi p)\,(\psi(1)-\psi(1-p))/p`$ to $`10^{-11}`$ at
-$`(p,T)=(-0.3,1.7)`$, $`(0.2,0.6)`$ and $`(-0.55,4)`$.
+$`(p,T)=(-0.3,1.7)`$, $`(0.2,0.6)`$ and $`(-0.55,4)`$. GATE_6_GLOBAL
+section 7 has a figure of the approach to that coefficient at three
+squares, and `tests/test_single_pole.py` the checks
+(`python -m geocusp.solver singlepole` prints them).
 
 By steps 1 and 2 of section 12, with $`R'`$ in place of $`R_p`$ (its
 growth $`e^{3\pi|\tau|/2}`$ needs only $`W-\delta'>3\pi/2`$) and Fubini

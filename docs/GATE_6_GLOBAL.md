@@ -1130,13 +1130,22 @@ Numerically (`twisted_cycle.single_pole_from_faces`,
   $`-\log((T+1)/T)/|p|=-1.5420784`$ at $`p=-0.3`$, $`T=1.7`$, and
   $`-1.6347159`$ against $`-1.6347154`$ at $`p=-0.6`$, $`T=0.6`$, the
   accuracy of that quadrature. The closed form of $`I(d_1,d_2)`$ agrees
-  with an independent quadrature to $`10^{-12}`$, and a direct
+  with an independent quadrature (`twisted_cycle.divisor_over_x3`) to
+  $`3\times10^{-11}`$, and a direct
   computation of the finite part with a cutoff on $`|v|^2`$ gives
   $`-\log((T+1)/T)/|p|`$ to $`10^{-19}`$ at three points.
 - So $`j_{-1}`$ from the faces is $`-2.7201670`$ and $`-2.3442111`$,
   against $`-2.7201652`$ and $`-2.3442104`$ from the corollary: a
   relative difference below $`10^{-6}`$, which is the accuracy of the
   three-dimensional quadrature.
+
+![The single pole of an edge piece at three squares, and as a sum over the faces of its chain](figures/single_pole.png)
+
+The left panel shows $`\eta\,(J-j_{-2}/\eta^2)`$ for the edge piece of
+$`z^{-0.3}`$ at three squares, from the one-dimensional form of
+CUSP_LOCAL_MODEL section 11.5: all three tend to the same $`j_{-1}`$,
+which is the corollary there. The right panel is the table above at
+$`T=1.7`$.
 
 What this adds to Proposition A′: the faces listed, with the
 coefficients $`1`$, $`1`$, $`1`$, $`\tfrac12`$, reproduce the exact
@@ -1437,7 +1446,8 @@ PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01   # section 
 PYTHONPATH=src python -m geocusp.solver attachment                    # the three corners, the chart, the constraints
 PYTHONPATH=src python -m geocusp.solver attachment --eta 0.05 --edge-piece   # and the whole edge piece (a minute)
 PYTHONPATH=src python -m geocusp.solver singlepole --exponent -0.3         # the single pole: closed form, the box, the faces
-PYTHONPATH=src pytest -q tests/test_single_pole.py
+PYTHONPATH=src pytest -q tests/test_single_pole.py                           # about three minutes
+PYTHONPATH=src python scripts/make_gate6_figures.py single_pole               # the figure of section 7
 PYTHONPATH=src pytest -q tests/test_twisted_cycle.py
 ```
 
