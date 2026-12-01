@@ -22,14 +22,15 @@ none; the compact chain at the near end is a tube over the cycle of
 example 36; and the three corner terms account for the whole double
 pole of the edge piece. Away from the tubes the chain is treated one
 divisor at a time, with the circle of the keyhole kept where it cannot
-be shrunk (GATE_6_GLOBAL Propositions R and R′), partly by argument
-only, and
+be shrunk (GATE_6_GLOBAL Propositions R and R′; one step at the tube
+around the edge (3,4) and a dominating function for the rest are
+open), and
 the faces reproduce the exact single pole of the edge piece. The passage
 from the contour to the keyhole chain is an equality of integrals, not a
 homology. In terms of section 6 below: condition 2 asks for a
 comparison chain of this kind; in position space it is supplied in the
-tubes and divisor by divisor outside them (partly argued),
-but not between the contour and the keyhole chain, so condition 2
+tubes and divisor by divisor outside them (with the open steps just
+named), but not between the contour and the keyhole chain, so condition 2
 remains open. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done
 on it.

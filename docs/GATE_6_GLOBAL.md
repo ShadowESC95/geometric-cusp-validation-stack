@@ -20,7 +20,8 @@ compact chain at the near end is a tube over the geometric cycle; and
 the three corner terms account for the whole double pole of the edge
 piece. Away from the tubes the chain is treated one divisor at a time,
 with the circle of the keyhole kept where it cannot be shrunk
-(Propositions R and R′, partly argued), and the faces
+(Propositions R and R′: part 1 proved, parts 2 and 3 written out with
+one step open), and the faces
 reproduce the exact single pole of the edge piece. The passage from
 $`\Sigma`$ to the keyhole chain is an equality of integrals, not a
 homology.
@@ -989,6 +990,39 @@ each fixed $`\beta`$, and the bound is integrable over $`\beta`$ when
 the loop is fixed in $`x`$. For the full integrand the absolute
 convergence of the whole keyhole chain has not been checked.
 
+**Lemma M (boundaries that move with the radial coordinate).** Let a
+region be $`\{0<a<R\}\times\Omega(a)`$ with $`\Omega(a)=\phi_a(\Omega_0)`$
+for real $`a`$, where $`\phi:\{|a|\le R\}\times\Omega_0\to`$ (complexified
+fibre) is holomorphic in $`a`$ and $`C^1`$ in the fibre point, and let
+the form be $`a^{s-1}G(a,\xi)\,da\,d\xi`$, where
+$`G(a,\phi_a(\xi))\det D\phi_a(\xi)`$ is holomorphic in $`a`$ for each
+$`\xi`$ and bounded by an integrable function of $`\xi`$ uniformly for
+$`|a|\le R`$ (the fibres need not be compact). Then
+$`H(a)=\int_{\Omega_0}\phi_a^*\big(G(a,\cdot)\,d\xi\big)`$ is holomorphic
+on $`|a|\le R`$ and equals $`\int_{\Omega(a)}G(a,\cdot)\,d\xi`$ for real
+$`a`$, so Lemma T2 applies to $`\int_0^Ra^{s-1}H(a)\,da`$.
+
+*Proof.* Morera and Fubini; the change of variables for real $`a`$.
+$`\blacksquare`$
+
+The end of a lip at $`\alpha/b=A_3`$ is $`U=A_3-(1-b)P`$ in the
+$`b`$-chart: take $`\phi_a`$ to move the end of the lip along the complex
+$`U`$-plane; there $`\operatorname{Re}U\ge A_3-A_1-R_xA_1`$ stays away
+from all zeros, so this case is of the stated form. The boundary of
+the tube around the edge $`(3,4)`$ is not, as it stands. It is
+$`|Y_2|=R_Y`$ with $`Y_2=U-U_4(b;P,\vartheta)`$, and $`U=xY_2`$, so the
+change $`\psi_b`$ to the coordinates $`(Y_2,x,\vartheta')`$ of
+Proposition T″ fixes this boundary and every circle $`|U|=`$ const,
+but not the circle $`|U|=r_0(1+P)`$ of the keyhole, because $`P`$
+moves with $`b`$ at fixed $`(Y_2,x,\vartheta')`$; where that circle
+crosses the moving boundary the crossing points are not analytic at
+tangency. The route: near the direction of $`(3,4)`$ take the circle as
+$`|U|=r_0(1+T/(T+1))`$, join it to $`|U|=r_0(1+P)`$ over a fixed ring in
+$`(P,\vartheta)`$ on which it lies outside the tube, and take
+$`\phi_a=\psi_{\chi a}\circ\psi_0^{-1}`$ with $`\chi`$ a cutoff in the
+fibre equal to 1 near the tube for $`|b|\le R_x`$ and 0 before that
+ring. This step is not written out.
+
 **Proposition R (the rest of the keyhole chain, one divisor at a
 time).** Let both diagonals be spacelike and $`F=z^p`$ with
 $`-1<p<0`$. Then the circle of the keyhole can be shrunk, the keyhole is
@@ -1012,18 +1046,32 @@ $`\beta`$, $`\rho`$ and $`u_3=x_{03}^2>0`$, and put $`\nu=\rho/\beta`$.
    $`\int_0^{R\nu_1}\rho^{\eta-1}F_2(\rho)\,d\rho`$, with $`F_1`$ and
    $`F_2`$ holomorphic on the discs. By Lemma T2 each is a chain with one
    circle, over $`e^{2\pi i\eta}-1`$.
-2. *Next to the cusp $`x_3`$, between the two tubes.* With
-   $`\alpha'=\alpha/b`$: the region $`b<R_b`$, $`\alpha'\le A_1`$ outside
-   the two tubes contributes $`\int_0b^{2\eta-1}F_3(b)\,db`$, and the
-   region $`\alpha'>A_1`$, $`\alpha<R_bA_1`$ contributes
-   $`\int_0\alpha^{2\eta-1}F_4(\alpha)\,d\alpha`$, with $`F_3`$ and
-   $`F_4`$ real-analytic at 0. So on a small disc each is a chain with
-   one circle, over $`e^{4\pi i\eta}-1`$, plus a part that is analytic at
-   $`\eta=0`$.
-3. *Everything else*, outside the tubes of Proposition A″ and the four
-   regions above, stays away from the places where the integrand at
-   $`\eta=0`$ is not integrable, and its integral is analytic at
-   $`\eta=0`$.
+2. *Next to the cusp $`x_3`$, between the two tubes.* Put $`b=1-\beta`$
+   and $`\tilde\rho=\rho/\beta`$. Three charts cover the chain next to
+   $`x_3`$ outside the tubes. In the $`b`$- and $`\lambda`$-charts the
+   radial coordinate is a function of the base point $`(\beta,\rho)`$,
+   not of $`u_3`$, so the keyhole, circle included, is a fibre; the
+   $`\alpha`$-chart contains lips only, where $`\alpha`$ is real. The cuts
+   between the charts are fixed or move analytically with the radial
+   coordinate. With $`A_1\ge1`$, $`A_3>\max(1,A_1)`$ and
+   $`r_0(1+A_1)\le R_Y/5`$:
+
+   | Chart | Radial | Fibre | Region |
+   | --- | --- | --- | --- |
+   | $`b`$ | $`b`$ | $`P=\tilde\rho/b^2`$, $`U=u_3/b^2`$, $`\vartheta`$ | $`P\le A_1`$, $`\alpha/b\le A_3`$ |
+   | $`\lambda`$ | $`\lambda=\tilde\rho/b`$ | $`q=b^2/\tilde\rho`$, $`V=u_3/\tilde\rho`$, $`\vartheta`$ | $`P>A_1`$, $`\alpha/\lambda\le A_3`$ |
+   | $`\alpha`$ | $`\alpha`$ | $`b''=b/\alpha`$, $`\tau=\tilde\rho/(\alpha b)`$, $`\vartheta`$ | $`\alpha<R_x`$; $`b''<1/A_3`$ where $`\tau\le A_1b''`$, $`\tau<1/A_3`$ where $`\tau>A_1b''`$ |
+
+   In each the form is $`(\text{radial})^{2\eta-1}`$ times a function
+   holomorphic in the radial coordinate on a disc. By Lemma T2 with the
+   exponent $`2\eta`$ each region equals a chain with one circle, over
+   $`e^{4\pi i\eta}-1`$; expanding the circle integral gives its pole
+   and a part analytic at $`\eta=0`$.
+3. *Everything else*, outside the tubes of Proposition A″ and the
+   regions of parts 1 and 2, has an integrand that is integrable at
+   $`\eta=0`$ near every place listed in the proof, for
+   $`\operatorname{Re}p<1-\eta_0`$; with a dominating function, which is
+   not written out, its integral would be analytic at $`\eta=0`$.
 
 Consequently $`J=j_{-2}/\eta^2+j_{-1}/\eta+O(1)`$ with
 $`j_{-2}=2/|p|`$, from the corners with weights $`1,\tfrac12,\tfrac12`$,
@@ -1067,29 +1115,132 @@ enter the tube, and $`R\nu_1`$ below $`T/(T+1)`$ by more than the width
 of the tube around the edge $`(3,4)`$, which reaches $`\beta\to0`$ at
 $`\rho\to T/(T+1)`$. This part is proved as written.
 
-(2) In the dilation about $`x_3`$ the integrand is $`b^{2\eta-1}`$ times
-a function of $`b`$ and of $`\alpha'`$, $`\rho/b^2`$, $`\vartheta`$ that is
-analytic in $`b`$ near 0 where $`\alpha'`$ is bounded and the point is
-outside the two tubes; the boundary of the tube around the edge
-$`(3,4)`$ moves analytically with $`b`$. For large $`\alpha'`$ the
-factor $`x_{01}^2`$ is not uniformly away from zero for complex $`b`$,
-and the scale has to be $`\alpha`$: with $`b''=b/\alpha`$ and
-$`\tau=\rho/(\alpha b)`$, $`x_{03}^2=\alpha^2b''(1-\tau)`$,
-$`x_{02}^2/\alpha\to-1`$, $`x_{01}^2\to-1`$ and
-$`x_{04}^2/\alpha\to-(T+1)-Tb''+c\sqrt{\tau b''}\cos\vartheta`$, which does
-not vanish for $`b''<1/A_1`$ when $`A_1>T/(T+1)`$
-(`twisted_cycle.remaining_charts`). The integrand is
-$`\alpha^{2\eta-1}`$ times a function analytic in $`\alpha`$ near 0, with
-the factor $`b''^{\,\eta-p}`$, which vanishes at $`b''=0`$, where the
-cross-ratio is unbounded. (3) What is left has $`\beta\to0`$ only with
-$`\rho\ge R\nu_1`$, where the integrand is regular; $`y\to0`$ and the
-zero of $`x_{04}^2`$ nowhere; and $`\beta\to1`$ only with
-$`\alpha\ge R_bA_1`$, where it behaves like $`b^{-p}`$; at infinity it
-decays. Parts (2) and (3) are arguments, not complete proofs: the
-bounds are stated, but the motion of the tube boundary and the estimates
-at the ends are not written out. The regions partition the chain
-outside the tubes under the conditions above, with $`R+R_b<1`$ and the
-tube radii matched at $`\beta=R`$ and $`b=R_b`$.
+(2) *The three charts next to $`x_3`$.* With
+$`\tilde\rho=\rho/\beta`$ the invariants are, exactly
+(`twisted_cycle.near_x3_charts`):
+
+| | $`b`$-chart | $`\lambda`$-chart | $`\alpha`$-chart |
+| --- | --- | --- | --- |
+| $`x_{03}^2`$ | $`b^2U`$ | $`q\lambda^2V`$ | $`b''\alpha^2(1-\tau(1-b''\alpha))`$ |
+| $`x_{02}^2`$ | $`-b(1-b)(U+P)`$ | $`-\lambda(1-q\lambda)(V+1)`$ | $`-\alpha(1-b''\alpha)(1+\tau b''\alpha)`$ |
+| $`x_{01}^2`$ | $`-(1-b)(1+b(U+P))`$ | $`-(1-q\lambda)(1+\lambda(V+1))`$ | $`-(1-b''\alpha)(1+\alpha(1+\tau b''\alpha))`$ |
+| $`x_{04}^2/\text{radial}`$ at 0 | $`-\big(T+(T+1)(U+P)-c\sqrt P\cos\vartheta\big)`$ | $`-\big(Tq+(T+1)(V+1)-c\sqrt q\cos\vartheta\big)`$ | $`-\big(Tb''+T+1-c\sqrt{\tau b''}\cos\vartheta\big)`$ |
+| Jacobian | $`b^3(1-b)`$ | $`q\lambda^3(1-q\lambda)`$ | $`b''\alpha^3(1-b''\alpha)`$ |
+
+With $`\rho^\eta`$ and the four propagators, of degrees 0, 1, 2 and 1 in
+the radial coordinate, the form is $`(\text{radial})^{2\eta-1}`$ times a
+function of the radial coordinate and the fibre. That function is
+holomorphic in the radial coordinate on a disc of radius $`R_x`$ as long
+as no propagator vanishes there:
+
+- $`x_{01}^2`$ is $`-1`$ up to $`O(R_x(1+A_1+1/A_1+A_3))`$ in all three
+  charts (in the $`\lambda`$-chart $`q\lambda\le R_x/A_1`$).
+- $`x_{02}^2`$ divided by the radial coordinate vanishes at $`U=-P`$,
+  $`V=-1`$, resp. never. In the $`b`$-chart, $`U+P=y/b=Y`$ is the
+  coordinate of Proposition T″ at the first far corner, so outside the
+  tube around the edge $`(2,3)`$, $`|U+P|\ge R_Y`$; in the $`\lambda`$-
+  chart $`V`$ is on the keyhole round 0, at distance about 1 from $`-1`$.
+- $`x_{04}^2`$ divided by the radial coordinate vanishes at the radial
+  coordinate 0 only where $`U=0`$ (resp. $`V=0`$) and the transverse
+  position is $`v_*`$, which is the edge $`(3,4)`$. In the
+  $`\alpha`$-chart the bracket is at least
+  $`T+1+Tb''-c\sqrt{\tau b''}=(\sqrt{T+1}-\sqrt{\tau Tb''})^2+(1-\tau)Tb''`$;
+  since $`\tau\le A_1b''<A_1/A_3`$ where $`P\le A_1`$ and $`\tau<1/A_3`$
+  where $`P>A_1`$, it is bounded below when $`A_3>\max(1,A_1)`$. Outside
+  the tube around $`(3,4)`$ the bracket is therefore bounded below, and
+  it stays so for small complex radial values.
+- $`x_{03}^2`$ is the keyhole variable. Where the circle of the keyhole
+  meets the region outside the tubes it is taken as
+  $`|u_3|=r_0(b^2+\tilde\rho)`$: $`|U|=r_0(1+P)`$ in the $`b`$-chart,
+  $`|V|=r_0(1+q)`$ in the $`\lambda`$-chart, fixed in the fibre. With
+  $`r_0(1+A_1)\le R_Y/5`$, a point of it outside the tube around
+  $`(2,3)`$ has $`P\ge R_Y-r_0(1+P)`$, and one outside the tube around
+  $`(3,4)`$ has $`|U_4|\ge R_Y-r_0(1+P)`$; there it stays within a
+  quarter of the distance to $`U=-P`$ and $`U=U_4`$, and in the
+  $`\lambda`$-chart $`V=-1`$ and $`V_4`$ are at a distance of about 1.
+  Where the circle lies inside a tube it can enclose these zeros, and
+  there the loop is the $`H`$ of Proposition A″; the two differ by a
+  chain on the tube boundary, as in part 1. The $`\alpha`$-chart
+  contains no part of the circle: its lips have
+  $`U=(1-\tau(1-b))/b''>A_3-A_1`$ where $`P\le A_1`$ and
+  $`V=1/\tau-(1-b)>A_3-1`$ where $`P>A_1`$, against $`r_0(1+A_1)`$ and
+  $`r_0(1+1/A_1)`$ on the circle.
+
+The cuts: $`P=A_1`$ is $`q=1/A_1`$, fixed in both charts. $`\alpha/b=A_3`$
+is $`b''=1/A_3`$ in the $`\alpha`$-chart and $`U=A_3-(1-b)P`$ in the
+$`b`$-chart; $`\alpha/\lambda=A_3`$ is $`\tau=1/A_3`$ in the
+$`\alpha`$-chart and $`V=A_3-1+q\lambda`$ in the $`\lambda`$-chart; both
+lie on the lips, away from the circle, and move analytically (Lemma
+M). The boundary of the tube around $`(2,3)`$ is $`|U+P|=R_Y`$, fixed;
+that of the tube around $`(3,4)`$ moves, and is treated as described
+after Lemma M (not written out). The outer boundaries are where the
+radial coordinate equals $`R_x`$; beyond them the chain belongs to part
+3. With these definitions the three regions are disjoint and, since on
+the lips $`\lambda\le\alpha/\beta`$, cover the chain next to $`x_3`$
+outside the tubes; with $`A_1\ge1>T/(T+1)`$ the direction of $`(3,4)`$
+lies in the $`b`$-chart. In the $`\alpha`$-chart the fibre reaches
+$`b''\to0`$, and in the $`\lambda`$-chart $`q\to0`$, the null line
+$`x_3+\alpha p_1`$ on the cone of $`x_3`$; there the form carries
+$`b''^{\,\eta-p}`$, resp. $`q^{\eta-p}`$, and is integrable for
+$`\operatorname{Re}p<1+\eta`$.
+
+(3) *The rest.* On the keyhole chain the propagators other than
+$`x_{03}^2`$ vanish only on the boundary of the base
+$`0<\beta<1`$, $`\rho>0`$, or at the edge $`(3,4)`$:
+$`x_{02}^2=-\alpha\beta-\rho`$ and
+$`x_{01}^2=x_{02}^2-\beta`$ are negative on the lips, and vanish only as
+$`\beta,\rho\to0`$ or $`\alpha,\rho\to0`$, which is the near corner, the
+edge $`(2,3)`$ and the prolongation of $`(1,2)`$; $`x_{04}^2`$ vanishes on
+the chain only near the edge $`(3,4)`$ (the zero of $`x_{04}^2`$ in
+$`u_3`$ is at a distance bounded below outside that tube). All these are
+inside the tubes or the regions of parts 1 and 2. What is left:
+
+- $`\beta\to0`$ with $`\rho\ge R\nu_1`$: nothing vanishes, the integrand
+  is bounded.
+- $`\rho\to0`$ with $`\alpha`$ bounded below: $`x_{02}^2\to-\alpha\beta`$,
+  nothing vanishes, $`\rho^\eta`$ is integrable.
+- $`\beta\to1`$ with $`\rho`$ bounded below: on the lips
+  $`\alpha=(u_3+\rho)/b\to\infty`$, and the integrand in
+  $`(b,\rho,u_3)`$ is $`O(b^{2-\operatorname{Re}p})`$.
+- $`\beta\to1`$ along the cone of $`x_3`$ with $`\alpha\ge R_x`$: the
+  $`u_3`$ integral at fixed $`(b,\rho)`$ is the bracket of Proposition
+  R′ (or the lip integral for $`p<0`$), and in $`b`$ the integrand is
+  $`O(b^{\eta-\operatorname{Re}p})`$, integrable.
+- $`u_3=0`$ elsewhere: the lip integral converges for $`p<0`$, and the
+  circle is kept otherwise (Proposition R′).
+- Infinity: the integrand decays like $`|\alpha|^{-4}`$ in $`\alpha`$
+  ("two edges") and, after the $`\alpha`$ integral, like
+  $`\rho^{-3}`$ in $`\rho`$, against $`\rho^\eta d\rho`$.
+
+These are local estimates. Each is integrable at $`\eta=0`$, uniformly
+for $`|\eta|\le\eta_0`$ when $`\operatorname{Re}p<1-\eta_0`$ (because of
+$`b^{\eta-p}`$). A single dominating function is not written out, and
+the corners where two of the cases meet ($`\beta\to1`$ with
+$`\rho\to\infty`$ or $`\alpha\to\infty`$, $`\beta\to0`$ with
+$`\rho\to\infty`$, and the junctions with the tube boundaries) are not
+estimated; with such a function, analyticity at $`\eta=0`$ follows by
+Morera. The regions partition the chain outside the tubes, with
+$`R+R_x<1`$, $`R\nu_1`$ below $`T/(T+1)`$ by more than the width of the
+tube around the edge $`(3,4)`$, and the tube radii matched where the
+regions meet. Two exponents were checked numerically by the review:
+$`\beta\to1`$ at fixed $`\rho`$ (slope $`-2.29`$ against $`2-p=2.3`$),
+and the decay $`\rho^{-3}`$.
+
+Numerically (`twisted_cycle.near_x3_region`, $`\eta=0.3`$, $`T=1.7`$, a
+fibre box away from the tubes in each chart): the segment and the
+circle over $`e^{4\pi i\eta}-1`$ agree to $`10^{-15}`$ in all three
+charts for $`p=-0.3`$, $`0.2`$ and $`0.45`$, with the circle of the
+keyhole kept in the $`b`$- and $`\lambda`$-charts; and in the $`b`$-chart
+with the end of the lips on $`\alpha/b=A_3`$, which moves with $`b`$
+(Lemma M). The exact forms of the table are checked symbolically, and
+`_x3_fibre` is compared with a direct evaluation from
+$`(\alpha,\beta,\rho,u_3)`$ at a real and a complex radial value. The
+review recomputed the three fibre integrals from the original variables
+with its own quadrature (agreement $`10^{-15}`$ to $`10^{-7}`$), and
+repeated the Lemma T2 check at $`T=0.6`$, $`\eta=0.15`$ and with a
+moving boundary of the tube around $`(3,4)`$ where the circle lies
+inside the tube ($`3\times10^{-13}`$); the case where the circle crosses
+that boundary was not computed.
 
 The densities: on the prolongation of $`(1,2)`$, $`r=1+yx`$ and
 $`\int_0^1x^{-1-p}(1+yx)^{p-1}dx=(1+y)^p/|p|`$; on $`(2,3)`$,
@@ -1164,11 +1315,9 @@ bounded below in the scale of the chart. In the charts of part 1 this
 happens only for $`\nu\ge\tilde R`$: the zero of $`x_{02}^2`$ is at
 $`u_3=-\nu`$, that of $`x_{01}^2`$ at $`u_3=-\nu-(1-\beta)`$ and that of
 $`x_{04}^2`$ at a distance $`1-O(R+\sqrt{R\nu_1})`$, so one fixed
-$`r_0\le\tilde R/4`$ joins the lips. Near $`x_3`$ (part 2) the zeros of
-$`x_{02}^2`$ and $`x_{04}^2`$ are at a distance of order $`b^2`$ (of
-order $`\alpha b`$ in the second region), bounded below in that scale
-outside the two tubes, and the circle is taken with radius $`r_0b^2`$
-(resp. $`r_0\alpha b`$). Then:
+$`r_0\le\tilde R/4`$ joins the lips. Near $`x_3`$ (part 2) the circle is
+$`|u_3|=r_0(b^2+\tilde\rho)`$, fixed in the fibre of the $`b`$- and
+$`\lambda`$-charts, and the $`\alpha`$-chart has lips only. Then:
 
 1. For $`z^p`$ with $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, the
    $`u_3`$ integral of the keyhole is $`(1-e^{2\pi ip})`$ times
@@ -1216,23 +1365,21 @@ near invariants are linear in $`u_3`$ and $`r_0`$ is below a quarter of
 the distance to their zeros, and $`-x_{04}^2/T`$ differs from $`1+u_3`$
 by at most $`C(R+\sqrt{R\nu_1})(1+|u_3|)`$. So the fibre integrals are
 holomorphic in the radial coordinate on the same discs, and Lemma T2
-applies as before. This is so in the charts of part 1. In part 2 the
-radius is proportional to $`b^2`$, so the circle is fixed in the scaled
-variable; in the second region the radial coordinate $`\alpha`$ is
-itself the keyhole variable ($`u_3=b\alpha-\rho`$) and the cut
-$`\alpha'=A_1`$ crosses the keyhole, so there the circle must first be
-moved to fixed $`\alpha`$ (a circle in $`\tau`$ round $`\tau=1`$) and
-assigned to one side of the cut; this changes the chain by a boundary
-and is not written out. On
+applies as before, in the charts of part 1 and in the $`b`$- and
+$`\lambda`$-charts next to $`x_3`$, whose radial coordinates are
+functions of the base point, so that the keyhole is a fibre (the
+$`\alpha`$-chart has lips only). On
 the circle $`\operatorname{Im}L`$ runs continuously from $`-\pi`$ to
 $`\pi`$, up to the excursion stated. The finite parts are closed forms in
 $`p`$ (the divisor over $`x_3`$ through $`I(d_1,d_2)`$, which contains
 $`\Gamma(-p)`$), so the identity of their sum continues from $`p<0`$.
 $`\blacksquare`$
 
-Status: proved in the charts of part 1 (one fixed radius), argued in
-parts 2 and 3 (a radius proportional to the local scale near $`x_3`$,
-and the move of the circle in the second region of part 2 not written).
+Status: proved in the charts of part 1; next to $`x_3`$ written out in
+the $`b`$-, $`\lambda`$- and $`\alpha`$-charts (the $`\lambda`$-chart
+removes the step left open before), reviewed with corrections; the
+boundary of the tube around $`(3,4)`$ where it crosses the circle is not
+written out.
 Numerically (`keyhole_bracket_rule`, `edge_12_region` with
 `keep_circle`, $`\eta=0.3`$, $`T=1.7`$):
 
@@ -1291,12 +1438,15 @@ a single pole. How far that is established:
   $`|\operatorname{Im}L|<\pi+\delta_1`$. Outside the tubes the chain meets, one at a
   time, the prolongation of the edge $`(1,2)`$ beyond $`x_2`$ and the
   divisor over the cusp $`x_3`$ between its two corners. Next to the
-  first it is two chains with one circle, proved. Next to the second
-  and for the remainder the argument is given but not written out in
-  full. The sum over the faces reproduces the exact single pole, the
-  divisor over $`x_3`$ exactly and the rest to $`10^{-6}`$. Not done: the
-  details of parts 2 and 3, for all weights, including the placing of
-  the circle near $`x_3`$.
+  first it is two chains with one circle; next to the second, three
+  charts with one circle each (exponent $`2\eta`$); the rest has no
+  pole. Parts 2 and 3 are written out, with Lemma M for the
+  boundaries that move with the radial coordinate, and reviewed with
+  corrections; open are the boundary of the tube around $`(3,4)`$ where
+  it crosses the circle, and a single dominating function for part 3,
+  which is given as local estimates. The sum over the
+  faces reproduces the exact single pole, the divisor over $`x_3`$
+  exactly and the rest to $`10^{-6}`$.
 - *First constraint: the attachment cannot be global in $`y`$.* The
   product chain $`Q`$ of the model is not a chain for the full integrand.
   For real $`\beta\in(0,1)`$, $`y>0`$ and $`\vartheta`$ the far propagator
@@ -1310,8 +1460,8 @@ a single pole. How far that is established:
   $`y=T(1-\beta)/((T+1)\beta)`$, $`\vartheta=0`$, a point of the edge
   $`(3,4)`$. Outside the tubes the chain has to stay the keyhole chain;
   there Propositions R and R′ treat it one divisor at a time for the
-  powers and weights they cover (part 1 proved, parts 2 and 3 argued);
-  otherwise only the bound on the integral is known.
+  powers and weights they cover; otherwise only the bound on the
+  integral is known.
 - *Second constraint: the rotated ray of Theorem A is not a chain for
   the full integrand.* With $`\rho=re^{i\psi}`$ and $`\alpha`$, $`\beta`$
   real,
@@ -1349,10 +1499,30 @@ a single pole. How far that is established:
   checked numerically; its second far corner lies on the prolongation
   of the edge $`(3,4)`$ beyond $`x_3`$. By the relabelling of section
   11.3 the piece that works in the other region is the edge $`(4,1)`$.
-  Proposition R has not been redone for it. In the other piece
-  $`x_{01}^2`$ changes sign on the cut, so the keyhole chain passes
-  through a zero of another propagator, where zeros from opposite sides
-  meet on an ellipsoid; that case is not treated.
+  Proposition R has not been redone for it. The other piece has an
+  explicit obstruction. Take $`s=1`$, $`t=-T`$, $`0<T<1`$ and
+  $`0<\beta<T`$. The zeros of $`x_{02}^2`$ and $`x_{01}^2`$ in $`\alpha`$
+  lie in the upper half plane and those of $`x_{03}^2`$ and $`x_{04}^2`$ in
+  the lower, and the zeros of $`x_{01}^2`$ and $`x_{03}^2`$, at
+  $`(\rho-\beta)/\beta`$ and $`-\rho/(1-\beta)`$, have the same real part
+  exactly when $`\rho=\beta(1-\beta)`$: there they pinch the real
+  $`\alpha`$ line from opposite sides, at a distance proportional to the
+  displacement $`\varepsilon`$. This surface is the set of points null
+  from both $`x_1`$ and $`x_3`$, which are timelike separated. No
+  deformation in $`\alpha`$ at real $`(\beta,y_\perp)`$ avoids a pinch, so
+  for this piece there is no keyhole chain over the real transverse
+  domain on which the form stays away from the cones: a chain must give
+  the transverse position an imaginary part near that surface, as the
+  contour $`\Sigma`$ does. In addition, with the cut along $`u_3>0`$
+  the zero of $`x_{04}^2`$ lies on the cut where
+  $`(T-\beta)u_3=(1-T)|y_\perp-y_*|^2`$, and moving the cut moves a
+  factor $`e^{\pm2\pi ip}`$ between this piece and the other, so only
+  their sum is a chain-level object. The timelike chain comparison for
+  this piece is therefore part of the passage from $`\Sigma`$ below, not
+  a separate step. As an integral the piece is the continuation of the
+  one-dimensional form (CUSP_LOCAL_MODEL section 14), and its single
+  pole is given by the corollary of section 11.5
+  (`tests/test_single_pole.py` checks the pinch).
 
 So no step has failed, and two constraints are explicit: the
 attachment is local, and the rotated ray is not a chain for the full
@@ -1367,12 +1537,12 @@ keyhole chain is homologous to the three regularised local chains plus
 chains with one circle or none (Proposition A″, as chains); and the
 rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
 12, as an integral; Propositions R and R′ give it one divisor at a
-time, partly argued). For a fixed power the first step is not available
+time, as chains, with the open steps listed above). For a fixed power the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
-theorem about chains throughout is the full detail of Propositions R
-and R′, parts 2 and 3, and a homology in place of the first two
-equalities.
+theorem about chains throughout is the step at the tube around
+$`(3,4)`$ and a dominating function in part 3 of Proposition R, and a
+homology in place of the first two equalities.
 
 On those two equalities. For every $`\varepsilon>0`$ they can be read
 as statements about chains, for the form with $`x^2-i\varepsilon`$: the
@@ -1392,13 +1562,21 @@ not proved: to first order in the displacement the straight path from
 the field $`V`$ to a displacement in $`\alpha`$ alone appears to keep
 the sign of the imaginary parts near the zeros, but near the edges,
 where every displacement must vanish, that would need a certificate of
-its own. It has not been attempted.
+its own. It has not been attempted. Two things such a homology has to
+respect are now explicit. The keyhole chain meets the divisors at the
+edges and cusps, so the homology is one of twisted chains relative to
+those divisors, as in Theorem T and Propositions A″, R and R′, not of
+chains in the complement of the cones. And with a timelike diagonal the
+deformation cannot end on a chain over the real transverse domain for
+the piece in which the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch on
+$`\rho=\beta(1-\beta)`$: there the chain must keep an imaginary
+transverse part.
 
 **What it does not cover.**
 
 - A comparison chain for the integral over $`\Sigma`$. What is missing
   is listed under "Where the attachment stops": the rest of the keyhole
-  chain away from the tubes as a chain, beyond Proposition R, and the passage from $`\Sigma`$
+  chain away from the tubes as a chain, beyond what Propositions R and R′ give, and the passage from $`\Sigma`$
   to the keyhole chain as a homology and not only as an equality of
   integrals.
 - On the whole real domain the passage to $`Q`$ is an identity of
@@ -1442,10 +1620,10 @@ its own. It has not been attempted.
 | Full-integrand chain comparison inside the edge tubes | Established for the reduced form with the transverse angle integrated, spacelike diagonals and the timelike piece that works; reviewed | Proposition A″ |
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
-| Keyhole chain outside the tubes | Part 1 proved, parts 2 and 3 argued; the faces reproduce the exact single pole | Propositions R, R′ |
+| Keyhole chain outside the tubes | Part 1 proved; parts 2 and 3 written out (part 2 in three charts next to $`x_3`$, part 3 as local estimates) with Lemma M for moving boundaries, reviewed with corrections. Open: the boundary of the tube around $`(3,4)`$ where it crosses the keyhole circle, and a dominating function for part 3. The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
 | Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Not proved: an equality of integrals only | "On those two equalities" |
-| Full timelike chain comparison | Not proved: the piece in which $`x_{01}^2`$ changes sign on the cut is not treated | "Where the attachment stops" |
-| Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; proved in the charts of part 1 (one fixed radius), argued in parts 2 and 3 (radius proportional to the local scale near $`x_3`$; the move of the circle in the second region of part 2 not written); reviewed | Proposition R′ |
+| Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
+| Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; not fixed in the coordinates of Proposition T″ near $`(3,4)`$; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the

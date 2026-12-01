@@ -954,6 +954,162 @@ def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float
             "difference": float(abs(segment - circle))}
 
 
+def near_x3_charts() -> dict:
+    """Exact forms of the three charts of Proposition R, part 2 (sympy). All values True.
+
+    b = 1 - beta, rho_t = rho/beta. b-chart: radial b, fibre P = rho_t/b^2, U = u3/b^2.
+    lambda-chart: radial lam = rho_t/b, fibre q = b^2/rho_t, V = u3/rho_t. alpha-chart: radial
+    alpha, fibre bb = b/alpha, tau = rho_t/(alpha b). In each, x02^2, x03^2, x04^2 are the radial
+    coordinate (squared for x03^2) times a function of the fibre and the radial coordinate, x01^2 is
+    -1 at the cusp, and the Jacobian of (alpha, beta, rho) is the cube of the radial coordinate
+    times a fibre function, so the form is radial^(2 eta - 1) times a function holomorphic in it.
+    """
+    import sympy as sp
+
+    T, c, th = sp.symbols("T c theta", positive=True)
+    zero = lambda e: sp.simplify(e) == 0
+
+    def invariants(alpha, beta, rho, kappa):
+        w = -alpha * beta - rho
+        return w, w - beta, w + alpha, -T * (1 - beta) - alpha * (T + beta) - rho + c * kappa
+
+    out = {}
+    b, P, U = sp.symbols("b P U", positive=True)
+    rho, alpha = b ** 2 * (1 - b) * P, b * (U + (1 - b) * P)
+    w, u1, u3, u4 = invariants(alpha, 1 - b, rho, b * sp.sqrt((1 - b) * P) * sp.cos(th))
+    J = sp.Matrix([alpha, 1 - b, rho]).jacobian([b, P, U]).det()
+    out.update({"b: x03^2 = b^2 U": zero(u3 - b ** 2 * U),
+                "b: x02^2 = -b (1-b)(U+P)": zero(w + b * (1 - b) * (U + P)),
+                "b: x01^2 = -(1-b)(1 + b (U+P))": zero(u1 + (1 - b) * (1 + b * (U + P))),
+                "b: x04^2/b at b = 0 is -(T + (T+1)(U+P) - c sqrt(P) cos)":
+                    zero(sp.limit(u4 / b, b, 0) + T + (T + 1) * (U + P) - c * sp.sqrt(P) * sp.cos(th)),
+                "b: |J| = b^3 (1-b)": zero(J ** 2 - (b ** 3 * (1 - b)) ** 2)})
+    lam, q, V = sp.symbols("lambda q V", positive=True)
+    b2 = q * lam
+    rho, alpha = q * lam ** 2 * (1 - b2), lam * (V + 1 - b2)
+    w, u1, u3, u4 = invariants(alpha, 1 - b2, rho, lam * sp.sqrt(q * (1 - b2)) * sp.cos(th))
+    J = sp.Matrix([alpha, 1 - b2, rho]).jacobian([lam, q, V]).det()
+    out.update({"lambda: x03^2 = V q lam^2": zero(u3 - V * q * lam ** 2),
+                "lambda: x02^2 = -lam (1 - q lam)(V+1)": zero(w + lam * (1 - b2) * (V + 1)),
+                "lambda: x01^2 = -(1 - q lam)(1 + lam (V+1))": zero(u1 + (1 - b2) * (1 + lam * (V + 1))),
+                "lambda: x04^2/lam at lam = 0 is -(T q + (T+1)(V+1) - c sqrt(q) cos)":
+                    zero(sp.limit(u4 / lam, lam, 0) + T * q + (T + 1) * (V + 1) - c * sp.sqrt(q) * sp.cos(th)),
+                "lambda: |J| = q lam^3 (1 - q lam)": zero(J ** 2 - (q * lam ** 3 * (1 - b2)) ** 2)})
+    a, bb, tau = sp.symbols("alpha bb tau", positive=True)
+    b3 = bb * a
+    rho = tau * bb * a ** 2 * (1 - b3)
+    w, u1, u3, u4 = invariants(a, 1 - b3, rho, a * sp.sqrt(tau * bb * (1 - b3)) * sp.cos(th))
+    J = sp.Matrix([a, 1 - b3, rho]).jacobian([a, bb, tau]).det()
+    out.update({"alpha: x03^2 = bb alpha^2 (1 - tau (1 - bb alpha))": zero(u3 - bb * a ** 2 * (1 - tau * (1 - b3))),
+                "alpha: x02^2 = -alpha (1 - bb alpha)(1 + tau bb alpha)": zero(w + a * (1 - b3) * (1 + tau * b3)),
+                "alpha: x01^2 = -(1 - bb alpha)(1 + alpha (1 + tau bb alpha))": zero(u1 + (1 - b3) * (1 + a * (1 + tau * b3))),
+                "alpha: x04^2/alpha at alpha = 0 is -(T bb + T + 1 - c sqrt(tau bb) cos)":
+                    zero(sp.limit(u4 / a, a, 0) + T * bb + T + 1 - c * sp.sqrt(tau * bb) * sp.cos(th)),
+                "alpha: |J| = bb alpha^3 (1 - bb alpha)": zero(J ** 2 - (bb * a ** 3 * (1 - b3)) ** 2)})
+    return out
+
+
+def _x3_integrand(chart: str, radial, f1, f2, theta, p: float, eta: float, T: float, log_f2=None):
+    """The integrand of one chart of Proposition R, part 2, without radial^(2 eta - 1): fibre (P, U) in
+    the b-chart, (q, V) in the lambda-chart (U, V the keyhole variable, `log_f2` its logarithm on the
+    keyhole), (bb, tau) in the alpha-chart (lips only). Arrays broadcast."""
+    c = 2 * np.sqrt(T * (1 + T))
+    C = np.cos(theta)
+    if chart == "b":
+        b, F, K = radial, f1, f2
+        x03, x02 = b * b * K, -b * (1 - b) * (K + F)
+        x01 = -(1 - b) * (1 + b * (K + F))
+        x04 = -b * (T + (K + (1 - b) * F) * (T + 1 - b) + b * (1 - b) * F - c * np.sqrt((1 - b) * F) * C)
+        A = -x02 * x04 / (x01 * b * b * T)
+        weight = b ** 4 * (1 - b) ** (1 + eta) * F ** eta
+    elif chart == "lambda":
+        lam, F, K = radial, f1, f2
+        b = F * lam
+        x03, x02 = K * F * lam * lam, -lam * (1 - b) * (K + 1)
+        x01 = -(1 - b) * (1 + lam * (K + 1))
+        x04 = -lam * (T * F + (K + 1 - b) * (T + 1 - b) + b * (1 - b) - c * np.sqrt(F * (1 - b)) * C)
+        A = -x02 * x04 / (x01 * F * lam * lam * T)
+        weight = lam ** 4 * F ** (1 + eta) * (1 - b) ** (1 + eta)
+    else:
+        a, B, Tau = radial, f1, f2
+        b = B * a
+        x03 = B * a * a * (1 - Tau * (1 - b))
+        x02 = -a * (1 - b) * (1 + Tau * b)
+        x01 = -(1 - b) * (1 + a * (1 + Tau * b))
+        x04 = -a * (T * B + T + 1 - b + Tau * b * (1 - b) - c * np.sqrt(Tau * B * (1 - b)) * C)
+        zeta = -x02 * x04 / (x01 * x03 * T)
+        return zeta ** p / (x01 * x02 * x03 * x04) * a ** 4 * B ** (1 + eta) * Tau ** eta * (1 - b) ** (1 + eta)
+    log_k = np.log(f2) if log_f2 is None else log_f2
+    return np.exp(p * (np.log(A) - log_k)) / (x01 * x02 * x03 * x04) * weight
+
+
+def _x3_fibre(chart: str, radial, p: float, eta: float, T: float, box, keep: float, r0: float, n: int,
+              moving: bool = False):
+    """The fibre integral of one chart of Proposition R, part 2, at a (complex) radial value, over a
+    fibre box with fixed boundaries, the power radial^(2 eta - 1) removed. In the b- and lambda-charts
+    the keyhole variable (U, resp. V) runs over the lower lip from the circle of radius r0 (1 + fibre)
+    to `keep` and the circle, divided by (1 - e^(2 pi i p)); in the alpha-chart over the lips only.
+    With `moving` (b-chart) the lip ends where alpha/b = keep, that is at U = keep - (1 - b) P, which
+    moves with b: for complex b the lip runs to that complex end (Lemma M)."""
+    c = 2 * np.sqrt(T * (1 + T))
+    th, w_th = _transverse(eta, 16)
+    one, w_one = _legendre(n, 0.0, 1.0)
+    if chart in ("b", "lambda"):
+        f1, w1 = _legendre(n, *box)
+        radius = r0 * (1 + f1)
+        end = keep - (1 - radial) * f1 if (moving and chart == "b") else keep + 0 * f1
+        span = np.log(end + 0j) - np.log(radius)
+        s = np.log(radius)[:, None] + span[:, None] * one
+        lip, w_lip = np.exp(s), np.exp(s) * span[:, None] * w_one
+        phi, w_phi = _panels(n, np.linspace(0.0, 2 * pi, 9))
+        ring = radius[:, None] * np.exp(-1j * phi)
+        w_ring = -(-1j * ring * w_phi) / (1 - np.exp(2j * pi * p))
+        K = np.concatenate([lip, ring], axis=1)
+        wK = np.concatenate([w_lip.astype(complex), w_ring], axis=1)
+        logK = np.concatenate([s, np.log(radius)[:, None] - 1j * phi], axis=1)
+        g = _x3_integrand(chart, radial, f1[:, None, None], K[..., None], th, p, eta, T, logK[..., None])
+        return np.einsum("i,ij,ijk,k->", w1, wK, g, w_th)
+    a = radial
+    k = 4.0
+    bb, w_bb = box[0] * one ** k, box[0] * k * one ** (k - 1) * w_one          # resolves bb^(eta - p) at 0
+    tau, w_tau = _legendre(n, *box[1:])
+    g = _x3_integrand("alpha", a, bb[:, None, None], tau[None, :, None], th, p, eta, T)
+    return np.einsum("i,j,ijk,k->", w_bb, w_tau, g, w_th)
+
+
+def near_x3_region(p: float, eta: float, T: float, chart: str = "b", R: float = 0.05, box=None,
+                   keep: float = None, r0: float = 0.01, n: int = 12, moving: bool = False) -> dict:
+    """Proposition R, part 2: a region next to the cusp x_3 in one of its three charts, with fixed
+    fibre boundaries away from the tubes. The form is radial^(2 eta - 1) times a function holomorphic
+    in the radial coordinate on |radial| <= R, so by Lemma T2 (exponent 2 eta) the segment equals the
+    circle over e^(4 pi i eta) - 1. The circle of the keyhole is kept (|u3| = r0 (b^2 + rho/beta),
+    fixed in the fibre of the b- and lambda-charts), so any -1 < p < 1 - eta, p not 0, is allowed.
+    Default boxes: b-chart P in (0.1, 0.25), lambda-chart q in (0.2, 0.6), alpha-chart bb in (0, 0.5)
+    and tau in (0.1, 0.3), chosen for T near 1.7 to stay away from the direction of the edge (3,4).
+    With `moving` (b-chart) the lip ends on alpha/b = keep, a boundary that moves with b (Lemma M).
+    """
+    defaults = {"b": ((0.1, 0.25), 1.0), "lambda": ((0.2, 0.6), 2.0), "alpha": ((0.5, 0.1, 0.3), None)}
+    if chart not in defaults or not -1 < p < 1 - eta or abs(p) < 1e-9 or not 0 < eta < 0.5 or not T > 0:
+        raise ValueError('chart is "b", "lambda" or "alpha"; need -1 < p < 1 - eta, p not 0, 0 < eta < 1/2, T > 0')
+    if not 0 < R <= 0.1:
+        raise ValueError("need 0 < R <= 0.1")
+    box = defaults[chart][0] if box is None else tuple(box)
+    keep = defaults[chart][1] if keep is None else keep
+    if chart == "alpha" and p > 0 and box[2] >= 1:
+        raise ValueError("the alpha-chart has no circle: keep tau below 1")
+    if moving and chart != "b":
+        raise ValueError("the moving end is implemented in the b-chart")
+    fibre = lambda z: _x3_fibre(chart, complex(z), p, eta, T, box, keep, r0, n, moving)
+    seg, w_seg = _segment(R, 2 * eta, n)
+    seg = seg.copy()
+    seg[0] = 1e-13 * R                                     # the fibre function is analytic at 0
+    cir, w_cir = _circle(R, 2 * eta, n)
+    segment = sum(w * fibre(z) for z, w in zip(seg, w_seg))
+    circle = sum(w * fibre(z) for z, w in zip(cir, w_cir)) / (np.exp(4j * pi * eta) - 1)
+    return {"chart": chart, "segment": complex(segment), "circle_over_factor": complex(circle),
+            "difference": float(abs(segment - circle))}
+
+
 def closed_form_power(p: float, eta: float) -> complex:
     """T^L_eta[z^p] = 2 pi i Gamma(1+eta) Gamma(eta)^2 Gamma(1+p-eta) / (Gamma(1+p)^2 Gamma(1+2 eta-p)),
     as the product of the three Beta integrals (CUSP_LOCAL_MODEL section 8)."""

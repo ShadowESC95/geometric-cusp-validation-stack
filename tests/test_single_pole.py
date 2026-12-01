@@ -249,3 +249,87 @@ def test_solver_single_pole():
     assert out["faces_of_the_chain"]["difference"] < 1e-5
     with pytest.raises(ValueError):
         solver.single_pole(0.7, 1.7, 0.01)
+
+
+def test_charts_next_to_the_cusp_x3_are_exact():
+    """Proposition R, part 2: the invariants and Jacobians of the three charts next to x_3."""
+    assert all(tc.near_x3_charts().values())
+
+
+@pytest.mark.parametrize("chart", ["b", "lambda", "alpha"])
+def test_regions_next_to_the_cusp_x3(chart):
+    """Proposition R, part 2: in each chart the form is radial^(2 eta - 1) times a function holomorphic
+    in the radial coordinate, so the segment equals the circle over e^(4 pi i eta) - 1, for p of
+    either sign (the circle of the keyhole kept in the b- and lambda-charts)."""
+    for p in (-0.3, 0.2, 0.45):
+        out = tc.near_x3_region(p, 0.3, 1.7, chart)
+        assert out["difference"] < 1e-12 * abs(out["segment"]) and abs(out["segment"]) > 1e-4
+    if chart in ("b", "lambda"):                       # the bracket does not depend on the radius of the circle
+        small = tc.near_x3_region(0.2, 0.3, 1.7, chart, r0=0.002)
+        assert abs(small["segment"] - tc.near_x3_region(0.2, 0.3, 1.7, chart)["segment"]) < 1e-10 * abs(small["segment"])
+    if chart == "b":                                   # Lemma M: the end of the lips moves with b
+        moving = tc.near_x3_region(0.2, 0.3, 1.7, "b", keep=1.5, moving=True)
+        assert moving["difference"] < 1e-12 * abs(moving["segment"])
+    with pytest.raises(ValueError):
+        tc.near_x3_region(0.8, 0.3, 1.7, chart)
+
+
+def test_pinch_in_the_timelike_piece_that_does_not_reduce():
+    """With s = 1, t = -T, 0 < T < 1 and 0 < beta < T, the zeros of x01^2 (upper half plane) and x03^2
+    (lower) have the same real part exactly on rho = beta (1 - beta), at a distance proportional to
+    the displacement: a pinch from opposite sides, away from the edges (GATE_6_GLOBAL section 7)."""
+    for beta in (0.15, 0.3):
+        rho = beta * (1 - beta)
+        gaps = []
+        for eps in (1e-2, 1e-4, 1e-6):
+            zeros, coeff, const = cl.general_alpha_zeros(beta, rho, 0.2, 1.0, -0.45, eps)
+            assert zeros["u1"].imag > 0 > zeros["u3"].imag
+            gaps.append(abs(zeros["u1"] - zeros["u3"]))
+        assert abs(gaps[1] / gaps[0] - 1e-2) < 1e-6 and abs(gaps[2] / gaps[1] - 1e-2) < 1e-6
+        away = cl.general_alpha_zeros(beta, 1.3 * rho, 0.2, 1.0, -0.45, 1e-6)[0]
+        assert abs(away["u1"] - away["u3"]) > 0.1
+
+
+@pytest.mark.parametrize("radial", [0.03, 0.03 * np.exp(2.1j)])
+def test_charts_next_to_the_cusp_x3_against_the_original_variables(radial):
+    """The integrand of each chart of Proposition R, part 2, against the same quantity computed from
+    the invariants in (alpha, beta, rho, u3) and the Jacobian, at a real and a complex radial value:
+    this catches a wrong propagator, power or weight, which the Lemma T2 checks cannot see. The
+    integrands are symmetrised in theta -> pi - theta, as the transverse average is, so the branch of
+    sqrt(rho) at complex radial values does not matter."""
+    T, p, eta = 1.7, 0.2, 0.3
+    c = 2 * np.sqrt(T * (1 + T))
+    thetas = (0.7, pi - 0.7)
+
+    def original(alpha, beta, rho, u3, log_k, scale, jac_weight):
+        total = 0
+        for theta in thetas:
+            w = -alpha * beta - rho
+            u1 = w - beta
+            u4 = -T * (1 - beta) - alpha * (T + beta) - rho + c * np.sqrt(rho) * np.cos(theta)
+            zeta_p = np.exp(p * (np.log(-w * u4 / (u1 * T) / scale) - log_k))
+            total = total + zeta_p / (w * u1 * u3 * u4) * jac_weight
+        return total
+
+    def chart(name, r, f1, f2, log_k=None):
+        return sum(tc._x3_integrand(name, r, f1, f2, theta, p, eta, T, log_k) for theta in thetas)
+
+    for K, logK in ((0.4, np.log(0.4)), (0.012 * np.exp(-2.0j), np.log(0.012) - 2.0j)):
+        b, P = radial, 0.17                                               # b-chart: u3 = b^2 K
+        mine = chart("b", b, P, K, logK)
+        theirs = original(b * (K + (1 - b) * P), 1 - b, b * b * (1 - b) * P, b * b * K, logK, b * b,
+                          b ** 4 * (1 - b) ** (1 + eta) * P ** eta)
+        assert abs(mine - theirs) < 1e-10 * abs(theirs)
+        lam, q = radial, 0.4                                              # lambda-chart: u3 = q lam^2 K
+        b = q * lam
+        mine = chart("lambda", lam, q, K, logK)
+        theirs = original(lam * (K + 1 - b), 1 - b, q * lam * lam * (1 - b), K * q * lam * lam, logK, q * lam * lam,
+                          lam ** 4 * q ** (1 + eta) * (1 - b) ** (1 + eta))
+        assert abs(mine - theirs) < 1e-10 * abs(theirs)
+    a, bb, tau = radial, 0.3, 0.2                                         # alpha-chart, lips
+    b = bb * a
+    u3 = bb * a * a * (1 - tau * (1 - b))
+    mine = chart("alpha", a, bb, tau)
+    theirs = original(a, 1 - b, tau * bb * a * a * (1 - b), u3, np.log(u3 / (bb * a * a)), bb * a * a,
+                      a ** 4 * bb ** (1 + eta) * tau ** eta * (1 - b) ** (1 + eta))
+    assert abs(mine - theirs) < 1e-10 * abs(theirs)
