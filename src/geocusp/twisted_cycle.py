@@ -1110,6 +1110,78 @@ def near_x3_region(p: float, eta: float, T: float, chart: str = "b", R: float = 
             "difference": float(abs(segment - circle))}
 
 
+def _x34_integrand(b, c, x, theta, p: float, eta: float, T: float):
+    """The integrand of the chart near the direction of (3,4), per db dc dx, without b^(2 eta - 1):
+    c^(eta - 1) ((T+1-b)/(T+1))^eta (-T/((T+1) W x01^2)) z^p / x, with Y2 = c/(1 - x) and W = -x02^2/b,
+    in the coordinates of Proposition T2 at the second far corner. Arrays broadcast."""
+    k, cc = np.sqrt(T / (T + 1)), 2 * np.sqrt(T * (1 + T))
+    Y = c / (1 - x)
+    P2 = (T + 1 - b) * c / (T + 1)
+    root = np.sqrt(P2 + 0j) * np.cos(theta)
+    rr = k * k + 2 * k * root + P2
+    Wv = ((-T - b * rr + cc * (k + root)) / (T + 1 - b) + Y) * (1 - b) + b * rr
+    u1 = -b * Wv - (1 - b)
+    L = np.log(-1 / x) + np.log(-Wv * (T + 1 - b) / (u1 * T))
+    return c ** (eta - 1) * ((T + 1 - b) / (T + 1)) ** eta * np.exp(p * L) * (-T / ((T + 1) * Wv * u1)) / x
+
+
+def _x34_fibre(b, p: float, eta: float, T: float, c_window, R_Y: float, Y_max: float, centre: float, n: int):
+    """Next to x_3 near the direction of the edge (3,4), outside its tube: the fibre integral in the
+    coordinates (c, theta', x) of Proposition T2 at the second far corner, c = (1 - x) Y2 real on the
+    chain. The keyhole is the loop H (circle through x = 1 with the given centre), cut at |Y2| = Y_max
+    (|1 - x| = c/Y_max) and joined there along that circle to the two lips at x = 1 - c/Y_max; the tube
+    boundary is |1 - x| = c/R_Y. None depends on b. The window in c is split at the kink
+    c = 2 (1 - centre) R_Y, where the tube boundary leaves the loop."""
+    th, w_th = _transverse(eta, 16)
+    kink = 2 * (1 - centre) * R_Y
+    breaks = [c_window[0]] + ([kink] if c_window[0] < kink < c_window[1] else []) + [c_window[1]]
+    cs, w_cs = _panels(n, np.array(breaks))
+    total = 0.0
+    for c, w_c in zip(cs, w_cs):
+        lo = 2 * np.arccos(min(1.0, (c / R_Y) / (2 * (1 - centre))))       # outside the tube: |phi| >= lo
+        hi = 2 * np.arccos(min(1.0, (c / Y_max) / (2 * (1 - centre))))     # the cut |Y2| = Y_max: |phi| = hi
+        g = lambda x: _x34_integrand(b, c, x[:, None], th, p, eta, T) @ w_th
+        if hi > lo:                                                         # the loop, both halves
+            phi, w_phi = _panels(n, np.linspace(lo, hi, 5))
+            for sign in (1, -1):
+                x = centre - (1 - centre) * np.exp(-1j * sign * phi)
+                total = total + w_c * np.sum(1j * (1 - centre) * np.exp(-1j * sign * phi) * w_phi * g(x))
+        # the joining arcs on |1 - x| = c/Y_max: x = 1 - (c/Y_max) e^(i psi); the loop meets it at psi = -+hi/2
+        rad = c / Y_max
+        for a0, a1 in ((0.0, hi / 2), (-hi / 2, 0.0)):                      # lower lip -> loop; loop -> upper lip
+            psi, w_psi = _legendre(n, a0, a1)
+            x = 1 - rad * np.exp(1j * psi)
+            total = total + w_c * np.sum(-1j * rad * np.exp(1j * psi) * w_psi * g(x))
+    return total
+
+
+def near_34_region(p: float, eta: float, T: float, R: float = 0.05, c_window=(0.005, 0.03), R_Y: float = 0.02,
+                   Y_max: float = 2.0, centre: float = 0.3, n: int = 16) -> dict:
+    """Proposition R, part 2, next to x_3 near the direction of the edge (3,4), outside its tube.
+
+    In the coordinates (c, theta', x) of Proposition T2 at the second far corner the keyhole loop, the
+    boundary of the tube and the end of the lips do not depend on b, also where the tube boundary
+    crosses the keyhole (c near R_Y (2 - 2 centre) on the far side of the loop). The form is
+    b^(2 eta - 1) times a function holomorphic in b, so the segment equals the circle over
+    e^(4 pi i eta) - 1. The default window of c contains the crossing.
+    """
+    if not -1 < p < 1 - eta or abs(p) < 1e-9 or not 0 < eta < 0.5 or not T > 0 or not 0 < R <= 0.1:
+        raise ValueError("need -1 < p < 1 - eta, p not 0, 0 < eta < 1/2, T > 0 and 0 < R <= 0.1")
+    if not 0 < c_window[0] < c_window[1] or not 0 <= centre < 0.5 or not 0 < R_Y < Y_max or R * Y_max >= 0.5:
+        raise ValueError("need 0 < c_a < c_b, 0 <= centre < 1/2, 0 < R_Y < Y_max and R Y_max < 1/2")
+    fibre = lambda z: _x34_fibre(complex(z), p, eta, T, c_window, R_Y, Y_max, centre, n)
+    seg, w_seg = _segment(R, 2 * eta, 12)
+    seg = seg.copy()
+    seg[0] = 1e-13 * R
+    cir, w_cir = _circle(R, 2 * eta, 12)
+    segment = sum(w * fibre(z) for z, w in zip(seg, w_seg))
+    circle = sum(w * fibre(z) for z, w in zip(cir, w_cir)) / (np.exp(4j * pi * eta) - 1)
+    crossing = 2 * (1 - centre) * R_Y
+    return {"segment": complex(segment), "circle_over_factor": complex(circle),
+            "difference": float(abs(segment - circle)),
+            "contains_crossing": bool(c_window[0] < crossing < c_window[1])}
+
+
 def closed_form_power(p: float, eta: float) -> complex:
     """T^L_eta[z^p] = 2 pi i Gamma(1+eta) Gamma(eta)^2 Gamma(1+p-eta) / (Gamma(1+p)^2 Gamma(1+2 eta-p)),
     as the product of the three Beta integrals (CUSP_LOCAL_MODEL section 8)."""

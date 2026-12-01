@@ -333,3 +333,45 @@ def test_charts_next_to_the_cusp_x3_against_the_original_variables(radial):
     theirs = original(a, 1 - b, tau * bb * a * a * (1 - b), u3, np.log(u3 / (bb * a * a)), bb * a * a,
                       a ** 4 * bb ** (1 + eta) * tau ** eta * (1 - b) ** (1 + eta))
     assert abs(mine - theirs) < 1e-10 * abs(theirs)
+
+
+def test_region_near_the_edge_34_where_the_tube_crosses_the_keyhole():
+    """Proposition R, part 2, next to x_3 near the direction of (3,4): in the coordinates of Proposition T2
+    at fixed base the keyhole loop (cut at |Y2| = Y_max and joined there to the lips), the tube boundary
+    and the arcs do not depend on b, also where the tube boundary crosses the loop, so Lemma T2 holds
+    with the exponent 2 eta. Loops with the same ends give the same fibre integral (Cauchy)."""
+    for p in (-0.3, 0.2, 0.45):
+        out = tc.near_34_region(p, 0.3, 1.7)
+        assert out["contains_crossing"] and out["difference"] < 1e-12 * abs(out["segment"])
+    loops = [tc._x34_fibre(0.03, 0.2, 0.3, 1.7, (0.05, 0.06), 0.02, 2.0, centre, 24) for centre in (0.3, 0.1, 0.45)]
+    assert max(abs(v - loops[0]) for v in loops) < 1e-10 * abs(loops[0]) and abs(loops[0]) > 0.1
+    with pytest.raises(ValueError):
+        tc.near_34_region(0.2, 0.3, 1.7, R=0.05, Y_max=20.0)
+
+
+@pytest.mark.parametrize("b", [0.02, 0.02 * np.exp(2.3j)])
+def test_chart_near_the_edge_34_against_the_original_variables(b):
+    """The integrand of the chart near (3,4), per db dc dx, against the same quantity from the invariants
+    in (alpha, beta, rho, kappa), with the Jacobian of (alpha, |d|^2) in (x, c); and the tube boundary
+    |Y2| = R_Y is |x04^2| = (T+1-b) |b| R_Y. Symmetrised in theta', as the transverse average is."""
+    T, p, eta = 1.7, 0.2, 0.3
+    k, cc = np.sqrt(T / (T + 1)), 2 * np.sqrt(T * (1 + T))
+    for c, x in ((0.03, 0.4 - 0.3j), (0.012, -0.5 + 0.2j), (0.05, 0.9 + 0.05j)):
+        mine, theirs = 0, 0
+        for theta in (0.8, pi - 0.8):
+            mine = mine + tc._x34_integrand(b, c, x, theta, p, eta, T)
+            Y = c / (1 - x)
+            d2 = b * b * (T + 1 - b) * c / (T + 1)                      # |v - v_*|^2
+            d = b * np.sqrt((T + 1 - b) * c / (T + 1))                     # continued analytically in b
+            kappa = b * k + d * np.cos(theta)                            # v . e
+            rho = b * b * k * k + 2 * b * k * d * np.cos(theta) + d2
+            alpha = (-T * b - rho + cc * kappa) / (T + 1 - b) + b * Y
+            beta = 1 - b
+            w = -alpha * beta - rho
+            u1, u3 = w - beta, w + alpha
+            u4 = -T * (1 - beta) - alpha * (T + beta) - rho + cc * kappa
+            assert abs(u3 - b * b * x * Y) < 1e-12 and abs(u4 + (T + 1 - b) * b * Y) < 1e-12
+            jac = (b * c / (1 - x) ** 2) * (b * b * (T + 1 - b) / (T + 1)) * b ** (2 * eta) * ((T + 1 - b) * c / (T + 1)) ** eta
+            zeta_p = np.exp(p * (np.log(-1 / x) + np.log(-w * u4 / (u1 * b * b * Y * T))))   # z = (-1/x)(-w u4/(u1 b^2 Y T))
+            theirs = theirs + -T * zeta_p / (w * u1 * u3 * u4) * jac / b ** (2 * eta - 1)
+        assert abs(mine - theirs) < 1e-9 * abs(theirs)
