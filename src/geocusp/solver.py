@@ -716,6 +716,49 @@ def global_equivalence(weight: Weight, ratio: float = 1., etas=(.1, .01, .001), 
                                                   and spread < 1e-10 and abs(cycle - complex(arc)) < 1e-3)}
 
 
+def single_pole(p: float = -.3, T: float = 1.7, eta: float = .01) -> dict:
+    """The single pole of an edge piece and of the regulated integral, for z^p, spacelike diagonals.
+
+    CUSP_LOCAL_MODEL section 11.5 (corollary): the edge piece A(p; T) minus
+    -2 i pi^(2+eta) B(eta, eta) Gamma(1-p-eta)/(eta Gamma(1-p)^2 Gamma(1+p)) is bounded, for every T.
+    GATE_6_BOUNDS Corollary M': the regulated integral is its residue term up to O(eta^3) and the sum
+    of the two edge pieces up to O(eta^2). GATE_6_GLOBAL Proposition R (p < 0 only): the same single
+    pole from the faces of the keyhole chain. T = t/s.
+    """
+    import mpmath as mp
+
+    from . import cusp_local as cl
+    from . import lorentzian_edges as le
+    from . import twisted_cycle as tc
+
+    if not -1 < p < .5 or not T > 0 or not 0 < eta <= .1 or abs(p) + eta >= 1:
+        raise ValueError("need -1 < p < 1/2, T > 0, 0 < eta <= 0.1 and |p| + eta < 1")
+    pair = lambda v: [float(mp.re(v)), float(mp.im(v))]
+    old = mp.mp.dps
+    mp.mp.dps = 20
+    try:
+        piece = cl.edge_piece_one_dim(mp.mpf(p), mp.mpf(eta), mp.mpf(T) / (mp.mpf(T) + 1), dps=20)
+        singular = cl.edge_piece_singular_part(p, eta)
+        coefficient = 4j * mp.pi * (mp.digamma(1) - mp.digamma(1 - p)) * (mp.sin(mp.pi * p) / (mp.pi * p) if p else 1)
+        out = {"p": p, "T": T, "eta": eta,
+               "edge_piece": {"value": pair(piece), "singular_part": pair(singular), "difference": pair(piece - singular),
+                              "single_pole_of_piece_over_kappa": pair(coefficient)}}
+        if abs(p) <= .45:
+            ratio = 1 / mp.mpf(T)                                    # s/t
+            box = le.regulated_double_pole_complex(p, eta, ratio)
+            out["regulated_integral"] = {
+                "value": pair(box), "residue_form": pair(le.box_residue_form(p, eta, ratio)),
+                "two_edge_pieces": pair(le.box_two_edge_pieces(p, eta, ratio)),
+                "minus_residue_form_over_eta_cubed": pair((box - le.box_residue_form(p, eta, ratio)) / mp.mpf(eta) ** 3),
+                "minus_two_edge_pieces_over_eta_squared": pair((box - le.box_two_edge_pieces(p, eta, ratio)) / mp.mpf(eta) ** 2)}
+    finally:
+        mp.mp.dps = old
+    if p < 0:
+        faces = tc.single_pole_from_faces(p, T, radius=min(.1, .9 * T / (4 * (T + 1))))
+        out["faces_of_the_chain"] = {k: (v if not isinstance(v, complex) else [v.real, v.imag]) for k, v in faces.items()}
+    return out
+
+
 def direct_contour_integral(p: complex = 0., eta: float = .45, lines: int = 128, replicates: int = 4,
                             processes: int = 1, seed: int = 0, angle: float = 1.1, logs=None) -> dict:
     """eta^2 s t I_eta[F] from a numerical integral over the contour itself (GATE_6_CONTOUR 12 D).
@@ -1023,6 +1066,11 @@ def main(argv=None) -> None:
     twi.add_argument("--etas", type=float, nargs="+", default=[.3, .1, .01])
     twi.add_argument("--radius", type=float, default=.5)
 
+    spl = sub.add_parser("singlepole", help="the single pole of an edge piece and of the regulated integral")
+    spl.add_argument("--exponent", type=float, default=-.3)
+    spl.add_argument("--T", type=float, default=1.7, help="t/s, both diagonals spacelike")
+    spl.add_argument("--eta", type=float, default=.01)
+
     att = sub.add_parser("attachment", help="the Lorentzian chain against the local compact chains, full integrand")
     att.add_argument("--exponent", type=float, default=.2)
     att.add_argument("--eta", type=float, default=.3)
@@ -1108,6 +1156,8 @@ def main(argv=None) -> None:
             if not -.5 <= args.exponent <= .5 or not all(0 < e < .5 for e in args.etas):
                 raise ValueError("need |exponent| <= 1/2 and 0 < eta < 1/2")
             result = twisted_cycle.report(tuple(args.logs) or (0.,), args.amplitude, args.exponent, args.etas, args.radius)
+        elif args.command == "singlepole":
+            result = single_pole(args.exponent, args.T, args.eta)
         elif args.command == "attachment":
             from . import twisted_cycle
 

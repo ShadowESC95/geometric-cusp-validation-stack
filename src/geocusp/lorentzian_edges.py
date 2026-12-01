@@ -734,6 +734,31 @@ def regulated_double_pole_complex(p, eta, modulus=1, theta=0):
     return eta**2 * mp.rgamma(2 * eta) * mp.rgamma(1 + p) ** 2 * mp.rgamma(1 - p) ** 2 * integral
 
 
+def box_residue_form(p, eta, modulus=1, theta=0):
+    """The Mellin-Barnes function without its integral on Re zeta = -1/2 (GATE_6_BOUNDS, Theorem M):
+
+        eta^2 R / (Gamma(2 eta) Gamma(1+p)^2 Gamma(1-p)^2),
+        R = Gamma(eta)^2 Gamma(1+p) Gamma(1-p-eta) [log(S/T) - 2 psi(eta) - 2 gamma_E - psi(1+p) + psi(1-p-eta)].
+
+    It differs from `regulated_double_pole_complex` by O(eta^3), so it gives the regulated box
+    through second order in eta. S/T = modulus exp(i theta).
+    """
+    p, eta = mp.mpmathify(p), mp.mpf(eta)
+    log_ratio = mp.log(mp.mpf(modulus)) + 1j * mp.mpf(theta)
+    bracket = log_ratio - 2 * mp.digamma(eta) - 2 * mp.euler - mp.digamma(1 + p) + mp.digamma(1 - p - eta)
+    return (eta**2 * mp.rgamma(2 * eta) * mp.gamma(eta) ** 2 * mp.gamma(1 - p - eta)
+            * mp.rgamma(1 + p) * mp.rgamma(1 - p) ** 2 * bracket)
+
+
+def box_two_edge_pieces(p, eta, modulus=1, theta=0):
+    """2 (S/T)^eta / (Gamma(1+p) Gamma(1+eta-p)) + 2 / (Gamma(1-p) Gamma(1+eta+p)): the two edge
+    pieces of the box, each kept to its double and single pole (CUSP_LOCAL_MODEL section 11.5).
+    It differs from `regulated_double_pole_complex` by O(eta^2)."""
+    p, eta = mp.mpmathify(p), mp.mpf(eta)
+    ratio = mp.exp(eta * (mp.log(mp.mpf(modulus)) + 1j * mp.mpf(theta)))
+    return 2 * ratio * mp.rgamma(1 + p) * mp.rgamma(1 + eta - p) + 2 * mp.rgamma(1 - p) * mp.rgamma(1 + eta + p)
+
+
 def parametric_double_pole_rotated(p, eta, modulus=1, theta=np.pi, gamma=0.5):
     """The Feynman-parameter form with S = modulus exp(i theta), T = 1, on a rotated contour.
 

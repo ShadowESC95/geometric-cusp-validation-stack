@@ -801,6 +801,81 @@ would give $`-4M[F]`$), and other choices
 multiply $`N_\eta`$ by an entire non-vanishing function of $`\eta`$, which
 shifts the single pole by a multiple of $`M[F]`$.
 
+**Corollary M′ (through first order in $`\eta`$).** In the conventions
+of Lemma 4, at a square where Theorem M applies:
+
+(a) For $`|\operatorname{Re}p|\le\sigma_0`$ and small $`|\eta|`$, with
+$`R`$ the residue of the proof above,
+
+```math
+N_\eta(p)=\frac{\eta^2R}{\Gamma(2\eta)\Gamma(1+p)^2\Gamma(1-p)^2}+O(\eta^3)
+=\frac{\sin\pi p}{\pi p}\Big[4+2\eta\Big(\log\frac st-\psi(1+p)-\psi(1-p)\Big)\Big]+O(\eta^2).
+```
+
+Equivalently
+$`N_\eta(p)=2(s/t)^\eta/(\Gamma(1+p)\Gamma(1+\eta-p))+2/(\Gamma(1-p)\Gamma(1+\eta+p))+O(\eta^2)`$.
+
+(b) For $`F`$ as in Theorem M,
+
+```math
+\epsilon^2st\,I_\eta[F]=4M[F]+2\eta\Big[\Big(\log\frac st+2\gamma_E\Big)M[F]+M_{\log}[F]\Big]+O(\eta^2),\qquad
+M_{\log}[F]=\frac1{2\pi}\int_{-\pi}^{\pi}F(e^{i\phi})\,\log(2+2\cos\phi)\,d\phi .
+```
+
+With a timelike diagonal $`\log(s/t)`$ is $`\log|s/t|+i\pi`$ in both
+regions; for $`t>0`$ the factor $`e^{i\pi\eta}`$ of step B is included.
+The constants in $`O(\cdot)`$ depend on the square.
+
+*Proof.* (a) In (i) of the proof of Theorem M, $`J`$ is analytic at
+$`\eta=0`$ and $`\eta^2/\Gamma(2\eta)=2\eta^3(1+O(\eta))`$, so the term
+with $`J`$ is $`O(\eta^3)`$, at most
+$`C|\eta|^3(1+|\tau|)^{a'}e^{\pi|\tau|}`$ by (ii). In the term with
+$`R`$, $`\eta^2\Gamma(\eta)^2/\Gamma(2\eta)=2\eta(1+O(\eta^2))`$ and
+$`-2\psi(\eta)-2\gamma_E=2/\eta+O(\eta)`$, so it is
+$`\Gamma(1-p-\eta)/(\Gamma(1+p)\Gamma(1-p)^2)`$ times
+$`4+2\eta(\log(s/t)-\psi(1+p)+\psi(1-p))+O(\eta^2)`$, and
+$`\Gamma(1-p-\eta)/\Gamma(1-p)=1-\eta\psi(1-p)+O(\eta^2)`$. The
+remainders grow at most like a power of $`\log(2+|\tau|)`$ times
+$`e^{\pi|\tau|}`$. The second form has the same expansion. (b) Integrate
+(a) against $`c_\pm(p)`$ as in (iii). $`\int c_\pm(p)\frac{\sin\pi p}{\pi p}dp=M[F]`$,
+and since
+
+```math
+\frac1{2\pi}\int_{-\pi}^{\pi}e^{ip\phi}\log(2+2\cos\phi)\,d\phi=-\frac{\sin\pi p}{\pi p}\,\big(2\gamma_E+\psi(1+p)+\psi(1-p)\big),
+```
+
+the term with the digamma functions is $`2\gamma_EM[F]+M_{\log}[F]`$. For
+$`t>0`$, $`e^{i\pi\eta}\cdot4M[F]`$ adds $`4i\pi\eta M[F]`$, which turns
+$`\log|s/t|-i\pi`$ into $`\log|s/t|+i\pi`$. $`\blacksquare`$
+
+The two terms of the second form in (a) are the two edge pieces of
+CUSP_LOCAL_MODEL section 11.5, each with its double and its single
+pole: the single pole of the regulated integral is the sum of those of
+its two edge pieces, and neither has one beyond that of the regulated
+circle functional. That statement is proved there from the
+one-dimensional form of an edge piece, without the Mellin–Barnes
+integral, so the two derivations check each other.
+
+Numerically, at five points, one with complex $`p`$ and one with a
+timelike diagonal: `box_residue_form` differs from the Mellin–Barnes
+form by between $`5\eta^3`$ and $`18\eta^3`$ in modulus, and
+`box_two_edge_pieces` by between $`5\eta^2`$ and $`13\eta^2`$. For $`F=\log^2z+\pi^2`$,
+$`M[F]=6.5797`$ and $`M_{\log}[F]=4.8082`$, and the difference between
+the regulated integral and the first-order formula of (b), divided by
+$`\eta^2`$, is $`-94.1`$, $`-96.8`$, $`-98.2`$ at
+$`\eta=0.04,0.02,0.01`$ for $`s/t=0.376`$ and $`-73.9`$, $`-75.0`$,
+$`-75.6`$ for $`s/t=2.5`$. In both timelike regions the same quotient
+converges for $`z^{0.2}`$ at $`|s/t|=2.5`$.
+
+An outside check: the single poles that pySecDec found for the box
+(`external/pysecdec/README.md`, $`|s|=1.0928`$, $`|t|=2.9072`$, with the
+factor $`|t|^\eta`$) are $`4.6207387769`$ at $`p=0`$ and
+$`4.5090331307`$ at $`p=\tfrac15`$; the closed form of (a) gives
+$`4.6207387769`$ and $`4.5090331307`$. With a timelike diagonal, in
+pySecDec's convention, it gives $`4.6207387769-6.2831853072i`$ against
+$`4.6207387783-6.2831853081i`$ ($`t>0`$) and
+$`4.6207387761-6.2831853087i`$ ($`s>0`$).
+
 **Theorem U (uniformity in the square).** Let $`F`$ satisfy the hypothesis
 of Lemma 3 with $`W>2\pi+0.8`$, let $`\sigma_0=1/(2m)`$ and fix
 $`\eta_0<\tfrac12-\sigma_0`$. There is a constant $`C_F`$ such that for

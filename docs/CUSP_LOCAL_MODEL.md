@@ -1278,6 +1278,79 @@ identity to $`10^{-29}`$ at three complex points), and checked the proof.
 It notes that the bound is valid but not sharp: the remainder actually
 grows like $`e^{\pi|\tau|}`$ times a power.
 
+**Corollary (the single pole of an edge piece).** Under the hypotheses
+of the theorem,
+
+```math
+A(p;\varrho)=-\frac{2i\pi^{2+\eta}\,B(\eta,\eta)\,\Gamma(1-p-\eta)}{\eta\,\Gamma(1-p)^2\,\Gamma(1+p)}+R',\qquad|R'|\le C\,(1+|\tau|)^{k}\,e^{3\pi|\tau|/2}.
+```
+
+The first term does not depend on $`\varrho`$. Up to another term of
+the size of $`R'`$ it is
+
+```math
+-\frac{4i\pi^{2+\eta}}{\eta^2\,\Gamma(1+p)\,\Gamma(1+\eta-p)}=\kappa_\eta\,\frac{2}{\eta^2}\,\mathcal L_\eta[z^p],\qquad
+\mathcal L_\eta[F]=i\int_{-\pi}^{\pi}\big(1+e^{-i\phi}\big)^{\eta}f(i\phi)\,d\phi ,
+```
+
+with $`\kappa_\eta=-\pi^{1+\eta}/\Gamma(1+\eta)`$ and
+$`\mathcal L_\eta[z^p]=2\pi i\,\Gamma(1+\eta)/(\Gamma(1+p)\Gamma(1+\eta-p))`$,
+the regulated circle functional of section 8. So an edge piece has no
+single pole of its own: its double and single poles are those of
+$`\kappa_\eta(2/\eta^2)\mathcal L_\eta[z^p]`$, at every square.
+
+*Proof.* Put $`\Phi(y)=(1-(1-\varrho)y)^{-\eta}G(y)`$. Then
+$`I_p=\Phi(1)/\eta+\int_0^1(1-y)^{\eta-1}(\Phi(y)-\Phi(1))\,dy`$, and
+$`\varrho^{\eta}\Phi(1)=G(1)=\Gamma(1-p-\eta)/(\Gamma(2-\eta)\Gamma(1-p))`$
+by Gauss's theorem; the two powers of $`\varrho`$ are on the same
+branch. (a′) From the series,
+$`G(y)-G(1)=-\eta\sum_{n\ge1}c_n(1-y^n)`$ with
+$`|c_n|\le Cn^{\eta_0+\sigma_0-2}/|\Gamma(1+p)|`$, and
+$`1-y^n\le\min(1,n(1-y))`$, so
+$`|G(y)-G(1)|\le C\eta\,(1-y)^{1-\eta_0-\sigma_0}/|\Gamma(1+p)|`$.
+(b′) The factor $`(1-(1-\varrho)y)^{-\eta}`$ differs from its value at
+$`y=1`$ by at most $`C\eta(1-y)`$ near $`y=1`$, and for
+$`\varrho<0`$ by at most $`C\eta(1+|\log|y-y_0||)\,|y-y_0|^{-\eta}`$
+elsewhere, which is integrable uniformly in $`\eta`$. (c′) So
+the integral is $`O(\eta\,(1+|\tau|)^ke^{\pi|\tau|/2})`$, and with
+$`B(\eta,\eta)=2/\eta+O(\eta)`$ the first statement follows. For the
+second, $`B(\eta,\eta)=(2/\eta)\,\Gamma(1+\eta)^2/\Gamma(1+2\eta)`$ and
+$`\Gamma(1-p-\eta)\Gamma(1-p+\eta)/\Gamma(1-p)^2`$ are both
+$`1+O(\eta^2)`$, uniformly in $`\tau`$. $`\blacksquare`$
+
+Numerically (`edge_piece_singular_part`): at $`p=-0.3`$, $`T=1.7`$ the
+difference between $`A`$ and the first term is $`46.65i`$, $`46.51i`$,
+$`46.44i`$ at $`\eta=0.02,0.01,0.005`$, where $`A`$ itself is
+$`-8.7\times10^4i`$ to $`-1.4\times10^6i`$. With a timelike diagonal
+($`p=0.2`$; $`\varrho=-1.2`$ from either side, and $`\varrho=2.4`$) it
+converges in the same way. Richardson extrapolation of the
+one-dimensional form in 30-digit arithmetic gives the coefficient of
+$`1/\eta`$ in $`A/\kappa_\eta`$ as
+$`4i\sin(\pi p)\,(\psi(1)-\psi(1-p))/p`$ to $`10^{-11}`$ at
+$`(p,T)=(-0.3,1.7)`$, $`(0.2,0.6)`$ and $`(-0.55,4)`$.
+
+By steps 1 and 2 of section 12, with $`R'`$ in place of $`R_p`$ (its
+growth $`e^{3\pi|\tau|/2}`$ needs only $`W-\delta'>3\pi/2`$) and Fubini
+for $`\mathcal L_\eta`$ ($`|\mathcal L_\eta[z^p]|\le Ce^{\pi|\tau|}`$),
+the same holds for the weights of that section, with spacelike
+diagonals: $`A[F]=\kappa_\eta\,(2/\eta^2)\,\mathcal L_\eta[F]+O(1)`$.
+With a timelike diagonal the statement above is for $`z^p`$, through the
+continued pieces; for a general weight it goes through the pieces
+$`E_j`$ of section 14.
+
+For the full integral with spacelike diagonals, section 11.3 gives
+$`A(p;T)+T^{\eta}A(-p;1/T)`$. In the normalisation and units of
+GATE_6_BOUNDS ($`\epsilon^2st\,I_\eta`$, $`|t|=1`$, $`s/t=1/T`$) this is
+
+```math
+\epsilon^2st\,I_\eta[z^p]=\frac{2\,(s/t)^{\eta}}{\Gamma(1+p)\Gamma(1+\eta-p)}+\frac{2}{\Gamma(1-p)\Gamma(1+\eta+p)}+O(\eta^2),
+```
+
+one term from each edge piece. It agrees with the expansion of the
+Mellin–Barnes form, which is obtained independently (GATE_6_BOUNDS,
+Corollary M′). GATE_6_GLOBAL section 7, Proposition R, obtains the same
+single pole from the faces of the keyhole chain.
+
 ### 11.6 What is and is not established
 
 Established, for the weight $`z^p`$, spacelike diagonals, and the iterated

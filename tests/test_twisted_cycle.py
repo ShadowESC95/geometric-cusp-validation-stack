@@ -270,6 +270,57 @@ def test_keyhole_chain_in_a_tube_around_the_edge(corner, position, radius, eta, 
         assert abs((other["keyhole"] - other["arc"]) - (out["keyhole"] - out["arc"])) < 1e-11 * abs(out["keyhole"])
 
 
+@pytest.mark.parametrize("corner, position, radius", [(0, 0.03, 0.05), (0, 0.5, 0.02), (0, 0.95, 0.001),
+                                                       (2, 0.05, 0.02), (2, 0.5, 0.02)])
+def test_keyhole_tube_for_the_timelike_piece_that_works(corner, position, radius):
+    """Proposition A2 for s = -1, t = 2.2 > 0, the edge (2,3) piece (CUSP_LOCAL_MODEL section 14): the
+    same identity, with x04^2 of the timelike square and, at corner 2, the coordinates on the
+    prolongation of the edge (3,4) beyond x_3."""
+    for f in (lambda L: 1 + 0 * L, lambda L: L ** 2 + pi ** 2, lambda L: np.exp(0.2 * L)):
+        out = tc.keyhole_tube(f, 0.3, -2.2, position, radius, corner)
+        assert out["defect"] < 1e-11 * abs(out["keyhole"]) and out["rho_imaginary"] < 1e-14
+        assert abs(out["arc"]) > 1e-3 * abs(out["keyhole"])
+
+
+def test_timelike_piece_invariants_coordinates_and_bounds():
+    """For s = -1, t = T > 1: far_propagator_ratio(-T) is x04^2/t of the general invariants; the
+    coordinates of corner 2 (v* = -b k e, k = sqrt(T/(T-1))) give x03^2 = b^2 x Y and
+    x04^2 = (T-1+b) b Y exactly; both bounds hold; and in the tube the zero of x04^2 lies at real x > 1."""
+    from geocusp import cusp_local as cl
+
+    T = 2.2
+    cp, kp = 2 * np.sqrt(T * (T - 1)), np.sqrt(T / (T - 1))
+    rng = np.random.default_rng(6)
+    worst, ratio0, ratio2, margin = 0.0, 0.0, 0.0, np.inf
+    for _ in range(1500):
+        beta, y = [0.3 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform()) for _ in range(2)]
+        x, th = -np.exp(-1j * rng.uniform(-3, 3)), rng.uniform(0, pi)
+        alpha, rho = y * (x + beta * (1 - x)), beta * (1 - beta) * (1 - x) * y
+        zeros, coeff, const = cl.general_alpha_zeros(beta, rho, np.sqrt(rho) * np.cos(th), -1.0, T, 0.0)
+        worst = max(worst, abs((coeff["u4"] * alpha + const["u4"]) / T - tc.far_propagator_ratio(beta, y, x, th, -T)))
+        b, Y = rng.uniform(0.02, 0.98), 0.05 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform())
+        P2 = (T - 1 + b) * (1 - x) * Y / (T - 1)
+        rho2, kappa2 = b * b * (kp * kp - 2 * kp * np.sqrt(P2) * np.cos(th) + P2), b * (-kp + np.sqrt(P2) * np.cos(th))
+        a = (rho2 - cp * kappa2 - T * b) / (T - 1 + b) + b * Y
+        w = -a * (1 - b) - rho2
+        u4 = T * b + a * (T - 1 + b) - rho2 + cp * kappa2
+        worst = max(worst, abs(w + a - b * b * x * Y), abs(u4 - (T - 1 + b) * b * Y))
+        R = 10 ** rng.uniform(-4, -1.5)
+        yy, xx = R * rng.uniform() ** 0.3 * np.exp(2j * pi * rng.uniform()), rng.uniform() ** 0.3 * np.exp(2j * pi * rng.uniform())
+        r = tc.far_propagator_ratio(b, yy, xx, th, -T)
+        ratio0 = max(ratio0, abs(r / (1 - b) - 1) / tc.tube_bound(b, R, -T))
+        root = np.sqrt((T - 1 + b) * (1 - xx) * yy / (T - 1)) * np.cos(th)
+        rr = kp * kp - 2 * kp * root + (T - 1 + b) * (1 - xx) * yy / (T - 1)
+        Wm = ((rr * b - cp * (-kp + root) - T) / (T - 1 + b) + yy) * (1 - b) + b * rr
+        u1 = -b * Wm - (1 - b)
+        ratio2 = max(ratio2, max(abs(Wm / (T / (T - 1)) - 1), abs(u1 / (-(1 + b / (T - 1))) - 1)) / tc.tube_bound_far(b, R, -T))
+        if tc.tube_bound(b, R, -T) < 1:
+            rho3 = rng.uniform(0, 2 * b * (1 - b) * R)
+            a4 = (rho3 - cp * np.sqrt(rho3) * np.cos(th) - T * (1 - b)) / (T - b)
+            margin = min(margin, (a4 - rho3 / (1 - b)) / (a4 + rho3 / b) - 1)
+    assert worst < 1e-13 and ratio0 <= 1 and ratio2 <= 1 and margin > 0
+
+
 def test_strip_needed_for_the_tube():
     """The hypothesis of Proposition A2 ties the radius to the strip of f: in the tube Im L reaches
     pi + asin(radius) + asin(bound). With a pole at L = i (pi + 0.02) the identity fails at

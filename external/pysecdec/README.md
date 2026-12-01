@@ -68,6 +68,20 @@ in the finite part by `2 pi i log|s/t|`. An earlier version of
 corrected it, and pySecDec confirms the correction (finite part
 `-4.18439i` for `t > 0`, not `-10.33209i`).
 
+## The single pole in closed form
+
+`docs/GATE_6_BOUNDS.md`, Corollary M', gives the coefficient of `eta` in `N_eta(p; s/t)` as
+`(sin(pi p)/(pi p)) * 2 (log(s/t) - psi(1+p) - psi(1-p))`. With the factor `|t|^eta` of the table
+this is `4.6207387769` at `p = 0` and `4.5090331307` at `p = 1/5`, the values pySecDec found, and
+`4.6207387769 - 6.2831853072i` with a timelike diagonal (in pySecDec's convention). So the single
+pole of the box found by sector decomposition confirms that closed form. `tests/test_single_pole.py`
+compares the numbers of the table with it.
+
+pySecDec was also tried on the three-dimensional cube integral of an edge piece
+(`docs/CUSP_LOCAL_MODEL.md` section 11.1) with both decomposition methods. It stops with "an
+additional regulator is needed", so there is no outside check of a single edge piece: only of
+their sum, the box.
+
 ## What it does not check
 
 The contour, the certificate, or anything in position space: only the

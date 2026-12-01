@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **577 tests** and **63 worked example groups**, all passing
+- **600 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -69,6 +69,7 @@ here by an exact computation. The conditions are listed under
 | Full integrand: support in a null slab and exact split into two edge pieces | Written proof; independently checked |
 | Leading term at both ends of an edge piece: one unit of $`M[z^p]`$ each | Closed form; independently checked |
 | Each edge piece equals its two leading terms up to a single pole | Written proof for an explicit cube representation, uniform in $`\eta`$; independently checked |
+| The single pole of each edge piece and of the regulated integral | Written proof. An edge piece is $`\kappa_\eta(2/\eta^2)\mathcal L_\eta[F]+O(1)`$ with the regulated circle functional $`\mathcal L_\eta`$: it has no single pole of its own, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals (corollary to the one-dimensional form, CUSP_LOCAL_MODEL section 11.5). $`\epsilon^2st\,I_\eta[F]`$ (units $`\vert t\vert=1`$) is $`4M[F]+2\eta[(\log(s/t)+2\gamma_E)M[F]+M_{\log}[F]]+O(\eta^2)`$, with $`\log(s/t)=\log\vert s/t\vert+i\pi`$ in both timelike regions (GATE_6_BOUNDS Corollary M′, from the Mellin–Barnes form). The two derivations agree, the coefficient is confirmed to $`10^{-11}`$ at three points, and the single poles that pySecDec found for the box are those of the closed form to $`10^{-10}`$ with spacelike diagonals and within pySecDec's error, $`2\times10^{-9}`$, with a timelike one. Independently checked, with corrections |
 | Double pole of the full integral from the Lorentzian domain, weight $`z^p`$, spacelike diagonals | Written proof; independently checked. Iterated integral in a fixed order, $`-i0`$ removed first |
 | The same for the three benchmark weights: double pole $`4M[F]`$, spacelike diagonals | Written proof; independently checked. Same iterated integral; no contour, certificate or Mellin–Barnes |
 | The same with the $`-i0`$ removed last: the limit of the absolutely convergent real integral | Written proof; independently checked (one range corrected on review) |
@@ -78,7 +79,7 @@ here by an exact computation. The conditions are listed under
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
 | The double pole is uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ at every light-like square, all regions | Written proof (Theorem U of GATE_6_BOUNDS), from the Mellin–Barnes form and its reflection $`s\leftrightarrow t`$; independently checked, confirmed numerically for $`\vert s/t\vert`$ from $`10^{-12}`$ to $`10^{12}`$. The logarithm is the known $`\log(st)/\epsilon`$ of the box |
 | Geometric and Lorentzian cycles give the same functional on holomorphic weights after push-forward to $`\log z`$ | Theorem G of GATE_6_GLOBAL: at every light-like square, with a rate; this is Theorem U restated with two elementary lemmas; independently checked. No chain-level comparison of the two cycles: GATE_6_PROOF section 6 remains open, and an earlier claim that this document settles it was withdrawn on review |
-| The Lorentzian chain attached to the geometric cycle near the cusps, as chains (cusp-local model) | GATE_6_GLOBAL section 7. In the cusp-local model: an explicit polynomial map resolves the cusp, and the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). For the full integrand, with the transverse angle integrated: in tubes around the edge and around the next edge the keyhole chain of an edge piece is homologous to three regularised local chains at the corners, with weights $`1,\tfrac12,\tfrac12`$, plus chains with one circle or none (Proposition A″, two uses of Cauchy's theorem, confirmed to $`10^{-14}`$); the compact chain at the near end is a tube over the geometric cycle; and the edge piece minus the three corner terms has a single pole only (confirmed numerically against the cube integral). Independently checked, with corrections. Not done for the full integrand: the rest of the keyhole chain as a chain, the passage from the contour of GATE_6_CONTOUR to the keyhole chain as a homology (it is an equality of integrals), and timelike diagonals. Two constraints are explicit: the attachment is necessarily local (the far propagator vanishes on the global product chain), and the rotated ray of the model is not a chain for the full integrand |
+| The Lorentzian chain attached to the geometric cycle near the cusps, as chains (cusp-local model) | GATE_6_GLOBAL section 7. In the cusp-local model: an explicit polynomial map resolves the cusp, and the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). For the full integrand, with the transverse angle integrated: in tubes around the edge and around the next edge the keyhole chain of an edge piece is homologous to three regularised local chains at the corners, with weights $`1,\tfrac12,\tfrac12`$, plus chains with one circle or none (Proposition A″, two uses of Cauchy's theorem, confirmed to $`10^{-14}`$); the compact chain at the near end is a tube over the geometric cycle; and the edge piece minus the three corner terms has a single pole only (confirmed numerically against the cube integral). Independently checked, with corrections. Outside the tubes the chain is treated one divisor at a time for powers with $`p<0`$ (Proposition R, part proved and part argued): the faces, with coefficients $`1,1,1,\tfrac12`$, reproduce the exact single pole of the edge piece (the divisor over $`x_3`$ exactly, the rest to $`10^{-6}`$). Not done: the details of that argument and weights that keep the circle of the keyhole, the passage from the contour of GATE_6_CONTOUR to the keyhole chain as a homology (it is an equality of integrals), and, with a timelike diagonal, the piece in which $`x_{01}^2`$ changes sign on the cut (the other timelike piece satisfies the tube identity, with its second far corner on the prolongation of the next edge). Two constraints are explicit: the attachment is necessarily local (the far propagator vanishes on the global product chain), and the rotated ray of the model is not a chain for the full integrand |
 | A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Computed: agrees with the proved value to about $`10^{-3}`$, within its statistical error, in five runs: the weight $`1`$ at two squares, and $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at the first (GATE_6_CONTOUR section 12 D); independently checked. A paired comparison on the same lines resolves the displacement: the contour integral equals the residue sum to $`4\times10^{-6}`$, and leaving out the Jacobian is detected at five standard errors. Not done with a timelike diagonal |
 | The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
 | The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
@@ -131,7 +132,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 577 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 600 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -157,6 +158,7 @@ PYTHONPATH=src python -m geocusp.solver direct --lines 256 --processes 4  # a nu
 PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376          # both cycles on the line of log z
 PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01       # the cusp-local chain as a twisted cycle
 PYTHONPATH=src python -m geocusp.solver attachment                        # the three corners of an edge piece, full integrand
+PYTHONPATH=src python -m geocusp.solver singlepole                        # the single pole of an edge piece and of the box
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1   # convergence over R^D
 PYTHONPATH=src python -m geocusp.solver holomorphy            # exact expansion of the weights at z = -1
 PYTHONPATH=src python -m examples.lorentzian_all_cusps        # one example group
@@ -412,7 +414,7 @@ src/geocusp/      implementation
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            577 tests
+tests/            600 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

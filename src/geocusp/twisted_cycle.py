@@ -194,7 +194,10 @@ def far_propagator_ratio(beta, y, x, theta, T: float):
     """r = x04^2/t in the resolved coordinates (s = -1, t = -T), theta the transverse angle against
     the far edge. The full cross-ratio is r times that of the model. On the product chain of the
     model (0 < beta < 1, y > 0, |x| = 1) it vanishes exactly at x = -1 on a surface, and inside the
-    unit disc of x its zero runs over [-1, 0]."""
+    unit disc of x its zero runs over [-1, 0].
+
+    With T < -1 it is x04^2/t for s = -1 and the timelike t = |T| (CUSP_LOCAL_MODEL section 14):
+    there x04^2 = |T| (1 - beta) + alpha (|T| - beta) - rho + 2 sqrt(|T| (|T| - 1)) kappa."""
     alpha = y * (x + beta * (1 - x))
     rho = beta * (1 - beta) * (1 - x) * y
     return (1 - beta) + alpha * (1 + beta / T) + rho / T - 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho) * np.cos(theta)
@@ -351,9 +354,17 @@ def far_end_corner(f, eta: float, T: float, corner: int, R_b: float = 0.1, R_Y: 
 
 def tube_bound(beta: float, radius: float, T: float) -> float:
     """An upper bound for |x04^2/(t (1 - beta)) - 1| on |y| <= radius, |x| <= 1 and every transverse
-    angle, at a real position 0 < beta < 1 along the edge."""
+    angle, at a real position 0 < beta < 1 along the edge.
+
+    With T < -1 (the timelike piece of `far_propagator_ratio`) the value returned is the larger of
+    that bound and 2 radius + (c'/|T|) sqrt(2 beta radius/(1 - beta)), c' = 2 sqrt(|T| (|T| - 1)):
+    below 1, the second puts the zero of x04^2 at a real x > 1 for 0 < rho < 2 beta (1 - beta) radius."""
     alpha, rho = radius * (1 + 2 * beta), 2 * beta * (1 - beta) * radius
-    return (alpha * (1 + beta / T) + rho / T + 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho)) / (1 - beta)
+    c_over_t = 2 * np.sqrt(abs(T * (1 + T))) / abs(T)
+    bound = (alpha * abs(1 + beta / T) + rho / abs(T) + c_over_t * np.sqrt(rho)) / (1 - beta)
+    if T < 0:
+        bound = max(bound, 2 * radius + c_over_t * np.sqrt(2 * beta * radius / (1 - beta)))
+    return bound
 
 
 def tube_bound_far(b: float, radius: float, T: float) -> float:
@@ -363,9 +374,9 @@ def tube_bound_far(b: float, radius: float, T: float) -> float:
     c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
     step = np.sqrt(2 * radius * (T + 1 - b) / (T + 1))                 # bounds |sqrt(P2) cos(theta)|
     d_r = 2 * k * step + step ** 2
-    d_a = (b * d_r + c * step) / (T + 1 - b) + radius
+    d_a = (b * d_r + c * step) / abs(T + 1 - b) + radius
     d_w = d_a * abs(1 - b) + b * d_r
-    return max(d_w * (T + 1) / T, b * d_w / (1 - b / (T + 1)))
+    return max(d_w * abs((T + 1) / T), b * d_w / (1 - b / (T + 1)))
 
 
 def slice_integrals(f, T: float, beta: float, rho: float, theta: float, centre: float = 0.3, n: int = 16) -> dict:
@@ -473,7 +484,7 @@ def _tube_density(corner: int, position: float, y, x, f, eta: float, T: float, n
         front = 1 / (1 + y)
     else:
         b = position
-        c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
+        c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1)) * (1 if T > 0 else -1)   # T < -1: v* = -b k e
         P2 = ((T + 1 - b) * (1 - x) * y / (T + 1))[..., None]
         root = np.sqrt(P2) * np.cos(theta)
         rr = k * k + 2 * k * root + P2
@@ -502,13 +513,18 @@ def keyhole_tube(f, eta: float, T: float, position: float, radius: float, corner
     the middle of the edge, and the first far corner for beta near 1 (radius of order 1 - beta).
     corner 2 uses the coordinates (b, Y, x) of the edge (3,4), position = b = 1 - beta, 0 < b < 1:
     its corner at the cusp x_3 for small b. In the coordinates of corner 0 the factor that depends
-    on the position only is left out of all three numbers. `rho_imaginary` is the largest
+    on the position only is left out of all three numbers.
+
+    T < -1 is the timelike piece that works (s = -1, t = |T|, the edge (2,3); CUSP_LOCAL_MODEL
+    section 14): the same with x04^2 of `far_propagator_ratio`, and at corner 2 the coordinates
+    v* = -b k e, k = sqrt(|T|/(|T|-1)), |v - v*|^2 = b^2 (|T|-1+b)(1-x) Y/(|T|-1). There x_4 lies at
+    beta = |T| > 1, so for 0 < b < 1 corner 2 lies on the prolongation of the edge (3,4) beyond x_3. `rho_imaginary` is the largest
     |Im rho|/|rho| on the nodes of the keyhole term; it is zero up to rounding.
     """
     if corner not in (0, 2):
         raise ValueError("corner is 0 (the coordinates beta, y, x) or 2 (the second far corner)")
-    if not 0 < eta < 1 or not T > 0 or not 0 <= centre < 0.5:
-        raise ValueError("need 0 < eta < 1, T > 0 and 0 <= centre < 1/2")
+    if not 0 < eta < 1 or not (T > 0 or T < -1) or not 0 <= centre < 0.5:
+        raise ValueError("need 0 < eta < 1, T > 0 (or T < -1, timelike) and 0 <= centre < 1/2")
     if corner == 0 and (not 0 < position < 1 or not radius > 0 or tube_bound(position, radius, T) >= 1):
         raise ValueError("need 0 < beta < 1 and a radius for which the far propagator cannot vanish in the tube")
     if corner == 2 and (not 0 < position < 1 or not radius > 0 or tube_bound_far(position, radius, T) >= 1):
@@ -674,6 +690,216 @@ def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R
                              "eta_squared_times_corner_terms": pair(eta ** 2 * whole["corners"]),
                              "eta_times_remainder": pair(whole["eta_times_remainder"])}
     return out
+
+
+def loop_functional(p: float, eta: float) -> complex:
+    """i int_{-pi}^{pi} (1 + e^(-i phi))^eta e^(i p phi) d phi = 2 pi i Gamma(1+eta) / (Gamma(1+p) Gamma(1+eta-p)):
+    the regulated circle functional of z^p. At eta = 0 it is 2 pi i sin(pi p)/(pi p)."""
+    from scipy.special import gamma, rgamma
+
+    return complex(2j * pi * gamma(1 + eta) * rgamma(1 + p) * rgamma(1 + eta - p))
+
+
+def single_pole_from_faces(p: float, T: float, radius: float = 0.1, n: int = 40) -> dict:
+    """The single pole of an edge piece from the faces of its regularised chain, for z^p, -1 < p < 0.
+
+    With p < 0 the keyhole is 2 i sin(pi p) times an integral over the two lips, and the edge piece
+    is -2 i sin(pi p) kappa_eta J with
+
+        J = int beta^(eta-1) (1-beta)^(eta-p) y^(eta-1) (1+y)^(-1-p) (1-x)^eta x^(-1-p) <r^(p-1)>,
+
+    over 0 < beta < 1, y > 0, 0 < x < 1, r the ratio of `far_propagator_ratio`. Its expansion is
+    J = (2/|p|)/eta^2 + j1/eta + O(1), and j1 is a sum over the divisors the chain meets, each a
+    finite part at eta = 0 (radial coordinates beta, y, b = 1 - beta, Y = y/b, Y_2 at the corners):
+
+      corners               the three corners with weights 1, 1/2, 1/2: 2 d/d eta B(-p, 1 + eta) at 0
+      edge_12               the prolongation of the edge (1,2): the density is dy/(|p| y (1+y)), finite part 0
+      edge_23               the edge (2,3): d beta/(|p| beta (1-beta)), finite part 0
+      edge_34               the edge (3,4) from x_3 to the hyperplane beta = 0: log((T+1)/T)/|p|
+      divisor_over_x3       the divisor over the cusp x_3, both halves, computed numerically; it is
+                            exactly -log((T+1)/T)/|p| (`divisor_over_x3`), returned as divisor_exact
+
+    The full single pole is 2 d/d eta B(-p, 1+eta) at eta = 0 (`cusp_local.edge_piece_singular_part`),
+    which is the corner term, so the other faces must sum to zero: the last two entries cancel.
+    `exact` is that full single pole. Returns the pieces, their sum, the exact value, and both in
+    the normalisation of the reduced form (times -2 i sin(pi p)).
+    """
+    from scipy.special import digamma
+
+    if not -1 < p < 0 or not T > 0:
+        raise ValueError("need -1 < p < 0 and T > 0")
+    c = 2 * np.sqrt(T * (1 + T))
+    if not 0 < radius <= T * T / (c * c):
+        raise ValueError("need 0 < radius <= T/(4 (T+1)), so that the corner region is inside its half of the divisor")
+    ap = abs(p)
+    t, wt = _panels(n, np.linspace(0.0, 1.0, 5))
+    x, wx = t ** (1 / ap), wt / ap                                         # x^(-1-p) dx = dt/|p|
+
+    def g12(y):
+        y = np.asarray(y, dtype=float)[..., None]
+        return (1 + y[..., 0]) ** (-1 - p) * np.sum(wx * (1 + y * x) ** (p - 1), axis=-1)
+
+    u, wu = _panels(n, np.linspace(0.0, 1.0, 9))
+    s, ws = _panels(n, np.linspace(0.0, 40.0, 41))
+    edge_12 = float(np.sum(wu * (g12(u) - 1 / ap) / u) + np.sum(ws * g12(np.exp(s))))
+
+    tt, ww = np.polynomial.legendre.leggauss(2 * n)
+
+    def angle_average(Y, xx, restricted):
+        """(1/pi) int N0^(p-1) d theta over (theta_min, pi), or over (0, pi) if not restricted."""
+        amplitude = (c / T) * np.sqrt((1 - xx) * Y)
+        low = np.arccos(np.minimum(1.0, 1.0 / np.maximum(amplitude, 1e-300))) if restricted else np.zeros_like(amplitude)
+        theta = low[..., None] + (pi - low[..., None]) * 0.5 * (tt + 1)
+        weights = (pi - low[..., None]) * 0.5 * ww / pi
+        N0 = 1 + (1 + 1 / T) * Y[..., None] - amplitude[..., None] * np.cos(theta)
+        return np.sum(weights * N0 ** (p - 1), axis=-1)
+
+    # the half of the divisor over x_3 nearer the first corner: sqrt((1-x) Y) cos(theta) <= T/c
+    grid = np.linspace(0.0, 45.0, 91)
+    kink = np.log(T * T / (c * c) / radius)
+    if 0 < kink < 45:
+        grid = np.sort(np.append(grid, kink))
+    sY, wY = _panels(n // 2, grid)
+    half = 0.0
+    for Yi, wi in zip(radius * np.exp(sY), wY):
+        x_cut = 1 - T * T / (c * c * Yi)
+        tx, wtx = _panels(2 * n, np.array([0.0, 1.0] if x_cut <= 0 else [0.0, x_cut ** ap, 1.0]))
+        xx = tx ** (1 / ap)
+        half += wi * np.sum(wtx / ap * angle_average(np.full_like(xx, Yi), xx, True))
+    v, wv = _panels(n, np.linspace(0.0, 1.0, 5))                         # Y = radius v^2 inside the corner region
+    Yv = radius * v ** 2
+    inner = np.sum(wx * angle_average(Yv[:, None] + 0 * x[None, :], x[None, :] + 0 * Yv[:, None], False), axis=-1)
+    half += np.sum(wv * 2 / v * (inner - 1 / ap))
+    divisor = float(half + np.log(radius) / ap)                              # one half with weight 1/2, twice
+
+    corners = float(2 * (digamma(1.0) - digamma(1.0 + ap)) / ap)
+    edge_34 = float(np.log((T + 1) / T) / ap)
+    total = corners + edge_12 + 0.0 + edge_34 + divisor
+    to_reduced = -2j * np.sin(pi * p)
+    return {"p": p, "T": T, "radius": radius, "corners": corners, "edge_12": edge_12, "edge_23": 0.0,
+            "edge_34": edge_34, "divisor_over_x3": divisor, "divisor_exact": -edge_34, "total": total, "exact": corners,
+            "difference": abs(total - corners), "double_pole": 2 / ap,
+            "reduced_form_total": complex(to_reduced * total), "reduced_form_exact": complex(to_reduced * corners)}
+
+
+def _edge_12_integrand(beta, nu, u3, theta, p: float, T: float):
+    """The integrand of J (`single_pole_from_faces`) in the coordinates beta, nu = rho/beta, u3 = x03^2
+    on the lips, without the factor beta^(eta-1) nu^eta:
+
+        (1 - beta) u3^(-1-p) (u3 + nu)^(p-1) (u3 + nu + 1 - beta)^(-1-p) r^(p-1),
+
+    from y = (u3 + nu)/(1 - beta), x = u3/(u3 + nu), d y d x = d nu d u3/((1 - beta)(u3 + nu)), and
+    r = x04^2/t at the transverse angle theta."""
+    c = 2 * np.sqrt(T * (1 + T))
+    rho = beta * nu
+    alpha = (u3 + rho) / (1 - beta)
+    m4 = T * (1 - beta) + alpha * (T + beta) + rho - c * np.sqrt(rho) * np.cos(theta)
+    zeta = (u3 + nu) * m4 / ((u3 + nu + 1 - beta) * u3 * T)
+    return (1 - beta) * T * zeta ** p / ((u3 + nu) * (u3 + nu + 1 - beta) * u3 * m4)
+
+
+def divisor_over_x3(p: float, T: float, d1: float, d2: float, quadrature: bool = True, dps: int = 15) -> dict:
+    """The regulated integral over the divisor over the cusp x_3 (Proposition R, GATE_6_GLOBAL section 7):
+
+        I(d1, d2) = (1/pi) int_0^oo du u^(-1-p) int d^2 v (u + |v|^2)^(p-1+d1) [a (u + |v - v0|^2)]^(p-1+d2),
+
+    a = (T+1)/T, |v0|^2 = 1/a, against its closed form
+    a^(-d1) Gamma(-p) Gamma(1-p-d1-d2) Gamma(d1) Gamma(d2) / (Gamma(1-p-d1) Gamma(1-p-d2) Gamma(d1+d2)).
+    The quadrature does the u integral as a hypergeometric function and the v integral in polar
+    coordinates on the half nearer 0, the other half by the reflection v -> v0 - v (mpmath; a minute).
+    """
+    import mpmath as mp
+
+    if not -1 < p < 0 or not T > 0 or not 0 < d1 < 1 + p or not 0 < d2 < 1 + p:
+        raise ValueError("need -1 < p < 0, T > 0 and 0 < d1, d2 < 1 + p")
+    old = mp.mp.dps
+    mp.mp.dps = dps
+    try:
+        p, T, d1, d2 = (mp.mpf(v) for v in (p, T, d1, d2))
+        a = (T + 1) / T
+        closed = (a ** (-d1) * mp.gamma(-p) * mp.gamma(1 - p - d1 - d2) * mp.gamma(d1) * mp.gamma(d2)
+                  / (mp.gamma(1 - p - d1) * mp.gamma(1 - p - d2) * mp.gamma(d1 + d2)))
+        out = {"closed_form": float(closed), "finite_part_of_each_half": float(-mp.log(a) / -p)}
+        if quadrature:
+            d = 1 / mp.sqrt(a)
+            s = -p
+
+            def u_integral(P, Q, l1, l2):                     # int_0^oo u^(s-1) (u+P)^(-l1) (u+Q)^(-l2) du
+                return P ** (s - l1) * Q ** (-l2) * mp.beta(s, l1 + l2 - s) * mp.hyp2f1(l2, s, l1 + l2, 1 - P / Q)
+
+            def both(P, Q):
+                return u_integral(P, Q, 1 - p - d1, 1 - p - d2) + u_integral(P, Q, 1 - p - d2, 1 - p - d1)
+
+            def radial(phi):
+                cos = mp.cos(phi)
+                F = lambda r: both(r * r, r * r - 2 * r * d * cos + d * d) * r
+                return mp.quad(F, [0, d / 4, d / (2 * cos)]) if cos > 0 else mp.quad(F, [0, d / 4, d, mp.inf])
+
+            half = 2 * (mp.quad(radial, [0, mp.pi / 4, mp.pi / 2]) + mp.quad(radial, [mp.pi / 2, mp.pi]))
+            out["quadrature"] = float(a ** (p - 1 + d2) / mp.pi * half)
+            out["relative_difference"] = abs(out["quadrature"] / out["closed_form"] - 1)
+        return out
+    finally:
+        mp.mp.dps = old
+
+
+def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float = 0.05, cut: float = 0.5,
+                   tube: float = 0.05, n: int = 24) -> dict:
+    """A one-divisor region of the keyhole chain next to the prolongation of the edge (1,2), z^p, p < 0.
+
+    Coordinates beta, nu = rho/beta and u3 = x03^2 > 0 on the lips. The region with nu < cut and
+    u3 + nu >= tube (outside the tube around the edge (2,3)) has the radial coordinate beta < R
+    (chart "beta"); the region with nu >= cut has the radial coordinate rho < R cut (chart "rho"),
+    with n = beta/rho < 1/cut. In each the integral is int_0 lambda^(eta-1) F(lambda) d lambda with F
+    holomorphic on the disc, so by Lemma T2 it equals the circle integral over e^(2 pi i eta) - 1.
+    Returns both sides.
+    """
+    if chart not in ("beta", "rho") or not -1 < p < 0 or not 0 < eta < 1 or not T > 0:
+        raise ValueError('chart is "beta" or "rho"; need -1 < p < 0, 0 < eta < 1 and T > 0')
+    if not 0 < tube <= cut or not 0 < R <= 0.1 or not R * cut <= 0.05:
+        raise ValueError("need 0 < tube <= cut, R <= 0.1 and R cut <= 0.05")
+    ap = abs(p)
+    c = 2 * np.sqrt(T * (1 + T))
+    theta, w_theta = _transverse(eta, 16)
+    t, wt = _panels(n, np.linspace(0.0, 1.0, 4))
+    near, w_near = t ** (1 / ap), wt * t ** (1 / ap - 1) / ap              # u3 on (0, 1): u3^(-1-p) is integrable
+    far, w_far = 1 / t, wt / t ** 2                                         # u3 on (1, oo)
+
+    def third(lower):
+        """nodes and weights in u3 from `lower` to infinity (lower = 0: with the endpoint map)."""
+        if lower == 0.0:
+            return np.concatenate([near, far]), np.concatenate([w_near, w_far])
+        return lower + np.concatenate([t, far]), np.concatenate([wt, w_far])
+
+    def fibre(radial):
+        """F at a complex value of the radial coordinate, the power of the radial coordinate removed."""
+        total = 0.0
+        if chart == "beta":
+            beta = radial
+            a, wa = _panels(n, np.linspace(0.0, 1.0, 3))
+            pieces = [(tube * a ** 2, 2 * tube * a * wa, True), (tube + (cut - tube) * a, (cut - tube) * wa, False)]
+            for nus, w_nus, inside in pieces:
+                for nu, w_nu in zip(nus, w_nus):
+                    u3, w3 = third(tube - nu if inside else 0.0)
+                    g = _edge_12_integrand(beta, nu, u3[:, None], theta, p, T)
+                    total = total + w_nu * nu ** eta * np.dot(w3, g @ w_theta)
+            return total
+        rho = radial
+        a, wa = _panels(n, np.linspace(0.0, 1.0, 3))
+        u3, w3 = third(0.0)
+        U = u3[:, None]
+        for ratio, w_ratio in zip(a / cut, wa / cut):                        # ratio = beta/rho in (0, 1/cut)
+            g = _edge_12_integrand(ratio * rho, 1 / ratio, U, theta, p, T) / ratio ** 2   # d beta d nu = d rho d n / n
+            total = total + w_ratio * np.dot(w3, g @ w_theta)
+        return total
+
+    top = R if chart == "beta" else R * cut
+    seg, w_seg = _segment(top, eta, 12)
+    cir, w_cir = _circle(top, eta, 12)
+    segment = sum(w * fibre(complex(z)) for z, w in zip(seg, w_seg))
+    circle = sum(w * fibre(complex(z)) for z, w in zip(cir, w_cir)) / (np.exp(2j * pi * eta) - 1)
+    return {"chart": chart, "segment": complex(segment), "circle_over_factor": complex(circle),
+            "difference": float(abs(segment - circle))}
 
 
 def closed_form_power(p: float, eta: float) -> complex:

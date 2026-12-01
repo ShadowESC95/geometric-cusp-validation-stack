@@ -172,6 +172,7 @@ PYTHONPATH=src python -m geocusp.solver direct --exponent 0.2 --eta 0.45 --lines
 PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376
 PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01
 PYTHONPATH=src python -m geocusp.solver attachment
+PYTHONPATH=src python -m geocusp.solver singlepole --exponent -0.3 --T 1.7
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1 --region=-+
 PYTHONPATH=src python -m geocusp.solver holomorphy --anc /path/to/anc
 PYTHONPATH=src python -m geocusp.solver cd 0.35+0.8j

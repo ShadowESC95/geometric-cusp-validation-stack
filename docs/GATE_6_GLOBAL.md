@@ -18,9 +18,11 @@ the edge and around the next edge is homologous to three regularised
 local chains at the corners plus chains with one circle or none; the
 compact chain at the near end is a tube over the geometric cycle; and
 the three corner terms account for the whole double pole of the edge
-piece. Away from the tubes only a bound on the integral is known, and
-the passage from $`\Sigma`$ to the keyhole chain is an equality of
-integrals, not a homology.
+piece. Away from the tubes the chain is treated one divisor at a time
+for powers with $`p<0`$ (Proposition R, partly argued), and the faces
+reproduce the exact single pole of the edge piece. The passage from
+$`\Sigma`$ to the keyhole chain is an equality of integrals, not a
+homology.
 
 The weaker statement is Theorem U of
 [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, together with two
@@ -927,6 +929,52 @@ $`z^{0.2}`$:
   $`\rho^\eta\,t\,f(L)/\prod x_{0i}^2`$ on the same chain: $`10^{-6}`$,
   the accuracy of that quadrature.
 
+**The timelike piece that works.** Let $`s=-1`$ and $`t=T>1`$, and take
+the edge $`(2,3)`$ piece of CUSP_LOCAL_MODEL section 14: the keyhole
+around the zero of $`x_{03}^2`$ with its cut along $`u_3>0`$. There
+$`x_{04}^2=T(1-\beta)+\alpha(T-\beta)-\rho+c'\kappa`$ with
+$`c'=2\sqrt{T(T-1)}`$, which is the spacelike expression with $`T`$
+replaced by $`-T`$, and in the resolved coordinates $`z`$ is again
+$`-r/((1-\beta)(1+y)x)`$ with $`r=x_{04}^2/t`$. Proposition A″ holds for
+this piece with three changes. (i) The bound $`\delta_\beta`$ has
+$`|1-\beta/T|`$, $`1/T`$ and $`c'/T`$ in place of $`1+\beta/T`$, $`1/T`$
+and $`c/T`$; and part 1 uses in addition the sufficient condition
+$`2R_y+(c'/T)\sqrt{2\beta R_y/(1-\beta)}<1`$ (what is needed is that
+$`\alpha_4`$ lies to the left of the midpoint of $`\alpha_w`$ and
+$`\alpha_3`$). Both zeros of $`x_{03}^2`$ and $`x_{04}^2`$ now lie in the
+upper half plane of $`\alpha`$, and the condition gives
+$`\alpha_4<\alpha_w`$, so the zero of $`x_{04}^2`$ is at a real
+$`x>1`$, outside the closed disc, for $`0<\rho<2\beta(1-\beta)R_y`$.
+Part 1 then holds for the keyhole $`K_3`$ around the zero of
+$`x_{03}^2`$, which is the piece itself; the integral over real
+$`\alpha`$ is here $`K_3+K_4`$ (CUSP_LOCAL_MODEL section 14, step 1). (ii) At the second far corner,
+$`v_*=-bk'e`$ with $`k'=\sqrt{T/(T-1)}`$,
+$`\alpha=\alpha_4+bY`$ and $`|v-v_*|^2=b^2(T-1+b)(1-x)Y/(T-1)`$ give
+exactly $`x_{03}^2=b^2xY`$ and $`x_{04}^2=(T-1+b)\,bY`$. (iii) The cusp
+$`x_4`$ is at $`\beta=T>1`$, so for $`0<b<1`$ this corner lies on the
+prolongation of the edge $`(3,4)`$ beyond $`x_3`$, not on the edge. The
+proofs are those of Proposition A″ with these substitutions: in the
+coordinates of the second far corner the two zeros approach each other
+from the same side, and $`x=(\alpha-\alpha_3)/(\alpha-\alpha_4)`$ still
+maps the closed disc to the half plane to the right of their midpoint,
+where $`\operatorname{Re}(\alpha-\alpha_4)>0`$ and the logarithm of
+$`x_{04}^2`$ is continuous. On that prolongation the two zeros lie on
+the same side, so the full integrand has no pinch there: the corner,
+with its half unit, belongs to the split into $`K_3`$ and $`K_4`$ and
+presumably is compensated in $`K_4`$. This is an inference, not
+checked; the local form of $`K_4`$ at $`x_3`$ along the prolongation
+would decide it.
+
+Numerically (`keyhole_tube` with $`T=-2.2`$, $`\eta=0.3`$, the weights 1,
+$`\log^2z+\pi^2`$, $`z^{0.2}`$): the identity holds to $`2\times10^{-14}`$
+at $`\beta=0.03,0.5,0.95`$ and at $`b=0.05,0.5`$ along the prolongation;
+the coordinates of (ii) are exact to $`10^{-15}`$; the bounds hold on
+random points; and in the tube the zero of $`x_{04}^2`$ stays outside
+the disc. So for this piece the attachment in the tubes is the same as
+with spacelike diagonals. Its single pole as an integral is given by the
+corollary of CUSP_LOCAL_MODEL section 11.5, which covers both signs of
+$`\varrho`$.
+
 The step from the real domain to the keyhole is a deformation of the
 $`\alpha`$ contour in each slice, and it sweeps the whole upper half
 plane of $`\alpha`$, not a neighbourhood of the cusp. So what is
@@ -940,6 +988,165 @@ each fixed $`\beta`$, and the bound is integrable over $`\beta`$ when
 the loop is fixed in $`x`$. For the full integrand the absolute
 convergence of the whole keyhole chain has not been checked.
 
+**Proposition R (the rest of the keyhole chain, one divisor at a
+time).** Let both diagonals be spacelike and $`F=z^p`$ with
+$`-1<p<0`$. Then the circle of the keyhole can be shrunk, the keyhole is
+$`2i\sin\pi p`$ times an integral over its two lips
+(CUSP_LOCAL_MODEL section 11.1), and in the coordinates of Lemma T1
+
+```math
+\int_K\Omega^{\rm red}_\eta=-2i\sin(\pi p)\,J,\qquad
+J=\int_0^1\!d\beta\int_0^\infty\!dy\int_0^1\!dx\;\beta^{\eta-1}(1-\beta)^{\eta-p}\,y^{\eta-1}(1+y)^{-1-p}\,(1-x)^{\eta}\,x^{-1-p}\,\big\langle r^{\,p-1}\big\rangle_\vartheta ,
+```
+
+with $`r=x_{04}^2/t>0`$ and $`K`$ the keyhole chain of the edge piece,
+so that $`A(p;T)=\kappa_\eta\int_K\Omega^{\rm red}_\eta`$. On the lips use
+$`\beta`$, $`\rho`$ and $`u_3=x_{03}^2>0`$, and put $`\nu=\rho/\beta`$.
+
+1. *Next to the prolongation of the edge $`(1,2)`$, outside the tube.*
+   For small $`R`$, the region $`\beta<R`$, $`\nu<\nu_1`$,
+   $`u_3+\nu\ge\tilde R`$ contributes
+   $`\int_0^R\beta^{\eta-1}F_1(\beta)\,d\beta`$ and the region
+   $`\nu\ge\nu_1`$, $`\rho<R\nu_1`$ contributes
+   $`\int_0^{R\nu_1}\rho^{\eta-1}F_2(\rho)\,d\rho`$, with $`F_1`$ and
+   $`F_2`$ holomorphic on the discs. By Lemma T2 each is a chain with one
+   circle, over $`e^{2\pi i\eta}-1`$.
+2. *Next to the cusp $`x_3`$, between the two tubes.* With
+   $`\alpha'=\alpha/b`$: the region $`b<R_b`$, $`\alpha'\le A_1`$ outside
+   the two tubes contributes $`\int_0b^{2\eta-1}F_3(b)\,db`$, and the
+   region $`\alpha'>A_1`$, $`\alpha<R_bA_1`$ contributes
+   $`\int_0\alpha^{2\eta-1}F_4(\alpha)\,d\alpha`$, with $`F_3`$ and
+   $`F_4`$ real-analytic at 0. So on a small disc each is a chain with
+   one circle, over $`e^{4\pi i\eta}-1`$, plus a part that is analytic at
+   $`\eta=0`$.
+3. *Everything else*, outside the tubes of Proposition A″ and the four
+   regions above, stays away from the places where the integrand at
+   $`\eta=0`$ is not integrable, and its integral is analytic at
+   $`\eta=0`$.
+
+Consequently $`J=j_{-2}/\eta^2+j_{-1}/\eta+O(1)`$ with
+$`j_{-2}=2/|p|`$, from the corners with weights $`1,\tfrac12,\tfrac12`$,
+and $`j_{-1}`$ a sum over the divisors the chain meets, each a finite
+part at $`\eta=0`$ (with the radial coordinates $`\beta,y`$ at the near
+corner, $`b,Y`$ at the first far corner and $`b,Y_2`$ at the second):
+
+| Divisor | Density at $`\eta=0`$ | Finite part |
+| --- | --- | --- |
+| The three corners | | $`2\,\partial_\eta B(-p,1+\eta)\vert_0=2(\psi(1)-\psi(1-p))/\vert p\vert`$ |
+| Prolongation of $`(1,2)`$ beyond $`x_2`$ | $`dy/(\vert p\vert\,y(1+y))`$, $`0<y<\infty`$ | 0 |
+| Edge $`(2,3)`$ | $`d\beta/(\vert p\vert\,\beta(1-\beta))`$, $`0<\beta<1`$ | 0 |
+| Edge $`(3,4)`$ from $`x_3`$ to $`\beta=0`$ | $`(T+1)\,db/(\vert p\vert\,b(T+1-b))`$, $`0<b<1`$ | $`\log((T+1)/T)/\vert p\vert`$ |
+| Divisor over $`x_3`$, weight $`\tfrac12`$ | $`Y^{-1}x^{-1-p}\langle N_0^{\,p-1}\rangle\,dY\,dx`$ | $`-\log((T+1)/T)/\vert p\vert`$ (exact, below) |
+
+Here $`N_0=1+(1+1/T)Y-(c/T)\sqrt{(1-x)Y}\cos\vartheta`$. The sum is
+$`2(\psi(1)-\psi(1-p))/|p|`$, which is the single pole given by the
+corollary of CUSP_LOCAL_MODEL section 11.5.
+
+*Proof and its status.* (1) In the first region
+$`x_{02}^2=-\beta(u_3+\nu)/(1-\beta)`$,
+$`x_{01}^2=-\beta(u_3+\nu+1-\beta)/(1-\beta)`$ and $`\rho=\beta\nu`$, so
+the integrand is $`\beta^{\eta-1}\nu^\eta`$ times a function of
+$`\beta`$ in which, for $`|\beta|\le R`$, $`-x_{04}^2/T`$ differs from
+$`1+u_3`$ by at most $`C(R+\sqrt{R\nu_1})(1+u_3)`$ and
+$`\operatorname{Re}(u_3+\nu+1-\beta)\ge1-R`$, uniformly in $`u_3>0`$;
+nothing vanishes, the transverse average leaves even powers of
+$`\sqrt\beta`$, and the integrand decays like $`u_3^{-4}`$. In the
+second, with $`n=\beta/\rho\le1/\nu_1`$,
+$`x_{02}^2=-\rho(nu_3+1)/(1-\beta)`$,
+$`x_{01}^2=-\rho(nu_3+1+n(1-\beta))/(1-\beta)`$ and $`\beta=n\rho`$, and
+the integrand is $`\rho^{\eta-1}`$ times a function with the same
+properties for $`|\rho|\le R\nu_1`$. The cut $`\nu=\nu_1`$ is a
+coordinate surface in both charts, and $`u_3+\nu=\tilde R`$ is the
+boundary of the tube of Proposition A″ taken with the radius
+$`\tilde R/(1-\beta)`$, which varies holomorphically with $`\beta`$
+(at the near corner of Proposition A″ the radius is fixed; the two
+differ by a chain on which the form is holomorphic in $`\beta`$). The
+charts need $`\nu_1\ge\tilde R`$, so that the second region does not
+enter the tube, and $`R\nu_1`$ below $`T/(T+1)`$ by more than the width
+of the tube around the edge $`(3,4)`$, which reaches $`\beta\to0`$ at
+$`\rho\to T/(T+1)`$. This part is proved as written.
+
+(2) In the dilation about $`x_3`$ the integrand is $`b^{2\eta-1}`$ times
+a function of $`b`$ and of $`\alpha'`$, $`\rho/b^2`$, $`\vartheta`$ that is
+analytic in $`b`$ near 0 where $`\alpha'`$ is bounded and the point is
+outside the two tubes; the boundary of the tube around the edge
+$`(3,4)`$ moves analytically with $`b`$. For large $`\alpha'`$ the
+factor $`x_{01}^2`$ is not uniformly away from zero for complex $`b`$,
+and the scale has to be $`\alpha`$: with $`b''=b/\alpha`$ and
+$`\tau=\rho/(\alpha b)`$, $`x_{03}^2=\alpha^2b''(1-\tau)`$,
+$`x_{02}^2/\alpha\to-1`$, $`x_{01}^2\to-1`$ and
+$`x_{04}^2/\alpha\to-(T+1)-Tb''+c\sqrt{\tau b''}\cos\vartheta`$, which does
+not vanish for $`b''<1/A_1`$ when $`A_1>T/(T+1)`$
+(`twisted_cycle.remaining_charts`). The integrand is
+$`\alpha^{2\eta-1}`$ times a function analytic in $`\alpha`$ near 0, with
+the factor $`b''^{\,\eta-p}`$, which vanishes at $`b''=0`$, where the
+cross-ratio is unbounded. (3) What is left has $`\beta\to0`$ only with
+$`\rho\ge R\nu_1`$, where the integrand is regular; $`y\to0`$ and the
+zero of $`x_{04}^2`$ nowhere; and $`\beta\to1`$ only with
+$`\alpha\ge R_bA_1`$, where it behaves like $`b^{-p}`$; at infinity it
+decays. Parts (2) and (3) are arguments, not complete proofs: the
+bounds are stated, but the motion of the tube boundary and the estimates
+at the ends are not written out. The regions partition the chain
+outside the tubes under the conditions above, with $`R+R_b<1`$ and the
+tube radii matched at $`\beta=R`$ and $`b=R_b`$.
+
+The densities: on the prolongation of $`(1,2)`$, $`r=1+yx`$ and
+$`\int_0^1x^{-1-p}(1+yx)^{p-1}dx=(1+y)^p/|p|`$; on $`(2,3)`$,
+$`r=1-\beta`$; on $`(3,4)`$, the form of Proposition T″ at $`Y_2=0`$;
+on the divisor over $`x_3`$, the form of Proposition T″ at $`b=0`$. The
+first three finite parts are elementary. For a general weight the first
+three densities are $`2\pi i\,M[F]`$ times the same measures: on the
+prolongation of $`(1,2)`$ the loop integral at $`\beta=0`$ is
+$`\oint f(\log z)\,dz/z`$ between the lips, whatever $`y`$ is
+($`dx/(xr)=-dz/z`$ there, with the ends at $`z=-1`$).
+
+*The divisor over $`x_3`$, exactly.* On it put $`u=x_{03}^2/b^2>0`$ and
+$`v=y_\perp/b\in\mathbb R^2`$. Then $`Y=-x_{02}^2/b=u+|v|^2`$ and
+$`N_0=-x_{04}^2/(bT)=a(u+|v-v_0|^2)`$ with $`a=(T+1)/T`$ and
+$`|v_0|^2=1/a`$, and the density of the table is
+$`\pi^{-1}(u+|v|^2)^{p-1}u^{-1-p}[a(u+|v-v_0|^2)]^{p-1}du\,d^2v`$,
+symmetric under $`v\to v_0-v`$, which exchanges the two corners. With
+the regulator $`(u+|v|^2)^{d_1}[a(u+|v-v_0|^2)]^{d_2}`$ a Feynman
+parameter for the $`v`$ integral, a Beta integral in $`u`$ and
+$`B(d_2,d_1)`$ give
+
+```math
+I(d_1,d_2)=a^{-d_1}\,\frac{\Gamma(-p)\,\Gamma(1-p-d_1-d_2)\,\Gamma(d_1)\,\Gamma(d_2)}{\Gamma(1-p-d_1)\,\Gamma(1-p-d_2)\,\Gamma(d_1+d_2)}
+=\frac{1}{|p|}\Big(\frac1{d_1}+\frac1{d_2}\Big)a^{-d_1}+o(1).
+```
+
+Near the two corners the regulator is $`Y^{d_1}`$ and
+$`a^{d_2-d_1}Y_2^{d_2}`$, so the finite part of each half in its radial
+coordinate is $`-\log a/|p|`$. $`\blacksquare`$
+
+Numerically (`twisted_cycle.single_pole_from_faces`,
+`twisted_cycle.edge_12_region`):
+
+- In the two regions of part 1 the segment and the circle over
+  $`e^{2\pi i\eta}-1`$ agree to $`10^{-15}`$ ($`p=-0.3`$, $`\eta=0.3`$,
+  $`T=1.7`$).
+- The finite part on the divisor over $`x_3`$, computed as a
+  three-dimensional integral, is $`-1.5420802`$ against
+  $`-\log((T+1)/T)/|p|=-1.5420784`$ at $`p=-0.3`$, $`T=1.7`$, and
+  $`-1.6347159`$ against $`-1.6347154`$ at $`p=-0.6`$, $`T=0.6`$, the
+  accuracy of that quadrature. The closed form of $`I(d_1,d_2)`$ agrees
+  with an independent quadrature to $`10^{-12}`$, and a direct
+  computation of the finite part with a cutoff on $`|v|^2`$ gives
+  $`-\log((T+1)/T)/|p|`$ to $`10^{-19}`$ at three points.
+- So $`j_{-1}`$ from the faces is $`-2.7201670`$ and $`-2.3442111`$,
+  against $`-2.7201652`$ and $`-2.3442104`$ from the corollary: a
+  relative difference below $`10^{-6}`$, which is the accuracy of the
+  three-dimensional quadrature.
+
+What this adds to Proposition A′: the faces listed, with the
+coefficients $`1`$, $`1`$, $`1`$, $`\tfrac12`$, reproduce the exact
+single pole, so a divisor left out with a non-zero finite part, or a
+wrong coefficient, would show at order 1. (A divisor with zero finite
+part would not show; that none is missing is the content of part 3.)
+It also shows where the single pole does not come from: the
+prolongation of $`(1,2)`$ and the edge $`(2,3)`$ contribute nothing, and
+the edge $`(3,4)`$ and the divisor over $`x_3`$ cancel exactly.
+
 **Where the attachment stops.** The statement asked for is: the
 Lorentzian contour near each cusp, on the resolved space, is homologous
 to the local regularised chain, and everything else contributes at most
@@ -949,30 +1156,31 @@ a single pole. How far that is established:
   weights that grow more slowly than $`|z|^\eta`$.
 - *For the full integral, as integrals*: Proposition A′, for powers; for
   the benchmark weights by the superposition of CUSP_LOCAL_MODEL section
-  12. The single-pole bound is that of the edge-piece theorem.
+  12. The single-pole bound is that of the edge-piece theorem. It is now
+  sharper: an edge piece is $`\kappa_\eta(2/\eta^2)\mathcal L_\eta[F]+O(1)`$
+  with the regulated circle functional $`\mathcal L_\eta`$, for $`z^p`$ at
+  every square and either sign of $`\varrho`$ (the continued pieces), and
+  for the weights of section 12 with spacelike diagonals
+  (CUSP_LOCAL_MODEL section 11.5, corollary); and the regulated integral
+  is known through first order in $`\eta`$ in all three regions
+  (GATE_6_BOUNDS, Corollary M′).
 - *For the full integral, as chains near the edges*: Proposition A″,
   for the reduced form with the transverse angle integrated, in tubes
   around the edge $`(2,3)`$ and around the edge $`(3,4)`$ up to the
   hyperplane $`\beta=0`$, with all three corners. It starts from the
   keyhole chain, to which the real domain with $`-i0`$ is brought slice
   by slice by the "two edges" theorem.
-- *The rest of the keyhole chain, as chains*: outside the tubes it
-  meets, one at a time, the prolongation of the edge $`(1,2)`$ beyond
-  $`x_2`$, the divisor over the cusp $`x_3`$ between its two corners,
-  and infinity. In two charts the local form is exact
-  (`twisted_cycle.remaining_charts`). Near the prolongation of
-  $`(1,2)`$, with $`m=\beta y=-x_{02}^2`$, $`\varepsilon=1/y`$ and
-  $`q=xy`$, the form is $`m^{\eta-1}`$ times a function holomorphic at
-  $`m=0`$ and regular at $`\varepsilon=0`$, with a simple pole at
-  $`q=0`$ only. Near $`x_3`$, with $`\alpha`$ as the scale $`\lambda`$,
-  it is $`\lambda^{2\eta-1}`$ times a function on the divisor. Each is a
-  single divisor, so where the chain is compact in the other variables
-  Lemma T2 should give a chain with one circle. This is not carried
-  out: the pieces have not been matched to one another, and the
-  non-compact ends (the lips of the keyhole towards $`\alpha=\infty`$,
-  $`y\to\infty`$, and the point of the divisor over $`x_3`$ where the
-  cross-ratio is unbounded) need estimates that have not been made. What
-  is known there is the bound on the integral.
+- *The rest of the keyhole chain, as chains*: Proposition R, for
+  powers with $`-1<p<0`$. Outside the tubes the chain meets, one at a
+  time, the prolongation of the edge $`(1,2)`$ beyond $`x_2`$ and the
+  divisor over the cusp $`x_3`$ between its two corners. Next to the
+  first it is two chains with one circle, proved. Next to the second
+  and for the remainder the argument is given but not written out in
+  full. The sum over the faces reproduces the exact single pole, the
+  divisor over $`x_3`$ exactly and the rest to $`10^{-6}`$. Not done: weights for which the
+  circle of the keyhole cannot be shrunk ($`p\ge0`$ and the benchmark
+  weights directly; they are reached by the superposition, as
+  integrals), and the details of parts 2 and 3.
 - *First constraint: the attachment cannot be global in $`y`$.* The
   product chain $`Q`$ of the model is not a chain for the full integrand.
   For real $`\beta\in(0,1)`$, $`y>0`$ and $`\vartheta`$ the far propagator
@@ -984,9 +1192,10 @@ a single pole. How far that is established:
   through which the $`x`$ contour is moved the zero runs over
   $`[-1,0]`$, and reaches the centre $`x=0`$ at
   $`y=T(1-\beta)/((T+1)\beta)`$, $`\vartheta=0`$, a point of the edge
-  $`(3,4)`$. Outside the tubes the chain has to stay the keyhole chain,
-  and for that part only the bound on the integral is known, not a
-  chain.
+  $`(3,4)`$. Outside the tubes the chain has to stay the keyhole chain;
+  there Proposition R treats it one divisor at a time for powers with
+  $`p<0`$ (part 1 proved, parts 2 and 3 argued); otherwise only the
+  bound on the integral is known.
 - *Second constraint: the rotated ray of Theorem A is not a chain for
   the full integrand.* With $`\rho=re^{i\psi}`$ and $`\alpha`$, $`\beta`$
   real,
@@ -1014,8 +1223,20 @@ a single pole. How far that is established:
   carried through. The proved link between $`\Sigma`$ and the real
   domain is CUSP_LOCAL_MODEL Theorems 13.2 and 13.3, which are equalities
   of integrals.
-- *A timelike diagonal*: zeros from opposite sides also meet on an
-  ellipsoid, and nothing here is done.
+- *A timelike diagonal*: as integrals the double and single poles are
+  known in all three regions (GATE_6_BOUNDS, Corollary M′), and for each
+  edge piece (CUSP_LOCAL_MODEL section 11.5, corollary, which covers
+  both signs of $`\varrho`$). As chains: for $`s<0`$, $`t>|s|`$ the edge
+  $`(2,3)`$ piece of CUSP_LOCAL_MODEL section 14, "the piece that
+  works", satisfies Proposition A″ with the substitutions of the
+  paragraph "The timelike piece that works", proved in the same way and
+  checked numerically; its second far corner lies on the prolongation
+  of the edge $`(3,4)`$ beyond $`x_3`$. By the relabelling of section
+  11.3 the piece that works in the other region is the edge $`(4,1)`$.
+  Proposition R has not been redone for it. In the other piece
+  $`x_{01}^2`$ changes sign on the cut, so the keyhole chain passes
+  through a zero of another propagator, where zeros from opposite sides
+  meet on an ellipsoid; that case is not treated.
 
 So no step has failed, and two constraints are explicit: the
 attachment is local, and the rotated ray is not a chain for the full
@@ -1029,23 +1250,45 @@ slice); in the tubes, after the transverse angle is integrated, the
 keyhole chain is homologous to the three regularised local chains plus
 chains with one circle or none (Proposition A″, as chains); and the
 rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
-12, as an integral). For a fixed power the first step is not available
+12, as an integral; Proposition R gives it one divisor at a time for
+powers with $`p<0`$, partly argued). For a fixed power the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
-theorem about chains throughout is the rest of the keyhole chain chart
-by chart, and a homology in place of the first two equalities.
+theorem about chains throughout is the full detail of Proposition R,
+parts 2 and 3, its extension to weights that keep the circle of the
+keyhole, and a homology in place of the first two equalities.
+
+On those two equalities. For every $`\varepsilon>0`$ they can be read
+as statements about chains, for the form with $`x^2-i\varepsilon`$: the
+proof of CUSP_LOCAL_MODEL Theorem 13.3 moves the real domain to
+$`\Sigma`$ through the family $`x_0+i\lambda V`$ without meeting a zero,
+and Theorem 13.2 closes the $`\alpha`$ contour slice by slice on the
+keyholes at displacement $`\varepsilon`$ (a proof by Fubini and Cauchy
+in each slice; reading it as a homology needs an integrable form on the
+swept chain, which is not written). The limit
+$`\varepsilon\to0`$ is then taken on the integrals, on $`\Sigma`$ by
+dominated convergence and on the keyholes inside the edge pieces. At
+$`\varepsilon=0`$ the real domain is not a chain in the complement of
+the cones, so a homology between $`\Sigma`$ and the keyhole chain has to
+avoid it: it would be a deformation of $`\Sigma`$ that closes the
+$`\alpha`$ contour directly, kept off the cones all the way. A remark,
+not proved: to first order in the displacement the straight path from
+the field $`V`$ to a displacement in $`\alpha`$ alone appears to keep
+the sign of the imaginary parts near the zeros, but near the edges,
+where every displacement must vanish, that would need a certificate of
+its own. It has not been attempted.
 
 **What it does not cover.**
 
 - A comparison chain for the integral over $`\Sigma`$. What is missing
   is listed under "Where the attachment stops": the rest of the keyhole
-  chain away from the tubes as a chain, and the passage from $`\Sigma`$
+  chain away from the tubes as a chain, beyond Proposition R, and the passage from $`\Sigma`$
   to the keyhole chain as a homology and not only as an equality of
   integrals.
 - On the whole real domain the passage to $`Q`$ is an identity of
   iterated integrals. It is a homology on slabs (Theorem A), in the
   model.
-- A timelike diagonal.
+- A timelike diagonal, except the piece that works in the tubes.
 - In the model the capped cycle is capped on $`\rho=0`$, which there
   differs from $`z=-1`$ by the frozen propagator. For the full integrand
   the two agree on the exceptional divisor (Proposition T‴).
@@ -1064,7 +1307,15 @@ by chart, and a homology in place of the first two equalities.
   test, and a step missing in the proof of part 3; both are corrected.
   The extension of part 3 along the edge $`(3,4)`$ beyond its corner,
   the bound $`\delta'`$ and the local forms in the remaining charts were
-  added after that review.
+  added after that review. Proposition R, the timelike piece that
+  works, the corollary of CUSP_LOCAL_MODEL section 11.5 and Corollary M′
+  of GATE_6_BOUNDS had a further review, which re-derived every formula
+  (including the exact proof for the divisor over $`x_3`$ and the
+  timelike corner coordinates) with its own code and found one false
+  pointwise bound in a proof, one statement that did not carry over to
+  the timelike piece, and several stale or over-stated sentences; the
+  corrections are in the text. It did not check parts 2 and 3 of
+  Proposition R beyond the chart formulas and the partition.
 
 ## 8. What is open
 
@@ -1080,10 +1331,12 @@ by chart, and a homology in place of the first two equalities.
   the collisions are the pinches at the collinear lines, and they are
   resolved by the blow-up, not by grouping contours. GATE_6_PROOF
   section 6, items 1 and 2, are open as written.
-- **The rest of the keyhole chain as a chain, and the passage from
+- **The rest of the keyhole chain in full detail, and the passage from
   $`\Sigma`$ to the keyhole chain as a homology.** These are now the
   missing steps. The attachment in the tubes around the edges is
-  Proposition A″.
+  Proposition A″, and Proposition R treats the rest one divisor at a
+  time, for powers with $`p<0`$, with part of the argument only
+  sketched.
 - **Weights singular inside the strip**, and **subleading poles**.
 
 Whether the first item can be closed is not known. Section 7 shows that
@@ -1183,6 +1436,8 @@ PYTHONPATH=src pytest -q tests/test_solver.py -k equivalence
 PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01   # section 7: the four terms and the limit
 PYTHONPATH=src python -m geocusp.solver attachment                    # the three corners, the chart, the constraints
 PYTHONPATH=src python -m geocusp.solver attachment --eta 0.05 --edge-piece   # and the whole edge piece (a minute)
+PYTHONPATH=src python -m geocusp.solver singlepole --exponent -0.3         # the single pole: closed form, the box, the faces
+PYTHONPATH=src pytest -q tests/test_single_pole.py
 PYTHONPATH=src pytest -q tests/test_twisted_cycle.py
 ```
 

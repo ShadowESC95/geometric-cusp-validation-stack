@@ -519,6 +519,22 @@ def edge_near_term(p, eta):
     return -2j * np.pi ** (2 + eta) * gamma(eta) ** 2 * gamma(1 + p - eta) / (gamma(1 + p) ** 2 * gamma(1 + 2 * eta - p))
 
 
+def edge_piece_singular_part(p, eta):
+    """The double and single pole of the edge piece A(p; T), the same for every T:
+
+        -2 i pi^(2+eta) B(eta, eta) Gamma(1-p-eta) / (eta Gamma(1-p)^2 Gamma(1+p)).
+
+    A(p; T) minus this is bounded as eta -> 0 (section 11.5, corollary). Up to O(1) it equals
+    -4 i pi^(2+eta) / (eta^2 Gamma(1+p) Gamma(1+eta-p)), which is kappa_eta times
+    2/eta^2 times the regulated circle functional of z^p. Returns an mpmath number.
+    """
+    import mpmath as mp
+
+    p, eta = mp.mpmathify(p), mp.mpf(eta)
+    return (-2j * mp.pi ** (2 + eta) * mp.beta(eta, eta) * mp.gamma(1 - p - eta)
+            / (eta * mp.gamma(1 - p) ** 2 * mp.gamma(1 + p)))
+
+
 def edge_far_term(p, eta, T, sign: int = 1):
     import numpy as np
     from scipy.special import gamma
