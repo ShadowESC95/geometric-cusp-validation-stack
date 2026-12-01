@@ -2165,21 +2165,48 @@ Numerically:
 - Within 2 % of the pinch sphere, a field of Gaussian bumps separates
   every zero, on $`3\times40\,000`$ slices ($`T=0.3,0.727,0.9`$,
   $`\nu=0.05`$; margin at least 0.33).
-- Over the whole base ($`-1<\beta<2`$, $`10^{-4}<r<3`$, 60 000 slices
-  for each $`T`$ and $`\nu=0.05,0.01`$), about 10 % of the slices need
-  a slope. Its 99.9 % quantile is at most 0.19. The largest values, up
-  to 26 at $`T=0.9`$, $`\nu=0.05`$, are at $`\cos\vartheta\approx\pm1`$,
-  next to the projections of the closing edges $`(3,4)`$ and $`(4,1)`$.
+- With a constant rotation the slope is not bounded. Near the chord of
+  the edge $`(3,4)`$ (the segment from the base point of $`L_4`$ to that
+  of $`L_3`$) the real separation
+  $`\alpha_4-\alpha_3=f_{34}/((\beta-T)(1-\beta))`$ has a minimum 0 on
+  the chord. A small imaginary displacement of the base therefore moves
+  the two zeros apart horizontally, and the order of their imaginary
+  parts changes sign around the chord. At a distance of order $`\nu`$
+  the real parts coincide with the imaginary parts in the wrong order:
+  44 such points on 96 rays at $`T=0.727`$, $`\nu=0.05`$. No graph
+  $`\alpha+ih(\alpha)`$ separates them there. The chord of $`(4,1)`$
+  behaves the same way, with $`x_{01}^2`$ in place of $`x_{03}^2`$.
+- So the rotation is switched off at those chords:
+  $`\nu(b)=\nu_0\min\big(1,(d_c/\delta_c)^2\big)`$, with $`d_c`$ the
+  distance to the two chords (`timelike_rotation`). The pinch sphere
+  meets them only at the base point of $`L_4`$, so the pinch stays
+  resolved elsewhere, with separation $`2\nu(b)`$. Near the chords the
+  slope is then of order $`\nu_0d_c`$.
+- With $`\nu(b)`$, on 20 000 slices each over the whole base, within
+  5 % of the pinch sphere, and within $`10^{-5}`$ to $`10^{-1}`$ of the
+  chords ($`T=0.3,0.727,0.9`$), the slope is at most 0.25 for
+  $`\delta_c=0.1`$ and at most 0.07 for $`\delta_c=0.2`$
+  ($`\nu_0=0.05`$).
 
 Not done:
 
-- whether that slope stays bounded near those edges; if it does not, the
-  graph $`\alpha+ih(\alpha)`$ must give way there to a contour that is
-  not a graph;
-- the homotopy from $`\Sigma`$. An exploratory four-dimensional check,
+- the homotopy from $`\Sigma`$. The end chain is
+  $`x+i\big(\nu(b)y_\perp+h\,p_1\big)`$, with $`y_\perp`$ the
+  transverse part in the frame of $`x_2`$. Its first term is the
+  transverse frame field of $`x_2`$, admissible for the cones of $`x_1`$,
+  $`x_2`$, $`x_3`$. Lemma H1(3) holds for any $`h`$ with $`w/h_0`$
+  replaced by the Lipschitz constant of $`h`$ along $`p_1`$, which the
+  slope above bounds. So the spacelike argument should carry over with
+  $`\nu_0`$ as small as $`h_0`$. Still to be done: the margin at the
+  cone of $`x_4`$, where the rotation has the wrong sign, and at the
+  special base points (where $`\nu(b)`$ and the chords meet). An earlier
+  exploratory four-dimensional check, with a constant rotation and not
+  reviewed, found no zero on the wrong side among 13 783 converged
+  probes, but 12 617 probes did not converge. An exploratory four-dimensional check,
   not reviewed, found no zero on the wrong side among 13 783 converged
   probes, but 12 617 probes did not converge;
-- integrability;
+- integrability (expected as in Lemma H4, with the rotation adding a
+  Feynman sign to three invariants);
 - the relation of the resulting keyhole chain over a complex base to the
   edge pieces and their poles.
 
@@ -2237,7 +2264,7 @@ reviewed; the identities above are checked in the tests.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 away from the edges and cusps rests on a lower bound checked numerically; Lemma H4 is written by exponents. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$; not proved (the slope it needs near the closing edges, the homotopy and integrability are open) | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 away from the edges and cusps rests on a lower bound checked numerically; Lemma H4 is written by exponents. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples. Not proved: the homotopy from $`\Sigma`$ and integrability | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |

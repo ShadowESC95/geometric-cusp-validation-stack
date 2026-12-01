@@ -459,6 +459,22 @@ def timelike_required_slope(beta: float, r: float, theta: float, T: float, nu: f
     return S
 
 
+def timelike_rotation(beta: float, r: float, theta: float, T: float, nu0: float = 0.05, delta_c: float = 0.2) -> float:
+    """The rotation nu(b) of the transverse plane at the base point b = (beta, y), |y| = r, angle theta from y4:
+    nu0 min(1, (d_c/delta_c)^2), with d_c the distance in (beta, y) to the chords of the closing edges (3,4) and
+    (4,1) (from the base point of L4, (T, y4), to those of L3, (1, 0), and L12, (0, 0)). A constant rotation
+    puts the zeros of x03^2 and x04^2 (or x01^2 and x04^2) in the wrong order at a distance of order nu from
+    those chords, where the real parts coincide; switching it off quadratically there removes that."""
+    def seg(p, a, b):
+        t = np.clip(np.dot(p - a, b - a) / np.dot(b - a, b - a), 0.0, 1.0)
+        return float(np.linalg.norm(p - (a + t * (b - a))))
+
+    pt = np.array([beta, r * np.cos(theta), r * np.sin(theta)])
+    L4 = np.array([T, np.sqrt(T * (1 - T)), 0.0])
+    d = min(seg(pt, L4, np.array([1.0, 0.0, 0.0])), seg(pt, np.zeros(3), L4))
+    return nu0 * min(1.0, (d / delta_c) ** 2)
+
+
 def alpha_only_slice(f, beta: float, rho: float, kappa: float, s: float = -1.0, t: float = -1.7,
                      h0: float = 0.05, width: float = 0.3) -> complex:
     """Step 3 at one slice: the integral of F(z)/(x01^2 x02^2 x03^2 x04^2) along alpha + i h(alpha), with h of

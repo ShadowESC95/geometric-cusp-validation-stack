@@ -174,3 +174,33 @@ def test_timelike_rotation_separates_the_pinch():
         if abs(np.cos(theta)) < 0.9:                       # away from the plane of the edges (3,4), (4,1)
             worst = max(worst, ch.timelike_required_slope(beta, r * (1 + 0.01 * rng.uniform(-1, 1)), theta, T, nu))
     assert worst < 1.0
+
+
+def test_timelike_rotation_must_vanish_at_the_closing_chords():
+    """Near the chord of the edge (3,4), a constant rotation makes the real parts of the zeros of x03^2 and x04^2
+    coincide with their imaginary parts in the wrong order (a deficit > 0): no contour alpha + i h(alpha)
+    separates them. With the rotation switched off quadratically at the chords the slope stays small."""
+    from scipy.optimize import brentq
+
+    T, beta = 0.727, 0.8
+    r0 = np.sqrt(T / (1 - T)) * (1 - beta)
+    phi = 2.09                                          # a direction in the normal plane of the chord
+
+    def point(s):
+        return r0 + s * np.cos(phi), s * np.sin(phi) / r0
+
+    def dre(s, nu):
+        r, th = point(s)
+        d = ch.timelike_rotated_zeros(beta, r, th, T, nu)
+        return d["u4"]["r"] - d["u3"]["r"]
+
+    s = brentq(lambda u: dre(u, 0.05), 0.005, 0.03, xtol=1e-14)
+    r, th = point(s)
+    d = ch.timelike_rotated_zeros(beta, r, th, T, 0.05)
+    assert -(d["u3"]["m"] + d["u4"]["m"]) > 1e-3
+    worst = 0.0
+    for u in np.linspace(1e-5, 0.05, 400):
+        r, th = point(u)
+        nu = ch.timelike_rotation(beta, r, th, T)
+        worst = max(worst, ch.timelike_required_slope(beta, r, th, T, nu))
+    assert worst < 0.1
