@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **552 tests** and **63 worked example groups**, all passing
+- **562 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -78,7 +78,7 @@ here by an exact computation. The conditions are listed under
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
 | The double pole is uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ at every light-like square, all regions | Written proof (Theorem U of GATE_6_BOUNDS), from the Mellin–Barnes form and its reflection $`s\leftrightarrow t`$; independently checked, confirmed numerically for $`\vert s/t\vert`$ from $`10^{-12}`$ to $`10^{12}`$. The logarithm is the known $`\log(st)/\epsilon`$ of the box |
 | Geometric and Lorentzian cycles give the same functional on holomorphic weights after push-forward to $`\log z`$ | Theorem G of GATE_6_GLOBAL: at every light-like square, with a rate; this is Theorem U restated with two elementary lemmas; independently checked. No chain-level comparison of the two cycles: GATE_6_PROOF section 6 remains open, and an earlier claim that this document settles it was withdrawn on review |
-| In the cusp-local model, the reduced Lorentzian chain against a compact chain with the geometric period | Theorem T of GATE_6_GLOBAL section 7: an explicit polynomial map resolves the cusp, the regulated form becomes a product, and the reduced Lorentzian chain is homologous, by an explicit chain, to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ and, at $`\eta=0`$, the period of the capped cycle. Exact identities checked symbolically and to $`10^{-12}`$ numerically; independently checked. The same local identity holds for the full integrand next to a cusp after the transverse integral (Proposition T′, not separately reviewed). The compact chain is not shown to be the tube over the geometric cycle, and a comparison chain for the integral over the contour is open: the far end of each edge piece and the region away from the cusps are missing |
+| The Lorentzian chain attached to the geometric cycle near the cusps, as chains (cusp-local model) | GATE_6_GLOBAL section 7. In the cusp-local model: an explicit polynomial map resolves the cusp, and the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). For the full integrand: the reduced form has the same local structure at the three corners of an edge piece, with weights $`1,\tfrac12,\tfrac12`$; the compact chain at the near end is a tube over the geometric cycle; and the edge piece minus the three corner terms has a single pole only (confirmed numerically against the cube integral). Independently checked, with corrections. Not done for the full integrand: the reduction of the contour to that form, a chain for the remainder away from the corners, the passage to the contour of GATE_6_CONTOUR, and timelike diagonals. Two constraints are explicit: the attachment is necessarily local (the far propagator vanishes on the global product chain), and the rotated ray of the model is not a chain for the full integrand |
 | A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Computed: agrees with the proved value to about $`10^{-3}`$, within its statistical error, in five runs: the weight $`1`$ at two squares, and $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at the first (GATE_6_CONTOUR section 12 D); independently checked. A paired comparison on the same lines resolves the displacement: the contour integral equals the residue sum to $`4\times10^{-6}`$, and leaving out the Jacobian is detected at five standard errors. Not done with a timelike diagonal |
 | The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
 | The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
@@ -131,7 +131,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 552 tests, about twenty minutes; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 562 tests, about forty minutes; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -156,6 +156,7 @@ PYTHONPATH=src python -m geocusp.solver uniform --region=-+ --eta 1e-3   # the d
 PYTHONPATH=src python -m geocusp.solver direct --lines 256 --processes 4  # a numerical integral over the contour itself
 PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376          # both cycles on the line of log z
 PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01       # the cusp-local chain as a twisted cycle
+PYTHONPATH=src python -m geocusp.solver attachment                        # the three corners of an edge piece, full integrand
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1   # convergence over R^D
 PYTHONPATH=src python -m geocusp.solver holomorphy            # exact expansion of the weights at z = -1
 PYTHONPATH=src python -m examples.lorentzian_all_cusps        # one example group
@@ -406,12 +407,12 @@ src/geocusp/      implementation
   contour_mp.py                         the contour in arbitrary precision, for the regions where float64 fails
   contour_integral.py                   a numerical integral over the contour itself
   rigorous.py                           Arb enclosures of the Mellin–Barnes values (optional python-flint)
-  twisted_cycle.py                      the cusp-local Lorentzian chain as a regularised twisted cycle
+  twisted_cycle.py                      the cusp-local Lorentzian chain as a regularised twisted cycle; the corners of an edge piece
   cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            552 tests
+tests/            562 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

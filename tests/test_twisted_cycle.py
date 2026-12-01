@@ -78,6 +78,187 @@ def test_full_integrand_next_to_the_cusp(eta, R, T):
         tc.full_near_end(lambda L: L, eta, 0.4, T)          # the far propagator can vanish
 
 
+def test_far_propagator_in_the_resolved_coordinates():
+    """The ratio r = x04^2/t used in Proposition T' against the invariants of `cusp_local`, at complex
+    points, and the full cross-ratio as r times that of the model."""
+    from geocusp import cusp_local as cl
+
+    T = 1.7
+    rng = np.random.default_rng(5)
+    for _ in range(50):
+        beta, y = [0.3 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform()) for _ in range(2)]
+        x, theta = -np.exp(-1j * rng.uniform(-3, 3)), rng.uniform(0, pi)
+        alpha, rho = y * (x + beta * (1 - x)), beta * (1 - beta) * (1 - x) * y
+        w, u1, u3, u4 = cl.full_invariants(alpha, beta, rho, np.sqrt(rho) * np.cos(theta), T, 0.0)
+        r = tc.far_propagator_ratio(beta, y, x, theta, T)
+        assert abs(r - u4 / (-T)) < 1e-14
+        assert abs(w * u4 / (u1 * u3 * T) - r * (-1 / ((1 - beta) * (1 + y) * x))) < 1e-12
+        assert abs(r - 1) <= tc.far_propagator_bound(0.3, T)
+
+
+def test_where_the_far_propagator_vanishes():
+    """The two constraints of "Where the attachment stops". (1) On the product chain of the model the
+    far propagator vanishes at x = -1 on a surface, and at the centre x = 0 of the disc at
+    y = T (1 - beta)/((T + 1) beta) with the transverse angle 0. (2) On the rotated ray of
+    Theorem A, rho = r e^(i psi), x04^2 vanishes at sqrt(r) = c cos(theta)/(2 cos(psi/2)) for a
+    real alpha."""
+    from scipy.optimize import brentq
+
+    from geocusp import cusp_local as cl
+
+    T, beta, theta = 1.7, 0.3, 0.4
+    c = 2 * np.sqrt(T * (1 + T))
+    on_surface = lambda y: float(np.real(tc.far_propagator_ratio(beta, y, -1 + 0j, theta, T)))
+    y0 = brentq(on_surface, 1e-6, 0.5)
+    assert abs(tc.far_propagator_ratio(beta, y0, -1 + 0j, theta, T)) < 1e-12
+    assert abs(tc.far_propagator_ratio(0.0, 1.0, -1 + 0j, theta, T)) < 1e-15             # the cusp x_1
+    assert abs(tc.far_propagator_ratio(beta, T * (1 - beta) / ((T + 1) * beta), 0j, 0.0, T)) < 1e-14
+    rng = np.random.default_rng(1)
+    for _ in range(200):                                                                 # nowhere else on |x| = 1
+        b, y, phi, th = rng.uniform(0.02, 0.98), 10 ** rng.uniform(-2, 2), rng.uniform(-3.0, 3.0), rng.uniform(0, pi)
+        assert abs(tc.far_propagator_ratio(b, y, -np.exp(-1j * phi) * (1 + 0j), th, T)) > 1e-3 * abs(np.sin(phi))
+    psi = 1.0
+    root = c * np.cos(theta) / (2 * np.cos(psi / 2))
+    rho = root ** 2 * np.exp(1j * psi)
+    kappa = np.sqrt(rho) * np.cos(theta)
+    alpha = float(np.real(-T * (1 - beta) - rho + c * kappa)) / (T + beta)
+    assert abs(cl.full_invariants(alpha, beta, rho, kappa, T, 0.0)[3]) < 1e-13
+    small = 1e-4 * np.exp(1j * psi)
+    assert np.imag(cl.full_invariants(-0.01, beta, small, np.sqrt(small) * np.cos(theta), T, 0.0)[3]) > 0
+
+
+def test_growth_condition_of_the_attachment_theorem():
+    """Theorem A, part 1, needs the weight to grow more slowly than |z|^eta: on the rotated ray the
+    density in beta of the modulus behaves like beta^(eta - 1 - p) for z^p, p > 0. At eta = 0.3 the
+    exponent is -1.2 for p = 0.5 (not integrable) and -0.7 for p = -0.4. For the weight 1 the
+    density is bounded at beta = 1 and falls like |beta|^(eta - 2), so the whole chain converges."""
+    eta = 0.3
+    exponent = lambda p: np.log(tc.lorentzian_modulus_density(1e-5, eta, 1.0, p)
+                                / tc.lorentzian_modulus_density(1e-4, eta, 1.0, p)) / np.log(0.1)
+    assert abs(exponent(0.5) + 1.2) < 0.01 and abs(exponent(-0.4) + 0.7) < 0.01
+    assert -0.95 < exponent(0.2) < -0.9 and -0.8 < exponent(0.0) < -0.7
+    near_one = [tc.lorentzian_modulus_density(b, eta) for b in (1 - 1e-4, 1 + 1e-4)]
+    assert 50 < near_one[0] < 60 and 50 < near_one[1] < 60
+    far = [tc.lorentzian_modulus_density(b, eta) * abs(b) ** (2 - eta) for b in (1e2, 1e3, -1e3)]
+    assert max(far) / min(far) < 1.01
+    with pytest.raises(ValueError):
+        tc.lorentzian_modulus_density(0.0, eta)
+
+
+@pytest.mark.parametrize("corner", [1, 2])
+def test_far_end_corners_of_the_full_integrand(corner):
+    """Proposition T2 (far end): at the far end of an edge piece the dilation about the next cusp has
+    the exponent 2 eta and each of the two collinear coordinates the exponent eta. At both corners
+    the regulated rectangle equals the torus over (e^(4 pi i eta) - 1)(e^(2 pi i eta) - 1), and the
+    torus period tends to (2 pi i)^3 M[F]."""
+    f = lambda L: L ** 2 + pi ** 2
+    out = tc.far_end_corner(f, 0.3, 1.7, corner)
+    assert abs(out["rectangle"] - out["torus_over_factors"]) < 1e-10 * abs(out["rectangle"])
+    small = tc.far_end_corner(f, 0.001, 1.7, corner)
+    assert abs(small["torus"] / (2j * pi) ** 3 - 2 * pi ** 2 / 3) < 0.1
+    for bad in (dict(corner=3), dict(R_Y=0.2), dict(R_b=0.5)):
+        with pytest.raises(ValueError):
+            tc.far_end_corner(f, 0.3, 1.7, **{"corner": corner, **bad})
+
+
+def test_weighted_chart_against_resolved_coordinates():
+    """Proposition T3 (the tube): the coordinates of the weighted chart are exact ratios of invariants,
+    and on the exceptional divisor y = 0 the chart coordinate a is a multiple of beta/(1 - beta) and
+    the cross-ratio is -1/x. So the capped cycle of example 36 is a circle in beta times the unit
+    circle of x on that divisor, and the compact chain of Proposition T' is a tube over it."""
+    out = tc.chart_dictionary()
+    assert max(out["constant_spread"]) < 1e-10 and out["cross_ratio_identity"] < 1e-9
+    assert abs(out["constants"][2] - 1) < 1e-10 and abs(out["constants"][0] + out["constants"][1]) < 1e-10
+    assert abs(out["constants"][0] ** 2 - out["t"] / out["s"]) < 1e-10
+    other = tc.chart_dictionary(angle=2.3)                         # another normalisation of the spinors
+    assert abs(other["constants"][0] ** 2 - other["t"] / other["s"]) < 1e-10
+    assert abs(other["constants"][2] + 1) < 1e-10 and abs(other["constants"][0] - other["constants"][1]) < 1e-10
+    sizes = sorted(out["on_divisor"])
+    assert out["on_divisor"][sizes[0]] < 1e-3                      # at |y| = 1e-8
+    assert out["on_divisor"][sizes[0]] < out["on_divisor"][sizes[1]] < out["on_divisor"][sizes[2]]
+
+
+def test_three_corners_carry_the_double_pole_of_an_edge_piece():
+    """The edge piece of the full integral (the cube integral of CUSP_LOCAL_MODEL section 11) minus the
+    three local torus terms has a single pole only: eta times the difference changes by less than
+    a fifth from eta = 0.1 to 0.05 (observed -220.9 i and -241.4 i, converging to about -264 i).
+    With one far corner left out it would grow by more than a third."""
+    a = tc.edge_piece_against_corners(0.2, 0.1, 1.7)
+    b = tc.edge_piece_against_corners(0.2, 0.05, 1.7)
+    assert abs(a["eta_times_remainder"].imag + 220.9) < 0.5 and abs(b["eta_times_remainder"].imag + 241.4) < 0.5
+    assert abs(b["eta_times_remainder"]) < 1.2 * abs(a["eta_times_remainder"])
+    without = [x["eta_times_remainder"] + x["eta"] * x["far"][1] for x in (a, b)]
+    assert abs(without[1]) > 1.3 * abs(without[0])
+    assert abs(a["far"][0] - a["far"][1]) < 0.02 * abs(a["far"][0])    # the two far corners weigh the same
+
+
+def test_coordinates_of_the_second_far_corner_are_exact():
+    """Proposition T2, corner 2: with alpha = alpha_4 + b Y and |v - v*|^2 = b^2 (T+1-b)(1-x) Y/(T+1),
+    x03^2 = b^2 x Y and x04^2 = -(T+1-b) b Y exactly, and x02^2 = -b T/(T+1) at the corner."""
+    T = 1.7
+    rng = np.random.default_rng(3)
+    c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
+    for _ in range(50):
+        b, Y = 0.2 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform()), 0.05 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform())
+        x, theta = -np.exp(-1j * rng.uniform(-3, 3)), rng.uniform(0, pi)
+        P2 = (T + 1 - b) * (1 - x) * Y / (T + 1)
+        rho = b * b * (k * k + 2 * k * np.sqrt(P2) * np.cos(theta) + P2)          # |v|^2
+        kappa = b * (k + np.sqrt(P2) * np.cos(theta))                              # v . e
+        alpha = (-T * b - rho + c * kappa) / (T + 1 - b) + b * Y
+        beta = 1 - b
+        w = -alpha * beta - rho
+        x03, x04 = w + alpha, -T * (1 - beta) - alpha * (T + beta) - rho + c * kappa
+        assert abs(x03 - b * b * x * Y) < 1e-14 and abs(x04 + (T + 1 - b) * b * Y) < 1e-14
+    assert abs((-T * 0.1 - 0.01 * k * k + c * 0.1 * k) / (T + 0.9) * 0.9 + 0.01 * k * k - 0.1 * T / (T + 1)) < 1e-15
+
+
+def test_the_contour_near_a_cusp_is_the_transverse_dilation_over_the_triangle():
+    """The link between the contour of GATE_6_CONTOUR and the chain of Theorem A. Close to a cusp only
+    its own frame field is switched on. Over the triangle of the frame (beta >= 0, alpha <= 0) the
+    displacement is exactly nu y_perp, so rho -> (1 + i nu)^2 rho: the chain Lambda_psi with
+    psi = 2 atan(nu). Outside the triangle there is a longitudinal part as well, and what it adds to
+    the imaginary parts of the three near invariants is not positive."""
+    from geocusp import feynman_contour as fc
+    from geocusp import lorentzian_edges as le
+
+    C = fc.Contour(region="--")
+    pm, pp = C.p[0], C.p[1]
+    e1, e2 = le._transverse_basis(pm, pp)
+    rng = np.random.default_rng(0)
+    over, outside, worst, largest = 0, 0, 0.0, -np.inf
+    for _ in range(1500):
+        alpha, beta = rng.uniform(-0.012, 0.012), rng.uniform(-0.012, 0.012)
+        y = (rng.normal() * e1 + rng.normal() * e2) * 10 ** rng.uniform(-4, -1.3)
+        x0 = C.x[1] + alpha * pm + beta * pp + y
+        m = C.weights(x0)
+        if not (m[1] == 1.0 and m[0] == 0 and m[2] == 0 and m[3] == 0):
+            continue
+        V = C.field(x0)
+        if beta >= 0 and alpha <= 0:
+            over += 1
+            worst = max(worst, np.linalg.norm(V - C.nu * y) / np.linalg.norm(C.nu * y))
+        else:
+            outside += 1
+            largest = max(largest, max(2 * fc.mdot(V - C.nu * y, x0 - C.x[i]) for i in (0, 1, 2)))
+    assert over > 200 and outside > 600
+    assert worst < 1e-9 and largest <= 0
+
+
+def test_attachment_report_for_the_solver():
+    out = tc.attachment_report(0.2, 0.3, 1.7)
+    assert out["near_corner"]["difference"] < 1e-10 and out["near_corner"]["bound_on_far_propagator"] < 1
+    assert all(row["difference"] < 1e-10 for row in out["far_corners"])
+    assert abs(out["weighted_chart"]["constants"][0][0] ** 2 - out["weighted_chart"]["t_over_s"]) < 1e-9
+    growth = out["theorem_A_growth"]
+    assert growth["integrable_at_the_cusp"] and abs(growth["density_exponent_in_beta"] - growth["expected"]) < 0.03
+    assert max(out["constraints"][k] for k in ("far_propagator_at_centre_of_disc",
+                                               "far_propagator_at_x_minus_one_cusp_1",
+                                               "x04_squared_on_rotated_ray")) < 1e-12
+    assert "edge_piece" not in out
+    with pytest.raises(ValueError):
+        tc.attachment_report(0.2, 0.7)
+
+
 def test_report_and_argument_checks():
     out = tc.report(etas=(0.1,), R=0.4)
     assert all(out["identities"].values()) and abs(out["circle_mean"] - 2 * pi ** 2 / 3) < 1e-12

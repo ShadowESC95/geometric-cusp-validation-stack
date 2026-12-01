@@ -9,10 +9,16 @@ same functional on holomorphic weights, in the leading infrared term, at
 every light-like square and with a rate. For the integral over the
 contour no comparison chain is given, and GATE_6_PROOF section 6, items 1
 and 2, stay open as written. Section 7 gives a comparison chain in the
-cusp-local model: there the reduced Lorentzian chain is homologous to a
-regularised chain whose leading part is a compact chain around the two
-exceptional divisors, with the period of the capped cycle at $`\eta=0`$
-(it is not shown to be the tube over the cycle of example 36).
+cusp-local model: there the Lorentzian chain on a slab through the cusp
+is homologous to a regularised chain whose leading part is a compact
+chain around the two exceptional divisors, with the period of the capped
+cycle at $`\eta=0`$. For the full integrand the reduced form has the
+same local structure at the three corners of an edge piece, the compact
+chain at the near end is a tube over the geometric cycle, and the three
+corner terms account for the whole double pole of the edge piece. The
+reduction of the contour to that form is not written out for the full
+integrand, and a comparison chain away from the corners, and for
+$`\Sigma`$, is missing.
 
 The weaker statement is Theorem U of
 [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, together with two
@@ -515,56 +521,396 @@ $`3\times10^{-15}`$, while their common value differs from that of the
 model by about one per cent (for example $`83.644i`$ against $`82.736i`$).
 
 So next to each cusp the leading compact chain and its period are the
-same for the full integrand as for the model. This is still a local
-statement about the reduced form. It has not been through a separate
-review.
+same for the full integrand as for the model. This is a local
+statement about the reduced form. It does not say how the contour is
+brought to that form.
+
+**Proposition T″ (the far end of an edge piece).** Keep the full
+integrand. Let $`0<\eta<\tfrac12`$ and let $`f`$ be holomorphic on
+$`|\operatorname{Im}L|<\pi+\delta_1`$ with the growth of Theorem T; the
+radii $`R_b`$ and $`R_Y`$ below are small, depending on $`\delta_1`$ and
+$`T`$. At the far end $`\beta\to1`$ of the edge piece of the edge
+$`(2,3)`$ put $`b=1-\beta`$, the dilation about the next cusp $`x_3`$.
+There are two corners.
+
+*Corner 1, the edge $`(2,3)`$.* In the coordinates of Lemma T1 put
+$`y=bY`$. Then $`x_{04}^2=-bT\,N`$ with
+
+```math
+N=1+\Big(1+\frac1T\Big)A-\frac cT\sqrt P\cos\vartheta+\frac{b\,(P-A)}{T},\qquad A=Y\,(1-b(1-x)),\quad P=(1-b)(1-x)\,Y,
+```
+
+and $`t`$ times the full form is
+
+```math
+-\,b^{2\eta-1}(1-b)^{\eta-1}\;Y^{\eta-1}(1+bY)^{-1}\;(1-x)^\eta\,\frac{f(L)}{N}\;db\wedge dY\wedge\frac{dx}{x},
+\qquad L=\log\!\Big(\!-\frac{N}{(1+bY)\,x}\Big).
+```
+
+*Corner 2, the edge $`(3,4)`$*, the null line on which $`x_{03}^2`$ and
+$`x_{04}^2`$ vanish together. (The edge runs from $`x_3`$ at $`\beta=1`$
+to $`x_4`$ at $`\beta=-T`$, so $`b>0`$ is on the edge itself: at $`Y=0`$
+the point is $`x_3+\tfrac{b}{T+1}\,p_3`$.) Let
+$`v`$ be the transverse position, $`e`$ the unit transverse direction of
+the far edge, $`v_*=b\sqrt{T/(T+1)}\,e`$, and $`\alpha_4`$ the zero of
+$`x_{04}^2`$ in $`\alpha`$. Put
+
+```math
+\alpha=\alpha_4+b\,Y,\qquad |v-v_*|^2=b^2\,\frac{(T+1-b)(1-x)\,Y}{T+1}.
+```
+
+Then, exactly, $`x_{03}^2=b^2xY`$, $`x_{04}^2=-(T+1-b)\,bY`$ and
+$`x_{02}^2=-bW`$ with $`W=T/(T+1)`$ at $`Y=0`$, and $`t`$ times the full
+form is
+
+```math
+-\,b^{2\eta-1}\Big[\frac{(T+1-b)(1-x)}{T+1}\Big]^{\eta}\,Y^{\eta-1}\;\frac{-T}{(T+1)\,W\,x_{01}^2}\;f(L)\;db\wedge dY\wedge\frac{dx}{x},
+\qquad L=\log\!\Big(\!-\frac1x\Big)+\log\frac{-W\,(T+1-b)}{x_{01}^2\,T},
+```
+
+where $`-T/((T+1)Wx_{01}^2)`$ and the last logarithm's argument equal 1
+at the corner. Here the square root is $`\sqrt{P_2}`$ with
+$`P_2=(T+1-b)(1-x)Y/(T+1)`$, the angle $`\vartheta'`$ is that of
+$`v-v_*`$ against $`e`$, and $`W`$ and $`x_{01}^2`$ are polynomials in
+$`b`$, $`Y`$, $`x`$ and $`\sqrt{P_2}\cos\vartheta'`$ divided by
+$`T+1-b`$; at $`Y=0`$ they are $`T/(T+1)`$ and $`-(1-b/(T+1))`$.
+
+Both displayed forms are the integrands for $`b`$ increasing. As
+pull-backs of the form they have the opposite sign, since
+$`d\beta=-db`$.
+
+In both corners the factors other than the powers of $`b`$ and $`Y`$
+depend on the transverse direction through one square root times a
+cosine, and after the transverse integral they are holomorphic in
+$`(b,Y)`$ near $`(0,0)`$, as in Proposition T′. Hence, for $`R_b`$ and
+$`R_Y`$ small,
+
+```math
+\int_{(0,R_b]\times(0,R_Y]\times\ell}=\frac{1}{(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)}\int_{S_{R_b}\times S_{R_Y}\times\ell},
+```
+
+and the period of each torus at $`\eta=0`$ is $`(2\pi i)^3M[F]`$.
+
+*Proof.* The identities for the invariants are substitutions
+(`tests/test_twisted_cycle.py` checks those of corner 2 to
+$`10^{-14}`$ at complex points). Lemma T2 applies with the exponent $`2\eta`$ in $`b`$ and
+$`\eta`$ in $`Y`$. $`\blacksquare`$
+
+Numerically (`twisted_cycle.far_end_corner`, $`T=1.7`$, $`\eta=0.3`$,
+$`R_b=0.1`$, $`R_Y=0.02`$): for the weights 1, $`\log^2z+\pi^2`$ and
+$`z^{0.2}`$ the rectangle and the torus term agree to $`5\times10^{-15}`$
+at both corners, and for $`\log^2z+\pi^2`$ the torus periods divided by
+$`(2\pi i)^3`$ are $`6.528+0.06i`$ and $`6.527+0.06i`$ at $`\eta=0.001`$,
+against $`M[F]=6.580`$.
+
+So an edge piece has three corners. Their compact chains carry the
+coefficients $`(e^{2\pi i\eta}-1)^{-2}`$ at the near end and
+$`[(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)]^{-1}`$ at each of the two far
+corners, that is $`1,\tfrac12,\tfrac12`$ times $`(2\pi i\eta)^{-2}`$ to
+leading order, each with the period $`(2\pi i)^3M[F]`$: two units for an
+edge piece, four for the two edge pieces of the square. The sum equals
+the proved $`4M[F]`$. That nothing else contributes a double pole is the
+edge-piece theorem (Proposition A′ below); it does not follow from the
+local identities.
+
+**Proposition T‴ (the compact chain at the near end is a tube over the
+geometric cycle).** In the weighted chart of GATE_6_CLOSURE section 3,
+with the twistors of `real_square_twistors`,
+
+```math
+a=\sqrt{t/s}\;\frac{x_{01}^2}{x_{04}^2},\qquad d=-\sqrt{t/s}\;\frac{x_{03}^2}{x_{04}^2},\qquad ad-bc=\frac{x_{02}^2}{x_{04}^2},
+```
+
+exactly, up to the signs of the last two, which depend on the
+normalisation of the spinors (as displayed at the angle 1.1 of
+`real_square_twistors`, both reversed at 2.3). The three ratios are
+constant to $`10^{-13}`$ on 120 real points, the first constant squared
+is $`t/s`$, and $`bc/(ad)=1+z`$ to $`10^{-11}`$. With the full $`x_{04}^2`$,
+on the divisor $`y=0`$ of the resolved coordinates
+
+```math
+a=\frac{1}{\sqrt{t/s}}\,\frac{\beta}{1-\beta},\qquad z=-\frac1x ,
+```
+
+so $`y=0`$ is the exceptional divisor $`E`$ with the coordinates
+$`(a,z)`$ of GATE_6_CLOSURE, and the cap $`z=-1`$ is $`x=1`$, that is
+$`\rho=0`$. The capped cycle $`C=\{|a|=R_a\}\times\{z=e^{i\phi}\}`$ (times
+the transverse circle) is therefore a circle around $`\beta=0`$ times the
+loop $`\ell`$, on $`y=0`$. The circle $`|a|=R_a`$ is
+$`|\beta/(1-\beta)|=k`$ with $`k=R_a\sqrt{t/s}`$; it meets the segment at
+$`\beta=k/(1+k)`$ and lies in $`|\beta|\le k/(1-k)`$, so
+$`k/(1-k)\le R`$ is needed. Lemma T2 holds for any closed curve around
+the puncture based at a point of the segment, so in Proposition T′ the
+circle $`|\beta|=R`$ can be replaced by that one, with the segment
+$`(0,k/(1+k)]`$, and the compact chain is then the set of points with
+$`|y|=R`$ over $`C`$: a tube around $`E`$ over the geometric cycle. At
+$`\eta=0`$ the reduced form has the residue
+$`\pm F\,\frac{da}{a}\wedge\frac{dz}{z}`$ on $`y=0`$, whose period over
+the circle and the loop is $`(2\pi i)^2M[F]`$; the tube gives $`2\pi i`$
+times that, which is $`P_0`$. The integral of $`\omega`$ over the fibre
+angle is $`2\pi i\,\frac{da}{a}\wedge\frac{dz}{z}`$ (Lemma G1), so this
+is $`\int_CF\omega`$.
+
+*Proof.* The three ratios are the standard relation between brackets
+and invariants, with constants fixed by the normalisation; on $`y=0`$,
+$`\alpha=\rho=0`$, so $`x_{01}^2=s\beta`$, $`x_{04}^2=t(1-\beta)`$ and
+$`z=-1/x`$ by Lemma T1 and the formula for $`x_{04}^2`$.
+`twisted_cycle.chart_dictionary` evaluates the chart on the complexified
+points of the tube: the two relations hold up to $`1.6\times10^{-2}`$,
+$`1.6\times10^{-3}`$, $`1.5\times10^{-4}`$ at $`|y|=10^{-4},10^{-6},10^{-8}`$,
+that is up to $`O(\sqrt{|y|})`$. $`\blacksquare`$
+
+The transverse circle of $`C`$ is the phase of $`b`$, which is the
+transverse angle on $`E`$ only in the sense of GATE_6_CLOSURE section 3
+(a numerical statement at leading order). In the propositions above the
+transverse angle is integrated. On the tube $`|d|/|y|\to\sqrt{s/t}`$, so
+$`y`$ is proportional to the square of the radial variable $`\lambda`$
+of the weights $`(1,1,2)`$: one turn of $`y`$ with the full transverse
+circle is one turn of $`\lambda`$ with the fibre angle in $`[0,\pi)`$,
+the range in Lemma G1.
+
+**Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
+$`\Lambda_\psi`$ be the Lorentzian chain of the model with the
+prescription realised as in CUSP_LOCAL_MODEL section 8: $`\alpha`$ and
+$`\beta`$ real, $`\rho`$ on the ray $`e^{i\psi}(0,\infty)`$. Let
+$`0<R<1`$ and $`f`$ as in Theorem T and in the cited theorem, with in
+addition $`|f(L)|\le A\,e^{\sigma_+\operatorname{Re}L}`$ for
+$`\operatorname{Re}L\ge0`$, where $`\sigma_+<\eta`$. (Polynomially
+bounded weights qualify; $`z^p`$ does only for
+$`\eta-1<\operatorname{Re}p<\eta`$.) Then:
+
+1. On the slab $`0<\beta<R`$, and on $`-R<\beta<0`$, the integral of
+   $`\Omega_\eta`$ over $`\Lambda_\psi`$ converges absolutely.
+2. $`\Lambda_\psi\cap\{0<\beta<R\}`$ is homologous to
+   $`\Psi\big((0,R)\times(0,\infty)\times\ell\big)`$: their difference is
+   the boundary of the chain swept by the deformations of the cited
+   proof at each fixed $`\beta`$, up to faces on $`\beta=0`$ and
+   $`\beta=R`$, on which the form restricts to zero.
+3. $`\Lambda_\psi\cap\{-R<\beta<0\}`$ is a boundary up to such faces.
+4. Hence the part of the Lorentzian chain in the slab $`|\beta|<R`$
+   through the cusp is homologous to the regularised local chain plus a
+   chain with one circle:
+
+```math
+\int_{\Lambda_\psi\cap\{|\beta|<R\}}\Omega_\eta=\frac{P_\eta}{(e^{2\pi i\eta}-1)^2}+\frac{E^\beta_\eta}{e^{2\pi i\eta}-1},
+```
+
+   with $`P_\eta`$ the period of the torus $`S_R\times S_R\times\ell`$ and
+   $`E^\beta_\eta`$, over $`S_R\times(R,\infty)\times\ell`$, analytic at
+   $`\eta=0`$: the remaining piece contributes at most a single pole.
+
+*Proof.* (1) With $`\rho=\beta c\,e^{i\psi}`$ the modulus of the form is
+$`\beta^{\eta-1}c^\eta\,d\beta\,dc\,d\alpha`$ over
+$`|\alpha+ce^{i\psi}|\,|\alpha+1+ce^{i\psi}|\,|\alpha(1-\beta)-\beta ce^{i\psi}|`$
+times $`|f|`$. For bounded $`f`$ the $`\alpha`$ integral is at most
+$`C\,(1+\log(1/\beta)+\log^+(1/c))/(c(1+c))`$, the $`c`$ integral
+converges at both ends, and what is left is
+$`\beta^{\eta-1}(1+\log(1/\beta))`$, integrable on $`(0,R)`$. The growth
+of $`f`$ enters in two places. Where $`|\alpha|\lesssim\beta c`$ the
+cross-ratio is of order $`1/(\beta(1+c))`$, so a weight growing like
+$`|z|^{\sigma_+}`$ leaves $`\beta^{\eta-1-\sigma_+}`$: this is why
+$`\sigma_+<\eta`$ is needed. For large $`c`$ the cross-ratio is small,
+of order $`1/c`$ where $`|\alpha|\sim c`$, so a weight growing like
+$`|z|^{-\sigma}`$ costs $`c^{\sigma}`$, and the $`c`$ integral converges
+because $`\sigma<1-\eta`$. For $`\beta<0`$ the same bounds hold. (2) At
+fixed
+$`\beta\in(0,R)`$ the cited proof closes the $`\alpha`$ contour around
+the cut from the zero of $`x_{03}^2`$ (the other two zeros are in the
+lower half plane), rescales, rotates the $`\rho`$ ray at fixed
+$`u_3/\rho`$ without crossing $`y=-1`$, and moves the $`x`$ contour to
+the unit circle. Each step sweeps a chain in the two-dimensional slice
+on which the form is closed and, by the bounds of that proof,
+integrable; their union over $`\beta\in(0,R)`$ is a chain whose boundary
+is the difference of the two chains and faces at constant $`\beta`$,
+where $`d\beta`$ vanishes. For $`\psi>\pi/2`$ the keyhole has to be small
+enough not to reach the zero of $`u_1`$: in the rescaled variable its
+radius $`r_0`$ must satisfy $`\beta r_0<\sin\psi`$. (3) For $`\beta<0`$ all three zeros are in
+the upper half plane and the $`\alpha`$ contour closes in the lower one.
+(4) From (2), (3) and Theorem T with $`(0,R)\times(0,\infty)`$ in place
+of $`(0,1)\times(0,\infty)`$. $`\blacksquare`$
+
+Without the condition $`\sigma_+<\eta`$ part 1 is false. For $`z^p`$
+with $`p>0`$ the density of the modulus in $`\beta`$ behaves like
+$`\beta^{\eta-1-p}`$ (`twisted_cycle.lorentzian_modulus_density` at
+$`\eta=0.3`$, $`\psi=1`$: exponent $`-0.92`$ for $`p=0.2`$, still
+integrable, and $`-1.20`$ for $`p=0.5`$, not). For
+$`\operatorname{Re}p\ge\eta`$ the displayed formula survives only as an
+iterated integral.
+
+For bounded $`f`$ the modulus of $`\Omega_\eta`$ is integrable over all
+of $`\Lambda_\psi`$, not only over the slab (numerically at
+$`\eta=0.3`$, $`\psi=1`$: the density in $`\beta`$ is bounded at
+$`\beta=1`$ and falls like $`|\beta|^{\eta-2}`$ at infinity). So the slab
+is a choice: it is the neighbourhood of the cusp in which both chains
+have $`\beta`$ as a real coordinate. The statement over $`0<\beta<1`$ is
+not written out.
+
+**Proposition A′ (an edge piece of the full integral against its three
+corners).** Let both diagonals be spacelike and let $`A(p;T)`$ be the
+edge piece of CUSP_LOCAL_MODEL section 11 for $`z^p`$, with $`p`$ and
+$`\eta`$ as in the theorem "edge piece" there. Let
+$`P^{\rm near}_\eta`$, $`P^{{\rm far},1}_\eta`$, $`P^{{\rm far},2}_\eta`$
+be the torus periods of Propositions T′ and T″, and
+$`\kappa_\eta=-\pi^{1+\eta}/\Gamma(1+\eta)`$ (the prefactor $`s`$ and the
+measure of the transverse space). Then
+
+```math
+A(p;T)=\kappa_\eta\Big[\frac{P^{\rm near}_\eta}{(e^{2\pi i\eta}-1)^2}+\frac{P^{{\rm far},1}_\eta+P^{{\rm far},2}_\eta}{(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)}\Big]+O\Big(\frac1\eta\Big).
+```
+
+*Proof.* By the cited theorem $`A=A_{\rm near}+A_{\rm far}+O(1/\eta)`$, and
+each of the two terms is $`-2\pi^2i\,\frac{\sin\pi p}{\pi p}\,\eta^{-2}+O(1/\eta)`$.
+The three torus periods are analytic in $`\eta`$ and equal
+$`(2\pi i)^3\sin\pi p/(\pi p)`$ at $`\eta=0`$, so the first term in the
+bracket is $`2\pi i\,\frac{\sin\pi p}{\pi p}\,\eta^{-2}+O(1/\eta)`$ and
+the second is the same. $`\blacksquare`$
+
+This is a statement about integrals, and its remainder comes from the
+edge-piece theorem; it is not a second derivation of the coefficient.
+What it adds is the identification, to leading order, of the two
+leading terms with the three compact chains. Numerically
+(`edge_piece_against_corners`; at the near end $`R=0.05`$ in the first
+case and $`R=0.03`$ in the second; $`R_b=0.1`$, $`R_Y=0.02`$ at the far
+end), with the edge piece from the cube integral of section 11:
+
+| $`p,\ T`$ | $`\eta`$ | $`\eta^2A`$ | $`\eta^2\kappa[\dots]`$ | $`\eta\,(A-\kappa[\dots])`$ |
+| --- | --- | --- | --- | --- |
+| $`0.2,\ 1.7`$ | 0.2 | $`-50.62i`$ | $`-13.16i`$ | $`-187.3i`$ |
+| | 0.1 | $`-44.23i`$ | $`-22.14i`$ | $`-220.9i`$ |
+| | 0.05 | $`-40.70i`$ | $`-28.63i`$ | $`-241.4i`$ |
+| | 0.02 | $`-38.47i`$ | $`-33.37i`$ | $`-255.0i`$ |
+| $`0,\ 0.6`$ | 0.2 | $`-49.93i`$ | $`-11.69i`$ | $`-191.2i`$ |
+| | 0.1 | $`-45.44i`$ | $`-21.63i`$ | $`-238.1i`$ |
+| | 0.05 | $`-42.66i`$ | $`-29.28i`$ | $`-267.6i`$ |
+| | 0.02 | $`-40.80i`$ | $`-35.05i`$ | $`-287.7i`$ |
+
+The last column converges: the difference is a single pole. With the
+one-dimensional form of the edge piece (`one_dimensional=True`) the
+first case continues to $`-259.7i`$, $`-262.2i`$, $`-263.6i`$ at
+$`\eta=0.01,0.005,0.002`$, and the second to $`-294.8i`$ and $`-300.6i`$
+at $`\eta=0.01`$ and $`0.002`$. The limit depends on the radii, as the
+coefficient of a single pole must. With one far corner left out the
+column would grow like $`1/\eta`$. The two far corners weigh the same
+to one per cent.
+
+**Where the attachment stops.** The statement asked for is: the
+Lorentzian contour near each cusp, on the resolved space, is homologous
+to the local regularised chain, and everything else contributes at most
+a single pole. How far that is established:
+
+- *In the model*: all of it, Theorem A, on a slab through the cusp, for
+  weights that grow more slowly than $`|z|^\eta`$.
+- *For the full integral, as integrals*: Proposition A′, for powers; for
+  the benchmark weights by the superposition of CUSP_LOCAL_MODEL section
+  12. The single-pole bound is that of the edge-piece theorem.
+- *For the full integral, as chains near a corner*: the first step,
+  from the real domain with $`-i0`$ to the keyhole at fixed $`\beta`$,
+  $`\rho`$ and transverse angle, is the "two edges" theorem of
+  CUSP_LOCAL_MODEL section 9, a deformation of the $`\alpha`$ contour in
+  each slice. The later steps of Theorem A (rescaling, rotating the
+  ray, moving the $`x`$ contour) meet no obstacle inside $`|y|<R_y`$: the
+  bound of Proposition T′ holds for $`|x|\le1`$ and the rotation keeps
+  $`|y|`$. Stopping at $`|y|=R_y`$ adds a chain on which $`y`$ is bounded
+  away from 0. At the second far corner the same steps are needed with
+  $`x_{04}^2`$ in the role of $`x_{02}^2`$. None of this has been written
+  out as a proof.
+- *First constraint: the attachment cannot be global in $`y`$.* The
+  product chain $`Q`$ of the model is not a chain for the full integrand.
+  For real $`\beta\in(0,1)`$, $`y>0`$ and $`\vartheta`$ the far propagator
+  is $`A+Bx+C\sqrt{1-x}`$ with $`A,B>0`$, and its zeros in $`x`$ are real
+  and lie in $`(-\infty,0]`$. On $`Q`$, where $`|x|=1`$, it therefore
+  vanishes exactly at $`x=-1`$ on the surface
+  $`(1-\beta)-y\,(1-2\beta-\beta/T)=(c/T)\sqrt{2\beta(1-\beta)y}\,\cos\vartheta`$,
+  which at $`\beta=0`$ is $`y=1`$, the cusp $`x_1`$. Inside the disc
+  through which the $`x`$ contour is moved the zero runs over
+  $`[-1,0]`$, and reaches the centre $`x=0`$ at
+  $`y=T(1-\beta)/((T+1)\beta)`$, $`\vartheta=0`$, a point of the edge
+  $`(3,4)`$. Away from the corners the chain has to stay the keyhole
+  chain, and for that part only the bound on the integral is known, not
+  a chain.
+- *Second constraint: the rotated ray of Theorem A is not a chain for
+  the full integrand.* With $`\rho=re^{i\psi}`$ and $`\alpha`$, $`\beta`$
+  real,
+  $`\operatorname{Im}x_{04}^2=\sin(\psi/2)\sqrt r\,\big(c\cos\vartheta-2\sqrt r\cos(\psi/2)\big)`$,
+  which is positive for small $`r`$ when $`\cos\vartheta>0`$, and
+  $`x_{04}^2`$ vanishes on $`\Lambda_\psi`$ at
+  $`\sqrt r=c\cos\vartheta/(2\cos(\psi/2))`$ for a real $`\alpha`$. This
+  is harmless next to the cusp, where $`x_{04}^2`$ is close to $`t`$, but
+  it means that $`\Lambda_\psi`$ cannot be the global starting chain: for
+  the full integrand that has to be $`\Sigma`$.
+- *From these chains to the contour $`\Sigma`$ of GATE_6_CONTOUR*: close
+  to a cusp only the frame field of that cusp is switched on. Over the
+  triangle of the frame ($`\beta\ge0`$, $`\alpha\le0`$) it is exactly the
+  transverse dilation $`y_\perp\to(1+i\nu)y_\perp`$, so there $`\Sigma`$
+  is the germ at the cusp of $`\Lambda_\psi`$ with $`\psi=2\arctan\nu`$,
+  up to a reparametrisation of the ray (checked on a sample of points to
+  $`10^{-9}`$). Outside the triangle $`\Sigma`$ has in addition a
+  longitudinal displacement of order $`\kappa`$, which makes $`\beta`$
+  complex. What it adds to the imaginary parts of the three near
+  invariants is not positive (GATE_6_CONTOUR section 2), so scaling it to
+  zero keeps the chain on the same side of the three cones. Whether the
+  integrals are dominated uniformly along that scaling has not been
+  checked, and farther from the cusp $`\Sigma`$ is built from the other
+  fields, where $`\Lambda_\psi`$ is no guide. Nothing of this passage is
+  carried through. The proved link between $`\Sigma`$ and the real
+  domain is CUSP_LOCAL_MODEL Theorems 13.2 and 13.3, which are equalities
+  of integrals.
+- *A timelike diagonal*: zeros from opposite sides also meet on an
+  ellipsoid, and nothing here is done.
+
+So no step of the model has failed, and two constraints are explicit:
+the attachment is local, and the rotated ray is not a chain for the
+full integrand. What is missing for a theorem about chains is the local
+attachment for the full integrand, the remainder away from the corners,
+and the passage to $`\Sigma`$.
 
 **What it does not cover.**
 
-- The integral over $`\Sigma`$. Proposition T′ carries the local identity
-  to the full integrand next to a cusp, after the transverse integral
-  (at fixed transverse angle the factor contains
-  $`\sqrt\rho\,e^{\pm i\theta}`$ and Lemma T2 does not apply). Three things
-  are missing for an edge piece of the full integral. First, the
-  reduction of its keyhole chain (CUSP_LOCAL_MODEL section 9) to
-  $`(0,R]^2\times\ell`$ next to the cusp. Second, the part with
-  $`|y|>R`$: there the chain cannot be $`Q`$, because the far propagator
-  vanishes on $`Q`$ at $`\beta=0`$, $`y=1`$, $`x=-1`$, the image of the
-  cusp $`x_1`$. Third, the far end $`\beta\to1`$, the next cusp, which
-  carries a double pole of its own with a different local structure
-  (CUSP_LOCAL_MODEL section 10) and needs its own resolution.
-- The passage from the real Lorentzian domain to $`Q`$ is the cited
-  theorem, an identity of iterated integrals with spacelike kinematics at
-  the cusp, and not a homology. With a timelike diagonal nothing here is
-  done.
-- The capped cycle of the model is capped on $`\rho=0`$, which in the
-  model is $`x=1`$ and differs from $`z=-1`$ by the frozen propagator.
-  That it is the cycle $`C`$ of example 36, and not only a cycle with the
-  same period, is not shown.
+- A comparison chain for the integral over $`\Sigma`$. What is missing
+  is listed under "Where the attachment stops": the remainder away from
+  the corners as a chain, the local attachment for the full integrand
+  written out, and the passage from these chains to $`\Sigma`$.
+- On the whole real domain the passage to $`Q`$ is an identity of
+  iterated integrals. It is a homology on slabs (Theorem A), in the
+  model.
+- A timelike diagonal.
+- In the model the capped cycle is capped on $`\rho=0`$, which there
+  differs from $`z=-1`$ by the frozen propagator. For the full integrand
+  the two agree on the exceptional divisor (Proposition T‴).
 - The uniqueness statement is for powers.
-- A separate review checked this section and the code; its corrections
-  are in the text. It did not check the proof of the cited theorem.
+- A separate review checked Lemmas T1 and T2, Theorem T and their code.
+  A second one checked Propositions T′, T″, T‴ and A′, Theorem A and
+  this list. It confirmed the formulas, found the growth condition of
+  Theorem A too weak and five other statements wrong, and its
+  corrections are in the text. Neither checked the proofs of the cited
+  theorems, the swept chains of Theorem A (2) beyond the estimates
+  given, or integrability over all $`\beta`$ for unbounded weights.
 
 ## 8. What is open
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
-  cusp-local model. For the integral over $`\Sigma`$ itself, on the
-  weighted blow-up of position space (GATE_6_CLOSURE sections 3 and 6),
-  it is not constructed; nor is anything done in the capped lift of
-  GATE_6_PROOF sections 2 to 5 with its rim collisions and grouped
-  meridians. GATE_6_PROOF section 6, items 1 and 2, are open as written.
-- **The model and $`\Sigma`$.** That the cusp-local model is a piece of
-  $`\Sigma`$ as a chain, and not only in the value of the leading pole.
-  This is now the main missing step.
+  cusp-local model, attaches the Lorentzian chain to it on a slab
+  through the cusp (Theorem A), and shows that for the full integral the
+  three corners of an edge piece carry its whole double pole, with the
+  compact chain at the near end a tube over the geometric cycle
+  (Propositions T′, T″, T‴, A′). For the integral over $`\Sigma`$ itself
+  a comparison chain is still not constructed: see "Where the attachment
+  stops". Nothing is done in the capped lift of GATE_6_PROOF sections 2
+  to 5 with its rim collisions and grouped meridians; in position space
+  the collisions are the pinches at the collinear lines, and they are
+  resolved by the blow-up, not by grouping contours. GATE_6_PROOF
+  section 6, items 1 and 2, are open as written.
+- **The local attachment for the full integrand, the remainder as a
+  chain, and the passage to $`\Sigma`$.** These are now the missing
+  steps.
 - **Weights singular inside the strip**, and **subleading poles**.
 
 Whether the first item can be closed is not known. Section 7 shows that
 the mechanism works where the integrand is a power of the two divisor
 coordinates times a function holomorphic in them, and Proposition T′
 that the full integrand has that form next to each cusp after the
-transverse integral. What is missing is listed at the end of section
-7: the reduction of the keyhole chain, the region away from the cusp,
-and the far end of each edge piece.
+transverse integral, and Proposition T″ the same at the far end. What
+is missing is listed in section 7 under "Where the attachment stops".
 
 The collisions of GATE_6_PROOF occur in its lift over the
 Feynman-parameter simplex. In position space the zeros that can pinch
@@ -654,6 +1000,8 @@ PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376 --etas 0.1 0.0
 PYTHONPATH=src python -m geocusp.solver equivalence --logs 0 --amplitude 1 --exponent 0.3
 PYTHONPATH=src pytest -q tests/test_solver.py -k equivalence
 PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01   # section 7: the four terms and the limit
+PYTHONPATH=src python -m geocusp.solver attachment                    # the three corners, the chart, the constraints
+PYTHONPATH=src python -m geocusp.solver attachment --eta 0.05 --edge-piece   # and the whole edge piece (a minute)
 PYTHONPATH=src pytest -q tests/test_twisted_cycle.py
 ```
 

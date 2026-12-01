@@ -1023,6 +1023,13 @@ def main(argv=None) -> None:
     twi.add_argument("--etas", type=float, nargs="+", default=[.3, .1, .01])
     twi.add_argument("--radius", type=float, default=.5)
 
+    att = sub.add_parser("attachment", help="the Lorentzian chain against the local compact chains, full integrand")
+    att.add_argument("--exponent", type=float, default=.2)
+    att.add_argument("--eta", type=float, default=.3)
+    att.add_argument("--T", type=float, default=1.7, help="t/s, both diagonals spacelike")
+    att.add_argument("--radius", type=float, default=.05)
+    att.add_argument("--edge-piece", action="store_true", help="also the whole edge piece against its three corners")
+
     prd = sub.add_parser("paired", help="does the contour integral depend on the displacement? a paired comparison")
     prd.add_argument("--eta", type=float, default=.45)
     prd.add_argument("--scale", type=float, default=1., help="factor on the frame-field constants kappa and nu")
@@ -1101,6 +1108,10 @@ def main(argv=None) -> None:
             if not -.5 <= args.exponent <= .5 or not all(0 < e < .5 for e in args.etas):
                 raise ValueError("need |exponent| <= 1/2 and 0 < eta < 1/2")
             result = twisted_cycle.report(tuple(args.logs) or (0.,), args.amplitude, args.exponent, args.etas, args.radius)
+        elif args.command == "attachment":
+            from . import twisted_cycle
+
+            result = twisted_cycle.attachment_report(args.exponent, args.eta, args.T, args.radius, args.edge_piece)
         elif args.command == "paired":
             from . import contour_integral
 

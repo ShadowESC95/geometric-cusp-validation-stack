@@ -34,9 +34,13 @@ section 8 (s = -1, the far propagator frozen),
    P at eta = 0 is (2 pi i)^3 M[F], the period of the weighted-divisor form over the
    capped cycle.
 
-Everything above is the model. `full_near_end` checks that the same identity holds for the
-full integrand next to the cusp after the transverse angle is integrated (Proposition T').
-The contour of GATE_6_CONTOUR and the far end of an edge piece are not treated.
+Everything above is the model. For the full integrand, after the transverse angle is integrated,
+the reduced form has the same structure at the three corners of an edge piece: `full_near_end`
+next to the cusp (Proposition T') and `far_end_corner` at the next cusp (Proposition T2).
+`edge_piece_against_corners` compares a whole edge piece with the three corner terms,
+`chart_dictionary` relates the resolved coordinates to the weighted chart, and
+`lorentzian_modulus_density` measures the convergence of the model integral on the rotated ray
+of Theorem A. The reduction of the contour of GATE_6_CONTOUR to these forms is not treated.
 """
 from __future__ import annotations
 
@@ -174,6 +178,51 @@ def far_propagator_bound(R: float, T: float) -> float:
     return R + alpha * (1 + R / T) + rho / T + 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho)
 
 
+def far_propagator_ratio(beta, y, x, theta, T: float):
+    """r = x04^2/t in the resolved coordinates (s = -1, t = -T), theta the transverse angle against
+    the far edge. The full cross-ratio is r times that of the model. On the product chain of the
+    model (0 < beta < 1, y > 0, |x| = 1) it vanishes exactly at x = -1 on a surface, and inside the
+    unit disc of x its zero runs over [-1, 0]."""
+    alpha = y * (x + beta * (1 - x))
+    rho = beta * (1 - beta) * (1 - x) * y
+    return (1 - beta) + alpha * (1 + beta / T) + rho / T - 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho) * np.cos(theta)
+
+
+def lorentzian_modulus_density(beta: float, eta: float, psi: float = 1.0, p: float = 0.0,
+                               panels: int = 48, order: int = 8) -> float:
+    """The density in beta of the modulus of Omega_eta z^p on the chain of Theorem A.
+
+    alpha and beta real, rho = r e^(i psi):  G(beta) = int_0^oo dr r^eta int d alpha
+    |z|^p / (|w| |u1| |u3|). Near beta = 0 it behaves like |beta|^(eta - 1 - max(p, 0)) (with a
+    logarithm at p = 0), so the chain is absolutely convergent there only for p < eta.
+    """
+    if beta == 0 or beta == 1 or not 0 < psi < pi:
+        raise ValueError("need beta different from 0 and 1, and 0 < psi < pi")
+    node, weight = np.polynomial.legendre.leggauss(order)
+    ladder = 2.0 ** np.arange(0, 120)
+    phase = np.exp(1j * psi)
+    edges = np.linspace(-60.0, 60.0, panels + 1)
+    total = 0.0
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        for xq, wq in zip(0.5 * (hi - lo) * node + 0.5 * (hi + lo), 0.5 * (hi - lo) * weight):
+            r = abs(beta) * np.exp(xq)
+            rho = r * phase
+            marks = []
+            for zero in (-rho / beta, -1 - rho / beta, rho / (1 - beta)):       # of w, u1, u3 in alpha
+                h = abs(zero.imag)
+                marks += [zero.real + h * ladder, zero.real - h * ladder, [zero.real]]
+            marks = np.unique(np.concatenate(marks))
+            a, b = marks[:-1], marks[1:]
+            keep = b - a > 1e-15 * (np.abs(a) + np.abs(b))
+            a, b = a[keep], b[keep]
+            alpha = 0.5 * (b - a)[:, None] * node + 0.5 * (b + a)[:, None]
+            w = -alpha * beta - rho
+            m0, m1, m3 = np.abs(w), np.abs(w - beta), np.abs(w + alpha)
+            inner = np.sum(0.5 * (b - a)[:, None] * weight * (m0 / (m1 * m3)) ** p / (m0 * m1 * m3))
+            total += wq * r ** (1 + eta) * inner
+    return float(total)
+
+
 def _full_part(beta, y, f, eta: float, T: float, n_phi: int = 60, n_theta: int = 24):
     """The holomorphic part for the full integrand: as `_holomorphic_part`, with the weight
     f(L + log r)/r, r = x04^2/t, averaged over the transverse angle with density sin^(2 eta)."""
@@ -185,9 +234,7 @@ def _full_part(beta, y, f, eta: float, T: float, n_phi: int = 60, n_theta: int =
     w_theta = w_theta / w_theta.sum()
     x = -np.exp(-1j * phi)[:, None]
     B, Y = beta[..., None, None], y[..., None, None]
-    alpha = Y * (x + B * (1 - x))
-    rho = B * (1 - B) * (1 - x) * Y
-    ratio = (1 - B) + alpha * (1 + B / T) + rho / T - 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho) * np.cos(theta)
+    ratio = far_propagator_ratio(B, Y, x, theta, T)
     L = 1j * phi[:, None] - np.log(1 - B) - np.log1p(Y) + np.log(ratio)
     values = f(L) / ratio * (1 + np.exp(-1j * phi))[:, None] ** eta
     inner = np.tensordot(values, w_theta, axes=([-1], [0]))
@@ -220,6 +267,205 @@ def full_near_end(f, eta: float, R: float, T: float, n: int = 14) -> dict:
     return {"eta": eta, "R": R, "T": T, "bound": far_propagator_bound(R, T),
             "square": integral(seg, w_seg), "torus_over_factor_squared": integral(cir, w_cir) / (np.exp(2j * pi * eta) - 1) ** 2,
             "model_square": model(seg, w_seg)}
+
+
+def _angles(eta: float, n_phi: int, n_theta: int):
+    v, wv = _legendre(n_phi, 0.0, 1.0)
+    phi = np.concatenate([-pi * (1 - v ** 6), pi * (1 - v ** 6)])
+    w_phi = np.concatenate([6 * pi * v ** 5 * wv] * 2)
+    theta, w_theta = _legendre(n_theta, 0.0, pi)
+    w_theta = w_theta * np.sin(theta) ** (2 * eta)
+    return phi, w_phi, theta, w_theta / w_theta.sum()
+
+
+def _far_corner_part(corner: int, b, Y, f, eta: float, T: float, n_phi: int = 50, n_theta: int = 20):
+    """The holomorphic part at a corner of the far end beta -> 1 (the next cusp), full integrand.
+
+    b = 1 - beta is the dilation about the cusp x_3; the form is b^(2 eta - 1) Y^(eta - 1) times this.
+    corner 1, the edge (2,3): alpha = b A, rho = b^2 P, A = Y (1 - b (1 - x)), P = (1 - b)(1 - x) Y,
+        x04^2 = -b T N with N = 1 at Y = 0.
+    corner 2, the edge (3,4), which runs from x_3 at beta = 1 to x_4 at beta = -T: the transverse
+        position is v* + b V with
+        v* = b sqrt(T/(T+1)) e, alpha = alpha_4 + b Y, |V|^2 = (T+1-b)(1-x) Y/(T+1); then
+        u3 = b^2 x Y, x04^2 = -(T+1-b) b Y, and w = -b W with W = T/(T+1) at the corner.
+    """
+    phi, w_phi, theta, w_theta = _angles(eta, n_phi, n_theta)
+    x = -np.exp(-1j * phi)[:, None]
+    B, Yy = b[..., None, None], Y[..., None, None]
+    c = 2 * np.sqrt(T * (1 + T))
+    twist = (1 + np.exp(-1j * phi))[:, None] ** eta
+    if corner == 1:
+        A = Yy * (1 - B * (1 - x))
+        P = (1 - B) * (1 - x) * Yy
+        N = (T + (T + 1) * A - c * np.sqrt(P) * np.cos(theta) + B * (P - A)) / T
+        values = f(1j * phi[:, None] - np.log1p(B * Yy) + np.log(N)) / N * twist
+        front = (1 - b) ** (eta - 1) / (1 + b * Y)
+    else:
+        P2 = (T + 1 - B) * (1 - x) * Yy / (T + 1)
+        k = np.sqrt(T / (T + 1))
+        r = k * k + 2 * k * np.sqrt(P2) * np.cos(theta) + P2          # rho / b^2
+        kappa = k + np.sqrt(P2) * np.cos(theta)                     # kappa / b
+        a = (-T - B * r + c * kappa) / (T + 1 - B) + Yy             # alpha / b
+        W = a * (1 - B) + B * r                                     # -w / b
+        u1 = -B * W - (1 - B)
+        values = f(1j * phi[:, None] + np.log(-W * (T + 1 - B) / (u1 * T))) * (-T / ((T + 1) * W * u1)) * twist
+        front = ((T + 1 - b) / (T + 1)) ** eta
+    inner = np.tensordot(values, w_theta, axes=([-1], [0]))
+    return front * 1j * np.tensordot(inner, w_phi, axes=([-1], [0]))
+
+
+def far_end_corner(f, eta: float, T: float, corner: int, R_b: float = 0.1, R_Y: float = 0.02, n: int = 12) -> dict:
+    """Proposition T2 of GATE_6_GLOBAL section 7: a corner of the far end of an edge piece.
+
+    There the dilation b about the next cusp has the exponent 2 eta and the collinear coordinate Y
+    the exponent eta, so the regulated rectangle (0, R_b) x (0, R_Y) equals the torus divided by
+    (e^(4 pi i eta) - 1)(e^(2 pi i eta) - 1). Returns both and the torus period.
+    """
+    if corner not in (1, 2):
+        raise ValueError("corner is 1 (the edge) or 2 (the next edge)")
+    if not 0 < eta < 0.5 or not T > 0 or not 0 < R_b <= 0.3 or not 0 < R_Y <= 0.05 * min(1.0, T):
+        raise ValueError("need 0 < eta < 1/2, T > 0, R_b <= 0.3 and R_Y <= 0.05 min(1, T)")
+    seg_b, w_seg_b = _segment(R_b, 2 * eta, n)
+    cir_b, w_cir_b = _circle(R_b, 2 * eta, n)
+    seg_y, w_seg_y = _segment(R_Y, eta, n)
+    cir_y, w_cir_y = _circle(R_Y, eta, n)
+
+    def integral(bb, wb, yy, wy):
+        Bm, Ym = np.meshgrid(bb.astype(complex), yy.astype(complex), indexing="ij")
+        return complex(np.einsum("i,j,ij->", wb, wy, _far_corner_part(corner, Bm, Ym, f, eta, T)))
+
+    torus = integral(cir_b, w_cir_b, cir_y, w_cir_y)
+    factor = (np.exp(4j * pi * eta) - 1) * (np.exp(2j * pi * eta) - 1)
+    return {"eta": eta, "T": T, "corner": corner, "rectangle": integral(seg_b, w_seg_b, seg_y, w_seg_y),
+            "torus": torus, "torus_over_factors": torus / factor}
+
+
+def edge_piece_against_corners(p: float, eta: float, T: float, R: float = 0.05,
+                               one_dimensional: bool = False) -> dict:
+    """An edge piece of the full integral against the three local compact chains.
+
+    A(p; T) of `cusp_local.edge_piece` (prefactor s t, measure d alpha d beta d^(2+2 eta) y) minus
+    kappa [ P_near/(e-1)^2 + (P_far1 + P_far2)/((e^2-1)(e-1)) ],  e = exp(2 pi i eta),
+    kappa = -pi^(1+eta)/Gamma(1+eta). If the three corners carry the whole double pole with these
+    coefficients, eta times the difference stays bounded as eta -> 0. Its limit depends on R.
+    With `one_dimensional` the edge piece is taken from `cusp_local.edge_piece_one_dim`, which is
+    fast and stays accurate at small eta.
+    """
+    from scipy.special import gamma
+
+    from . import cusp_local as cl
+
+    f = lambda L: np.exp(p * L)
+    kappa = -pi ** (1 + eta) / gamma(1 + eta)
+    near = full_near_end(f, eta, R, T)["torus_over_factor_squared"]
+    far = [far_end_corner(f, eta, T, corner)["torus_over_factors"] for corner in (1, 2)]
+    local = kappa * (near + far[0] + far[1])
+    whole = complex(cl.edge_piece_one_dim(p, eta, T / (T + 1))) if one_dimensional else complex(cl.edge_piece(p, eta, T))
+    return {"p": p, "eta": eta, "T": T, "R": R, "edge_piece": whole, "corners": local, "near": kappa * near,
+            "far": [kappa * far[0], kappa * far[1]], "remainder": whole - local,
+            "eta_times_remainder": eta * (whole - local), "eta_squared_times_edge_piece": eta ** 2 * whole}
+
+
+def chart_dictionary(region: str = "--", angle: float = 1.1, points: int = 120, seed: int = 0) -> dict:
+    """The weighted chart (a, b, c, d) of GATE_6_CLOSURE against the resolved coordinates.
+
+    Exact: a x04^2/x01^2, d x04^2/x03^2 and (ad - bc) x04^2/x02^2 are constants, and
+    bc/(ad) = 1 + z. The first constant squared is t/s; the second is minus the first and the
+    third is 1 up to a common sign that depends on the normalisation of the spinors (it changes
+    with `angle`). On the exceptional divisor y = 0: a is a Moebius function of beta, proportional
+    to beta/(1 - beta), and z = -1/x. Returns the constants and the largest deviations found.
+    """
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+
+    Z, X = lc.real_square_twistors(region, angle)
+    p1, p2 = X[1] - X[0], X[2] - X[1]
+    s, t = le.msq(p1 + p2), le.msq(X[3] - X[1])
+    e1, e2 = le._transverse_basis(p1, p2)
+    dot = lambda u, v: u[0] * v[0] - u[1] * v[1] - u[2] * v[2] - u[3] * v[3]
+
+    def point(alpha, beta, rho, theta):
+        return X[1] + alpha * p1 + beta * p2 + np.sqrt(rho) * (np.cos(theta) * e1 + np.sin(theta) * e2)
+
+    rng = np.random.default_rng(seed)
+    rows = []
+    for _ in range(points):
+        x0 = point(rng.normal(), rng.normal(), abs(rng.normal()), rng.uniform(0, 2 * pi))
+        a, b, c, d = lc.chart_of_real_point(x0, Z)
+        I = [dot(x0 - xi, x0 - xi) for xi in X]
+        rows.append([a * I[3] / I[0], d * I[3] / I[2], (a * d - b * c) * I[3] / I[1],
+                     b * c / (a * d) - 1 - I[1] * I[3] * s / (I[0] * I[2] * t)])
+    rows = np.array(rows)
+    k_a = rows[:, 0].mean()
+    on_divisor = {}
+    for size in (1e-4, 1e-6, 1e-8):
+        worst = 0.0
+        for _ in range(30):
+            beta = 0.2 * np.exp(2j * pi * rng.uniform())
+            x = -np.exp(-1j * rng.uniform(-3, 3))
+            y = size * np.exp(2j * pi * rng.uniform())
+            x0 = point(y * (x + beta * (1 - x)), beta, abs(s) * beta * (1 - beta) * (1 - x) * y + 0j, rng.uniform(0, 2 * pi))
+            a, b, c, d = lc.chart_of_real_point(x0, Z)
+            I = [dot(x0 - xi, x0 - xi) for xi in X]
+            z = I[1] * I[3] * s / (I[0] * I[2] * t)
+            worst = max(worst, abs(a * t * (1 - beta) / (-k_a * abs(s) * beta) - 1), abs(z * x + 1))
+        on_divisor[size] = worst
+    return {"constant_spread": [float(np.abs(rows[:, k] - rows[:, k].mean()).max()) for k in range(3)],
+            "constants": [complex(rows[:, k].mean()) for k in range(3)], "s": float(s), "t": float(t),
+            "cross_ratio_identity": float(np.abs(rows[:, 3]).max()), "on_divisor": on_divisor}
+
+
+def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
+                      edge_piece: bool = False) -> dict:
+    """Plain numbers for the solver: how far the Lorentzian chain is attached to the local chains.
+
+    For the weight z^exponent at s = -1, t = -T: the regulated corner against its torus term at the
+    three corners of an edge piece (full integrand), the dictionary with the weighted chart, the
+    growth condition of Theorem A, and the two places where the model's chains stop being chains
+    for the full integrand. With `edge_piece` also the whole edge piece against the three corner
+    terms (about a minute).
+    """
+    from . import cusp_local as cl
+
+    if not -0.5 <= exponent <= 0.5 or not 0 < eta < 0.5 or not T > 0:
+        raise ValueError("need |exponent| <= 1/2, 0 < eta < 1/2 and T > 0")
+    f = lambda L: np.exp(exponent * L)
+    pair = lambda v: [float(np.real(v)), float(np.imag(v))]
+    near = full_near_end(f, eta, R, T)
+    out = {"exponent": exponent, "eta": eta, "T": T, "R": R,
+           "near_corner": {"regulated_square": pair(near["square"]), "torus_term": pair(near["torus_over_factor_squared"]),
+                           "difference": float(abs(near["square"] - near["torus_over_factor_squared"])),
+                           "bound_on_far_propagator": float(near["bound"])},
+           "far_corners": []}
+    for corner in (1, 2):
+        far = far_end_corner(f, eta, T, corner)
+        out["far_corners"].append({"corner": corner, "regulated_rectangle": pair(far["rectangle"]),
+                                   "torus_term": pair(far["torus_over_factors"]),
+                                   "difference": float(abs(far["rectangle"] - far["torus_over_factors"]))})
+    chart = chart_dictionary()
+    out["weighted_chart"] = {"constants": [pair(c) for c in chart["constants"]], "t_over_s": chart["t"] / chart["s"],
+                             "largest_spread": float(max(chart["constant_spread"])),
+                             "on_divisor": {str(k): float(v) for k, v in chart["on_divisor"].items()}}
+    density = [lorentzian_modulus_density(b, eta, 1.0, exponent) for b in (1e-4, 1e-5)]
+    out["theorem_A_growth"] = {"density_exponent_in_beta": float(np.log(density[1] / density[0]) / np.log(0.1)),
+                               "integrable_at_the_cusp": bool(exponent < eta),
+                               "expected": eta - 1 - max(exponent, 0.0)}
+    beta, theta, psi = 0.3, 0.4, 1.0
+    c = 2 * np.sqrt(T * (1 + T))
+    rho = (c * np.cos(theta) / (2 * np.cos(psi / 2))) ** 2 * np.exp(1j * psi)
+    kappa = np.sqrt(rho) * np.cos(theta)
+    alpha = float(np.real(-T * (1 - beta) - rho + c * kappa)) / (T + beta)
+    out["constraints"] = {
+        "far_propagator_at_centre_of_disc": float(abs(far_propagator_ratio(beta, T * (1 - beta) / ((T + 1) * beta), 0j, 0.0, T))),
+        "far_propagator_at_x_minus_one_cusp_1": float(abs(far_propagator_ratio(0.0, 1.0, -1 + 0j, theta, T))),
+        "x04_squared_on_rotated_ray": float(abs(cl.full_invariants(alpha, beta, rho, kappa, T, 0.0)[3])),
+        "at": {"beta": beta, "transverse_angle": theta, "psi": psi, "alpha": alpha, "modulus_of_rho": float(abs(rho))}}
+    if edge_piece:
+        whole = edge_piece_against_corners(exponent, eta, T, R, one_dimensional=True)
+        out["edge_piece"] = {"eta_squared_times_edge_piece": pair(whole["eta_squared_times_edge_piece"]),
+                             "eta_squared_times_corner_terms": pair(eta ** 2 * whole["corners"]),
+                             "eta_times_remainder": pair(whole["eta_times_remainder"])}
+    return out
 
 
 def closed_form_power(p: float, eta: float) -> complex:
