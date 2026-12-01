@@ -14,13 +14,15 @@ remain open as stated. Its section 7 gives a comparison chain in the
 cusp-local model, in position space and without the capped lift: there
 the reduced Lorentzian chain is homologous to a regularised chain whose
 leading part is a compact chain around the two exceptional divisors with
-the period of the capped cycle at $`\eta=0`$. For the full integrand the
-reduced form has the same local structure at the three corners of an
-edge piece, the compact chain at the near end is a tube over the cycle
-of example 36, and the three corner terms account for the whole double
-pole of the edge piece. The reduction of the contour to that form is not
-written out for the full integrand, and away from the corners only a
-bound on the integral is known.
+the period of the capped cycle at $`\eta=0`$. For the full integrand,
+with the transverse angle integrated, the keyhole chain of an edge piece
+in tubes around the edge and around the next edge is homologous to three
+regularised local chains at the corners plus chains with one circle or
+none; the compact chain at the near end is a tube over the cycle of
+example 36; and the three corner terms account for the whole double
+pole of the edge piece. Away from the tubes only a bound on the integral
+is known, and the passage from the contour to the keyhole chain is an
+equality of integrals, not a homology.
 
 **Update.** [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md) compares the two chains by
 a different route, in position space at a light-like edge, without the

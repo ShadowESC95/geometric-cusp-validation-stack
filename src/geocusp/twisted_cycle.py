@@ -37,6 +37,8 @@ section 8 (s = -1, the far propagator frozen),
 Everything above is the model. For the full integrand, after the transverse angle is integrated,
 the reduced form has the same structure at the three corners of an edge piece: `full_near_end`
 next to the cusp (Proposition T') and `far_end_corner` at the next cusp (Proposition T2).
+`keyhole_tube` checks that the keyhole chain in a tube around the edge is the product chain
+plus a chain on the boundary of the tube (Proposition A2),
 `edge_piece_against_corners` compares a whole edge piece with the three corner terms,
 `chart_dictionary` relates the resolved coordinates to the weighted chart, and
 `lorentzian_modulus_density` measures the convergence of the model integral on the rotated ray
@@ -69,6 +71,16 @@ def resolution_identities() -> dict:
                 zero(sp.Matrix([alpha, rho, beta]).jacobian([beta, y, x]).det() + beta * (1 - beta) * y),
             "coefficient = -1/(beta (1 + y) x y)": zero(jacobian / (w * u1 * u3) + 1 / (beta * (1 + y) * x * y)),
             "inverse: y = -w/beta, x = u3/((1 - beta) y)": zero(u3 / ((1 - beta) * (-w / beta)) - x)}
+
+
+def _transverse(eta: float, n: int):
+    """Nodes and normalised weights for the average over the transverse angle, whose density is
+    sin^(2 eta) on (0, pi): Gauss-Gegenbauer in cos(theta), exact for polynomials in cos(theta)
+    of degree below 2 n."""
+    from scipy.special import roots_gegenbauer
+
+    u, weight = roots_gegenbauer(n, eta)
+    return np.arccos(u), weight / weight.sum()
 
 
 def _legendre(n: int, a: float, b: float):
@@ -229,9 +241,7 @@ def _full_part(beta, y, f, eta: float, T: float, n_phi: int = 60, n_theta: int =
     v, wv = _legendre(n_phi, 0.0, 1.0)
     phi = np.concatenate([-pi * (1 - v ** 6), pi * (1 - v ** 6)])
     w_phi = np.concatenate([6 * pi * v ** 5 * wv] * 2)
-    theta, w_theta = _legendre(n_theta, 0.0, pi)
-    w_theta = w_theta * np.sin(theta) ** (2 * eta)
-    w_theta = w_theta / w_theta.sum()
+    theta, w_theta = _transverse(eta, n_theta)
     x = -np.exp(-1j * phi)[:, None]
     B, Y = beta[..., None, None], y[..., None, None]
     ratio = far_propagator_ratio(B, Y, x, theta, T)
@@ -273,9 +283,8 @@ def _angles(eta: float, n_phi: int, n_theta: int):
     v, wv = _legendre(n_phi, 0.0, 1.0)
     phi = np.concatenate([-pi * (1 - v ** 6), pi * (1 - v ** 6)])
     w_phi = np.concatenate([6 * pi * v ** 5 * wv] * 2)
-    theta, w_theta = _legendre(n_theta, 0.0, pi)
-    w_theta = w_theta * np.sin(theta) ** (2 * eta)
-    return phi, w_phi, theta, w_theta / w_theta.sum()
+    theta, w_theta = _transverse(eta, n_theta)
+    return phi, w_phi, theta, w_theta
 
 
 def _far_corner_part(corner: int, b, Y, f, eta: float, T: float, n_phi: int = 50, n_theta: int = 20):
@@ -338,6 +347,194 @@ def far_end_corner(f, eta: float, T: float, corner: int, R_b: float = 0.1, R_Y: 
     factor = (np.exp(4j * pi * eta) - 1) * (np.exp(2j * pi * eta) - 1)
     return {"eta": eta, "T": T, "corner": corner, "rectangle": integral(seg_b, w_seg_b, seg_y, w_seg_y),
             "torus": torus, "torus_over_factors": torus / factor}
+
+
+def tube_bound(beta: float, radius: float, T: float) -> float:
+    """An upper bound for |x04^2/(t (1 - beta)) - 1| on |y| <= radius, |x| <= 1 and every transverse
+    angle, at a real position 0 < beta < 1 along the edge."""
+    alpha, rho = radius * (1 + 2 * beta), 2 * beta * (1 - beta) * radius
+    return (alpha * (1 + beta / T) + rho / T + 2 * np.sqrt(T * (1 + T)) / T * np.sqrt(rho)) / (1 - beta)
+
+
+def tube_bound_far(b: float, radius: float, T: float) -> float:
+    """In the coordinates (b, Y, x) of the edge (3,4), 0 < b < T + 1: an upper bound for both
+    |W/W_0 - 1| and |x01^2/x01^2_0 - 1| on |Y| <= radius, |x| <= 1 and every transverse angle,
+    where W = -x02^2/b, W_0 = T/(T+1) and x01^2_0 = -(1 - b/(T+1)) are the values at Y = 0."""
+    c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
+    step = np.sqrt(2 * radius * (T + 1 - b) / (T + 1))                 # bounds |sqrt(P2) cos(theta)|
+    d_r = 2 * k * step + step ** 2
+    d_a = (b * d_r + c * step) / (T + 1 - b) + radius
+    d_w = d_a * abs(1 - b) + b * d_r
+    return max(d_w * (T + 1) / T, b * d_w / (1 - b / (T + 1)))
+
+
+def slice_integrals(f, T: float, beta: float, rho: float, theta: float, centre: float = 0.3, n: int = 16) -> dict:
+    """Part 1 of Proposition A2 at one slice: the integral over real alpha, with -i0, of
+    t f(L)/(x01^2 x02^2 x03^2 x04^2) at fixed beta, rho and transverse angle, against the same
+    integrand over the loop H in x (the circle through 1 with the given centre) at the same rho.
+
+    The real line is turned by 45 degrees about a point between the zeros, so that it passes
+    above the zeros of x01^2, x02^2, x04^2 and below that of x03^2 (the integrand decays like
+    |alpha|^(-4) and has no other singularity), with the logarithm continued along it; nothing
+    of the resolved coordinates enters that number. s = -1, t = -T.
+    """
+    if not 0 < beta < 1 or not rho > 0 or not T > 0 or not 0 <= centre < 0.5:
+        raise ValueError("need 0 < beta < 1, rho > 0, T > 0 and 0 <= centre < 1/2")
+    c = 2 * np.sqrt(T * (1 + T))
+    kappa = np.sqrt(rho) * np.cos(theta)
+    a_w, a_1, a_3 = -rho / beta, -1 - rho / beta, rho / (1 - beta)
+    a_4 = (-T * (1 - beta) - rho + c * kappa) / (T + beta)
+    if not max(a_w, a_4) < a_3:
+        raise ValueError("the zeros of x03^2 and x04^2 coincide or are in the wrong order")
+    middle, h = 0.5 * (max(a_w, a_4) + a_3), 0.5 * (a_3 - max(a_w, a_4))
+
+    def integrand(alpha):
+        log = (np.log(alpha - a_w) + np.log(beta) + np.log(alpha - a_4) + np.log(T + beta)
+               - np.log(alpha - a_1) - np.log(beta) - np.log(a_3 - alpha) - np.log(1 - beta) - np.log(T))
+        product = beta * (alpha - a_w) * beta * (alpha - a_1) * (1 - beta) * (alpha - a_3) * (-(T + beta)) * (alpha - a_4)
+        return -T * f(log) / product
+
+    v, wv = _panels(n, np.linspace(0.0, np.log(1e13 / h), 40))
+    reach, jac = h * np.expm1(v), h * np.exp(v) * wv
+    tilt = np.exp(-0.25j * pi)                    # the line through the middle at 45 degrees: above on the left, below on the right
+    real_line = complex(tilt * (np.sum(jac * integrand(middle - reach * tilt)) + np.sum(jac * integrand(middle + reach * tilt))))
+
+    v, wv = _panels(n, np.linspace(0.0, 1.0, 13))          # phi = +-pi (1 - v^6): the loop is fine near x = 1
+    phi = np.concatenate([-pi * (1 - v ** 6), pi * (1 - v ** 6)])
+    w_phi = np.concatenate([6 * pi * v ** 5 * wv] * 2)
+    x = centre - (1 - centre) * np.exp(-1j * phi)
+    dx = 1j * (1 - centre) * np.exp(-1j * phi) * w_phi
+    y = rho / (beta * (1 - beta) * (1 - x))
+    alpha = y * (x + beta * (1 - x))
+    w, u1, u3 = -beta * y, -beta * (1 + y), (1 - beta) * x * y
+    u4 = -T * (1 - beta) - alpha * (T + beta) - rho + c * kappa
+    L = np.log(-1 / x) - np.log(1 - beta) - np.log1p(y) + np.log(u4 / (-T))
+    loop = complex(-np.sum(dx * rho / (beta * (1 - beta) * (1 - x) ** 2) * (-T) * f(L) / (w * u1 * u3 * u4)))
+    return {"real_line": real_line, "loop": loop, "difference": abs(real_line - loop),
+            "zeros": [float(a_1), float(a_w), float(a_4), float(a_3)]}
+
+
+def remaining_charts() -> dict:
+    """Exact local forms in two charts of the keyhole chain outside the tube (sympy). All values True.
+
+    E12: beta = m e, y = 1/e, x = q e (so m = beta y = -x02^2 and q = x y): the plane beta = 0 is
+        e = 0 or m = 0; rho^eta d alpha d rho d beta/(x02^2 x01^2 x03^2) = m^(eta-1) times a
+        function holomorphic at m = 0 and at e = 0, with a simple pole at q = 0 only.
+    D3: alpha = l, 1 - beta = l b2, rho = l^2 r2, the dilation about x_3 with alpha as the scale:
+        x02^2/l -> -1, x01^2 -> -1, x03^2 = l^2 (b2 - r2), the Jacobian is l^3, so the form is
+        l^(2 eta - 1) times a function of (b2, r2) at l = 0.
+    """
+    import sympy as sp
+
+    T, kappa = sp.symbols("T kappa", positive=True)
+    c = 2 * sp.sqrt(T * (1 + T))
+    zero = lambda e: sp.simplify(e) == 0
+    m, e, q = sp.symbols("m e q", positive=True)
+    beta, y, x = m * e, 1 / e, q * e
+    alpha, rho = y * (x + beta * (1 - x)), beta * (1 - beta) * (1 - x) * y
+    w = -alpha * beta - rho
+    u1, u3 = w - beta, w + alpha
+    u4 = -T * (1 - beta) - alpha * (T + beta) - rho + c * kappa
+    jacobian = sp.Matrix([alpha, rho, beta]).jacobian([m, e, q]).det()
+    out = {"E12: x02^2 = -m": zero(w + m), "E12: x01^2 = -m (1 + e)": zero(u1 + m * (1 + e)),
+           "E12: x03^2 = q (1 - e m)": zero(u3 - q * (1 - e * m)),
+           "E12: rho = m (1 - e m)(1 - e q)": zero(rho - m * (1 - e * m) * (1 - e * q)),
+           "E12: jacobian/(x02^2 x01^2 x03^2) = 1/(m q (1 + e))": zero(jacobian / (w * u1 * u3) - 1 / (m * q * (1 + e))),
+           "E12: x04^2 at m = 0 is -T (1 + q) + c kappa": zero(u4.subs(m, 0) + T * (1 + q) - c * kappa)}
+    lam, b2, r2 = sp.symbols("lambda b2 r2", positive=True)
+    alpha, beta, rho = lam, 1 - lam * b2, lam ** 2 * r2
+    w = -alpha * beta - rho
+    u1, u3 = w - beta, w + alpha
+    u4 = -T * (1 - beta) - alpha * (T + beta) - rho + c * lam * kappa
+    jacobian = sp.Matrix([alpha, rho, beta]).jacobian([lam, b2, r2]).det()
+    out.update({"D3: x02^2/l = -1 at l = 0": zero(sp.limit(sp.simplify(w / lam), lam, 0) + 1),
+                "D3: x01^2 = -1 at l = 0": zero(u1.subs(lam, 0) + 1),
+                "D3: x03^2 = l^2 (b2 - r2)": zero(u3 - lam ** 2 * (b2 - r2)),
+                "D3: x04^2/l = -(T + 1) - T b2 + c kappa at l = 0":
+                    zero(sp.limit(sp.simplify(u4 / lam), lam, 0) + T + 1 + T * b2 - c * kappa),
+                "D3: jacobian = l^3 up to sign": zero(jacobian ** 2 - lam ** 6)})
+    return out
+
+
+def _tube_density(corner: int, position: float, y, x, f, eta: float, T: float, n_theta: int = 24):
+    """The reduced form at a fixed position along the edge, without the power y^(eta - 1) and
+    without the factor that depends on the position only, averaged over the transverse angle.
+
+    corner 0: the coordinates (beta, y, x) of Lemma T1, position = beta, full integrand:
+        (1 + y)^(-1) (1 - x)^eta <f(L + log r)/r> / x,  L = log(-1/x) - log(1 - beta) - log(1 + y).
+    corner 2: the coordinates (b, Y, x) of the edge (3,4), position = b = 1 - beta; here the
+        factor ((T+1-b)/(T+1))^eta, which depends on the position only, is kept.
+    """
+    theta, w_theta = _transverse(eta, n_theta)
+    if corner == 0:
+        r = far_propagator_ratio(position, y[..., None], x[..., None], theta, T)
+        L = np.log(-1 / x) - np.log(1 - position) - np.log1p(y)
+        values = f(L[..., None] + np.log(r)) / r
+        front = 1 / (1 + y)
+    else:
+        b = position
+        c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
+        P2 = ((T + 1 - b) * (1 - x) * y / (T + 1))[..., None]
+        root = np.sqrt(P2) * np.cos(theta)
+        rr = k * k + 2 * k * root + P2
+        a = (-T - b * rr + c * (k + root)) / (T + 1 - b) + y[..., None]
+        W = a * (1 - b) + b * rr
+        u1 = -b * W - (1 - b)
+        values = f(np.log(-1 / x)[..., None] + np.log(-W * (T + 1 - b) / (u1 * T))) * (-T / ((T + 1) * W * u1))
+        front = ((T + 1 - b) / (T + 1)) ** eta
+    return front * np.tensordot(values, w_theta, axes=([-1], [0])) * (1 - x) ** eta / x
+
+
+def keyhole_tube(f, eta: float, T: float, position: float, radius: float, corner: int = 0,
+                 centre: float = 0.3, n: int = 14, n_phi: int = 60) -> dict:
+    """Proposition A2 of GATE_6_GLOBAL section 7: the keyhole chain in a tube around the edge.
+
+    At a fixed position along the edge, and for rho below 2 beta (1 - beta) radius, the integral
+    over real alpha is the integral over a loop H in x from 1 around 0 back to 1, with rho real
+    ("two edges", then `slice_integrals`). Here H is the circle through x = 1 with the given
+    centre, 0 <= centre < 1/2, run clockwise like the unit circle. Since rho is real, y lies on
+    the ray of argument -arg(1 - x). Cut at |y| = radius and averaged over the transverse angle,
+    that chain equals the product chain (0, radius) x unit circle plus a chain on |y| = radius:
+
+        keyhole = product + arc.
+
+    corner 0 uses the coordinates (beta, y, x), position = beta: the near corner for small beta,
+    the middle of the edge, and the first far corner for beta near 1 (radius of order 1 - beta).
+    corner 2 uses the coordinates (b, Y, x) of the edge (3,4), position = b = 1 - beta, 0 < b < 1:
+    its corner at the cusp x_3 for small b. In the coordinates of corner 0 the factor that depends
+    on the position only is left out of all three numbers. `rho_imaginary` is the largest
+    |Im rho|/|rho| on the nodes of the keyhole term; it is zero up to rounding.
+    """
+    if corner not in (0, 2):
+        raise ValueError("corner is 0 (the coordinates beta, y, x) or 2 (the second far corner)")
+    if not 0 < eta < 1 or not T > 0 or not 0 <= centre < 0.5:
+        raise ValueError("need 0 < eta < 1, T > 0 and 0 <= centre < 1/2")
+    if corner == 0 and (not 0 < position < 1 or not radius > 0 or tube_bound(position, radius, T) >= 1):
+        raise ValueError("need 0 < beta < 1 and a radius for which the far propagator cannot vanish in the tube")
+    if corner == 2 and (not 0 < position < 1 or not radius > 0 or tube_bound_far(position, radius, T) >= 1):
+        raise ValueError("need 0 < b < 1 and a radius for which x02^2/b and x01^2 cannot vanish in the tube")
+    v, wv = _legendre(n_phi, 0.0, 1.0)
+    phi = np.concatenate([-pi * (1 - v ** 6), pi * (1 - v ** 6)])
+    w_phi = np.concatenate([6 * pi * v ** 5 * wv] * 2)
+    loop = lambda c0: (c0 - (1 - c0) * np.exp(-1j * phi), w_phi * 1j * (1 - c0) * np.exp(-1j * phi))
+    x_h, w_h = loop(centre)
+    x_c, w_c = loop(0.0)
+    lam, w_lam = _segment(radius, eta, n)
+    chi = np.angle(1 - x_h)
+    density = lambda yy, xx: _tube_density(corner, position, yy, xx[:, None] + 0 * yy, f, eta, T)
+    rays = lam[None, :] * np.exp(-1j * chi)[:, None]
+    keyhole = np.einsum("i,j,ij->", w_h * np.exp(-1j * eta * chi), w_lam, density(rays, x_h))
+    product = np.einsum("i,j,ij->", w_c, w_lam, density(lam[None, :] + 0j * x_c[:, None], x_c))
+    u, wu = _legendre(24, 0.0, 1.0)
+    tau = -chi[:, None] * u[None, :]
+    on_arc = radius * np.exp(1j * tau)
+    weights = w_h[:, None] * (-chi[:, None] * wu[None, :]) * 1j * radius ** eta * np.exp(1j * eta * tau)
+    arc = np.sum(weights * density(on_arc, x_h))
+    real = ((1 - x_h)[:, None] * rays)[:, 1:]                           # rho up to a positive factor
+    return {"eta": eta, "T": T, "corner": corner, "position": position, "radius": radius,
+            "keyhole": complex(keyhole), "product": complex(product), "arc": complex(arc),
+            "defect": float(abs(keyhole - product - arc)),
+            "rho_imaginary": float(np.max(np.abs(real.imag) / np.abs(real)))}
 
 
 def edge_piece_against_corners(p: float, eta: float, T: float, R: float = 0.05,
@@ -446,6 +643,17 @@ def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R
     out["weighted_chart"] = {"constants": [pair(c) for c in chart["constants"]], "t_over_s": chart["t"] / chart["s"],
                              "largest_spread": float(max(chart["constant_spread"])),
                              "on_divisor": {str(k): float(v) for k, v in chart["on_divisor"].items()}}
+    out["keyhole_tube"] = []
+    for name, corner, position, radius in (("near corner", 0, 0.03, R), ("middle of the edge", 0, 0.5, 0.02),
+                                           ("first far corner", 0, 0.95, 0.001), ("second far corner", 2, 0.05, 0.02),
+                                           ("middle of the edge (3,4)", 2, 0.6, 0.02)):
+        while (tube_bound_far if corner == 2 else tube_bound)(position, radius, T) >= 0.9:
+            radius /= 2
+        tube = keyhole_tube(f, eta, T, position, radius, corner)
+        out["keyhole_tube"].append({"where": name, "radius": radius, "keyhole": pair(tube["keyhole"]),
+                                    "product": pair(tube["product"]), "arc": pair(tube["arc"]), "defect": tube["defect"]})
+    one = slice_integrals(f, T, 0.5, 0.003, 0.4)
+    out["one_slice"] = {"real_line": pair(one["real_line"]), "loop": pair(one["loop"]), "difference": float(one["difference"])}
     density = [lorentzian_modulus_density(b, eta, 1.0, exponent) for b in (1e-4, 1e-5)]
     out["theorem_A_growth"] = {"density_exponent_in_beta": float(np.log(density[1] / density[0]) / np.log(0.1)),
                                "integrable_at_the_cusp": bool(exponent < eta),

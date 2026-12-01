@@ -198,8 +198,10 @@ def test_coordinates_of_the_second_far_corner_are_exact():
     T = 1.7
     rng = np.random.default_rng(3)
     c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
-    for _ in range(50):
+    for case in range(100):
         b, Y = 0.2 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform()), 0.05 * rng.uniform(0.1, 1) * np.exp(2j * pi * rng.uniform())
+        if case >= 50:                                   # the same along the whole edge (3,4), 0 < b < T + 1
+            b = rng.uniform(0.05, T + 0.9)
         x, theta = -np.exp(-1j * rng.uniform(-3, 3)), rng.uniform(0, pi)
         P2 = (T + 1 - b) * (1 - x) * Y / (T + 1)
         rho = b * b * (k * k + 2 * k * np.sqrt(P2) * np.cos(theta) + P2)          # |v|^2
@@ -208,7 +210,7 @@ def test_coordinates_of_the_second_far_corner_are_exact():
         beta = 1 - b
         w = -alpha * beta - rho
         x03, x04 = w + alpha, -T * (1 - beta) - alpha * (T + beta) - rho + c * kappa
-        assert abs(x03 - b * b * x * Y) < 1e-14 and abs(x04 + (T + 1 - b) * b * Y) < 1e-14
+        assert abs(x03 - b * b * x * Y) < 1e-13 and abs(x04 + (T + 1 - b) * b * Y) < 1e-13
     assert abs((-T * 0.1 - 0.01 * k * k + c * 0.1 * k) / (T + 0.9) * 0.9 + 0.01 * k * k - 0.1 * T / (T + 1)) < 1e-15
 
 
@@ -244,10 +246,126 @@ def test_the_contour_near_a_cusp_is_the_transverse_dilation_over_the_triangle():
     assert worst < 1e-9 and largest <= 0
 
 
+@pytest.mark.parametrize("corner, position, radius, eta, T", [
+    (0, 0.03, 0.05, 0.3, 1.7),       # the near corner
+    (0, 0.5, 0.02, 0.3, 1.7),        # the middle of the edge
+    (0, 0.95, 0.001, 0.3, 1.7),      # the first far corner, radius of order 1 - beta
+    (2, 0.05, 0.02, 0.3, 1.7),       # the second far corner, where two zeros pinch
+    (2, 0.6, 0.02, 0.3, 1.7),        # the edge (3,4) away from its corner
+    (2, 0.95, 0.02, 0.3, 1.7),
+    (0, 0.02, 0.03, 0.1, 0.6),
+    (2, 0.08, 0.01, 0.1, 0.6)])
+def test_keyhole_chain_in_a_tube_around_the_edge(corner, position, radius, eta, T):
+    """Proposition A2: with the full integrand, the chain of real rho over a loop in x, cut at
+    |y| = radius, is the product chain (0, radius) x unit circle plus a chain on |y| = radius.
+    Two loops are used: the keyhole and arc terms depend on the loop, their difference does not."""
+    for f in (lambda L: 1 + 0 * L, lambda L: L ** 2 + pi ** 2, lambda L: np.exp(0.2 * L)):
+        out = tc.keyhole_tube(f, eta, T, position, radius, corner)
+        assert out["defect"] < 1e-11 * abs(out["keyhole"])
+        assert out["rho_imaginary"] < 1e-14                                 # the chain is that of real rho
+        assert abs(out["arc"]) > 1e-3 * abs(out["keyhole"])                 # the arc term is really there
+        other = tc.keyhole_tube(f, eta, T, position, radius, corner, centre=0.0)
+        assert other["defect"] < 1e-11 * abs(other["keyhole"])
+        assert abs(other["keyhole"] - out["keyhole"]) > 1e-3 * abs(out["keyhole"])
+        assert abs((other["keyhole"] - other["arc"]) - (out["keyhole"] - out["arc"])) < 1e-11 * abs(out["keyhole"])
+
+
+def test_strip_needed_for_the_tube():
+    """The hypothesis of Proposition A2 ties the radius to the strip of f: in the tube Im L reaches
+    pi + asin(radius) + asin(bound). With a pole at L = i (pi + 0.02) the identity fails at
+    beta = 0.5, radius 0.02; with the pole at i (pi + 0.04) it holds."""
+    bad = tc.keyhole_tube(lambda L: 1 / (L - 1j * (pi + 0.02)), 0.3, 1.7, 0.5, 0.02)
+    good = tc.keyhole_tube(lambda L: 1 / (L - 1j * (pi + 0.04)), 0.3, 1.7, 0.5, 0.02)
+    assert bad["defect"] > 1e-3 * abs(bad["keyhole"]) and good["defect"] < 1e-11 * abs(good["keyhole"])
+
+
+@pytest.mark.parametrize("beta, rho, theta", [(0.5, 0.003, 0.4), (0.03, 0.0005, 2.1), (0.95, 2e-5, 1.0)])
+def test_real_line_against_the_loop_at_one_slice(beta, rho, theta):
+    """Part 1 of Proposition A2: at fixed beta, small rho and transverse angle, the integral over
+    real alpha with -i0 equals the integral over a loop in the unit disc of x, for two loops."""
+    T = 1.7
+    for f in (lambda L: 1 + 0 * L, lambda L: L ** 2 + pi ** 2, lambda L: np.exp(0.2 * L)):
+        out = tc.slice_integrals(f, T, beta, rho, theta)
+        assert out["zeros"][0] < out["zeros"][1] < out["zeros"][3] and out["zeros"][2] < out["zeros"][3]
+        assert out["difference"] < 1e-9 * abs(out["real_line"])
+        other = tc.slice_integrals(f, T, beta, rho, theta, centre=0.0)
+        assert abs(other["loop"] - out["real_line"]) < 1e-9 * abs(out["real_line"])
+    with pytest.raises(ValueError):
+        tc.slice_integrals(lambda L: L, T, 1.2, rho, theta)
+
+
+def test_keyhole_term_against_the_position_space_integrand():
+    """The keyhole term of `keyhole_tube` is the integral of rho^eta t f(L)/(x01^2 x02^2 x03^2 x04^2)
+    d alpha d rho over the chain of real rho, by Lemma T1: here that integral is computed from the
+    invariants of `cusp_local`, on nodes of its own, and compared."""
+    from geocusp import cusp_local as cl
+
+    eta, T, beta, radius, centre = 0.3, 1.7, 0.5, 0.02, 0.3
+    f = lambda L: L ** 2 + pi ** 2
+    theta, w_theta = tc._transverse(eta, 24)
+    phi, w_phi = tc._legendre(400, -pi, pi)
+    x = centre - (1 - centre) * np.exp(-1j * phi)
+    dx = 1j * (1 - centre) * np.exp(-1j * phi) * w_phi
+    u, wu = tc._legendre(60, 0.0, 1.0)
+    lam = radius * u ** (1 / eta)                                         # d lam lam^(eta-1) = radius^eta du/eta
+    y = (lam[None, :] * np.exp(-1j * np.angle(1 - x))[:, None])[..., None]
+    X = x[:, None, None]
+    alpha, rho = y * (X + beta * (1 - X)), beta * (1 - beta) * (1 - X) * y
+    w, u1, u3, u4 = cl.full_invariants(alpha, beta, rho, np.sqrt(rho) * np.cos(theta), T, 0.0)
+    L = np.log(-1 / X) - np.log(1 - beta) - np.log1p(y) + np.log(u4 / (-T))
+    form = rho ** eta * (-T) * f(L) / (w * u1 * u3 * u4) * (-beta * (1 - beta) * y)      # times dy dx
+    inner = np.tensordot(form * y ** (1 - eta), w_theta, axes=([-1], [0]))                # per y^(eta-1) dy
+    direct = np.einsum("i,j,ij->", dx * np.exp(-1j * eta * np.angle(1 - x)), wu * radius ** eta / eta, inner)
+    out = tc.keyhole_tube(f, eta, T, beta, radius, 0, centre)
+    assert abs(direct - (-beta ** (eta - 1) * (1 - beta) ** eta) * out["keyhole"]) < 1e-6 * abs(direct)
+
+
+def test_bound_along_the_edge_34_and_the_remaining_charts():
+    """`tube_bound_far` bounds the two factors that must not vanish, and the local forms quoted for
+    the charts outside the tube are exact."""
+    T = 1.7
+    rng = np.random.default_rng(2)
+    c, k = 2 * np.sqrt(T * (1 + T)), np.sqrt(T / (T + 1))
+    largest = 0.0
+    for _ in range(4000):
+        b, R = rng.uniform(0.02, 0.98), 10 ** rng.uniform(-4, -1.5)
+        Y = R * rng.uniform() ** 0.3 * np.exp(2j * pi * rng.uniform())
+        x = rng.uniform() ** 0.3 * np.exp(2j * pi * rng.uniform())
+        root = np.sqrt((T + 1 - b) * (1 - x) * Y / (T + 1)) * np.cos(rng.uniform(0, pi))
+        rr = k * k + 2 * k * root + (T + 1 - b) * (1 - x) * Y / (T + 1)
+        W = ((-T - b * rr + c * (k + root)) / (T + 1 - b) + Y) * (1 - b) + b * rr
+        u1 = -b * W - (1 - b)
+        largest = max(largest, max(abs(W * (T + 1) / T - 1), abs(u1 / (-(1 - b / (T + 1))) - 1)) / tc.tube_bound_far(b, R, T))
+    assert 0.5 < largest <= 1
+    assert all(tc.remaining_charts().values())
+
+
+def test_keyhole_tube_against_the_corner_integrals_and_its_checks():
+    """The product part is the inner integral of Propositions T' and T2 at a fixed position, and the
+    function refuses a tube in which the far propagator could vanish."""
+    eta, T, f = 0.3, 1.7, lambda L: np.exp(0.2 * L)
+    lam, w = tc._segment(0.05, eta, 14)
+    near = np.dot(w, tc._full_part(np.full(lam.shape, 0.03, dtype=complex), lam.astype(complex), f, eta, T))
+    out = tc.keyhole_tube(f, eta, T, 0.03, 0.05)
+    assert abs(out["product"] * (1 - 0.03) ** eta + near) < 1e-9 * abs(near)
+    lam, w = tc._segment(0.02, eta, 14)
+    far = np.dot(w, tc._far_corner_part(2, np.full(lam.shape, 0.05, dtype=complex), lam.astype(complex), f, eta, T))
+    out = tc.keyhole_tube(f, eta, T, 0.05, 0.02, corner=2)
+    assert abs(out["product"] + far) < 1e-6 * abs(far)
+    assert tc.tube_bound(0.03, 0.05, 1.7) < 1 < tc.tube_bound(0.3, 0.5, 1.7)
+    for bad in (dict(position=0.3, radius=0.5), dict(position=0.5, radius=0.02, centre=0.5),
+                dict(position=0.5, radius=0.02, corner=1), dict(position=0.5, radius=0.3, corner=2),
+                dict(position=1.2, radius=0.001, corner=2)):
+        with pytest.raises(ValueError):
+            tc.keyhole_tube(f, eta, T, **bad)
+
+
 def test_attachment_report_for_the_solver():
     out = tc.attachment_report(0.2, 0.3, 1.7)
     assert out["near_corner"]["difference"] < 1e-10 and out["near_corner"]["bound_on_far_propagator"] < 1
     assert all(row["difference"] < 1e-10 for row in out["far_corners"])
+    assert len(out["keyhole_tube"]) == 5 and all(row["defect"] < 1e-10 for row in out["keyhole_tube"])
+    assert out["one_slice"]["difference"] < 1e-8 * abs(complex(*out["one_slice"]["real_line"]))
     assert abs(out["weighted_chart"]["constants"][0][0] ** 2 - out["weighted_chart"]["t_over_s"]) < 1e-9
     growth = out["theorem_A_growth"]
     assert growth["integrable_at_the_cusp"] and abs(growth["density_exponent_in_beta"] - growth["expected"]) < 0.03

@@ -12,13 +12,15 @@ and 2, stay open as written. Section 7 gives a comparison chain in the
 cusp-local model: there the Lorentzian chain on a slab through the cusp
 is homologous to a regularised chain whose leading part is a compact
 chain around the two exceptional divisors, with the period of the capped
-cycle at $`\eta=0`$. For the full integrand the reduced form has the
-same local structure at the three corners of an edge piece, the compact
-chain at the near end is a tube over the geometric cycle, and the three
-corner terms account for the whole double pole of the edge piece. The
-reduction of the contour to that form is not written out for the full
-integrand, and a comparison chain away from the corners, and for
-$`\Sigma`$, is missing.
+cycle at $`\eta=0`$. For the full integrand, with the transverse
+angle integrated, the keyhole chain of an edge piece in tubes around
+the edge and around the next edge is homologous to three regularised
+local chains at the corners plus chains with one circle or none; the
+compact chain at the near end is a tube over the geometric cycle; and
+the three corner terms account for the whole double pole of the edge
+piece. Away from the tubes only a bound on the integral is known, and
+the passage from $`\Sigma`$ to the keyhole chain is an equality of
+integrals, not a homology.
 
 The weaker statement is Theorem U of
 [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, together with two
@@ -793,6 +795,151 @@ coefficient of a single pole must. With one far corner left out the
 column would grow like $`1/\eta`$. The two far corners weigh the same
 to one per cent.
 
+**Proposition A″ (the keyhole chain in a tube around the edge, full
+integrand).** Keep the full integrand, with both diagonals spacelike.
+Fix $`0<\beta<1`$ and a radius $`R_y`$ with $`\delta_\beta(R_y)<1`$, where
+
+```math
+\delta_\beta(R_y)=\frac{R_y(1+2\beta)(1+\beta/T)+2\beta(1-\beta)R_y/T+(c/T)\sqrt{2\beta(1-\beta)R_y}}{1-\beta}
+```
+
+(`twisted_cycle.tube_bound`) bounds $`|x_{04}^2/(t(1-\beta))-1|`$ on
+$`|y|\le R_y`$, $`|x|\le1`$ and every transverse angle. Let $`f`$ have
+the growth of Theorem T and be holomorphic on
+$`|\operatorname{Im}L|<\pi+\arcsin R_y+\arcsin\delta_\beta(R_y)+\delta_0`$.
+For part 1 let it also be holomorphic on
+$`|\operatorname{Im}L|<2\pi+\delta`$, as the "two edges" theorem
+requires: on the real line $`\operatorname{Im}L=2\pi`$ between the zero
+of $`x_{01}^2`$ and the next zero. Let $`H`$ be a loop in the closed unit
+disc of $`x`$ cut along $`(0,1)`$, lips allowed, from 1 around 0 back to
+1 in the direction of $`\ell`$; the keyhole around the segment
+$`(0,1)`$ is one. Then:
+
+1. For $`0<\rho<2\beta(1-\beta)R_y`$ the integral over real $`\alpha`$ at
+   fixed $`\beta`$, $`\rho`$ and transverse angle equals the integral
+   over $`H`$, with $`x=u_3/(u_3+\rho/\beta)`$ and $`\rho`$ kept real.
+   (The real line of $`\alpha`$ is $`H`$ run counterclockwise; the
+   Jacobian of Lemma T1 is negative, so in the reduced form $`H`$ runs
+   clockwise, like $`\ell`$.)
+2. Let $`K_\beta^<`$ be the part of that chain with $`|y|<R_y`$: $`x`$
+   on $`H`$ and $`y`$ on the ray of argument $`-\arg(1-x)`$ (because
+   $`\rho=\beta(1-\beta)(1-x)y`$ is real), $`|y|<R_y`$. For the reduced
+   form at fixed $`\beta`$, averaged over the transverse angle,
+
+```math
+\int_{K_\beta^<}=\int_{(0,R_y)\times\ell}+\int_{B_\beta},\qquad
+B_\beta=\{x\in H,\ |y|=R_y,\ \arg y\ \text{from}\ 0\ \text{to}\ -\arg(1-x)\}.
+```
+
+3. The same holds along the edge $`(3,4)`$, in the coordinates
+   $`(b,Y,x)`$ of Proposition T″, which are exact for $`0<b<T+1`$: at
+   any fixed $`0<b<1`$, with $`R_Y`$ such that $`\delta'_b(R_Y)<1`$,
+   where $`\delta'_b`$ (`twisted_cycle.tube_bound_far`) bounds the
+   relative variation of $`W`$ and of $`x_{01}^2`$ on $`|Y|\le R_Y`$,
+   $`|x|\le1`$, and with $`f`$ holomorphic on
+   $`|\operatorname{Im}L|<\pi+2\arcsin\delta'_b(R_Y)+\delta_0`$. For small
+   $`b`$ this is the second far corner.
+
+*Proof.* (1) The "two edges" theorem of CUSP_LOCAL_MODEL section 9 puts
+the $`\alpha`$ contour on a keyhole around the cut from the zero of
+$`x_{03}^2`$, which is $`x=0`$; $`\alpha=\infty`$ is $`x=1`$, and the
+upper half plane of $`\alpha`$ is that of $`x`$. The zeros of
+$`x_{02}^2`$ and $`x_{01}^2`$ are at $`x=\infty`$ and at a real
+$`x>1`$. Since $`\delta_\beta(R_y)<1`$, the zero $`\alpha_4`$ of
+$`x_{04}^2`$ satisfies $`\alpha_4<-R_y(1+2\beta)`$, hence
+$`x/(1-x)<-\tfrac12`$ there, which is outside the closed unit disc. The
+integrand vanishes like $`(1-x)^2`$ at $`x=1`$. So the keyhole can be
+moved to any such $`H`$. (2) Two uses of Cauchy's theorem. At fixed
+$`x`$ on $`H`$ the form is $`y^{\eta-1}`$ times a function holomorphic
+in $`y`$ on $`|y|\le R_y`$: the far propagator does not vanish, and
+after the average over the transverse angle only even powers of
+$`\sqrt\rho\cos\vartheta`$ remain. It is integrable at 0, and
+$`|\arg(1-x)|<\pi/2`$, so the ray is the segment $`(0,R_y)`$ plus the
+arc. At fixed $`y`$ in $`(0,R_y)`$ the form is holomorphic in $`x`$ on
+the unit disc cut along $`(0,1)`$ and of order $`|1-x|^\eta`$ at
+$`x=1`$, and $`H`$ and $`\ell`$ both run from 1 to 1 around 0, so $`H`$
+can be moved to $`\ell`$. (3) At fixed $`b`$ and fixed real transverse
+position, $`x=(\alpha-\alpha_3)/(\alpha-\alpha_4)`$, with
+$`\alpha_3=\rho/b`$ the zero of $`x_{03}^2`$ and
+$`\alpha_3-\alpha_4=(T+1)|v-v_*|^2/(b\,(T+1-b))>0`$. So the upper half
+plane of $`\alpha`$ is that of $`x`$, $`\alpha=\infty`$ is $`x=1`$, the
+zero of $`x_{03}^2`$ is $`x=0`$ and that of $`x_{04}^2`$ is
+$`x=\infty`$. For small $`R_Y`$ the zeros of $`x_{01}^2`$ and
+$`x_{02}^2`$ are negative and $`\alpha_4`$ is positive, so they lie to
+the left of $`\alpha_4`$, at real $`x>1`$. The closed unit disc is the
+half plane to the right of the midpoint of $`\alpha_4`$ and
+$`\alpha_3`$, so the keyhole around the zero of $`x_{03}^2`$ can be
+moved to $`H`$ as in (1), and $`|v-v_*|^2`$ real puts $`Y`$ on the ray
+of argument $`-\arg(1-x)`$. Then the two steps of (2) with the form of
+Proposition T″, whose factors $`W`$ and $`x_{01}^2`$ are holomorphic
+and non-zero on $`|Y|\le R_Y`$, $`|x|\le1`$ for real transverse angle.
+$`\blacksquare`$
+
+Integrating over the position along the edge. The hypotheses are: at
+the near corner the bound $`\delta<1`$ of Proposition T′ on
+$`|\beta|\le R`$, $`|y|\le R_y`$, so that the far propagator stays away
+from zero for complex $`\beta`$ as well, and $`f`$ holomorphic on
+$`|\operatorname{Im}L|<\pi+\arcsin R+\arcsin R_y+\arcsin\delta+\delta_0`$;
+in the middle a radius $`R_y(\beta)`$ with $`\delta_\beta(R_y(\beta))<1`$
+on $`[R,1-R_b]`$; at the first far corner $`R_Y`$ so small that
+$`\delta_{1-b}(bR_Y)<1`$ for $`0<b\le R_b`$ (at $`T=1`$, $`R_Y=0.05`$ is
+too large); along the edge $`(3,4)`$ the bound $`\delta'`$.
+
+| Where | Product part | Arcs |
+| --- | --- | --- |
+| Near corner, $`0<\beta<R`$, $`R_y`$ fixed | the square of Proposition T′: its torus over $`(e^{2\pi i\eta}-1)^2`$ | $`(0,R)\times B`$ with $`B`$ independent of $`\beta`$ and the form $`\beta^{\eta-1}`$ times a function holomorphic in $`\vert\beta\vert\le R`$: one circle, over $`e^{2\pi i\eta}-1`$ |
+| Middle of the edge $`(2,3)`$, $`R\le\beta\le1-R_b`$ | one circle in $`y`$, over $`e^{2\pi i\eta}-1`$ | no circle, no pole |
+| First far corner, $`R_y=bR_Y`$ | the rectangle of Proposition T″: its torus over $`(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)`$ | one circle in $`b`$, over $`e^{4\pi i\eta}-1`$ |
+| Second far corner, $`0<b<R_b`$ | the same | the same |
+| Edge $`(3,4)`$ beyond its corner, $`R_b\le b<1`$ | one circle in $`Y`$, over $`e^{2\pi i\eta}-1`$ | no circle, no pole |
+
+So, for the reduced form with the transverse angle integrated, the part
+of the keyhole chain inside the tubes around the edges $`(2,3)`$ and
+$`(3,4)`$ is homologous to the three regularised local chains plus
+chains with one circle or none. This is a statement about chains, and
+its proof is elementary. (At a fixed transverse angle Lemma T2 does not
+apply: the form is then holomorphic in $`\sqrt\beta`$ and $`\sqrt y`$
+only.) With Proposition A′ the integral over the rest of the keyhole
+chain is $`O(1/\eta)`$ as $`\eta\to0^+`$, for powers under the
+hypotheses of the edge-piece theorem and for the benchmark weights by
+the superposition of CUSP_LOCAL_MODEL section 12: the edge piece minus
+the integral over the tube part, which converges absolutely, is the
+iterated integral over the rest. That part is a statement about the
+integral.
+
+Numerically, with $`H`$ the circle through 1 with centre 0.3, at
+$`T=1.7`$, $`\eta=0.3`$ and the weights 1, $`\log^2z+\pi^2`$,
+$`z^{0.2}`$:
+
+- Part 1 (`twisted_cycle.slice_integrals`): the integral over the real
+  line, turned by 45 degrees about a point between the zeros, against
+  the loop, at $`(\beta,\rho)=(0.5,\,0.003)`$, $`(0.03,\,5\times10^{-4})`$,
+  $`(0.95,\,2\times10^{-5})`$: they agree to $`2\times10^{-10}`$.
+- Parts 2 and 3 (`twisted_cycle.keyhole_tube`): the two sides agree to
+  $`2\times10^{-14}`$ of their size at $`\beta=0.03`$ ($`R_y=0.05`$),
+  $`0.5`$ ($`0.02`$), $`0.95`$ ($`0.001`$) and on the edge $`(3,4)`$ at
+  $`b=0.05`$, $`0.6`$, $`0.95`$ ($`R_Y=0.02`$); the arcs are 2 to 10 per
+  cent of the total.
+- The strip is needed: with a pole of $`f`$ at $`L=i(\pi+0.02)`$ the
+  identity fails by 2 per cent at $`\beta=0.5`$, $`R_y=0.02`$, and with
+  the pole at $`i(\pi+0.04)`$ it holds.
+- The keyhole term against the position-space integrand
+  $`\rho^\eta\,t\,f(L)/\prod x_{0i}^2`$ on the same chain: $`10^{-6}`$,
+  the accuracy of that quadrature.
+
+The step from the real domain to the keyhole is a deformation of the
+$`\alpha`$ contour in each slice, and it sweeps the whole upper half
+plane of $`\alpha`$, not a neighbourhood of the cusp. So what is
+attached to the local chain is not the real domain cut down to a
+neighbourhood of the cusp, but the keyhole chain cut down to the tube.
+The real domain with $`-i0`$ is not an absolutely convergent chain even
+in the model (CUSP_LOCAL_MODEL section 8, where the order of integration
+is part of the definition); the keyhole chain is what represents it
+there. Step 3 of that proof shows it to be absolutely convergent at
+each fixed $`\beta`$, and the bound is integrable over $`\beta`$ when
+the loop is fixed in $`x`$. For the full integrand the absolute
+convergence of the whole keyhole chain has not been checked.
+
 **Where the attachment stops.** The statement asked for is: the
 Lorentzian contour near each cusp, on the resolved space, is homologous
 to the local regularised chain, and everything else contributes at most
@@ -803,17 +950,29 @@ a single pole. How far that is established:
 - *For the full integral, as integrals*: Proposition A′, for powers; for
   the benchmark weights by the superposition of CUSP_LOCAL_MODEL section
   12. The single-pole bound is that of the edge-piece theorem.
-- *For the full integral, as chains near a corner*: the first step,
-  from the real domain with $`-i0`$ to the keyhole at fixed $`\beta`$,
-  $`\rho`$ and transverse angle, is the "two edges" theorem of
-  CUSP_LOCAL_MODEL section 9, a deformation of the $`\alpha`$ contour in
-  each slice. The later steps of Theorem A (rescaling, rotating the
-  ray, moving the $`x`$ contour) meet no obstacle inside $`|y|<R_y`$: the
-  bound of Proposition T′ holds for $`|x|\le1`$ and the rotation keeps
-  $`|y|`$. Stopping at $`|y|=R_y`$ adds a chain on which $`y`$ is bounded
-  away from 0. At the second far corner the same steps are needed with
-  $`x_{04}^2`$ in the role of $`x_{02}^2`$. None of this has been written
-  out as a proof.
+- *For the full integral, as chains near the edges*: Proposition A″,
+  for the reduced form with the transverse angle integrated, in tubes
+  around the edge $`(2,3)`$ and around the edge $`(3,4)`$ up to the
+  hyperplane $`\beta=0`$, with all three corners. It starts from the
+  keyhole chain, to which the real domain with $`-i0`$ is brought slice
+  by slice by the "two edges" theorem.
+- *The rest of the keyhole chain, as chains*: outside the tubes it
+  meets, one at a time, the prolongation of the edge $`(1,2)`$ beyond
+  $`x_2`$, the divisor over the cusp $`x_3`$ between its two corners,
+  and infinity. In two charts the local form is exact
+  (`twisted_cycle.remaining_charts`). Near the prolongation of
+  $`(1,2)`$, with $`m=\beta y=-x_{02}^2`$, $`\varepsilon=1/y`$ and
+  $`q=xy`$, the form is $`m^{\eta-1}`$ times a function holomorphic at
+  $`m=0`$ and regular at $`\varepsilon=0`$, with a simple pole at
+  $`q=0`$ only. Near $`x_3`$, with $`\alpha`$ as the scale $`\lambda`$,
+  it is $`\lambda^{2\eta-1}`$ times a function on the divisor. Each is a
+  single divisor, so where the chain is compact in the other variables
+  Lemma T2 should give a chain with one circle. This is not carried
+  out: the pieces have not been matched to one another, and the
+  non-compact ends (the lips of the keyhole towards $`\alpha=\infty`$,
+  $`y\to\infty`$, and the point of the divisor over $`x_3`$ where the
+  cross-ratio is unbounded) need estimates that have not been made. What
+  is known there is the bound on the integral.
 - *First constraint: the attachment cannot be global in $`y`$.* The
   product chain $`Q`$ of the model is not a chain for the full integrand.
   For real $`\beta\in(0,1)`$, $`y>0`$ and $`\vartheta`$ the far propagator
@@ -825,9 +984,9 @@ a single pole. How far that is established:
   through which the $`x`$ contour is moved the zero runs over
   $`[-1,0]`$, and reaches the centre $`x=0`$ at
   $`y=T(1-\beta)/((T+1)\beta)`$, $`\vartheta=0`$, a point of the edge
-  $`(3,4)`$. Away from the corners the chain has to stay the keyhole
-  chain, and for that part only the bound on the integral is known, not
-  a chain.
+  $`(3,4)`$. Outside the tubes the chain has to stay the keyhole chain,
+  and for that part only the bound on the integral is known, not a
+  chain.
 - *Second constraint: the rotated ray of Theorem A is not a chain for
   the full integrand.* With $`\rho=re^{i\psi}`$ and $`\alpha`$, $`\beta`$
   real,
@@ -858,18 +1017,31 @@ a single pole. How far that is established:
 - *A timelike diagonal*: zeros from opposite sides also meet on an
   ellipsoid, and nothing here is done.
 
-So no step of the model has failed, and two constraints are explicit:
-the attachment is local, and the rotated ray is not a chain for the
-full integrand. What is missing for a theorem about chains is the local
-attachment for the full integrand, the remainder away from the corners,
-and the passage to $`\Sigma`$.
+So no step has failed, and two constraints are explicit: the
+attachment is local, and the rotated ray is not a chain for the full
+integrand. With spacelike diagonals and the benchmark weights the
+double pole is now reached from the local chains as follows: the
+integral over $`\Sigma`$ equals the limit of the displaced integral,
+and that is half the sum of the two edge pieces as iterated integrals
+(CUSP_LOCAL_MODEL Theorems 13.3 and 13.2, equalities of integrals); each
+edge piece is an integral over a keyhole chain ("two edges", slice by
+slice); in the tubes, after the transverse angle is integrated, the
+keyhole chain is homologous to the three regularised local chains plus
+chains with one circle or none (Proposition A″, as chains); and the
+rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
+12, as an integral). For a fixed power the first step is not available
+as $`\eta\to0`$, since Theorem 13.4 needs
+$`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
+theorem about chains throughout is the rest of the keyhole chain chart
+by chart, and a homology in place of the first two equalities.
 
 **What it does not cover.**
 
 - A comparison chain for the integral over $`\Sigma`$. What is missing
-  is listed under "Where the attachment stops": the remainder away from
-  the corners as a chain, the local attachment for the full integrand
-  written out, and the passage from these chains to $`\Sigma`$.
+  is listed under "Where the attachment stops": the rest of the keyhole
+  chain away from the tubes as a chain, and the passage from $`\Sigma`$
+  to the keyhole chain as a homology and not only as an equality of
+  integrals.
 - On the whole real domain the passage to $`Q`$ is an identity of
   iterated integrals. It is a homology on slabs (Theorem A), in the
   model.
@@ -885,6 +1057,14 @@ and the passage to $`\Sigma`$.
   corrections are in the text. Neither checked the proofs of the cited
   theorems, the swept chains of Theorem A (2) beyond the estimates
   given, or integrability over all $`\beta`$ for unbounded weights.
+  Proposition A″ was added after both and had a review of its own,
+  which re-derived part 1 in 30-digit arithmetic and parts 2 and 3 with
+  its own quadrature and a keyhole of two lips and a circle. It found
+  the hypothesis on $`f`$ too weak, with a counterexample that is now a
+  test, and a step missing in the proof of part 3; both are corrected.
+  The extension of part 3 along the edge $`(3,4)`$ beyond its corner,
+  the bound $`\delta'`$ and the local forms in the remaining charts were
+  added after that review.
 
 ## 8. What is open
 
@@ -900,9 +1080,10 @@ and the passage to $`\Sigma`$.
   the collisions are the pinches at the collinear lines, and they are
   resolved by the blow-up, not by grouping contours. GATE_6_PROOF
   section 6, items 1 and 2, are open as written.
-- **The local attachment for the full integrand, the remainder as a
-  chain, and the passage to $`\Sigma`$.** These are now the missing
-  steps.
+- **The rest of the keyhole chain as a chain, and the passage from
+  $`\Sigma`$ to the keyhole chain as a homology.** These are now the
+  missing steps. The attachment in the tubes around the edges is
+  Proposition A″.
 - **Weights singular inside the strip**, and **subleading poles**.
 
 Whether the first item can be closed is not known. Section 7 shows that
