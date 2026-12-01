@@ -9,24 +9,30 @@ The three steps, for spacelike diagonals:
 2. The straight homotopy U_t = (1 - t) sigma V + t W to a null field W = h p1, p1 = x2 - x1. Since p1 is
    null, x0i^2(x + i W) = x0i^2 + i h a_i with a_i = 2 p1.(x - x_i): no real shift, and W is admissible
    when h a_i < 0 at the zero of x0i^2 on the line x + s p1. For spacelike diagonals the zeros that need
-   h > 0 and those that need h < 0 are never interleaved, and coincide only on the edges. Along the
-   homotopy the imaginary part of each invariant at the zero of its real part is (1 - t) times that of
-   the shrunk contour plus t h a_i, both non-positive, as long as the zero moves by less than half the
-   gap to the nearest zero of the other sign.
+   h > 0 and those that need h < 0 are never interleaved, and coincide only on the edges. h changes sign
+   once, at the midpoint s* of the gap, and its amplitude is h0 min(1, dist(x, cusps)/delta1). At a zero
+   of the real part the imaginary part is -2 (1 - t) b_i + t h a_i with b_i = -sigma V.(x - x_i) >= 0;
+   where h a_i > 0 (the "wrong side") the sign change lies between x and the zero, so
+   |h a_i| <= (h0/w) |x0i^2| (Lemma H1), and the margin (M) (h0/w) K_i <= b_i, with
+   K_i = |sigma^2 V^2| + 2 |h| |sigma V.p1|, keeps it negative (Lemma H2). Without the cutoff (M) fails
+   within about 2 h0^2/w of x3 and x4 along L3 and L4, and the homotopy has a genuine zero there
+   (`cusp_line_probe`, at 80 digits).
 3. Closing the alpha contour slice by slice (the "two edges" theorem): at fixed (beta, y_perp) the line
    alpha + i h(alpha) passes below the zeros that need h < 0 and above the others, so it closes onto
    the keyholes.
 
 The functions below check steps 2 and 3 numerically: `null_field`, `homotopy_margin`, `survey` and
-`alpha_only_slice`. They are a survey, not a certificate. Near the hyperplanes a_i = 0 (the null lines
-L12 = x1 + R p1, L3 = x3 + R p1, L4 = x4 + R p1 through the cusps) the half-gap argument fails, h is
-discontinuous, and the end chain x + i W lies on the cones, since x_i + C p1 is inside the cone of x_i.
+`alpha_only_slice`. They are a survey, not a certificate. h is continuous except on the null lines
+L12 = x1 + R p1, L3 = x3 + R p1, L4 = x4 + R p1 through the cusps, where it jumps, and on these lines
+the end chain x + i W lies on the cones, since x_i + C p1 is inside the cone of x_i.
 """
 from __future__ import annotations
 
 import numpy as np
 
 from . import feynman_contour as fc
+
+DELTA1 = 0.02          # the null field's amplitude is h0 min(1, dist(x, cusps)/DELTA1)
 
 
 def line_zeros(contour: fc.Contour, x0, p1=None):
@@ -40,23 +46,25 @@ def line_zeros(contour: fc.Contour, x0, p1=None):
     return X, a, s, -np.sign(a)
 
 
-def null_field(contour: fc.Contour, x0, h0: float = 1e-6, width: float = 0.05):
+def null_field(contour: fc.Contour, x0, h0: float = 1e-6, width: float = 0.05, delta1=DELTA1):
     """h(x0) of the null field W = h p1, and the gap between the zeros that need opposite signs (the
     distance, along the line, between the two groups). h changes sign once, at the midpoint of the two
-    groups. Returns (h, gap, consistent); consistent is False if the groups are interleaved."""
+    groups; its amplitude is h0 min(1, dist(x0, cusps)/delta1) (no cutoff if delta1 is None).
+    Returns (h, gap, consistent); consistent is False if the groups are interleaved."""
     X, a, s, need = line_zeros(contour, x0)
     ok = ~np.isnan(s)
     plus, minus = s[ok & (need > 0)], s[ok & (need < 0)]
+    amp = h0 if delta1 is None else h0 * min(1.0, min(np.linalg.norm(x0 - xi) for xi in contour.x) / delta1)
     if len(minus) == 0:
-        return (h0 if len(plus) else 0.0), np.inf, True
+        return (amp if len(plus) else 0.0), np.inf, True
     if len(plus) == 0:
-        return -h0, np.inf, True
+        return -amp, np.inf, True
     if plus.max() < minus.min():
         star = 0.5 * (plus.max() + minus.min())
-        return h0 * np.tanh(star / width), minus.min() - plus.max(), True
+        return amp * np.tanh(star / width), minus.min() - plus.max(), True
     if minus.max() < plus.min():
         star = 0.5 * (minus.max() + plus.min())
-        return -h0 * np.tanh(star / width), plus.min() - minus.max(), True
+        return -amp * np.tanh(star / width), plus.min() - minus.max(), True
     return np.nan, -1.0, False
 
 
@@ -67,7 +75,7 @@ def _shrink(contour: fc.Contour, x, v_max: float):
 
 
 def homotopy_margin(contour: fc.Contour, x, i: int, ts=np.linspace(0, 1, 11), v_max: float = 1e-6,
-                    h0: float = 1e-6, width: float = 0.05) -> dict:
+                    h0: float = 1e-6, width: float = 0.05, delta1=DELTA1) -> dict:
     """At a point x on the cone of x_i: along U_t = (1 - t) sigma V + t W, follow the zero of the real part
     of x0i^2 on the line x + s p1 (Newton), and return the smallest -Im/scale there (positive: no zero)
     and the largest shift of that zero against half the gap (below 1: h keeps its sign)."""
@@ -75,13 +83,13 @@ def homotopy_margin(contour: fc.Contour, x, i: int, ts=np.linspace(0, 1, 11), v_
     a = 2 * fc.mdot(p1, x - contour.x[i])
 
     def U(xp, t):
-        return (1 - t) * _shrink(contour, xp, v_max) + t * null_field(contour, xp, h0, width)[0] * p1
+        return (1 - t) * _shrink(contour, xp, v_max) + t * null_field(contour, xp, h0, width, delta1)[0] * p1
 
     def value(xp, t):
         z = xp + 1j * U(xp, t) - contour.x[i]
         return fc.mdot(z, z)
 
-    h, gap, ok = null_field(contour, x, h0, width)
+    h, gap, ok = null_field(contour, x, h0, width, delta1)
     if not ok:
         return {"margin": np.nan, "shift_over_half_gap": np.nan, "consistent": False}
     scale = max(abs(h * a), abs(2 * fc.mdot(_shrink(contour, x, v_max), x - contour.x[i])), 1e-300)
@@ -103,7 +111,7 @@ def homotopy_margin(contour: fc.Contour, x, i: int, ts=np.linspace(0, 1, 11), v_
 
 
 def survey(contour: fc.Contour, n: int = 200, seed: int = 0, scales=(0.2, 0.6, 1.5, 4.0, 12.0, 40.0),
-           ts=np.linspace(0, 1, 11)) -> dict:
+           ts=np.linspace(0, 1, 11), delta1=DELTA1) -> dict:
     """Random points on the four cones (out to the far zone): the null field's consistency and strict
     admissibility, and the homotopy's margin and shift. Spacelike diagonals expected."""
     rng = np.random.default_rng(seed)
@@ -117,16 +125,338 @@ def survey(contour: fc.Contour, n: int = 200, seed: int = 0, scales=(0.2, 0.6, 1
                 if np.isfinite(s[i]):
                     break
             x = x0 + s[i] * p1
-            h, gap, ok = null_field(contour, x)
+            h, gap, ok = null_field(contour, x, delta1=delta1)
             if not ok:
                 inconsistent += 1
                 continue
-            m = homotopy_margin(contour, x, i, ts)
+            m = homotopy_margin(contour, x, i, ts, delta1=delta1)
             rows.append((-h * a[i], m["margin"], m["shift_over_half_gap"], contour.distance_to_edges(x)))
     rows = np.array(rows)
     return {"points": int(len(rows)), "inconsistent": int(inconsistent),
             "min_admissibility": float(rows[:, 0].min()), "min_margin": float(rows[:, 1].min()),
             "max_shift_over_half_gap": float(rows[:, 2].max()), "min_distance_to_edges": float(rows[:, 3].min())}
+
+
+def margin(contour: fc.Contour, x, i: int, v_max: float = 1e-6, h0: float = 1e-6, width: float = 0.05,
+           delta1=DELTA1) -> dict:
+    """The margin (M) of Lemma H2 at x for the cone of x_i: ratio = (h0/w) K_i / b_i with
+    K_i = |sigma^2 V^2| + 2 |h| |sigma V.p1| and b_i = -sigma V.(x - x_i) (at most 1 is needed where
+    h a_i > 0 and |x0i^2| <= K_i). Also whether x is on the wrong side for i (h a_i > 0)."""
+    p1 = contour.p[0]
+    V = contour.field(x)
+    norm = np.linalg.norm(V)
+    sig = 1.0 if norm <= v_max else v_max / norm
+    h = null_field(contour, x, h0, width, delta1)[0]
+    n = x - contour.x[i]
+    K = sig ** 2 * abs(fc.mdot(V, V)) + 2 * sig * abs(h) * abs(fc.mdot(V, p1))
+    b = -sig * fc.mdot(V, n)
+    return {"ratio": (h0 / width) * K / b if b > 0 else np.inf, "wrong_side": bool(h * 2 * fc.mdot(p1, n) > 0),
+            "K": K, "b": b, "invariant": fc.mdot(n, n)}
+
+
+def margin_constants(contour: fc.Contour, h0: float = 1e-6, width: float = 0.05) -> dict:
+    """The constants of the proof of Lemma H2 in the inner zone: C1 = max |p_k.p1|, B1_j = the largest
+    |y.p1|/sqrt(rho) over transverse y of the frame j (zero for the frames of x1 and x2, which contain p1),
+    theta of GATE_6_CONTOUR Lemma 6, and E = 6 (h0/w)^2 max_j (512 kappa C1^2/|D_j| + 8 nu B1_j^2): (M) holds
+    wherever B >= E h^2, B = sum_j m_j (kappa |D_j| Psi_j/2 + nu rho_j)."""
+    p1 = contour.p[0]
+    C1 = max(abs(fc.mdot(pk, p1)) for pk in contour.p)
+    worst, B1s = 0.0, []
+    for j in range(4):
+        pm, pp = contour.p[(j - 1) % 4], contour.p[j]
+        D = 2 * fc.mdot(pm, pp)
+        basis = []
+        for seed in np.eye(4):                      # Minkowski-orthonormal basis of the transverse plane
+            v = seed - 2 * fc.mdot(seed, pp) / D * pm - 2 * fc.mdot(seed, pm) / D * pp
+            for e in basis:
+                v = v + fc.mdot(v, e) * e
+            if -fc.mdot(v, v) > 1e-12:
+                basis.append(v / np.sqrt(-fc.mdot(v, v)))
+            if len(basis) == 2:
+                break
+        B1 = float(np.hypot(fc.mdot(basis[0], p1), fc.mdot(basis[1], p1)))
+        B1s.append(B1)
+        worst = max(worst, 512 * contour.kappa * C1 ** 2 / abs(D) + 8 * contour.nu * B1 ** 2)
+    E = 6 * (h0 / width) ** 2 * worst
+    return {"C1": float(C1), "B1": B1s, "theta": float(fc.theta_constant(contour)), "E": float(E),
+            "E_h0_squared": float(E * h0 ** 2)}
+
+
+def wrong_side_check(contour: fc.Contour, n: int = 5000, seed: int = 0, h0: float = 1e-6,
+                     width: float = 0.05, delta1=DELTA1) -> dict:
+    """Lemma H1 on random points: where h a_i > 0, |h a_i| <= (h0/w) |x0i^2| and |a_i| gap <= 2 |x0i^2|."""
+    rng = np.random.default_rng(seed)
+    pairs = violations = 0
+    for _ in range(n):
+        x = contour.centre + rng.normal(size=4) * rng.choice([0.3, 1.0, 3.0, 10.0])
+        X, a, s, need = line_zeros(contour, x)
+        h, gap, ok = null_field(contour, x, h0, width, delta1)
+        for i in range(4):
+            if ok and h * a[i] > 0:
+                pairs += 1
+                if (abs(h * a[i]) > (h0 / width) * abs(X[i]) * (1 + 1e-9)
+                        or abs(a[i]) * gap > 2 * abs(X[i]) * (1 + 1e-9)):
+                    violations += 1
+    return {"pairs": pairs, "violations": violations}
+
+
+def margin_survey(contour: fc.Contour, n: int = 300, seed: int = 0, delta1=DELTA1) -> dict:
+    """The margin (M) on points of each cone (moved onto it along pbar), in four families: near the null
+    line through the cusp along p1 (L12 for the cones of x1 and x2, L3, L4; there also slightly off the
+    cone, where the wrong side occurs), near the two edges at x_i, near the cusps, and generic points out
+    to the far zone. Returns the largest ratio per family, and on the points that are on the wrong side."""
+    rng = np.random.default_rng(seed)
+    p1 = contour.p[0]
+    pbar = np.array([p1[0], -p1[1], -p1[2], -p1[3]]) / (2 * fc.mdot(p1, np.array([p1[0], -p1[1], -p1[2], -p1[3]])))
+    line_base = {0: contour.x[0], 1: contour.x[0], 2: contour.x[2], 3: contour.x[3]}
+
+    def onto(base, i):
+        nb = base - contour.x[i]
+        c = 2 * fc.mdot(pbar, nb)
+        return None if c == 0 else base - (fc.mdot(nb, nb) / c) * pbar
+
+    out = {}
+    for i in range(4):
+        fams = {"lines": [], "edges": [], "cusps": [], "generic": []}
+        for _ in range(n):
+            e = np.array([0.0, *rng.normal(size=2), 0.0])
+            e -= fc.mdot(e, p1) / fc.mdot(pbar, p1) * pbar          # transverse to p1 and pbar
+            e /= np.linalg.norm(e)
+            lam = rng.choice([-1, 1]) * 10 ** rng.uniform(-6, 1)
+            y = onto(line_base[i] + lam * p1 + 10 ** rng.uniform(-7, -2) * e, i)
+            fams["lines"] += [y, None if y is None else y + 10 ** rng.uniform(-12, -8) * rng.normal(size=4)]
+            j = rng.choice([(i - 1) % 4, i])
+            fams["edges"].append(onto(contour.x[j] + rng.uniform(0.001, 0.999) * contour.p[j]
+                                      + 10 ** rng.uniform(-7, -2) * rng.normal(size=4), i))
+            j = rng.choice([(i - 1) % 4, i, (i + 1) % 4])
+            fams["cusps"].append(onto(contour.x[j] + 10 ** rng.uniform(-6, -1) * rng.normal(size=4), i))
+            fams["generic"].append(onto(contour.centre + rng.normal(size=4) * rng.choice([0.3, 1, 3, 10, 30]), i))
+        for name, pts in fams.items():
+            worst = worst_wrong = 0.0
+            wrong = inadmissible = 0
+            for x in pts:
+                if x is None:
+                    continue
+                m = margin(contour, x, i, delta1=delta1)
+                if m["b"] <= 0 and contour.distance_to_edges(x) > 1e-9:
+                    inadmissible += 1                    # b_i <= 0 off the edges: the field itself fails
+                if np.isfinite(m["ratio"]):
+                    worst = max(worst, m["ratio"])
+                    if m["wrong_side"]:
+                        wrong += 1
+                        worst_wrong = max(worst_wrong, m["ratio"])
+            out[(i + 1, name)] = {"max_ratio": worst, "wrong_side": wrong, "max_ratio_wrong_side": worst_wrong,
+                                  "inadmissible": inadmissible}
+    return out
+
+
+class _HighPrecisionSquare:
+    """The '--' square of `feynman_contour`, its inner field and the null field at `dps` digits, for the
+    microscopic neighbourhood of a cusp, where float64 cannot resolve the invariants."""
+
+    def __init__(self, contour: fc.Contour, dps: int = 80):
+        import mpmath as mp
+
+        if contour.region != "--":
+            raise ValueError("only the '--' square")
+        self.mp = mp
+        mp.mp.dps = dps
+        c, sn = mp.cos(mp.mpf(repr(contour.angle))), mp.sin(mp.mpf(repr(contour.angle)))
+        one = mp.mpf(1)
+        self.P = [[one, 0, 0, one], [-one, -sn, 0, -c], [one, 0, 0, -one], [-one, sn, 0, c]]
+        self.X = [[mp.mpf(0)] * 4]
+        for k in range(3):
+            self.X.append([a + b for a, b in zip(self.X[-1], self.P[k])])
+        self.kappa, self.nu = mp.mpf(repr(contour.kappa)), mp.mpf(repr(contour.nu))
+        self.delta0 = mp.mpf(repr(contour.delta0))
+        self.centre = [sum(x[k] for x in self.X) / 4 for k in range(4)]
+        self.radius = mp.mpf(repr(contour.radius))
+
+    def dot(self, a, b):
+        return a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+
+    def frame_at(self, phi, a="0.37"):
+        """A null pbar with p1.pbar = 1/2, not along an edge, and a unit vector e orthogonal to p1, pbar:
+        pbar = q + a e1 + a^2 p1 with q = (1, 0, 0, -1)/4, e1 = (0, cos phi, sin phi, 0), e = e1 rotated."""
+        mp = self.mp
+        phi, a = mp.mpf(phi), mp.mpf(a)
+        e1 = [0, mp.cos(phi), mp.sin(phi), 0]
+        e = [0, -mp.sin(phi), mp.cos(phi), 0]
+        q = [mp.mpf(1) / 4, 0, 0, -mp.mpf(1) / 4]
+        return self.lin((1, q), (a, e1), (a * a, self.P[0])), e
+
+    def lin(self, *terms):
+        return [sum(c * v[k] for c, v in terms) for k in range(4)]
+
+    def field(self, x):
+        mp = self.mp
+        assert mp.sqrt(sum((a - b) ** 2 for a, b in zip(x, self.centre))) < self.radius
+        inv = [self.dot(self.lin((1, x), (-1, xi)), self.lin((1, x), (-1, xi))) for xi in self.X]
+        v = [mp.mpf(0)] * 4
+        for j in range(4):
+            u = min(max(abs(inv[(j + 2) % 4]) / self.delta0 - 1, 0), 1)
+            m = u * u * (3 - 2 * u)
+            if m == 0:
+                continue
+            pm, pp = self.P[(j - 1) % 4], self.P[j]
+            D = 2 * self.dot(pm, pp)
+            y = self.lin((1, x), (-1, self.X[j]))
+            al, be = 2 * self.dot(y, pp) / D, 2 * self.dot(y, pm) / D
+            yp = self.lin((1, y), (-al, pm), (-be, pp))
+            gb = ga = mp.mpf(0)
+            for (nb, na), off in (((-1, 0), 0), ((0, 1), 0), ((1, -1), -1)):
+                tv = max(nb * be + na * al + off, 0)
+                d = tv * tv if tv <= 1 else 2 * tv - 1
+                gb, ga = gb + d * nb, ga + d * na
+            vj = self.lin((-mp.sign(D) * self.kappa * gb, pm), (-mp.sign(D) * self.kappa * ga, pp), (self.nu, yp))
+            v = self.lin((1, v), (m, vj))
+        return v
+
+    def h(self, x, h0, w, delta1):
+        mp = self.mp
+        p1 = self.P[0]
+        n = [self.lin((1, x), (-1, xi)) for xi in self.X]
+        a = [2 * self.dot(p1, ni) for ni in n]
+        s = [(-self.dot(ni, ni) / ai) if ai != 0 else None for ni, ai in zip(n, a)]
+        plus = [s[i] for i in range(4) if s[i] is not None and a[i] < 0]
+        minus = [s[i] for i in range(4) if s[i] is not None and a[i] > 0]
+        amp = h0
+        if delta1 is not None:
+            amp = h0 * min(1, min(mp.sqrt(sum(q * q for q in ni)) for ni in n) / delta1)
+        if not minus:
+            return amp if plus else mp.mpf(0)
+        if not plus:
+            return -amp
+        if max(plus) < min(minus):
+            return amp * mp.tanh((max(plus) + min(minus)) / 2 / w)
+        if max(minus) < min(plus):
+            return -amp * mp.tanh((max(minus) + min(plus)) / 2 / w)
+        raise ValueError("interleaved")
+
+    def displaced(self, x, i, t, h0, w, delta1):
+        V = self.field(x)
+        h = self.h(x, h0, w, delta1)
+        U = self.lin((1 - t, V), (t * h, self.P[0]))
+        d = [xx + 1j * u - xi for xx, u, xi in zip(x, U, self.X[i])]
+        return d[0] ** 2 - d[1] ** 2 - d[2] ** 2 - d[3] ** 2, V, h
+
+
+def cusp_line_probe(contour: fc.Contour, lam: str = "1e-12", t: str = "0.5", delta1=None, h0: str = "1e-6",
+                    width: str = "0.05", dps: int = 80, phi: str = "0.7") -> dict:
+    """Near x3, on the wrong side for the cone of x3: points x = x3 + lam p1 + mu pbar + z e. Solve the
+    displaced x03^2(t) = 0 by the fixed point Im = 0 -> mu, Re = 0 -> z, starting where the zero of x03^2
+    on the line through x is far (h of full size). Without the cutoff (delta1 None) this converges to a
+    genuine zero for lam below about 2 h0^2/w; returns |Q| against the scale of its terms."""
+    S = _HighPrecisionSquare(contour, dps)
+    mp = S.mp
+    lam, t, h0, w = mp.mpf(lam), mp.mpf(t), mp.mpf(h0), mp.mpf(width)
+    d1 = None if delta1 is None else mp.mpf(repr(delta1))
+    p1 = S.P[0]
+    pbar, e = S.frame_at(phi)
+    mu, z = mp.mpf("1e-30"), lam * mp.mpf("1e-2")
+    found = False
+    for _ in range(400):
+        x = S.lin((1, S.X[2]), (lam, p1), (mu, pbar), (z, e))
+        Q, V, h = S.displaced(x, 2, t, h0, w, d1)
+        if h <= 0:
+            break
+        n = S.lin((1, x), (-1, S.X[2]))
+        mu_new = -2 * (1 - t) * S.dot(V, n) / (t * h)
+        U = S.lin((1 - t, V), (t * h, p1))
+        z2 = lam * mu_new - S.dot(U, U)
+        if z2 <= 0:
+            break
+        z_new = mp.sqrt(z2)
+        done = abs(mu_new - mu) <= abs(mu) * mp.mpf(10) ** (-dps // 2) and abs(z_new - z) <= z * mp.mpf(10) ** (-dps // 2)
+        mu, z = mu_new, z_new
+        if done:
+            found = True
+            break
+    x = S.lin((1, S.X[2]), (lam, p1), (mu, pbar), (z, e))
+    Q, V, h = S.displaced(x, 2, t, h0, w, d1)
+    n = S.lin((1, x), (-1, S.X[2]))
+    scale = abs(2 * (1 - t) * S.dot(V, n)) + abs(t * h * 2 * S.dot(p1, n)) + abs(S.dot(n, n))
+    return {"found": found, "abs_Q": float(abs(Q)), "relative": float(abs(Q) / scale) if scale else float("inf"),
+            "mu": float(mu), "z": float(z), "h": float(h), "wrong_side": bool(h * 2 * S.dot(p1, n) > 0)}
+
+
+def cusp_line_scan(contour: fc.Contour, cusp: int, cone: int, lams, mus, ts, delta1=None, phis=("0.7", "2.2"),
+                   h0: str = "1e-6", width: str = "0.05", dps: int = 60) -> dict:
+    """On the zero set of Re x0i^2(t) near the cusp, close to the line x_cusp + R p1 (x_cusp - x_i along p1):
+    the largest Im/scale over a grid (positive means a zero of the displaced invariant nearby). The real
+    part is solved for z^2 by fixed point from several seeds, so that both branches are found (h small
+    near the zero on the line, and h of full size when that zero is far)."""
+    S = _HighPrecisionSquare(contour, dps)
+    mp = S.mp
+    h0, w = mp.mpf(h0), mp.mpf(width)
+    d1 = None if delta1 is None else mp.mpf(repr(delta1))
+    p1 = S.P[0]
+    off = S.dot(S.frame_at("0.7")[0], S.lin((1, S.X[cusp]), (-1, S.X[cone]))) * 2
+    best, at, count = -mp.inf, None, 0
+    for lam in map(mp.mpf, lams):
+        for mu in map(mp.mpf, mus):
+            for phi in phis:
+                pbar, e = S.frame_at(phi)
+                for t in map(mp.mpf, ts):
+                    roots = set()
+                    for k in [None] + list(range(-40, -8, 2)):
+                        z2 = (lam + off) * mu + (0 if k is None else mp.mpf(10) ** k)
+                        ok = False
+                        for _ in range(60):
+                            if z2 <= 0:
+                                break
+                            x = S.lin((1, S.X[cusp]), (lam, p1), (mu, pbar), (mp.sqrt(z2), e))
+                            try:
+                                Q, V, h = S.displaced(x, cone, t, h0, w, d1)
+                            except ValueError:          # groups equal to the last digits: on a closing edge
+                                break
+                            U = S.lin((1 - t, V), (t * h, p1))
+                            new = (lam + off) * mu - S.dot(U, U)
+                            if abs(new - z2) <= abs(z2) * mp.mpf(10) ** (-dps + 15):
+                                z2, ok = new, True
+                                break
+                            z2 = new
+                        if not ok or z2 <= 0 or mp.nstr(z2, 8) in roots:
+                            continue
+                        roots.add(mp.nstr(z2, 8))
+                        x = S.lin((1, S.X[cusp]), (lam, p1), (mu, pbar), (mp.sqrt(z2), e))
+                        Q, V, h = S.displaced(x, cone, t, h0, w, d1)
+                        n = S.lin((1, x), (-1, S.X[cone]))
+                        scale = abs(2 * (1 - t) * S.dot(V, n)) + abs(t * h * 2 * S.dot(p1, n)) + mp.mpf(10) ** -300
+                        count += 1
+                        if Q.imag / scale > best:
+                            best, at = Q.imag / scale, {"lam": float(lam), "mu": float(mu), "t": float(t),
+                                                        "h": float(h), "wrong_side": bool(h * 2 * S.dot(p1, n) > 0)}
+    return {"max_im_over_scale": float(best), "at": at, "points": count}
+
+
+def timelike_rotated_zeros(beta: float, r: float, theta: float, T: float, nu: float) -> dict:
+    """Timelike slice (cusp_local normalisation s = 1, t = -T, 0 < T < 1) over the base rotated in the
+    transverse plane, y -> (1 + i nu) y. The invariants are a_i alpha + C_i with
+    w = alpha beta - rho, u1 = w + beta, u3 = w - alpha, u4 = alpha (beta - T) - T (1 - beta) - rho + c kappa,
+    c = 2 sqrt(T (1 - T)), rho = r^2, kappa = r cos(theta). Returns, per invariant, a_i, C_i, the real part r_i
+    of its zero in alpha, the sign sigma_i = -sign(a_i) that h must have there, and the margin
+    m_i = -Im C_i / |a_i| the rotation already gives (the contour alpha + i h(alpha) separates the zero
+    correctly when sigma_i h(r_i) > -m_i)."""
+    c = 2 * np.sqrt(T * (1 - T))
+    rc = ((1 + 1j * nu) * r) ** 2
+    kc = (1 + 1j * nu) * r * np.cos(theta)
+    a = {"w": beta, "u1": beta, "u3": beta - 1, "u4": beta - T}
+    C = {"w": -rc, "u1": -rc + beta, "u3": -rc, "u4": -T * (1 - beta) - rc + c * kc}
+    return {k: {"a": a[k], "C": C[k], "zero": -C[k] / a[k], "r": -C[k].real / a[k], "sigma": -np.sign(a[k]),
+                "m": -C[k].imag / abs(a[k])} for k in a if a[k] != 0}
+
+
+def timelike_required_slope(beta: float, r: float, theta: float, T: float, nu: float) -> float:
+    """The least slope of any h on the slice: for zeros i, j of opposite need, sigma_i h must go from above
+    -m_i at r_i to below m_j at r_j, a change of at least -(m_i + m_j) over |r_i - r_j|."""
+    d = list(timelike_rotated_zeros(beta, r, theta, T, nu).values())
+    S = 0.0
+    for a in range(len(d)):
+        for b in range(a + 1, len(d)):
+            if d[a]["sigma"] != d[b]["sigma"] and d[a]["m"] + d[b]["m"] < 0:
+                S = max(S, -(d[a]["m"] + d[b]["m"]) / max(abs(d[a]["r"] - d[b]["r"]), 1e-300))
+    return S
 
 
 def alpha_only_slice(f, beta: float, rho: float, kappa: float, s: float = -1.0, t: float = -1.7,

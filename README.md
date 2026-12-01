@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **624 tests** and **63 worked example groups**, all passing
+- **629 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -79,7 +79,7 @@ here by an exact computation. The conditions are listed under
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
 | The double pole is uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ at every light-like square, all regions | Written proof (Theorem U of GATE_6_BOUNDS), from the Mellin–Barnes form and its reflection $`s\leftrightarrow t`$; independently checked, confirmed numerically for $`\vert s/t\vert`$ from $`10^{-12}`$ to $`10^{12}`$. The logarithm is the known $`\log(st)/\epsilon`$ of the box |
 | Geometric and Lorentzian cycles give the same functional on holomorphic weights after push-forward to $`\log z`$ | Theorem G of GATE_6_GLOBAL: at every light-like square, with a rate; this is Theorem U restated with two elementary lemmas; independently checked. No chain-level comparison of the two cycles: GATE_6_PROOF section 6 remains open, and an earlier claim that this document settles it was withdrawn on review |
-| The Lorentzian chain attached to the geometric cycle near the cusps, as chains (cusp-local model) | GATE_6_GLOBAL section 7. In the cusp-local model: an explicit polynomial map resolves the cusp, and the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). For the full integrand, with the transverse angle integrated: in tubes around the edge and around the next edge the keyhole chain of an edge piece is homologous to three regularised local chains at the corners, with weights $`1,\tfrac12,\tfrac12`$, plus chains with one circle or none (Proposition A″, two uses of Cauchy's theorem, confirmed to $`10^{-14}`$); the compact chain at the near end is a tube over the geometric cycle; and the edge piece minus the three corner terms has a single pole only (confirmed numerically against the cube integral). Independently checked, with corrections. Outside the tubes the chain is treated one divisor at a time (Proposition R for $`p<0`$; Proposition R′, with the circle of the keyhole kept, for $`-1<\operatorname{Re}p<1-\eta`$ and for weights holomorphic on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; parts 2 and 3, near the cusp $`x_3`$ and the rest, written out in three charts with a lemma for moving boundaries and reviewed with corrections; the last two steps, at the tube around the edge (3,4) and a dominating function for the rest, written out afterwards and reviewed with two corrections): the faces, with coefficients $`1,1,1,\tfrac12`$, reproduce the exact single pole of the edge piece (the divisor over $`x_3`$ exactly, the rest to $`10^{-6}`$). With spacelike diagonals a homology from the contour of GATE_6_CONTOUR to the keyhole chain is constructed (Proposition H: shrink, straight homotopy to a null field along $`p_1`$, closing in $`\alpha`$). One step is checked only numerically near the null lines through the cusps along $`p_1`$, integrability on the swept chains is not written out, and it was reviewed with corrections. Not done: with a timelike diagonal, the piece in which $`x_{01}^2`$ changes sign on the cut (the other timelike piece satisfies the tube identity, with its second far corner on the prolongation of the next edge). Two constraints are explicit: the attachment is necessarily local (the far propagator vanishes on the global product chain), and the rotated ray of the model is not a chain for the full integrand |
+| The Lorentzian chain attached to the geometric cycle near the cusps, as chains (cusp-local model) | GATE_6_GLOBAL section 7. In the cusp-local model: an explicit polynomial map resolves the cusp, and the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). For the full integrand, with the transverse angle integrated: in tubes around the edge and around the next edge the keyhole chain of an edge piece is homologous to three regularised local chains at the corners, with weights $`1,\tfrac12,\tfrac12`$, plus chains with one circle or none (Proposition A″, two uses of Cauchy's theorem, confirmed to $`10^{-14}`$); the compact chain at the near end is a tube over the geometric cycle; and the edge piece minus the three corner terms has a single pole only (confirmed numerically against the cube integral). Independently checked, with corrections. Outside the tubes the chain is treated one divisor at a time (Proposition R for $`p<0`$; Proposition R′, with the circle of the keyhole kept, for $`-1<\operatorname{Re}p<1-\eta`$ and for weights holomorphic on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; parts 2 and 3, near the cusp $`x_3`$ and the rest, written out in three charts with a lemma for moving boundaries and reviewed with corrections; the last two steps, at the tube around the edge (3,4) and a dominating function for the rest, written out afterwards and reviewed with two corrections): the faces, with coefficients $`1,1,1,\tfrac12`$, reproduce the exact single pole of the edge piece (the divisor over $`x_3`$ exactly, the rest to $`10^{-6}`$). With spacelike diagonals and $`0<\eta<\tfrac12`$ the contour of GATE_6_CONTOUR and the keyhole chain are homologous in the sense of Proposition H: a homology at fixed $`\varepsilon`$ relative to the edges and the null lines through the cusps along $`p_1`$, then $`\varepsilon\to0`$ on the integrals (shrink, straight homotopy to a null field along $`p_1`$ that vanishes at the cusps, closing in $`\alpha`$). One lower bound is checked numerically, the integrability of the end chain is written by exponents, and it was reviewed with corrections. Not done: with a timelike diagonal, the piece in which $`x_{01}^2`$ changes sign on the cut (a candidate chain over a rotated transverse base resolves the pinch, but is not proved) (the other timelike piece satisfies the tube identity, with its second far corner on the prolongation of the next edge). Two constraints are explicit: the attachment is necessarily local (the far propagator vanishes on the global product chain), and the rotated ray of the model is not a chain for the full integrand |
 | A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Computed: agrees with the proved value to about $`10^{-3}`$, within its statistical error, in five runs: the weight $`1`$ at two squares, and $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at the first (GATE_6_CONTOUR section 12 D); independently checked. A paired comparison on the same lines resolves the displacement: the contour integral equals the residue sum to $`4\times10^{-6}`$, and leaving out the Jacobian is detected at five standard errors. Not done with a timelike diagonal |
 | The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
 | The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
@@ -132,7 +132,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 624 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 629 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -410,12 +410,12 @@ src/geocusp/      implementation
   contour_integral.py                   a numerical integral over the contour itself
   rigorous.py                           Arb enclosures of the Mellin–Barnes values (optional python-flint)
   twisted_cycle.py                      the Lorentzian chain as a regularised twisted cycle: the model, the corners and tubes of an edge piece, the faces of its chain
-  contour_homology.py                   from the contour to the keyhole chain: the null field and the homotopy (a survey)
+  contour_homology.py                   from the contour to the keyhole chain: the null field, the margin, the zero without the cusp cutoff (80 digits)
   cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics, the single pole of an edge piece
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            624 tests
+tests/            629 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates
@@ -444,11 +444,12 @@ external/         pysecdec, arb and sage: working checks with outside packages; 
 - **The two cycles are not shown to be homologous globally.** They give
   the same functional (GATE_6_GLOBAL, Theorem G), and as chains they are
   compared in the cusp-local model, in tubes around the edges, and one
-  divisor at a time outside them. With spacelike diagonals a homology
-  from the contour to the keyhole chain is constructed (Proposition H),
-  with one step checked only numerically near the null lines through
-  the cusps along $`p_1`$ and integrability on its swept chains not
-  written out. With a timelike diagonal one of the
+  divisor at a time outside them. With spacelike diagonals the contour
+  and the keyhole chain are homologous in the sense of Proposition H (at
+  fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), up
+  to one lower bound checked numerically and an integrability lemma
+  written by exponents; reviewed with corrections. With a timelike
+  diagonal one of the
   two edge pieces is not treated as a chain: in it two propagators pinch
   the real line from opposite sides on a surface away from the edges,
   so its chain must leave the real transverse domain.

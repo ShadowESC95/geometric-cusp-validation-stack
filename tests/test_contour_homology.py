@@ -20,7 +20,8 @@ def test_null_field_and_straight_homotopy_on_the_cones():
 
 def test_homotopy_near_the_edges():
     """Within 1e-3 of an edge the margin is small only at t = 0, the contour itself; for t >= 0.1 it is
-    at least about t, since Im <= t h a_i there."""
+    at least about t, since Im <= t h a_i there, away from the balls of radius 2 delta1 around the cusps
+    (inside them the amplitude of h varies along the move, and only the sign is claimed)."""
     C = fc.Contour(region="--")
     rng = np.random.default_rng(4)
     count = 0
@@ -31,10 +32,13 @@ def test_homotopy_near_the_edges():
         X, a, s, need = ch.line_zeros(C, x0)
         for i in range(4):
             if np.isfinite(s[i]) and abs(s[i]) < 0.1:
-                m = ch.homotopy_margin(C, x0 + s[i] * C.p[0], i, ts=np.linspace(0.1, 1.0, 10))
-                assert m["consistent"] and m["margin"] > 0.09 and m["shift_over_half_gap"] < 1e-3
-                count += 1
-    assert count > 50
+                x = x0 + s[i] * C.p[0]
+                m = ch.homotopy_margin(C, x, i, ts=np.linspace(0.1, 1.0, 10))
+                assert m["consistent"] and m["margin"] > 0 and m["shift_over_half_gap"] < 1e-3
+                if min(np.linalg.norm(x - xc) for xc in C.x) > 2 * ch.DELTA1:
+                    assert m["margin"] > 0.09
+                    count += 1
+    assert count > 40
 
 
 @pytest.mark.parametrize("beta, rho, kappa", [(0.3, 0.2, 0.1), (0.7, 0.05, -0.15), (-0.5, 0.3, 0.2), (1.4, 0.2, 0.1)])
@@ -95,8 +99,8 @@ def test_null_field_vanishes_linearly_at_the_closing_edges_and_jumps_on_L12():
 
 
 def test_end_chain_lies_on_the_cone_along_L3():
-    """x_3 + C p1 is inside the cone of x_3: at t = 1 the null field leaves points of L3 on that cone, which
-    is why Proposition H needs tubes around L12, L3, L4."""
+    """x_3 + C p1 is inside the cone of x_3: at t = 1 the null field leaves points of L3 on that cone, so the
+    end chain touches the cones along L12, L3, L4 (a relative face of the homology, of period zero)."""
     C = fc.Contour(region="--")
     p1 = C.p[0]
     for lam in (0.7, -2.0, 3.1):
@@ -104,3 +108,69 @@ def test_end_chain_lies_on_the_cone_along_L3():
         h = ch.null_field(C, x)[0]
         z = x + 1j * h * p1 - C.x[2]
         assert abs(fc.mdot(z, z)) < 1e-15
+
+
+def test_wrong_side_bound():
+    """Lemma H1: where h a_i > 0 the sign change of h lies between x and the zero of x0i^2 on its p1-line, so
+    |h a_i| <= (h0/w) |x0i^2| and |a_i| gap <= 2 |x0i^2|: the factor 1/|a_i| cancels near a_i = 0."""
+    out = ch.wrong_side_check(fc.Contour(region="--"), n=3000, seed=2)
+    assert out["pairs"] > 1000 and out["violations"] == 0
+
+
+def test_margin_near_lines_edges_and_cusps():
+    """Lemma H2: the margin (h0/w) K_i <= -sigma V.(x - x_i) on points of each cone near the null lines
+    through the cusps along p1, near the edges, near the cusps and out to the far zone (float64 scales)."""
+    out = ch.margin_survey(fc.Contour(region="--"), n=60, seed=1)
+    assert len(out) == 16
+    assert sum(v["inadmissible"] for v in out.values()) == 0
+    assert max(v["max_ratio"] for v in out.values()) < 1e-2
+    assert sum(v["wrong_side"] for v in out.values()) > 20
+
+
+def test_zero_near_x3_without_the_cusp_cutoff():
+    """At 80 digits: with the null field of full size up to the cusp, the straight homotopy has a genuine zero
+    of x03^2 at about 1e-12 from x3 along L3 (the earlier form of Proposition H); with the amplitude cut off
+    near the cusps the same fixed point stops without a zero (h changes sign), and on the real-part zero set,
+    which is the real check, Im < 0 there."""
+    C = fc.Contour(region="--")
+    bad = ch.cusp_line_probe(C, lam="1e-12", t="0.5", delta1=None)
+    assert bad["found"] and bad["wrong_side"] and bad["relative"] < 1e-30
+    good = ch.cusp_line_probe(C, lam="1e-12", t="0.5", delta1=0.02)
+    assert not good["found"]
+    scan = ch.cusp_line_scan(C, 2, 2, ["1e-12", "3e-12"], ["1e-24", "1e-22", "1e-20"], ["0.5"], delta1=0.02,
+                             phis=("0.7",))
+    assert scan["points"] > 0 and scan["max_im_over_scale"] < 0
+
+
+def test_margin_constants_and_cutoff_condition():
+    """The constant E of Lemma H2 (frames of x1, x2 contain p1, so their B1 vanishes), and the condition on the
+    cutoff radius: delta1 > max(2, 48 C1/min|D|) h0^2 |p1|/w."""
+    C = fc.Contour(region="--")
+    k = ch.margin_constants(C)
+    assert k["B1"][0] < 1e-12 and k["B1"][1] < 1e-12 and min(k["B1"][2:]) > 0.5
+    assert 1e-14 < k["E"] < 1e-12
+    D = min(abs(2 * fc.mdot(C.p[j - 1], C.p[j])) for j in range(4))
+    need = max(2.0, 48 * k["C1"] / D) * 1e-12 * np.linalg.norm(C.p[0]) / 0.05
+    assert need < 1e-8 < ch.DELTA1
+
+
+def test_timelike_rotation_separates_the_pinch():
+    """Timelike (s = 1, t = -T): rotating the transverse plane, y -> (1 + i nu) y, gives x02^2, x01^2, x03^2 the
+    Feynman sign (Im C = -2 nu rho) and on the pinch sphere rho = beta (1 - beta) separates the zeros of
+    x01^2 and x03^2 by nu (2 i - nu), in the order the contour needs; a null field is then needed only for
+    x04^2. Near the sphere, away from the edges, the slope it needs is small."""
+    rng = np.random.default_rng(5)
+    T, nu = 0.45, 0.05
+    worst = 0.0
+    for _ in range(400):
+        beta = rng.uniform(0.1, 0.9)
+        theta = rng.uniform(0, 2 * np.pi)
+        r = np.sqrt(beta * (1 - beta))
+        d = ch.timelike_rotated_zeros(beta, r, theta, T, nu)
+        assert abs((d["u1"]["zero"] - d["u3"]["zero"]) - nu * (2j - nu)) < 1e-12
+        for k in ("w", "u1", "u3"):
+            assert abs(d[k]["C"].imag + 2 * nu * r * r) < 1e-12 and d[k]["m"] > 0
+        assert d["u1"]["sigma"] != d["u3"]["sigma"]
+        if abs(np.cos(theta)) < 0.9:                       # away from the plane of the edges (3,4), (4,1)
+            worst = max(worst, ch.timelike_required_slope(beta, r * (1 + 0.01 * rng.uniform(-1, 1)), theta, T, nu))
+    assert worst < 1.0

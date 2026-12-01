@@ -25,14 +25,19 @@ divisor at a time, with the circle of the keyhole kept where it cannot
 be shrunk (GATE_6_GLOBAL Propositions R and R′, written out in full
 and reviewed), and
 the faces reproduce the exact single pole of the edge piece. With
-spacelike diagonals a homology from the contour to the keyhole chain is
-constructed (GATE_6_GLOBAL, Proposition H). One step is checked only
-numerically near the null lines through the cusps along $`p_1`$, and
-integrability on the swept chains is not written out. In terms of
-section 6 below: condition 2 asks for a comparison chain of this kind.
-In position space and with spacelike diagonals it is now supplied up to
-those two items; with a timelike diagonal it is not, so condition 2
-remains open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
+spacelike diagonals and $`0<\eta<\tfrac12`$ the passage from the
+contour to the keyhole chain is a homology in the sense of GATE_6_GLOBAL
+Proposition H: a homology at fixed $`\varepsilon`$ relative to the edges
+and the null lines through the cusps along $`p_1`$, then
+$`\varepsilon\to0`$ on the integrals (reviewed, with corrections). One lower bound in its
+Lemma H2 is checked numerically, and its Lemma H4 is written by
+exponents. In terms of section 6 below: condition 2 asks for a
+comparison chain of this kind, with control of the periods of its
+relative faces. In position space and with spacelike diagonals it is
+supplied in the sense of Proposition H. That is not yet the common
+resolved complement at $`\varepsilon=0`$ that condition 2 asks for. With
+a timelike diagonal it is not supplied. So condition 2 remains open as
+stated. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done
 on it.
 
