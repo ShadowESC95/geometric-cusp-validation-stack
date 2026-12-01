@@ -782,20 +782,24 @@ def single_pole_from_faces(p: float, T: float, radius: float = 0.1, n: int = 40)
             "reduced_form_total": complex(to_reduced * total), "reduced_form_exact": complex(to_reduced * corners)}
 
 
-def _edge_12_integrand(beta, nu, u3, theta, p: float, T: float):
+def _edge_12_integrand(beta, nu, u3, theta, p: float, T: float, log_u3=None):
     """The integrand of J (`single_pole_from_faces`) in the coordinates beta, nu = rho/beta, u3 = x03^2
     on the lips, without the factor beta^(eta-1) nu^eta:
 
         (1 - beta) u3^(-1-p) (u3 + nu)^(p-1) (u3 + nu + 1 - beta)^(-1-p) r^(p-1),
 
     from y = (u3 + nu)/(1 - beta), x = u3/(u3 + nu), d y d x = d nu d u3/((1 - beta)(u3 + nu)), and
-    r = x04^2/t at the transverse angle theta."""
+    r = x04^2/t at the transverse angle theta. With `log_u3` the power u3^(-p) is taken on that
+    branch of log u3 (for u3 on the circle of the keyhole, where arg u3 runs from 0 to -2 pi)."""
     c = 2 * np.sqrt(T * (1 + T))
     rho = beta * nu
     alpha = (u3 + rho) / (1 - beta)
     m4 = T * (1 - beta) + alpha * (T + beta) + rho - c * np.sqrt(rho) * np.cos(theta)
-    zeta = (u3 + nu) * m4 / ((u3 + nu + 1 - beta) * u3 * T)
-    return (1 - beta) * T * zeta ** p / ((u3 + nu) * (u3 + nu + 1 - beta) * u3 * m4)
+    if log_u3 is None:
+        zeta_p = ((u3 + nu) * m4 / ((u3 + nu + 1 - beta) * u3 * T)) ** p
+    else:
+        zeta_p = np.exp(p * (np.log((u3 + nu) * m4 / ((u3 + nu + 1 - beta) * T)) - log_u3))
+    return (1 - beta) * T * zeta_p / ((u3 + nu) * (u3 + nu + 1 - beta) * u3 * m4)
 
 
 def divisor_over_x3(p: float, T: float, d1: float, d2: float, quadrature: bool = True, dps: int = 15) -> dict:
@@ -843,33 +847,78 @@ def divisor_over_x3(p: float, T: float, d1: float, d2: float, quadrature: bool =
         mp.mp.dps = old
 
 
-def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float = 0.05, cut: float = 0.5,
-                   tube: float = 0.05, n: int = 24) -> dict:
-    """A one-divisor region of the keyhole chain next to the prolongation of the edge (1,2), z^p, p < 0.
+def keyhole_bracket_rule(radius: float, p, n: int = 24):
+    """Nodes, weights and log u for the bracket of Proposition R' (GATE_6_GLOBAL section 7):
 
-    Coordinates beta, nu = rho/beta and u3 = x03^2 > 0 on the lips. The region with nu < cut and
+        int_radius^oo g(u) du  -  (1 - e^(2 pi i p))^(-1) oint_{|u| = radius} g(u) du,
+
+    g on the lower lip of the keyhole (arg u = 0, the side that continues the real alpha line) and
+    the circle run clockwise from arg u = 0 to -2 pi, with log u continued along it. The keyhole of
+    g is (1 - e^(2 pi i p)) times this. For a g carrying u^(-p) the bracket does not depend on the
+    radius, is analytic in p away from the integers, and for Re p < 0 tends to the integral over the
+    lip as the radius tends to 0: it is the continuation in p of that integral.
+    """
+    if not 0 < radius < 1 or abs(np.exp(2j * pi * p) - 1) < 1e-12:
+        raise ValueError("need 0 < radius < 1 and p not an integer")
+    s, ws = _panels(n, np.linspace(np.log(radius), 0.0, 6))              # lower lip from the circle to 1
+    t, wt = _panels(n, np.linspace(0.0, 1.0, 4))
+    far, w_far = 1 / t, wt / t ** 2                                       # and from 1 to infinity
+    phi, w_phi = _panels(n, np.linspace(0.0, 2 * pi, 9))                 # clockwise: arg u from 0 to -2 pi
+    ring = radius * np.exp(-1j * phi)
+    w_ring = -(-1j * ring * w_phi) / (1 - np.exp(2j * pi * p))
+    u = np.concatenate([np.exp(s).astype(complex), far.astype(complex), ring])
+    logs = np.concatenate([s.astype(complex), np.log(far).astype(complex), np.log(radius) - 1j * phi])
+    return u, np.concatenate([np.exp(s) * ws, w_far, w_ring]), logs
+
+
+def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float = 0.05, cut: float = 0.5,
+                   tube: float = 0.05, n: int = 24, keep_circle=None, radius=None) -> dict:
+    """A one-divisor region of the keyhole chain next to the prolongation of the edge (1,2), for z^p.
+
+    Coordinates beta, nu = rho/beta and u3 = x03^2 on the keyhole. The region with nu < cut and
     u3 + nu >= tube (outside the tube around the edge (2,3)) has the radial coordinate beta < R
     (chart "beta"); the region with nu >= cut has the radial coordinate rho < R cut (chart "rho"),
     with n = beta/rho < 1/cut. In each the integral is int_0 lambda^(eta-1) F(lambda) d lambda with F
     holomorphic on the disc, so by Lemma T2 it equals the circle integral over e^(2 pi i eta) - 1.
     Returns both sides.
+
+    Where u3 reaches 0 the u3 integral is the keyhole of this integrand divided by (1 - e^(2 pi i p)):
+    for p < 0 the integral over the lower lip (arg u3 = 0), and in general (`keep_circle`, the default
+    for p > 0) the bracket of `keyhole_bracket_rule`, the lower lip from `radius` (default tube/4) to
+    infinity minus the circle |u3| = radius over (1 - e^(2 pi i p)), which is the continuation in p
+    of the lip integral and does not depend on the radius while the circle stays within a quarter
+    of the distance to the other zeros. -1 < p < 1 - eta, p not 0.
     """
-    if chart not in ("beta", "rho") or not -1 < p < 0 or not 0 < eta < 1 or not T > 0:
-        raise ValueError('chart is "beta" or "rho"; need -1 < p < 0, 0 < eta < 1 and T > 0')
+    if chart not in ("beta", "rho") or not -1 < p < 1 - eta or abs(p) < 1e-9 or not 0 < eta < 1 or not T > 0:
+        raise ValueError('chart is "beta" or "rho"; need -1 < p < 1 - eta, p not 0, 0 < eta < 1 and T > 0')
     if not 0 < tube <= cut or not 0 < R <= 0.1 or not R * cut <= 0.05:
         raise ValueError("need 0 < tube <= cut, R <= 0.1 and R cut <= 0.05")
+    keep_circle = p > 0 if keep_circle is None else bool(keep_circle)
+    radius = tube / 4 if radius is None else float(radius)
+    if keep_circle and not 0 < radius <= tube / 4:
+        raise ValueError("the circle of the keyhole needs 0 < radius <= tube/4")
+    if not keep_circle and p > 0:
+        raise ValueError("for p > 0 the circle of the keyhole cannot be shrunk")
     ap = abs(p)
-    c = 2 * np.sqrt(T * (1 + T))
     theta, w_theta = _transverse(eta, 16)
     t, wt = _panels(n, np.linspace(0.0, 1.0, 4))
-    near, w_near = t ** (1 / ap), wt * t ** (1 / ap - 1) / ap              # u3 on (0, 1): u3^(-1-p) is integrable
     far, w_far = 1 / t, wt / t ** 2                                         # u3 on (1, oo)
 
     def third(lower):
-        """nodes and weights in u3 from `lower` to infinity (lower = 0: with the endpoint map)."""
-        if lower == 0.0:
-            return np.concatenate([near, far]), np.concatenate([w_near, w_far])
-        return lower + np.concatenate([t, far]), np.concatenate([wt, w_far])
+        """nodes, weights and log u3 for the u3 integral from `lower` to infinity, or, for lower = 0,
+        the keyhole divided by (1 - e^(2 pi i p))."""
+        if lower > 0.0:
+            if lower >= 1.0:
+                u = lower + np.concatenate([t, far])
+                return u, np.concatenate([wt, w_far]), np.log(u)
+            s, ws = _panels(n, np.linspace(np.log(lower), 0.0, 6))          # resolves u3^(-1-p) near a small lower end
+            u = np.concatenate([np.exp(s), far])
+            return u, np.concatenate([np.exp(s) * ws, w_far]), np.log(u)
+        if not keep_circle:
+            near, w_near = t ** (1 / ap), wt * t ** (1 / ap - 1) / ap      # u3^(-1-p) is integrable at 0
+            u = np.concatenate([near, far])
+            return u, np.concatenate([w_near, w_far]), np.log(u)
+        return keyhole_bracket_rule(radius, p, n)
 
     def fibre(radial):
         """F at a complex value of the radial coordinate, the power of the radial coordinate removed."""
@@ -877,19 +926,22 @@ def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float
         if chart == "beta":
             beta = radial
             a, wa = _panels(n, np.linspace(0.0, 1.0, 3))
-            pieces = [(tube * a ** 2, 2 * tube * a * wa, True), (tube + (cut - tube) * a, (cut - tube) * wa, False)]
+            # inside nu < tube the u3 integral behaves like (tube - nu)^(-p) as nu -> tube, and nu^eta at 0:
+            # nu = tube S(a) with S(a) = 10 a^3 - 15 a^4 + 6 a^5, flat at both ends
+            smooth, d_smooth = 10 * a ** 3 - 15 * a ** 4 + 6 * a ** 5, 30 * a ** 2 * (1 - a) ** 2
+            pieces = [(tube * smooth, tube * d_smooth * wa, True), (tube + (cut - tube) * a, (cut - tube) * wa, False)]
             for nus, w_nus, inside in pieces:
                 for nu, w_nu in zip(nus, w_nus):
-                    u3, w3 = third(tube - nu if inside else 0.0)
-                    g = _edge_12_integrand(beta, nu, u3[:, None], theta, p, T)
+                    u3, w3, logs = third(tube - nu if inside else 0.0)
+                    g = _edge_12_integrand(beta, nu, u3[:, None], theta, p, T, logs[:, None])
                     total = total + w_nu * nu ** eta * np.dot(w3, g @ w_theta)
             return total
         rho = radial
         a, wa = _panels(n, np.linspace(0.0, 1.0, 3))
-        u3, w3 = third(0.0)
+        u3, w3, logs = third(0.0)
         U = u3[:, None]
         for ratio, w_ratio in zip(a / cut, wa / cut):                        # ratio = beta/rho in (0, 1/cut)
-            g = _edge_12_integrand(ratio * rho, 1 / ratio, U, theta, p, T) / ratio ** 2   # d beta d nu = d rho d n / n
+            g = _edge_12_integrand(ratio * rho, 1 / ratio, U, theta, p, T, logs[:, None]) / ratio ** 2   # d beta d nu = d rho d n / n
             total = total + w_ratio * np.dot(w3, g @ w_theta)
         return total
 

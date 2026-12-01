@@ -21,12 +21,14 @@ regularised local chains at the corners plus chains with one circle or
 none; the compact chain at the near end is a tube over the cycle of
 example 36; and the three corner terms account for the whole double
 pole of the edge piece. Away from the tubes the chain is treated one
-divisor at a time for powers with $`p<0`$, partly by argument only, and
+divisor at a time, with the circle of the keyhole kept where it cannot
+be shrunk (GATE_6_GLOBAL Propositions R and R′), partly by argument
+only, and
 the faces reproduce the exact single pole of the edge piece. The passage
 from the contour to the keyhole chain is an equality of integrals, not a
 homology. In terms of section 6 below: condition 2 asks for a
 comparison chain of this kind; in position space it is supplied in the
-tubes and, for $`p<0`$, divisor by divisor outside them (partly argued),
+tubes and divisor by divisor outside them (partly argued),
 but not between the contour and the keyhole chain, so condition 2
 remains open. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done

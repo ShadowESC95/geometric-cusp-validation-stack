@@ -145,7 +145,42 @@ def test_regions_next_to_the_prolongation_of_the_edge_12(chart):
     other = tc.edge_12_region(-0.3, 0.3, 1.7, chart, R=0.03)
     assert abs(other["segment"]) < abs(out["segment"]) and other["difference"] < 1e-11 * abs(other["segment"])
     with pytest.raises(ValueError):
-        tc.edge_12_region(0.3, 0.3, 1.7, chart)
+        tc.edge_12_region(0.8, 0.3, 1.7, chart)                              # beyond 1 - eta
+    with pytest.raises(ValueError):
+        tc.edge_12_region(0.2, 0.3, 1.7, chart, keep_circle=False)          # p > 0 keeps the circle
+
+
+def test_keyhole_bracket_against_a_closed_form():
+    """Proposition R': for g = u^(-1-p)/(1+u)^2 the bracket is the continuation of the lip integral,
+    Gamma(-p) Gamma(2+p), for p of either sign and complex, and does not depend on the radius."""
+    from scipy.special import gamma
+
+    for p in (0.2, 0.45, -0.4, 0.3 + 0.5j):
+        values = []
+        for radius in (0.3, 0.01):
+            u, w, logs = tc.keyhole_bracket_rule(radius, p, 24)
+            values.append(np.sum(w * np.exp((-1 - p) * logs) / (1 + u) ** 2))
+        assert abs(values[0] / (gamma(-p) * gamma(2 + p)) - 1) < 1e-6 and abs(values[0] - values[1]) < 1e-12
+    with pytest.raises(ValueError):
+        tc.keyhole_bracket_rule(0.1, 1.0)
+
+
+def test_regions_next_to_the_prolongation_with_the_circle_kept():
+    """Proposition R': with the circle of the keyhole kept, the region integrals for p < 0 equal those
+    over the lip; for p > 0, where the circle cannot be shrunk, Lemma T2 still holds and the value
+    does not depend on the radius of the circle (dropping the circle would make it depend). Both
+    charts; the values are converged to better than 1e-6 at n = 12."""
+    for chart in ("rho", "beta"):
+        lips = tc.edge_12_region(-0.3, 0.3, 1.7, chart, n=12)
+        kept = tc.edge_12_region(-0.3, 0.3, 1.7, chart, n=12, keep_circle=True)
+        assert abs(kept["segment"] - lips["segment"]) < 1e-9 * abs(lips["segment"])
+        a = tc.edge_12_region(0.2, 0.3, 1.7, chart, n=12)
+        b = tc.edge_12_region(0.2, 0.3, 1.7, chart, n=12, radius=0.004)
+        assert a["difference"] < 1e-12 * abs(a["segment"]) and abs(a["segment"]) > 1
+        assert abs(a["segment"] - b["segment"]) < 1e-12 * abs(a["segment"])
+    assert abs(a["segment"] + 7.6744) < 1e-3                                # beta chart, p = 0.2
+    with pytest.raises(ValueError):
+        tc.edge_12_region(0.2, 0.3, 1.7, "rho", radius=0.02)                # the circle must stay within tube/4
 
 
 def test_each_edge_piece_is_one_term_of_the_box():

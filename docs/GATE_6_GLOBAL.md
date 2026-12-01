@@ -18,8 +18,9 @@ the edge and around the next edge is homologous to three regularised
 local chains at the corners plus chains with one circle or none; the
 compact chain at the near end is a tube over the geometric cycle; and
 the three corner terms account for the whole double pole of the edge
-piece. Away from the tubes the chain is treated one divisor at a time
-for powers with $`p<0`$ (Proposition R, partly argued), and the faces
+piece. Away from the tubes the chain is treated one divisor at a time,
+with the circle of the keyhole kept where it cannot be shrunk
+(Propositions R and R′, partly argued), and the faces
 reproduce the exact single pole of the edge piece. The passage from
 $`\Sigma`$ to the keyhole chain is an equality of integrals, not a
 homology.
@@ -1156,6 +1157,110 @@ It also shows where the single pole does not come from: the
 prolongation of $`(1,2)`$ and the edge $`(2,3)`$ contribute nothing, and
 the edge $`(3,4)`$ and the divisor over $`x_3`$ cancel exactly.
 
+**Proposition R′ (weights for which the circle of the keyhole cannot be
+shrunk).** Keep the circle. Outside the tubes the lips of the keyhole
+reach $`u_3=0`$ only where the other zeros in $`u_3`$ are at a distance
+bounded below in the scale of the chart. In the charts of part 1 this
+happens only for $`\nu\ge\tilde R`$: the zero of $`x_{02}^2`$ is at
+$`u_3=-\nu`$, that of $`x_{01}^2`$ at $`u_3=-\nu-(1-\beta)`$ and that of
+$`x_{04}^2`$ at a distance $`1-O(R+\sqrt{R\nu_1})`$, so one fixed
+$`r_0\le\tilde R/4`$ joins the lips. Near $`x_3`$ (part 2) the zeros of
+$`x_{02}^2`$ and $`x_{04}^2`$ are at a distance of order $`b^2`$ (of
+order $`\alpha b`$ in the second region), bounded below in that scale
+outside the two tubes, and the circle is taken with radius $`r_0b^2`$
+(resp. $`r_0\alpha b`$). Then:
+
+1. For $`z^p`$ with $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, the
+   $`u_3`$ integral of the keyhole is $`(1-e^{2\pi ip})`$ times
+
+   ```math
+   \int_{r_0}^\infty g\,du_3-\frac{1}{1-e^{2\pi ip}}\oint_{|u_3|=r_0}g\,du_3 ,
+   ```
+
+   the circle run clockwise from $`\arg u_3=0`$ to $`-2\pi`$, with $`g`$
+   the integrand on the lower lip ($`\arg u_3=0`$, the side that
+   continues the real $`\alpha`$ line). This does not depend on $`r_0`$, is
+   analytic in $`p`$, and for $`p<0`$ is the integral over the lip. So
+   every statement of Proposition R holds with $`J`$ continued in $`p`$:
+   the finite parts of the table are analytic in $`p`$, given by the
+   same expressions with $`|p|`$ replaced by $`-p`$, and their sum is
+   $`2(\psi(1)-\psi(1-p))/(-p)`$, the corollary of CUSP_LOCAL_MODEL
+   section 11.5.
+2. The chain does not depend on the weight. For $`f`$ holomorphic on
+   $`|\operatorname{Im}L|<\pi+\delta_1`$ with polynomial growth, with
+   $`\delta_1`$ depending on $`r_0/\tilde R`$, $`R`$, $`\nu_1`$ and $`T`$
+   (the excursion of $`\operatorname{Im}L`$ beyond $`\pm\pi`$ on the circle
+   and for complex radial coordinates; 0.39 for $`R=0.05`$, $`\nu_1=0.5`$,
+   $`T=1.7`$, dominated by complex $`\beta`$), the regions of Proposition R
+   and Lemma T2 apply to $`f`$ itself. Identifying the keyhole chain with
+   the edge piece ("two edges") needs $`|\operatorname{Im}L|<2\pi+\delta`$.
+   On the prolongation of $`(1,2)`$ and the edges $`(2,3)`$ and $`(3,4)`$
+   the densities are $`2\pi i\,M[F]`$ times the measures of the table
+   without the factor $`1/|p|`$, in the normalisation $`A/\kappa_\eta`$. On
+   the divisor over $`x_3`$ the density depends on more of $`f`$ than
+   $`M[F]`$; its finite part is $`-2\pi i\,M[F]\log((T+1)/T)`$ for $`z^p`$
+   and, by linearity, for superpositions of powers, and is not shown for
+   a general $`f`$.
+
+*Proof.* (1) On the lower lip, which continues the real $`\alpha`$
+line, $`\arg u_3=0`$; on the upper lip $`-2\pi`$; $`g`$ carries
+$`u_3^{-p}`$, so the upper lip is $`e^{2\pi ip}`$ times the lower one.
+The keyhole runs in along the upper lip, counterclockwise round
+$`u_3=0`$ and out along the lower lip, so it is
+$`(1-e^{2\pi ip})\int_{r_0}^\infty g-\oint g`$ with the circle run
+clockwise from $`\arg u_3=0`$ to $`-2\pi`$. For $`p<0`$ the circle
+term tends to 0 with $`r_0`$; the expression is independent of $`r_0`$ by
+Cauchy's theorem in the annulus, and analytic in $`p`$ away from the
+integers. (2) For $`|u_3|\le r_0`$ the bounds of part 1 hold: the three
+near invariants are linear in $`u_3`$ and $`r_0`$ is below a quarter of
+the distance to their zeros, and $`-x_{04}^2/T`$ differs from $`1+u_3`$
+by at most $`C(R+\sqrt{R\nu_1})(1+|u_3|)`$. So the fibre integrals are
+holomorphic in the radial coordinate on the same discs, and Lemma T2
+applies as before. This is so in the charts of part 1. In part 2 the
+radius is proportional to $`b^2`$, so the circle is fixed in the scaled
+variable; in the second region the radial coordinate $`\alpha`$ is
+itself the keyhole variable ($`u_3=b\alpha-\rho`$) and the cut
+$`\alpha'=A_1`$ crosses the keyhole, so there the circle must first be
+moved to fixed $`\alpha`$ (a circle in $`\tau`$ round $`\tau=1`$) and
+assigned to one side of the cut; this changes the chain by a boundary
+and is not written out. On
+the circle $`\operatorname{Im}L`$ runs continuously from $`-\pi`$ to
+$`\pi`$, up to the excursion stated. The finite parts are closed forms in
+$`p`$ (the divisor over $`x_3`$ through $`I(d_1,d_2)`$, which contains
+$`\Gamma(-p)`$), so the identity of their sum continues from $`p<0`$.
+$`\blacksquare`$
+
+Status: proved in the charts of part 1 (one fixed radius), argued in
+parts 2 and 3 (a radius proportional to the local scale near $`x_3`$,
+and the move of the circle in the second region of part 2 not written).
+Numerically (`keyhole_bracket_rule`, `edge_12_region` with
+`keep_circle`, $`\eta=0.3`$, $`T=1.7`$):
+
+- For $`g=u^{-1-p}(1+u)^{-2}`$ the bracket is
+  $`\Gamma(-p)\Gamma(2+p)`$ to $`3\times10^{-7}`$ or better at
+  $`p=0.2,0.45,-0.4,0.3+0.5i`$, and the same for $`r_0=0.3`$ and $`0.01`$.
+- In both charts of part 1, at $`p=-0.3`$ the integral with the circle
+  kept equals the integral over the lip to $`3\times10^{-11}`$; at
+  $`p=0.2`$, where the circle cannot be shrunk, the segment and the
+  circle over $`e^{2\pi i\eta}-1`$ agree to $`10^{-15}`$, and the value
+  does not change when $`r_0`$ goes from $`0.0125`$ to $`0.004`$ (to
+  $`10^{-15}`$).
+
+The last two are consistency checks: Lemma T2 holds for any fixed rule
+in the fibre variables. Against the review's independent continuation
+(integration by parts in $`u_3`$) the region values agree to
+$`3\times10^{-6}`$ in the $`\rho`$ chart and to $`10^{-3}`$ in the
+$`\beta`$ chart at `n=12`; the latter came from a rule that did not
+resolve the end $`u_3=\tilde R-\nu`$ as $`\nu\to\tilde R`$, which is now
+graded, and the $`\beta`$-chart values at `n=12` and `n=24` now agree to
+$`5\times10^{-7}`$ ($`p=0.2`$) and $`3\times10^{-10}`$ ($`p=-0.3`$). A
+review re-derived the proposition, confirmed the continuation at the
+fibre and region level for real and complex $`p`$ and for log weights,
+and found the sign of the keyhole relation and the names of the lips
+reversed, a single radius claimed where it does not hold near $`x_3`$, a
+wrong statement of the densities for general weights, and over-stated
+summaries; the corrections are in the text.
+
 **Where the attachment stops.** The statement asked for is: the
 Lorentzian contour near each cusp, on the resolved space, is homologous
 to the local regularised chain, and everything else contributes at most
@@ -1180,16 +1285,18 @@ a single pole. How far that is established:
   keyhole chain, to which the real domain with $`-i0`$ is brought slice
   by slice by the "two edges" theorem.
 - *The rest of the keyhole chain, as chains*: Proposition R, for
-  powers with $`-1<p<0`$. Outside the tubes the chain meets, one at a
+  powers with $`-1<p<0`$, and Proposition R′, with the circle of the
+  keyhole kept, for $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, and for
+  weights holomorphic with polynomial growth on
+  $`|\operatorname{Im}L|<\pi+\delta_1`$. Outside the tubes the chain meets, one at a
   time, the prolongation of the edge $`(1,2)`$ beyond $`x_2`$ and the
   divisor over the cusp $`x_3`$ between its two corners. Next to the
   first it is two chains with one circle, proved. Next to the second
   and for the remainder the argument is given but not written out in
   full. The sum over the faces reproduces the exact single pole, the
-  divisor over $`x_3`$ exactly and the rest to $`10^{-6}`$. Not done: weights for which the
-  circle of the keyhole cannot be shrunk ($`p\ge0`$ and the benchmark
-  weights directly; they are reached by the superposition, as
-  integrals), and the details of parts 2 and 3.
+  divisor over $`x_3`$ exactly and the rest to $`10^{-6}`$. Not done: the
+  details of parts 2 and 3, for all weights, including the placing of
+  the circle near $`x_3`$.
 - *First constraint: the attachment cannot be global in $`y`$.* The
   product chain $`Q`$ of the model is not a chain for the full integrand.
   For real $`\beta\in(0,1)`$, $`y>0`$ and $`\vartheta`$ the far propagator
@@ -1202,9 +1309,9 @@ a single pole. How far that is established:
   $`[-1,0]`$, and reaches the centre $`x=0`$ at
   $`y=T(1-\beta)/((T+1)\beta)`$, $`\vartheta=0`$, a point of the edge
   $`(3,4)`$. Outside the tubes the chain has to stay the keyhole chain;
-  there Proposition R treats it one divisor at a time for powers with
-  $`p<0`$ (part 1 proved, parts 2 and 3 argued); otherwise only the
-  bound on the integral is known.
+  there Propositions R and R′ treat it one divisor at a time for the
+  powers and weights they cover (part 1 proved, parts 2 and 3 argued);
+  otherwise only the bound on the integral is known.
 - *Second constraint: the rotated ray of Theorem A is not a chain for
   the full integrand.* With $`\rho=re^{i\psi}`$ and $`\alpha`$, $`\beta`$
   real,
@@ -1259,13 +1366,13 @@ slice); in the tubes, after the transverse angle is integrated, the
 keyhole chain is homologous to the three regularised local chains plus
 chains with one circle or none (Proposition A″, as chains); and the
 rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
-12, as an integral; Proposition R gives it one divisor at a time for
-powers with $`p<0`$, partly argued). For a fixed power the first step is not available
+12, as an integral; Propositions R and R′ give it one divisor at a
+time, partly argued). For a fixed power the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
-theorem about chains throughout is the full detail of Proposition R,
-parts 2 and 3, its extension to weights that keep the circle of the
-keyhole, and a homology in place of the first two equalities.
+theorem about chains throughout is the full detail of Propositions R
+and R′, parts 2 and 3, and a homology in place of the first two
+equalities.
 
 On those two equalities. For every $`\varepsilon>0`$ they can be read
 as statements about chains, for the form with $`x^2-i\varepsilon`$: the
@@ -1316,7 +1423,8 @@ its own. It has not been attempted.
   test, and a step missing in the proof of part 3; both are corrected.
   The extension of part 3 along the edge $`(3,4)`$ beyond its corner,
   the bound $`\delta'`$ and the local forms in the remaining charts were
-  added after that review. Proposition R, the timelike piece that
+  added after that review. Proposition R′ had a review of its own,
+  whose corrections are in the text. Proposition R, the timelike piece that
   works, the corollary of CUSP_LOCAL_MODEL section 11.5 and Corollary M′
   of GATE_6_BOUNDS had a further review, which re-derived every formula
   (including the exact proof for the divisor over $`x_3`$ and the
@@ -1327,6 +1435,18 @@ its own. It has not been attempted.
   Proposition R beyond the chart formulas and the partition.
 
 ## 8. What is open
+
+| Problem | Current status | Where |
+| --- | --- | --- |
+| Cusp-local regularised chain | Proved under the stated model hypotheses; reviewed | Lemmas T1, T2; Theorems T, A |
+| Full-integrand chain comparison inside the edge tubes | Established for the reduced form with the transverse angle integrated, spacelike diagonals and the timelike piece that works; reviewed | Proposition A″ |
+| Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
+| First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
+| Keyhole chain outside the tubes | Part 1 proved, parts 2 and 3 argued; the faces reproduce the exact single pole | Propositions R, R′ |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Not proved: an equality of integrals only | "On those two equalities" |
+| Full timelike chain comparison | Not proved: the piece in which $`x_{01}^2`$ changes sign on the cut is not treated | "Where the attachment stops" |
+| Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; proved in the charts of part 1 (one fixed radius), argued in parts 2 and 3 (radius proportional to the local scale near $`x_3`$; the move of the circle in the second region of part 2 not written); reviewed | Proposition R′ |
+| The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
   cusp-local model, attaches the Lorentzian chain to it on a slab
