@@ -209,8 +209,11 @@ def test_timelike_rotation_must_vanish_at_the_closing_chords():
 def test_lower_bound_of_lemma_H2_outside_the_strips():
     """Away from the strips and the balls around the cusps, B >= 1.2e-24 (proved with the certificate's
     constants; (M'') needs E h0^2 = 1.2e-25). Sampled near the strip boundaries, where B is smallest."""
-    out = ch.lower_bound_outside_strips(fc.Contour(region="--"), n=3000, seed=2)
+    C = fc.Contour(region="--")
+    out = ch.lower_bound_outside_strips(C, n=3000, seed=2)
     assert out["points"] > 1000 and out["min_B"] > 1.2e-24
+    small = ch.small_B_points_in_strips(C, n=6000, seed=2)    # the contrapositive, where the proof bites
+    assert small["B_below_B_star"] > 10 and small["outside_strips"] == 0
 
 
 def test_timelike_homotopy_near_the_pinch_sphere():
@@ -219,4 +222,12 @@ def test_timelike_homotopy_near_the_pinch_sphere():
     cones near the pinch sphere. (Near the special base points the simple fields tried fail; see
     GATE_6_GLOBAL.)"""
     out = ch.timelike_homotopy_survey("sphere", n=20, seed=3)
+    assert out["converged"] > 60 and out["wrong_sign"] == 0
+
+
+def test_timelike_envelope_near_the_special_base_points():
+    """With the McShane envelope of the slice conditions as null field (admissible by construction) and the cusp
+    cutoff, the four-dimensional homotopy has no zero on the wrong side near the special base points, where the
+    simple bump fields fail."""
+    out = ch.timelike_homotopy_survey("special", n=20, seed=4, variant="envelope", cusp_cutoff=0.02)
     assert out["converged"] > 60 and out["wrong_sign"] == 0

@@ -1885,10 +1885,15 @@ near an edge. There are three cases.
     $`p_1\cdot p_k\ne0`$ for $`k=2,3,4`$.
 
 *Outside the strips $`S_j^\pm`$ and the balls of radius $`\delta_1`$.*
-Here $`B\ge B_*=1.2\times10^{-24}\ge10\,Eh_0^2`$ on
-$`\{|x_{0i}^2|\le2K_i\}`$ in the ball, so (M″) holds. (Sampled near
-the strip boundaries, where it is smallest, $`B`$ is at least
-$`1.4\times10^{-14}`$: `contour_homology.lower_bound_outside_strips`.) (On the larger
+Here $`B\ge B_*=1.2\times10^{-24}\ge9\,Eh_0^2`$ on
+$`\{|x_{0i}^2|\le2K_i\}`$ in the ball, so (M″) holds. (Numerically the
+smallest value is about $`1.0\times10^{-14}`$, on the prolongations of
+the edges beyond the cusps at distance $`\delta_1`$, where
+$`B=\kappa|D|\ell^3/6`$ with $`\ell=\delta_1/|p_j|`$.
+`contour_homology.lower_bound_outside_strips`, which samples near the
+strips, finds $`2\times10^{-14}`$. `small_B_points_in_strips` checks the
+contrapositive: every point of the cones it builds with $`B<B_*`$ lies
+in a strip.) (On the larger
 $`\delta_0/2`$-neighbourhood $`B`$ does vanish, on flat triangles near
 the cusps.)
 
@@ -1897,10 +1902,13 @@ $`B<B_*`$. Then:
 
 1. $`B\ge\tfrac{\kappa|D_j|}2\Psi_j+\nu\rho_j`$, so $`\rho_j<B_*/\nu=8\times10^{-18}`$
    and $`\Psi_j<2B_*/(\kappa\min|D|)=1.1\times10^{-16}`$.
-2. Since $`\phi(\ell)\ge\ell^3/3`$ for $`0\le\ell\le1`$, every
-   $`\ell_k(P_j)`$ is at most $`\epsilon=(3\cdot1.1\times10^{-16})^{1/3}=7\times10^{-6}`$.
-   The triangle enlarged by $`\epsilon`$ lies within $`2.24\,\epsilon`$
-   of $`T`$.
+2. Since $`\Psi_j<\tfrac13`$ and $`\phi\ge\tfrac13`$ on $`[1,\infty)`$,
+   every $`\ell_k(P_j)`$ is below 1, where $`\phi(\ell)=\ell^3/3`$. So
+   every $`\ell_k(P_j)`$ is at most
+   $`\epsilon=(3\cdot1.1\times10^{-16})^{1/3}=7\times10^{-6}`$. The
+   triangle enlarged by $`\epsilon`$ has its vertices within
+   $`\sqrt5\,\epsilon`$ of those of $`T`$, so it lies within
+   $`\sqrt5\,\epsilon\le2.24\,\epsilon`$ of $`T`$.
 3. $`x_{0i}^2=q_i-\rho_j`$ with $`q_i`$ one of $`\alpha\beta D`$,
    $`\alpha D(\beta-1)`$, $`\beta D(1+\alpha)`$. With
    $`|x_{0i}^2|\le2K_i\le7.7\times10^{-12}`$ this gives
@@ -1910,15 +1918,29 @@ $`B<B_*`$. Then:
    $`P_j`$ is within $`2\times10^{-5}`$ of an edge of $`T`$ on the cone
    ($`\alpha=0`$ or $`\beta=0`$) or of one of the vertices $`x_{j\pm1}`$.
    In addition $`\rho_j<8\times10^{-18}`$.
-5. Such a point lies in the strip $`S_j^\pm`$, since
-   $`2\times10^{-5}<a_1=1.07\times10^{-3}`$ and $`\rho_j<\rho_1=2.3\times10^{-7}`$.
-   Where it is beyond the end of that strip, it lies in the strip of the
-   other end of the same edge (condition (S0)): the change of frame moves
-   it by a bounded multiple of $`2\times10^{-5}`$, and its $`\rho`$ there
-   is of order $`10^{-9}`$. Otherwise it is within $`3\times10^{-4}`$ of
-   a cusp, inside a ball.
+5. Such a point lies in a strip.
+   - Near $`\alpha=0`$ with $`\beta\le1-b_0`$ it lies in $`S_j^+`$,
+     since $`|\alpha|\le2\times10^{-5}<a_1=1.07\times10^{-3}`$,
+     $`\beta\ge-2\times10^{-5}>-a_1`$ and $`\rho_j<\rho_1=2.3\times10^{-7}`$.
+     Near $`\beta=0`$ with $`-\alpha\le1-b_0`$ it lies in $`S_j^-`$.
+   - If $`\beta>1-b_0`$, pass to the frame of $`x_{j+1}`$. With
+     $`u=2p_{j-1}\cdot p_{j+1}=-(D_j+D_{j+1})`$, exactly:
+     - $`\beta'=\alpha D_j/D_{j+1}`$;
+     - $`\alpha'=\beta-1+(\alpha u+2y_\perp\cdot p_{j+1})/D_{j+1}`$;
+     - $`\rho_{j+1}=\alpha^2D_ju/D_{j+1}+2\alpha D_j\,y_\perp\cdot p_{j+1}/D_{j+1}+\rho_j`$.
+   - Here $`|D_j/D_{j+1}|\le2.7`$, $`|u/D_{j+1}|\le3.7`$,
+     $`D_ju/D_{j+1}\le10.7`$ and
+     $`|y_\perp\cdot p_{j+1}|\le|p_{j+1}|B_j\sqrt{\rho_j}\le10^{-8}`$.
+   - So $`|\beta'|\le6\times10^{-5}<a_1`$, $`\alpha'\le10^{-4}<a_1`$,
+     $`-\alpha'<b_0+10^{-4}\le1-b_0`$ by (S0), and
+     $`\rho_{j+1}\le4.3\times10^{-9}<\rho_1`$: the point lies in
+     $`S_{j+1}^-`$.
+   - Symmetrically, near $`\beta=0`$ with $`-\alpha>1-b_0`$ it lies in
+     $`S_{j-1}^+`$.
 
-So $`B<B_*`$ does not occur outside the strips and the balls. The
+So $`B<B_*`$ does not occur outside the strips; the balls are not even
+needed for this step. A review checked the step-5 formulas on 200 000
+points. The
 constants $`a_1`$, $`\rho_1`$, $`\min|D|`$ are those of the certificate
 (`feynman_contour.certificate`). $`\blacksquare`$
 
@@ -2118,8 +2140,9 @@ What is proved and what is not:
   - the proof of (b).
 - *Lemma H2* is proved: near the edges and the cusps by the local
   structure, and away from them by the lower bound
-  $`B\ge1.2\times10^{-24}`$ (ten times what (M″) needs), with the
-  constants of the certificate. Numerically, with $`v_{\max}=h_0=10^{-6}`$,
+  $`B\ge1.2\times10^{-24}`$ (about ten times what (M″) needs), with the
+  constants of the certificate. The lower bound was reviewed, with four
+  corrections. Numerically, with $`v_{\max}=h_0=10^{-6}`$,
   $`w=0.05`$ and $`\delta_1=0.02`$:
   - `margin_survey` (300 points per family and cone) finds the ratio in
     (M) at most $`3\times10^{-7}`$. On the 109 wrong-side points near the
@@ -2150,7 +2173,13 @@ What is proved and what is not:
   - Near the lines the parabolic estimate above can be written with
     constants, and at infinity Lemma 13.1′ applies.
   - What remains at the level of exponents is the balls around the
-    cusps.
+    cusps. There the integral is $`\int d^{2\eta-1}I(d)\,\mathrm dd`$ with
+    $`I(d)`$ an average over directions, and integrability needs
+    $`I(d)`$ to grow at most like a power of $`\log(1/d)`$. A Monte Carlo
+    estimate at $`x_2`$ and $`x_3`$ (40 000 directions) finds $`I(d)`$
+    for $`\Sigma_1`$ within a few per cent of that for $`\Sigma`$ from
+    $`d=10^{-2}`$ to $`10^{-5}`$. It is too noisy to show the logarithms,
+    and it is not a proof.
 - *Checks on the steps:*
   - `survey` (n = 200, seed 0, with the cutoff): no interleaving, and
     $`h\,a_i<0`$ at every zero. The margin is $`1.4\times10^{-3}`$, and
@@ -2266,13 +2295,40 @@ Not done:
 
   A variant that brings in the $`h_0`$ part as the rotation switches off
   (`variant="phased"`) has no failure near the special base points or
-  the sphere, but 59 near the chords. Whether some field works near both
-  is not known. These are the lines
+  the sphere, but 59 near the chords.
+
+  Both failures are failures of the end chain itself: those fields
+  violate the slice conditions. The conditions are one-sided bounds on
+  $`h`$ at the zeros:
+  - $`h(r_i)>\ell_i=-m_i+\tau_i`$ where the sign must be positive;
+  - $`h(r_k)<u_k=m_k-\tau_k`$ where it must be negative;
+  - here $`\tau=h_0\tanh(\text{gap}/w)`$ is a strictness margin that
+    vanishes where two opposite zeros meet.
+
+  A function with Lipschitz constant $`L`$ meets them exactly when
+  $`\ell_i-u_k<L|r_i-r_k|`$ for every such pair, which is the slope
+  criterion. One such function is the McShane envelope
+  $`h(\alpha)=\max_i\big(\ell_i-L|\alpha-r_i|\big)`$, clipped. It is
+  continuous in the base, and the end chain is admissible by
+  construction wherever $`L`$ is finite. With it (`variant="envelope"`),
+  times the cusp cutoff $`\min(1,d/\delta_1)`$ as a precaution taken
+  from the spacelike case, the survey finds no zero on the wrong side.
+  That covers 11 156 converged probes over three seeds: 2 788 near the
+  pinch sphere, 2 994 near the chords, 2 962 near the special base
+  points and 2 412 generic. The smallest relative margin is
+  $`4\times10^{-6}`$. These are the lines
   $`L_{12}`$, $`L_3`$, $`L_4`$ again: the cusps lie on them, the pinch
   sphere meets the chords there, and (as in the spacelike case before
   the cutoff) the construction is most delicate there.
-- integrability (expected as in Lemma H4, with the rotation adding a
-  Feynman sign to three invariants), not attempted;
+- *Still not proved:*
+  - the timelike analogues of Lemmas H1 and H2. Lemma H1(3) holds with
+    $`h_0/w`$ replaced by $`L`$; the margin is not written.
+  - the microscopic regime near the cusps. There the spacelike field
+    had its zero, and near $`x_3`$ on $`L_3`$ the envelope is pulled to
+    about $`-h_0`$ by zeros whose partner runs away. The cusp cutoff is
+    included for that reason but has not been checked at high precision.
+  - integrability (expected as in Lemma H4, with the rotation adding a
+    Feynman sign to three invariants), not attempted;
 - the relation of the resulting keyhole chain over a complex base to the
   edge pieces and their poles.
 
@@ -2329,7 +2385,7 @@ reviewed; the identities above are checked in the tests.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. Lemma H4 is written by exponents; outside small balls around the cusps it reduces to the integrability of $`\Sigma`$, with the domination checked numerically. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and a continuous end chain exists by convexity away from the special base points. The four-dimensional homotopy works with simple fields near the pinch sphere and generically, but no field tried works both near the chords and near the special base points. Not proved; integrability not attempted | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. Lemma H4 is written by exponents; outside small balls around the cusps it reduces to the integrability of $`\Sigma`$, with the domination checked numerically. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and a continuous end chain exists by convexity away from the special base points. With the McShane envelope of the slice conditions as null field (admissible by construction), the four-dimensional homotopy has no zero on the wrong side on 11 156 probes in all four regions (float64). Not proved: the margin lemma, the microscopic regime near the cusps, integrability | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |

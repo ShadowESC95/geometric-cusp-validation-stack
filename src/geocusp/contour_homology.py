@@ -475,16 +475,10 @@ def timelike_rotation(beta: float, r: float, theta: float, T: float, nu0: float 
     return nu0 * min(1.0, (d / delta_c) ** 2)
 
 
-def lower_bound_outside_strips(contour: fc.Contour, n: int = 20000, seed: int = 0) -> dict:
-    """Lemma H2 away from the edges and cusps: B = sum_j m_j (kappa |D_j| Psi_j/2 + nu rho_j) on points of the
-    cones inside the ball, outside the strips S_j^+- of GATE_6_CONTOUR and the balls of radius DELTA1 around the
-    cusps, sampled near the strip boundaries where B is smallest. The proof gives B >= 1.2e-24."""
+def _strip_test(contour: fc.Contour):
+    """Membership in the strips S_j^+- of GATE_6_CONTOUR Lemma 7, with the certificate's a1, rho1, b0."""
     cert = fc.certificate(contour)
     a1, rho1, b0 = cert["a1"], cert["rho1"], cert["b0"]
-    rng = np.random.default_rng(seed)
-    p1 = contour.p[0]
-    pbar = np.array([p1[0], -p1[1], -p1[2], -p1[3]])
-    pbar = pbar / (2 * fc.mdot(p1, pbar))
 
     def in_strip(x):
         for j in range(4):
@@ -492,6 +486,75 @@ def lower_bound_outside_strips(contour: fc.Contour, n: int = 20000, seed: int = 
             if rho <= rho1 and ((-a1 <= be <= 1 - b0 and abs(al) <= a1) or (-a1 <= -al <= 1 - b0 and abs(be) <= a1)):
                 return True
         return False
+    return in_strip
+
+
+def _generic_null(contour: fc.Contour, a: float = 0.37):
+    """A null vector n with p1.n = 1/2 that is not parallel to an edge: q + a e1 + a^2 p1 (q null, p1.q = 1/2,
+    e1 a unit transverse vector). Projecting onto a cone along it does not slide along the edge (3,4), as the
+    plain choice q (parallel to p3 for the default square) does."""
+    from .lorentzian_edges import _transverse_basis
+
+    p1 = contour.p[0]
+    q = np.array([p1[0], -p1[1], -p1[2], -p1[3]])
+    q = q / (2 * fc.mdot(p1, q))
+    e1 = _transverse_basis(p1, q)[0]
+    e1 = e1 / np.sqrt(-fc.mdot(e1, e1))
+    return q + a * e1 + a * a * p1
+
+
+def small_B_points_in_strips(contour: fc.Contour, n: int = 20000, seed: int = 0, B_star: float = 1.2e-24) -> dict:
+    """The contrapositive of the lower bound in Lemma H2: points exactly on a cone, built from frame coordinates near
+    the triangle T with small rho (rho = q_i(alpha, beta), so that x0i^2 = 0), inside the ball. Counts those with
+    B < 1e-22 and B < B_star, and how many of the latter lie outside every strip (the proof says none)."""
+    from .lorentzian_edges import _transverse_basis
+
+    in_strip = _strip_test(contour)
+    rng = np.random.default_rng(seed)
+    small = tiny = outside = 0
+    for _ in range(n):
+        j = rng.integers(4)
+        pm, pp = contour.p[(j - 1) % 4], contour.p[j]
+        D = 2 * fc.mdot(pm, pp)
+        e1, e2 = (e / np.sqrt(-fc.mdot(e, e)) for e in _transverse_basis(pm, pp))
+        k = rng.integers(5)                         # near an edge, near a vertex, or near the third side
+        eps = 10 ** rng.uniform(-9, -3)
+        if k == 0:
+            al, be = eps * rng.normal(), rng.uniform(-0.01, 1.01)
+        elif k == 1:
+            al, be = -rng.uniform(-0.01, 1.01), eps * rng.normal()
+        elif k == 2:
+            al, be = eps * rng.normal(), 1 + eps * rng.normal()
+        elif k == 3:
+            al, be = -1 + eps * rng.normal(), eps * rng.normal()
+        else:
+            be = rng.uniform(0, 1)
+            al, be = be - 1 + eps * rng.normal(), be
+        i = rng.choice([(j - 1) % 4, j, (j + 1) % 4])
+        q = {j: al * be * D, (j + 1) % 4: al * D * (be - 1), (j - 1) % 4: be * D * (1 + al)}[i]
+        if q < 0:
+            continue
+        ph = rng.uniform(0, 2 * np.pi)
+        x = contour.x[j] + al * pm + be * pp + np.sqrt(q) * (np.cos(ph) * e1 + np.sin(ph) * e2)
+        if np.linalg.norm(x - contour.centre) > contour.radius:
+            continue
+        m = contour.weights(x)
+        B = sum(m[kk] * -contour.frame_bound(kk, x) for kk in range(4))
+        tiny += B < 1e-22
+        if B < B_star:
+            small += 1
+            outside += not in_strip(x)
+    return {"B_below_1e-22": int(tiny), "B_below_B_star": int(small), "outside_strips": int(outside)}
+
+
+def lower_bound_outside_strips(contour: fc.Contour, n: int = 20000, seed: int = 0) -> dict:
+    """Lemma H2 away from the edges and cusps: B = sum_j m_j (kappa |D_j| Psi_j/2 + nu rho_j) on points of the
+    cones inside the ball, outside the strips S_j^+- of GATE_6_CONTOUR and the balls of radius DELTA1 around the
+    cusps, sampled near the strip boundaries where B is smallest. The proof gives B >= 1.2e-24."""
+    in_strip = _strip_test(contour)
+    rng = np.random.default_rng(seed)
+    pbar = _generic_null(contour)
+    a1 = fc.certificate(contour)["a1"]
 
     vals = []
     for _ in range(n):
@@ -512,12 +575,16 @@ def lower_bound_outside_strips(contour: fc.Contour, n: int = 20000, seed: int = 
 
 
 def timelike_homotopy_survey(kind: str, n: int = 250, seed: int = 31, variant: str = "plain", nu0: float = 1e-6,
-                             h0: float = 1e-6, width: float = 0.05, delta_c: float = 0.2, v_max: float = 1e-6) -> dict:
+                             h0: float = 1e-6, width: float = 0.05, delta_c: float = 0.2, v_max: float = 1e-6,
+                             cusp_cutoff=None) -> dict:
     """The timelike homotopy in four dimensions (Contour region '+-'): U_t = (1 - t) sigma V + t W with the end field
     W = nu(b) y + h p1 of GATE_6_GLOBAL (y the transverse part in the frame of x2, nu(b) switched off at the chords
     of the closing edges (3,4) and (4,1)), h a sum of bumps of sign sigma_i at the zeros of the end invariants on
     the p1-line, amplitude 2|m_i| where the rotation leaves m_i < 0 plus h0 tanh(gap/w) (variant 'plain': only where
-    m_i <= 0; variant 'phased': for every zero, times 1 - nu/nu0). On points of the cones of the kind 'sphere',
+    m_i <= 0; variant 'phased': for every zero, times 1 - nu/nu0; variant 'envelope': the McShane envelope
+    max_i (l_i - L |s - s_i|) of the one-sided bounds at the zeros, admissible on every slice where the slope L
+    is finite, times min(1, dist(x, cusps)/cusp_cutoff) if cusp_cutoff is given). On points of the cones of the
+    kind 'sphere',
     'chords', 'special' or 'generic', the zero of Re Q_i(t) is followed along p1 for 11 values of t; counts the
     zeros where Im >= 0."""
     from .lorentzian_edges import _transverse_basis
@@ -555,6 +622,29 @@ def timelike_homotopy_survey(kind: str, n: int = 250, seed: int = 31, variant: s
         imC = np.array([2 * nu * fc.mdot(yp, x - xi) for xi in C.x])
         zs = [dict(s=-(X[i] + nu * nu * rho) / a[i], sigma=-np.sign(a[i]), m=-imC[i] / abs(a[i]))
               for i in range(4) if a[i] != 0]
+        if variant == "envelope":
+            # the McShane envelope: lower bounds l_i = -m_i + tau_i where h must be positive (sigma_i = +1), upper
+            # bounds u_k = m_k - tau_k where it must be negative; tau = h0 tanh(gap/w); slope L from the pairs
+            for z in zs:
+                opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
+                z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width)
+            L = 2 * h0 / width
+            for z in zs:
+                for u in zs:
+                    if z["sigma"] > 0 > u["sigma"]:
+                        need = (-z["m"] + z["tau"]) - (u["m"] - u["tau"])
+                        L = max(L, 2 * need / max(abs(z["s"] - u["s"]), 1e-300))
+            lows = [(-z["m"] + z["tau"], z["s"]) for z in zs if z["sigma"] > 0]
+            ups = [(z["m"] - z["tau"], z["s"]) for z in zs if z["sigma"] < 0]
+            cap = h0 + max([abs(z["m"]) for z in zs] + [0.0])
+            if lows:
+                hv = max(l - L * abs(sv) for l, sv in lows)
+            else:
+                hv = min(u + L * abs(sv) for u, sv in ups) if ups else 0.0
+            hv = float(np.clip(hv, -cap, cap))
+            if cusp_cutoff is not None:
+                hv *= min(1.0, min(np.linalg.norm(x - xi) for xi in C.x) / cusp_cutoff)
+            return hv
         tot = 0.0
         for z in zs:
             opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]

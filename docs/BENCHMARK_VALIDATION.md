@@ -1,6 +1,6 @@
 # Cusp benchmark validation
 
-The benchmark snapshot contains **632 pytest tests and 63 example groups**.
+The benchmark snapshot contains **633 pytest tests and 63 example groups**.
 The 60th example group was added in commit
 `ab067d159aa92c3abef94b4eaf8cb69eaaaa3a33` on `main`. The example runner defines the coverage of this snapshot.
 
@@ -16,7 +16,7 @@ python -m pip install -e '.[test]'
 make test && make examples
 ```
 
-The expected final lines are `626 passed, 6 skipped` (with elapsed time)
+The expected final lines are `627 passed, 6 skipped` (with elapsed time)
 and `PASS: all 63 example groups`. Three of the skipped tests read the
 ancillary files of arXiv:1911.10174, which are not distributed here; with
 `HKM_ANC` set to a local copy of that directory they run. The other three
@@ -24,7 +24,7 @@ need optional packages: one compares the Jacobian of the contour map with
 automatic differentiation (JAX), two enclose the Mellin–Barnes values
 rigorously (python-flint). With
 `python -m pip install -e '.[test,accel,rigorous]'` the result is
-`629 passed, 3 skipped`. Where no display is available the test of the
+`630 passed, 3 skipped`. Where no display is available the test of the
 desktop window is skipped as well. The user run on Linux reported both. The
 clean-checkout verification used Python 3.12.14, NumPy 2.3.5, SciPy 1.17.0,
 SymPy 1.14.0 and pytest 9.2.0. For a run record, save the full commit ID,
