@@ -475,6 +475,160 @@ def timelike_rotation(beta: float, r: float, theta: float, T: float, nu0: float 
     return nu0 * min(1.0, (d / delta_c) ** 2)
 
 
+def lower_bound_outside_strips(contour: fc.Contour, n: int = 20000, seed: int = 0) -> dict:
+    """Lemma H2 away from the edges and cusps: B = sum_j m_j (kappa |D_j| Psi_j/2 + nu rho_j) on points of the
+    cones inside the ball, outside the strips S_j^+- of GATE_6_CONTOUR and the balls of radius DELTA1 around the
+    cusps, sampled near the strip boundaries where B is smallest. The proof gives B >= 1.2e-24."""
+    cert = fc.certificate(contour)
+    a1, rho1, b0 = cert["a1"], cert["rho1"], cert["b0"]
+    rng = np.random.default_rng(seed)
+    p1 = contour.p[0]
+    pbar = np.array([p1[0], -p1[1], -p1[2], -p1[3]])
+    pbar = pbar / (2 * fc.mdot(p1, pbar))
+
+    def in_strip(x):
+        for j in range(4):
+            pm, pp, D, al, be, yp, rho = contour.frame(j, x)
+            if rho <= rho1 and ((-a1 <= be <= 1 - b0 and abs(al) <= a1) or (-a1 <= -al <= 1 - b0 and abs(be) <= a1)):
+                return True
+        return False
+
+    vals = []
+    for _ in range(n):
+        i, j = rng.integers(4), rng.integers(4)
+        base = (contour.x[j] + rng.uniform(-0.2, 1.2) * contour.p[j]
+                + rng.choice([1, 3, 10, 100]) * a1 * 10 ** rng.uniform(-1, 0) * rng.normal(size=4))
+        nb = base - contour.x[i]
+        c = 2 * fc.mdot(pbar, nb)
+        if c == 0:
+            continue
+        x = base - fc.mdot(nb, nb) / c * pbar
+        if (np.linalg.norm(x - contour.centre) > contour.radius
+                or min(np.linalg.norm(x - xc) for xc in contour.x) < DELTA1 or in_strip(x)):
+            continue
+        m = contour.weights(x)
+        vals.append(sum(m[k] * -contour.frame_bound(k, x) for k in range(4)))
+    return {"points": len(vals), "min_B": float(min(vals))}
+
+
+def timelike_homotopy_survey(kind: str, n: int = 250, seed: int = 31, variant: str = "plain", nu0: float = 1e-6,
+                             h0: float = 1e-6, width: float = 0.05, delta_c: float = 0.2, v_max: float = 1e-6) -> dict:
+    """The timelike homotopy in four dimensions (Contour region '+-'): U_t = (1 - t) sigma V + t W with the end field
+    W = nu(b) y + h p1 of GATE_6_GLOBAL (y the transverse part in the frame of x2, nu(b) switched off at the chords
+    of the closing edges (3,4) and (4,1)), h a sum of bumps of sign sigma_i at the zeros of the end invariants on
+    the p1-line, amplitude 2|m_i| where the rotation leaves m_i < 0 plus h0 tanh(gap/w) (variant 'plain': only where
+    m_i <= 0; variant 'phased': for every zero, times 1 - nu/nu0). On points of the cones of the kind 'sphere',
+    'chords', 'special' or 'generic', the zero of Re Q_i(t) is followed along p1 for 11 values of t; counts the
+    zeros where Im >= 0."""
+    from .lorentzian_edges import _transverse_basis
+
+    C = fc.Contour(region="+-")
+    P1, P2, X2 = C.p[0], C.p[1], C.x[1]
+    D = 2 * fc.mdot(P1, P2)
+    E1, E2 = _transverse_basis(P1, P2)
+    basis = np.vstack([E1, E2]).T
+
+    def frame2(x):
+        y = x - X2
+        al, be = 2 * fc.mdot(y, P2) / D, 2 * fc.mdot(y, P1) / D
+        yp = y - al * P1 - be * P2
+        return al, be, yp, -fc.mdot(yp, yp)
+
+    def base(x):
+        al, be, yp, rho = frame2(x)
+        return np.array([be, *np.linalg.lstsq(basis, yp, rcond=None)[0]])
+
+    B3, B4, B1 = base(C.x[2]), base(C.x[3]), base(C.x[0])
+
+    def seg(pt, a, b):
+        t = np.clip(np.dot(pt - a, b - a) / np.dot(b - a, b - a), 0, 1)
+        return np.linalg.norm(pt - (a + t * (b - a)))
+
+    def nu_of(x):
+        pt = base(x)
+        return nu0 * min(1.0, (min(seg(pt, B3, B4), seg(pt, B4, B1)) / delta_c) ** 2)
+
+    def h_of(x, nu):
+        al, be, yp, rho = frame2(x)
+        X = C.invariants(x)
+        a = np.array([2 * fc.mdot(P1, x - xi) for xi in C.x])
+        imC = np.array([2 * nu * fc.mdot(yp, x - xi) for xi in C.x])
+        zs = [dict(s=-(X[i] + nu * nu * rho) / a[i], sigma=-np.sign(a[i]), m=-imC[i] / abs(a[i]))
+              for i in range(4) if a[i] != 0]
+        tot = 0.0
+        for z in zs:
+            opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
+            gap = min(opp) if opp else np.inf
+            wid = gap / 3 if opp else 1.0
+            if variant == "plain":
+                amp = 2 * max(-z["m"], 0.0) + h0 * np.tanh(gap / width) * (1.0 if z["m"] <= 0 else 0.0)
+            else:
+                amp = 2 * max(-z["m"], 0.0) + (1 - nu / nu0) * h0 * np.tanh(gap / width)
+            tot += z["sigma"] * amp * np.exp(-(z["s"] / max(wid, 1e-300)) ** 2)
+        return tot
+
+    def U(x, t):
+        v = C.field(x)
+        nv = np.linalg.norm(v)
+        v = v if nv <= v_max else v * (v_max / nv)
+        nu = nu_of(x)
+        return (1 - t) * v + t * (h_of(x, nu) * P1 + nu * frame2(x)[2])
+
+    def Q(x, t, i):
+        z = x + 1j * U(x, t) - C.x[i]
+        return fc.mdot(z, z)
+
+    rng = np.random.default_rng(seed)
+
+    def sample():
+        if kind == "sphere":
+            b = rng.uniform(0.02, 0.98)
+            r = np.sqrt(D * b * (1 - b)) * (1 + 0.05 * rng.uniform(-1, 1))
+            th = rng.uniform(0, 2 * np.pi)
+            return X2 + rng.normal() * P1 + b * P2 + r * (np.cos(th) * E1 + np.sin(th) * E2)
+        if kind in ("chords", "special"):
+            if kind == "chords":
+                a, b = (B3, B4) if rng.random() < 0.5 else (B4, B1)
+                pt = a + rng.uniform(0.02, 0.98) * (b - a) + 10 ** rng.uniform(-5, -1) * rng.normal(size=3)
+            else:
+                pt = [B3, B4, B1][rng.integers(3)] + 10 ** rng.uniform(-4, -1) * rng.normal(size=3)
+            return X2 + rng.normal() * P1 + pt[0] * P2 + pt[1] * E1 + pt[2] * E2
+        return C.centre + rng.normal(size=4) * rng.choice([0.3, 1.0, 3.0])
+
+    ts = np.linspace(0.0, 1.0, 11)
+    ok = bad = nc = 0
+    worst = np.inf
+    for _ in range(n):
+        x0 = sample()
+        for i in range(4):
+            a = 2 * fc.mdot(P1, x0 - C.x[i])
+            if a == 0:
+                continue
+            x = x0 - C.invariants(x0)[i] / a * P1
+            if np.linalg.norm(x - C.centre) > 7.5:
+                continue
+            m, conv = np.inf, True
+            for t in ts:
+                s = 0.0
+                for _ in range(40):
+                    step = Q(x + s * P1, t, i).real / a
+                    s -= step
+                    if abs(step) <= 1e-15 * (1 + abs(s)):
+                        break
+                else:
+                    conv = False
+                xs = x + s * P1
+                scale = np.linalg.norm(U(xs, t)) * np.linalg.norm(xs - C.x[i]) + 1e-300
+                m = min(m, -Q(xs, t, i).imag / scale)
+            if not conv:
+                nc += 1
+                continue
+            ok += 1
+            worst = min(worst, m)
+            bad += m <= 0
+    return {"converged": ok, "not_converged": nc, "wrong_sign": bad, "min_margin": float(worst)}
+
+
 def alpha_only_slice(f, beta: float, rho: float, kappa: float, s: float = -1.0, t: float = -1.7,
                      h0: float = 0.05, width: float = 0.3) -> complex:
     """Step 3 at one slice: the integral of F(z)/(x01^2 x02^2 x03^2 x04^2) along alpha + i h(alpha), with h of

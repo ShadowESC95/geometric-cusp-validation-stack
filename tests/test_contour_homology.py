@@ -204,3 +204,19 @@ def test_timelike_rotation_must_vanish_at_the_closing_chords():
         nu = ch.timelike_rotation(beta, r, th, T)
         worst = max(worst, ch.timelike_required_slope(beta, r, th, T, nu))
     assert worst < 0.1
+
+
+def test_lower_bound_of_lemma_H2_outside_the_strips():
+    """Away from the strips and the balls around the cusps, B >= 1.2e-24 (proved with the certificate's
+    constants; (M'') needs E h0^2 = 1.2e-25). Sampled near the strip boundaries, where B is smallest."""
+    out = ch.lower_bound_outside_strips(fc.Contour(region="--"), n=3000, seed=2)
+    assert out["points"] > 1000 and out["min_B"] > 1.2e-24
+
+
+def test_timelike_homotopy_near_the_pinch_sphere():
+    """Timelike, in four dimensions: with the rotation of the transverse plane (switched off at the closing chords),
+    the straight homotopy from the contour to the end chain has no zero on the wrong side at points of the
+    cones near the pinch sphere. (Near the special base points the simple fields tried fail; see
+    GATE_6_GLOBAL.)"""
+    out = ch.timelike_homotopy_survey("sphere", n=20, seed=3)
+    assert out["converged"] > 60 and out["wrong_sign"] == 0
