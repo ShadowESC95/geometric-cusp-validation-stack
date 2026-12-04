@@ -849,7 +849,8 @@ def homotopy_uniform_bound(contour: fc.Contour, n: int = 1500, seed: int = 9, ts
     """Lemma H5: along the spacelike homotopy U_t = (1 - t) sigma V + t W, the smallest value over t of
     |x0i^2(x + i U_t)| / min(|x0i^2 at t = 0|, |x0i^2 at t = 1|), at points of the cones (moved along a generic null
     direction, then off the cone by 1e-14 to 1e-8), near the edges, the cusps, the null lines and generic. The
-    proof gives a constant of order h0/w."""
+    proof gives c5 = h0/(2w). Most of these points have |X| >= 2 K_i, where the bound is trivial, so the sample
+    checks the lemma but does not test its constant."""
     rng = np.random.default_rng(seed)
     p1 = contour.p[0]
     nbar = _generic_null(contour)
@@ -889,6 +890,54 @@ def homotopy_uniform_bound(contour: fc.Contour, n: int = 1500, seed: int = 9, ts
                 count += 1
                 worst = min(worst, q.min() / ref)
         out[name] = {"points": count, "min_ratio": float(worst)}
+    return out
+
+
+def shrink_uniform_bound(contour: fc.Contour, radii=(0.5, 2, 5, 1e2, 1e4, 1e6), n: int = 200, seed: int = 5,
+                         v_max: float = 1e-6, n_lam: int = 400) -> dict:
+    """Lemma H5': along the shrink x + i lam V, sigma <= lam <= 1, the smallest value of
+    |x0i^2(x + i lam V)| / |x0i^2(x + i sigma V)|, at points of the cones (moved along a generic null direction) at
+    the given distances from the centre, including the cancellation set X = lam*^2 V^2 and its neighbourhood.
+    Also the largest |V^2| / b on {|X| < 2|V^2|}, which the proof needs to be at most 1. The lemma gives 1/4."""
+    rng = np.random.default_rng(seed)
+    nbar = _generic_null(contour)
+
+    def on_cone(base, i, X=0.0):
+        nb = base - contour.x[i]
+        c = 2 * fc.mdot(nbar, nb)
+        return None if c == 0 else base + (X - fc.mdot(nb, nb)) / c * nbar
+
+    out = {}
+    for R in radii:
+        worst, cnt, theta = np.inf, 0, 0.0
+        for _ in range(n):
+            i = rng.integers(4)
+            u = rng.normal(size=4)
+            xc = on_cone(contour.centre + R * u / np.linalg.norm(u), i)
+            if xc is None or np.linalg.norm(contour.field(xc)) <= v_max:
+                continue
+            V0 = contour.field(xc)
+            for frac in (0.0, 0.3, 0.6, 0.9, 1.0):
+                lam_star = (v_max / np.linalg.norm(V0)) ** frac
+                x = on_cone(xc, i, lam_star ** 2 * fc.mdot(V0, V0) * rng.choice([1.0, 1 + 1e-3, 1 - 1e-3, 2.0]))
+                if x is None:
+                    continue
+                V = contour.field(x)
+                nv = np.linalg.norm(V)
+                if nv <= v_max:
+                    continue
+                sig = v_max / nv
+                nn = x - contour.x[i]
+                X, v2, b = fc.mdot(nn, nn), fc.mdot(V, V), -fc.mdot(V, nn)
+                if b < 0:
+                    continue
+                lams = np.geomspace(sig, 1, n_lam)
+                q = np.abs(X - lams ** 2 * v2 - 2j * lams * b)
+                cnt += 1
+                worst = min(worst, q.min() / abs(X - sig ** 2 * v2 - 2j * sig * b))
+                if abs(X) < 2 * abs(v2):
+                    theta = max(theta, abs(v2) / b)
+        out[R] = {"points": cnt, "min_ratio": float(worst), "max_V2_over_b_on_cancellation": float(theta)}
     return out
 
 

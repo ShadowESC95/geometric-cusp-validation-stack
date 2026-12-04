@@ -144,13 +144,14 @@ def test_zero_near_x3_without_the_cusp_cutoff():
 
 def test_margin_constants_and_cutoff_condition():
     """The constant E of Lemma H2 (frames of x1, x2 contain p1, so their B1 vanishes), and the condition on the
-    cutoff radius: delta1 > max(2, 48 C1/min|D|) h0^2 |p1|/w."""
+    cutoff radius: delta1 > max(4, 96 C1/min|D|) h0^2 |p1|/w (Lemma H2 needs half; the factor 2 is used at
+    eps = 0)."""
     C = fc.Contour(region="--")
     k = ch.margin_constants(C)
     assert k["B1"][0] < 1e-12 and k["B1"][1] < 1e-12 and min(k["B1"][2:]) > 0.5
     assert 1e-14 < k["E"] < 1e-12
     D = min(abs(2 * fc.mdot(C.p[j - 1], C.p[j])) for j in range(4))
-    need = max(2.0, 48 * k["C1"] / D) * 1e-12 * np.linalg.norm(C.p[0]) / 0.05
+    need = max(4.0, 96 * k["C1"] / D) * 1e-12 * np.linalg.norm(C.p[0]) / 0.05
     assert need < 1e-8 < ch.DELTA1
 
 
@@ -264,8 +265,9 @@ def test_lemma_H4_local_bounds_at_the_cusps():
 
 def test_timelike_reduction_conditions():
     """The timelike reduction lemma needs b_i > 0, tau_eff > 0 and L_h Kbar < 2 b_i + |a_i| tau_eff at points of the
-    cones; all three hold with wide margins in every family (pinch sphere, chords, special base points, cusps,
-    generic)."""
+    cones; all three hold on the sampled points in every family (pinch sphere, chords, special base points, cusps,
+    generic). Not sampled: next to the null hyperplane through x3, where the envelope as defined diverges and the
+    third condition fails."""
     out = ch.timelike_margin_survey(n=150, seed=4)
     for name, r in out.items():
         assert r["points"] > 300 and r["b_not_positive"] == 0, (name, r)
@@ -294,3 +296,13 @@ def test_uniform_bound_along_the_homotopy():
     out = ch.homotopy_uniform_bound(fc.Contour(region="--"), n=120, seed=2, ts=np.linspace(0, 1, 21))
     for name, r in out.items():
         assert r["points"] > 80 and r["min_ratio"] > 1e-5, (name, r)
+
+
+def test_uniform_bound_along_the_shrink():
+    """Lemma H5': along the shrink x + i lam V, sigma <= lam <= 1, each invariant stays at least a quarter of its
+    value on the shrunk contour, and the proof's hypothesis |V^2| <= b holds where |X| < 2|V^2|; both from the
+    inner zone to radius 1e4 (numerically the ratio is 1)."""
+    out = ch.shrink_uniform_bound(fc.Contour(region="--"), radii=(0.5, 5, 1e4), n=60, seed=3, n_lam=120)
+    for R, r in out.items():
+        assert r["points"] > 30 and r["min_ratio"] >= 0.25, (R, r)
+        assert r["max_V2_over_b_on_cancellation"] <= 1.0, (R, r)
