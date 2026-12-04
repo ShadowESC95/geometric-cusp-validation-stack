@@ -31,13 +31,25 @@ Proposition H: a homology at fixed $`\varepsilon`$ relative to the edges
 and the null lines through the cusps along $`p_1`$, then
 $`\varepsilon\to0`$ on the integrals (reviewed, with corrections). Its
 Lemma H4, the integrability of the end chain at $`\varepsilon=0`$, is now
-proved region by region and reviewed, with corrections. In terms of section 6 below: condition 2 asks for a
-comparison chain of this kind, with control of the periods of its
-relative faces. In position space and with spacelike diagonals it is
-supplied in the sense of Proposition H. That is not yet the common
-resolved complement at $`\varepsilon=0`$ that condition 2 asks for. With
-a timelike diagonal it is not supplied. So condition 2 remains open as
-stated. Condition 1 concerns the capped lift of sections 2 to 5,
+proved region by region and reviewed, with corrections. The comparison
+also holds at $`\varepsilon=0`$ directly: Stokes' theorem on the swept
+chain with tubes cut out around the edges and the null lines, whose
+faces have vanishing integrals (GATE_6_GLOBAL, Lemma H5 and Proposition H
+at $`\varepsilon=0`$; not yet reviewed).
+
+In terms of section 6 below: condition 2 asks for a comparison chain of
+this kind, with control of the periods of its relative faces. In
+position space and with spacelike diagonals it is supplied, at
+$`\varepsilon=0`$, with relative faces on the edges and the null lines.
+Two things are still missing:
+
+- the faces lie in the polar divisor and are not put in a resolved
+  (blown-up) complement;
+- the comparison is with the keyhole chain, not with the geometric cycle
+  of the capped lift.
+
+With a timelike diagonal it is not supplied. So condition 2 remains
+open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done
 on it.
 

@@ -286,3 +286,11 @@ def test_timelike_end_chain_strict_where_the_rotation_separates():
             z = d[k]
             E = -abs(z["a"]) * (z["m"] + z["sigma"] * h(z["r"]))
             assert E <= -abs(z["a"]) * max(z["m"], 0) / 2 * (1 - 1e-9) and E < 0, (k, E)
+
+
+def test_uniform_bound_along_the_homotopy():
+    """Lemma H5: along the spacelike homotopy each invariant stays at least a fixed fraction of the smaller of its
+    values at the two ends (the proof gives a constant of order h0/w; numerically the ratio is 1)."""
+    out = ch.homotopy_uniform_bound(fc.Contour(region="--"), n=120, seed=2, ts=np.linspace(0, 1, 21))
+    for name, r in out.items():
+        assert r["points"] > 80 and r["min_ratio"] > 1e-5, (name, r)

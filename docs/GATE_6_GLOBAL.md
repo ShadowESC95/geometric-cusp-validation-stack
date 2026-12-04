@@ -32,7 +32,10 @@ earlier construction has a genuine zero within $`10^{-11}`$ of $`x_3`$.
 All of its lemmas are now proved and reviewed, with corrections. The
 last two to be completed were the lower bound in Lemma H2 and Lemma H4,
 the integrability of the end chain at $`\varepsilon=0`$, region by
-region with explicit local bounds at the cusps. With a timelike
+region with explicit local bounds at the cusps. The comparison now also
+holds at $`\varepsilon=0`$ directly (Lemma H5 and Proposition H at
+$`\varepsilon=0`$): the tube faces around the edges and the lines have
+vanishing integrals. That step is not yet reviewed. With a timelike
 diagonal it is not available. A candidate chain over a rotated
 transverse base resolves the pinch but is not proved (end of section
 7).
@@ -1659,10 +1662,11 @@ rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
 time, as chains). For a fixed power the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
-theorem about chains throughout is, with spacelike diagonals, nothing
-further in the sense of Proposition H (but see GATE_6_PROOF condition
-2, which asks for the common complement at $`\varepsilon=0`$); with a
-timelike diagonal, a chain for the piece with the pinch.
+theorem about chains throughout is, with spacelike diagonals, the
+review of Proposition H at $`\varepsilon=0`$. GATE_6_PROOF condition 2
+also asks for a resolved complement and for the capped-lift geometric
+cycle (section 7, after Proposition H at $`\varepsilon=0`$). With a
+timelike diagonal, a chain for the piece with the pinch is missing.
 
 On those two equalities. For every $`\varepsilon>0`$ they can be read
 as statements about chains, for the form with $`x^2-i\varepsilon`$: the
@@ -2349,6 +2353,134 @@ exactly these.
   in the cone of $`x_i`$). There only the equality of the integrals is
   proved. $`\blacksquare`$
 
+*Without the regulator.* The comparison can be made at $`\varepsilon=0`$
+directly, by Stokes' theorem on the swept chain with small tubes cut out
+around the sets where it meets the polar divisor. Two lemmas make the
+tube faces vanish.
+
+First, (M) holds on both sides of the sign change, with a factor 2. The
+proof of Lemma H2 uses the side only in its cusp case, to bound $`|h|`$
+next to $`L_i`$. There the cutoff bound $`|h|\le h_0d/\delta_1`$ gives
+(M″) directly: next to $`L_3`$, $`L_4`$ because $`\rho_j=c_j\lambda^2`$,
+and next to $`L_{12}`$ frame by frame. With $`h_0\theta/w\le1/4`$ and
+$`4E`$ in place of $`E`$ the same proof gives $`(h_0/w)K_i\le b_i/2`$.
+The lower bounds it uses still exceed the threshold:
+$`B\ge1.2\times10^{-24}\ge4Eh_0^2=4.8\times10^{-25}`$.
+
+**Lemma H5 (uniform bound along the homotopy).** Near the cone of
+$`x_i`$, off the edges and the lines, for $`0\le t\le1`$,
+
+```math
+|x_{0i}^2(x+iU_t)|\ \ge\ c_5\,\min\big(|x_{0i}^2(x+iU_0)|,\ |x_{0i}^2(x+iU_1)|\big),\qquad c_5=(h_0/w)^2 .
+```
+
+*Proof.* Write $`u=1-t`$, $`X=x_{0i}^2`$, $`I_0=2b_i\ge0`$ and
+$`I_1=h\,a_i`$. Then $`\operatorname{Re}=X-uA`$ with $`|A|\le K_i`$,
+$`\operatorname{Im}=-uI_0+(1-u)I_1`$, and $`K_i\le(w/(4h_0))I_0`$ by
+(M).
+
+- *Right side ($`I_1\le0`$).* $`|\operatorname{Im}|\ge\min(I_0,|I_1|)`$,
+  $`|x_{0i}^2(U_1)|\le|X|+|I_1|`$, and $`|x_{0i}^2(U_0)|\le|X|+C I_0`$ with
+  $`C=w/(4h_0)+1`$.
+  - If $`u|A|\le|X|/2`$, then $`|\operatorname{Re}|\ge|X|/2`$, and the
+    bound holds with $`1/(4C)`$.
+  - Otherwise $`u>|X|/(2K_i)`$, so $`uI_0\ge(2h_0/w)|X|`$. The bound
+    then holds with $`h_0/(wC)\ge(h_0/w)^2`$.
+- *Wrong side ($`I_1>0`$).* By Lemma H1, $`I_1\le(h_0/w)|X|`$, so
+  $`|x_{0i}^2(U_1)|\le2|X|`$.
+  - If $`u|A|\le|X|/2`$, then $`|x_{0i}^2|\ge|X|/2`$.
+  - Otherwise
+    $`\operatorname{Im}\le-uI_0+2u(h_0/w)K_i\le-uI_0/2`$, so
+    $`|x_{0i}^2|\ge uI_0/2\ge(h_0/w)|X|`$. $`\blacksquare`$
+
+Numerically the ratio is 1 (`homotopy_uniform_bound`, 5 600 points of
+the cones near the edges, the cusps, the lines and generic, 41 values
+of $`t`$). Each invariant stays at least the smaller of its two end
+values.
+
+**Proposition H at $`\varepsilon=0`$.** At $`\varepsilon=0`$, the chain
+swept by steps 1 and 2 has boundary $`\Sigma-\Sigma_1`$ plus faces in
+four places:
+
+- on the edges, for all $`t`$;
+- on $`L_{12}`$, $`L_3`$, $`L_4`$, at $`t=1`$;
+- at infinity;
+- at $`m=0`$.
+
+Along suitable sequences of tubes, the integrals of the form over these
+faces tend to 0. So $`\int_\Sigma=\int_{\Sigma_1}=\int_K`$ without the
+regulator.
+
+*Proof.*
+
+1. *A majorant uniform in $`t`$.*
+   - By Lemma H5, near the cones each $`1/|x_{0i}^2(x+iU_t)|`$ is at most
+     $`c_5^{-1}\max\big(1/|x_{0i}^2(\Sigma)|,1/|x_{0i}^2(\Sigma_1)|\big)`$.
+     Away from the cones both are bounded below.
+   - In every region of the proof of Lemma H4, the lower bounds for
+     $`\Sigma`$ (GATE_6_CONTOUR section 10) and for $`\Sigma_1`$ are of
+     the same form, or one dominates the other for all four invariants
+     at once: $`\Sigma`$ near infinity, $`\Sigma_1`$ on the losing shells.
+   - So the form on every chain of the family is dominated by one
+     integrable majorant $`G`$, independent of $`t`$: the majorant of
+     Lemma H4, up to constants.
+   - The Jacobians are bounded off the lines. On the lines the jump of
+     $`h`$ is in the direction $`p_1`$ (rank one).
+2. *Faces that shrink.*
+   - If $`G`$ is integrable near a closed set $`S`$, then
+     $`\int_0^{\delta_0}\big(\int_{\partial T_\delta(S)}G\big)\,d\delta<\infty`$
+     (coarea). So along a sequence $`\delta_n\to0`$,
+     $`\delta_n\int_{\partial T_{\delta_n}}G\to0`$.
+   - The face over $`\partial T_\delta`$ carries the form contracted with
+     the transport $`\partial_tU_t=W-\sigma V`$ and with the tangential
+     derivatives of the map.
+3. *The edges.*
+   - $`V`$ vanishes on the edges and is Lipschitz, so $`|\sigma V|\le C\delta`$
+     on $`\partial T_\delta`$.
+   - At the closing edges $`|h|\le(h_0/w)(|s_i|+|s_i-s_k|)\le C\delta`$
+     (Lemma H1). At the edge $`(1,2)`$, $`W=h\,p_1`$ is tangent to the
+     edge.
+   - So the normal transport is $`O(\delta)`$. The tangential derivatives
+     of the map are bounded, except across $`L_{12}`$ next to the edge
+     $`(1,2)`$. There only the rank-one term $`\partial_\theta h\,p_1`$ is
+     large. It pairs with the other columns' components off $`p_1`$,
+     which are $`O(\delta)`$, and $`\int|\partial_\theta h|\,d\theta=O(h_0)`$.
+   - The face is therefore $`O(\delta\int_{\partial T_\delta}G)`$, which
+     tends to 0 along the sequence.
+4. *The lines at $`t=1`$.*
+   - For $`t<1`$ the chain does not meet the cones on $`L_i`$. Cut out
+     $`\{\operatorname{dist}(x,L_i)<\delta,\ t>1-\delta\}`$.
+   - Its side carries at most
+     $`C\int_{1-\delta}^1dt\int_{\partial T_\delta}G\le C\delta\int_{\partial T_\delta}G`$.
+   - Its bottom is a piece of the chain at $`t=1-\delta`$ over
+     $`T_\delta`$, and carries at most $`\int_{T_\delta}G`$.
+   - Both tend to 0 along the sequence.
+5. *Infinity and $`m=0`$.*
+   - The transport is bounded ($`|W-\sigma V|\le h_0|p_1|+v_{\max}`$). So
+     the side at radius $`\varrho`$ carries at most
+     $`C\int_{|x|=\varrho}G`$, and
+     $`\int^\infty\big(\int_{|x|=\varrho}G\big)d\varrho<\infty`$ gives a
+     sequence $`\varrho_n\to\infty`$ along which it vanishes.
+   - On the face $`m=\varepsilon'`$ the transport's component in $`m`$
+     is that of $`\sigma V`$, $`O(\nu\varepsilon')`$, as in Theorem
+     13.3.
+6. *Conclusion.* Stokes' theorem on the chain with these tubes cut out,
+   followed by the limit along the sequences, gives
+   $`\int_\Sigma=\int_{\Sigma_1}`$ at $`\varepsilon=0`$. Step 3 then
+   gives $`\int_{\Sigma_1}=\int_K`$: Cauchy's theorem in each slice at
+   $`\varepsilon=0`$, and Fubini by Lemma H4. $`\blacksquare`$
+
+This removes the regulator from the comparison. Condition 2 of
+GATE_6_PROOF asks for more in two ways:
+
+- The complement is not resolved. The relative faces lie on the edges
+  and the lines, inside the polar divisor. Putting them in a blown-up
+  space is what Theorem T and Propositions A″, R and R′ do for $`K`$ near
+  the cusps; it is not done for the faces of Proposition H.
+- Condition 2 compares with the geometric cycle of the capped lift
+  (GATE_6_PROOF sections 2 to 5), which the position-space route does
+  not use.
+
 What is proved and what is not:
 
 - *Proofs*, resting on Theorems 13.2 and 13.3:
@@ -2622,7 +2754,8 @@ reviewed; the identities above are checked in the tests.
   spacelike diagonals the passage from $`\Sigma`$ to the keyhole chain is
   a homology in the sense of Proposition H (at fixed $`\varepsilon`$,
   then $`\varepsilon\to0`$ on the integrals), relative to the edges and
-  the three null lines. All its lemmas are proved and reviewed. With a
+  the three null lines. All its lemmas are proved and reviewed, and it
+  holds at $`\varepsilon=0`$ directly (Lemma H5, not yet reviewed). With a
   timelike diagonal it is not available.
 - On the whole real domain the passage to $`Q`$ is an identity of
   iterated integrals. It is a homology on slabs (Theorem A), in the
@@ -2666,7 +2799,7 @@ reviewed; the identities above are checked in the tests.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and a continuous end chain exists by convexity away from the special base points. With the McShane envelope of the slice conditions as null field (admissible by construction), the four-dimensional homotopy has no zero on the wrong side on 11 156 probes in all four regions (float64). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma T1, proved), which hold numerically with wide margins (ratio at most $`4.3\times10^{-4}`$). The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. Not proved: those conditions with constants, integrability | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly: Lemma H5 (each invariant along the homotopy is at least $`(h_0/w)^2`$ times the smaller of its end values; numerically 1) gives one majorant for the whole family, and the tube faces around the edges and the lines vanish along sequences (not yet reviewed). Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and a continuous end chain exists by convexity away from the special base points. With the McShane envelope of the slice conditions as null field (admissible by construction), the four-dimensional homotopy has no zero on the wrong side on 11 156 probes in all four regions (float64). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma T1, proved), which hold numerically with wide margins (ratio at most $`4.3\times10^{-4}`$). The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. Not proved: those conditions with constants, integrability | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |

@@ -844,6 +844,54 @@ def timelike_margin_survey(n: int = 1500, seed: int = 3, nu0: float = 1e-6, h0: 
     return out
 
 
+def homotopy_uniform_bound(contour: fc.Contour, n: int = 1500, seed: int = 9, ts=np.linspace(0, 1, 41),
+                           v_max: float = 1e-6, h0: float = 1e-6, width: float = 0.05, delta1=DELTA1) -> dict:
+    """Lemma H5: along the spacelike homotopy U_t = (1 - t) sigma V + t W, the smallest value over t of
+    |x0i^2(x + i U_t)| / min(|x0i^2 at t = 0|, |x0i^2 at t = 1|), at points of the cones (moved along a generic null
+    direction, then off the cone by 1e-14 to 1e-8), near the edges, the cusps, the null lines and generic. The
+    proof gives a constant of order h0/w."""
+    rng = np.random.default_rng(seed)
+    p1 = contour.p[0]
+    nbar = _generic_null(contour)
+    lines = [contour.x[0], contour.x[0], contour.x[2], contour.x[3]]
+
+    def Q(x, i, t):
+        U = (1 - t) * _shrink(contour, x, v_max) + t * null_field(contour, x, h0, width, delta1)[0] * p1
+        z = x + 1j * U - contour.x[i]
+        return fc.mdot(z, z)
+
+    out = {}
+    for name in ("edges", "cusps", "lines", "generic"):
+        worst, count = np.inf, 0
+        for _ in range(n):
+            i = rng.integers(4)
+            if name == "edges":
+                j = rng.choice([(i - 1) % 4, i])
+                base = contour.x[j] + rng.uniform(0.02, 0.98) * contour.p[j] + 10 ** rng.uniform(-7, -2) * rng.normal(size=4)
+            elif name == "cusps":
+                base = contour.x[rng.choice([(i - 1) % 4, i, (i + 1) % 4])] + 10 ** rng.uniform(-6, -2) * rng.normal(size=4)
+            elif name == "lines":
+                base = (lines[i] + rng.choice([-1, 1]) * 10 ** rng.uniform(-3, 1) * p1
+                        + 10 ** rng.uniform(-7, -2) * rng.normal(size=4))
+            else:
+                base = contour.centre + rng.normal(size=4) * rng.choice([0.3, 1, 3])
+            nb = base - contour.x[i]
+            c = 2 * fc.mdot(nbar, nb)
+            if c == 0:
+                continue
+            x = base - fc.mdot(nb, nb) / c * nbar
+            if np.linalg.norm(x - contour.centre) > 7.5:
+                continue
+            x = x + 10 ** rng.uniform(-14, -8) * rng.normal(size=4)
+            q = np.array([abs(Q(x, i, t)) for t in ts])
+            ref = min(q[0], q[-1])
+            if ref > 0:
+                count += 1
+                worst = min(worst, q.min() / ref)
+        out[name] = {"points": count, "min_ratio": float(worst)}
+    return out
+
+
 def small_B_points_in_strips(contour: fc.Contour, n: int = 20000, seed: int = 0, B_star: float = 1.2e-24) -> dict:
     """The contrapositive of the lower bound in Lemma H2: points exactly on a cone, built from frame coordinates near
     the triangle T with small rho (rho = q_i(alpha, beta), so that x0i^2 = 0), inside the ball. Counts those with
