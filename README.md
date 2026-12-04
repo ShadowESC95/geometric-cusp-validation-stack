@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **640 tests** and **63 worked example groups**, all passing
+- **641 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -132,7 +132,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 640 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 641 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -415,7 +415,7 @@ src/geocusp/      implementation
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            640 tests
+tests/            641 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

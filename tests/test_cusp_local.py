@@ -506,3 +506,15 @@ def test_null_coordinates_of_the_convergence_lemma():
             worst = min(worst, spread[inside].min())
         assert worst > 0.05
     assert signs == [(1, -1), (-1, -1)]
+
+
+def test_collinear_pole_rule_negative_control():
+    """Where the unit-circle rule needs holomorphy: a pole of the weight in the quarter strip R1 adds its residue,
+    one in R2 subtracts it, and one on another sheet (|Im L| > pi) changes nothing. At the rotation psi = 0.7 of
+    the code's -i0 the path crosses the pole in R2 and the value is off by exactly one residue."""
+    for pole in (1.5 - 0.5j * np.pi, -1.5 + 0.5j * np.pi, 0.5 + 1.5j * np.pi, -0.5 - 1.5j * np.pi):
+        r = cl.collinear_pole_rule(pole, 0.05, psi=0.05)
+        assert abs(r["value"] - r["predicted"]) < 1e-6, (pole, r)
+    assert [cl.collinear_pole_rule(z, 0.05)["n"] for z in (1.5 - 1.5j, -1.5 + 1.5j, 0.5 + 4.7j)] == [1, -1, 0]
+    r = cl.collinear_pole_rule(-1.5 + 0.5j * np.pi, 0.3, psi=0.7)
+    assert abs(r["value"] - r["predicted"] - 1) < 1e-6

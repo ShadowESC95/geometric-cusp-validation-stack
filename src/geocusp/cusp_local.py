@@ -669,6 +669,32 @@ def collinear_residue(f, beta):
     return collinear_one_sided(f, beta, 1) + collinear_one_sided(f, beta, -1)
 
 
+def collinear_pole_rule(pole, beta, psi: float = 0.05) -> dict:
+    """A check that can fail: for the weight f(L) = 1/(L - pole) (residue 1), the coefficient
+    c = beta (k_+ + k_-) / (2 pi i) against the unit-circle mean plus the residue rule of section 12,
+
+        c = M[F_beta] + n,   n = +1 if Re pole > -log(1-beta) and -pi < Im pole < 0,
+                             n = -1 if Re pole < -log(1-beta) and 0 < Im pole < pi,   n = 0 otherwise,
+
+    which holds in the limit psi -> 0+ of the rotation realising the -i0. Poles with |Im| > pi (other sheets)
+    do not enter. At larger psi the rotated path can cross a pole, and the value then differs by a residue."""
+    import numpy as np
+    import mpmath as mp
+
+    f = lambda L: 1 / (L - pole)
+    c = beta * (collinear_one_sided(f, beta, 1, psi) + collinear_one_sided(f, beta, -1, psi)) / (2j * np.pi)
+    x0 = -np.log(1 - beta)
+    with mp.workdps(30):
+        mean = complex(mp.quad(lambda ph: 1 / (1j * ph + x0 - pole), [-mp.pi, 0, mp.pi]) / (2 * mp.pi))
+    if pole.real > x0 and -np.pi < pole.imag < 0:
+        n = 1
+    elif pole.real < x0 and 0 < pole.imag < np.pi:
+        n = -1
+    else:
+        n = 0
+    return {"value": complex(c), "mean": mean, "n": n, "predicted": mean + n}
+
+
 # --------------------------------------------------------------------------
 # The edge piece as a one-dimensional integral (section 11.5, section 14)
 # --------------------------------------------------------------------------

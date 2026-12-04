@@ -1576,7 +1576,38 @@ $`\frac{2\pi i}{\beta}M[F_\beta]`$:
 | 0.7 | $`\log^2z+\pi^2`$ | $`72.07070961\,i`$ | $`72.07070961\,i`$ |
 
 So the edge jump and the collinear pole of the cusp derivation are the same
-quantity, not only the same mechanism. The proposition is for $`f`$
+quantity, not only the same mechanism.
+
+*Which weights the identity needs (a negative control).*
+
+**The paths.** In the limit $`\psi\to0^+`$ of the rotation that realises the $`-i0`$:
+- the path of $`k_+`$ in the $`L`$-plane runs along $`\operatorname{Im}L=-\pi`$ from $`-\log(1-\beta)`$ to $`+\infty`$, reached at $`r=1-\beta`$ where $`u_3=0`$, then back along the real axis to $`-\log\beta`$;
+- the path of $`k_-`$ runs along $`\operatorname{Im}L=+\pi`$ to $`-\infty`$, reached at $`r=\beta`$ where $`w=0`$, then back along the real axis.
+
+**The quarter strips.** Since $`dL=\mp e^{i\psi}dr/(wu_3)`$ on the two sides, $`k_\pm=\pm\beta^{-1}\int_{P_\pm}f\,dL`$. Let $`\gamma`$ be the segment between the lips at $`\operatorname{Re}L=-\log(1-\beta)`$. The closed path $`P_+-P_--\gamma`$ winds once positively around the quarter strip
+$`R_1=\{\operatorname{Re}L>-\log(1-\beta),\ -\pi<\operatorname{Im}L<0\}`$, and once negatively around
+$`R_2=\{\operatorname{Re}L<-\log(1-\beta),\ 0<\operatorname{Im}L<\pi\}`$.
+
+**The rule.** So for $`f`$ meromorphic on the strip, with the same growth,
+
+```math
+\frac{\beta}{2\pi i}(k_++k_-)=M[F_\beta]+\sum_{L_*\in R_1}\operatorname{Res}_{L_*}f-\sum_{L_*\in R_2}\operatorname{Res}_{L_*}f .
+```
+
+- Singularities with $`|\operatorname{Im}L|>\pi`$, on other sheets of $`F`$, do not enter.
+- Weights holomorphic on the open strip and continuous up to the lips need nothing more. The physical weights are of this kind.
+
+**The check, set before it was run** (`collinear_pole_rule`).
+- Weight: $`f=1/(L-L_*)`$, with residue 1.
+- Poles: seven, one in each quarter of the strip and three with $`|\operatorname{Im}L_*|=1.5\pi`$.
+- $`\beta=0.3`$, $`0.05`$, $`0.005`$.
+- Rotations: $`\psi=0.7`$, $`0.2`$, $`0.05`$, $`0.0125`$.
+
+All 21 cases agree with the rule to $`10^{-6}`$ once $`\psi`$ is small. In particular, poles on the second sheet change nothing.
+
+**A caveat on the rotation.** The rotation is not harmless for such weights. At $`\psi=0.7`$ the rotated path crosses the pole in $`R_2`$, and the value differs by exactly one residue: $`0.302`$ against $`-0.698`$ at $`\beta=0.3`$. From $`\psi=0.2`$ on it is the physical value. For weights holomorphic on the strip all $`\psi`$ agree, which is how `collinear_residue` is used above.
+
+**What this means for the double pole.** As $`\beta\to0`$, the quarter strips become $`\{\operatorname{Re}L>0,\ -\pi<\operatorname{Im}L<0\}`$ and $`\{\operatorname{Re}L<0,\ 0<\operatorname{Im}L<\pi\}`$. So the near-end unit of the double pole should change by the same signed sum of residues. This is an inference. The double pole of the full integral is not computed here for such weights, and the far-end unit is not checked. The proposition is for $`f`$
 polynomially bounded on the strip, or $`e^{pL}`$ with
 $`\eta-1<\operatorname{Re}p<1+\eta`$; the error constant and the part
 $`|\alpha|>\delta`$ are uniform in small $`\eta`$. An independent review
