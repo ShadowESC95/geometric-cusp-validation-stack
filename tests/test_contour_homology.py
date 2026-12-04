@@ -251,3 +251,22 @@ def test_timelike_cusp_cutoff_is_needed():
     good = ch.timelike_cusp_scan(2, 2, ["-1e-12"], ["-1e-25"], ["0.8"], cusp_cutoff=0.02, phis=("0.7", "2.2"))
     assert bad["points"] > 0 and bad["max_im_over_scale"] > 0
     assert good["points"] > 0 and good["max_im_over_scale"] < 0
+
+
+def test_lemma_H4_local_bounds_at_the_cusps():
+    """The three local lower bounds of Lemma H4 near the cusps hold with constants well above those of the proof
+    (1/(16 sqrt 2) for the own cone, 6e-6 to 1.6e-5 for the adjacent cones, of order (h0/delta1) d for the partner)."""
+    out = ch.h4_local_bounds(fc.Contour(region="--"), ds=(1e-3, 1e-5), n=300, seed=5)
+    assert len(out) == 10
+    for (cusp, kind), r in out.items():
+        assert r > {"own": 1 / (16 * np.sqrt(2)), "adjacent": 2e-4, "edge (1,2) partner": 0.5}[kind], (cusp, kind, r)
+
+
+def test_timelike_reduction_conditions():
+    """The timelike reduction lemma needs b_i > 0, tau_eff > 0 and L_h Kbar < 2 b_i + |a_i| tau_eff at points of the
+    cones; all three hold with wide margins in every family (pinch sphere, chords, special base points, cusps,
+    generic)."""
+    out = ch.timelike_margin_survey(n=150, seed=4)
+    for name, r in out.items():
+        assert r["points"] > 300 and r["b_not_positive"] == 0, (name, r)
+        assert r["max_MT_ratio"] < 0.1 and r["min_tau_eff_ratio"] > 0, (name, r)

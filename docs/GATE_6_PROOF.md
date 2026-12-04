@@ -30,8 +30,8 @@ contour to the keyhole chain is a homology in the sense of GATE_6_GLOBAL
 Proposition H: a homology at fixed $`\varepsilon`$ relative to the edges
 and the null lines through the cusps along $`p_1`$, then
 $`\varepsilon\to0`$ on the integrals (reviewed, with corrections). Its
-Lemma H4, the integrability of the end chain at $`\varepsilon=0`$, is
-written by exponents near the cusps. In terms of section 6 below: condition 2 asks for a
+Lemma H4, the integrability of the end chain at $`\varepsilon=0`$, is now
+proved region by region and reviewed, with corrections. In terms of section 6 below: condition 2 asks for a
 comparison chain of this kind, with control of the periods of its
 relative faces. In position space and with spacelike diagonals it is
 supplied in the sense of Proposition H. That is not yet the common

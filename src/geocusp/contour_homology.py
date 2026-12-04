@@ -648,6 +648,169 @@ def timelike_cusp_scan(cusp: int, cone: int, lams, mus, ts, cusp_cutoff=None, ph
     return {"max_im_over_scale": float(best), "at": at, "points": count}
 
 
+def h4_local_bounds(contour: fc.Contour, ds=(1e-2, 1e-3, 1e-4, 1e-5, 1e-6), n: int = 900, seed: int = 17,
+                    h0: float = 1e-6, width: float = 0.05) -> dict:
+    """The local lower bounds of Lemma H4 near the cusps, on the shells |X_i| <= |q_i|/2 of the three cones through
+    each cusp x_j (frame of x_j, X_i = q_i - rho), with d = |x - x_j| and eps = h0/(delta1 w):
+      own cone:            |Q_j| >= c (|X_j| + eps d |a_j| g_j),  g_j = min over the adjacent cones k across a
+                           closing edge of |l_k|/|a_k|, l_{j-1} = beta D, l_{j+1} = -alpha D;
+      adjacent cone:       |Q_k| >= c max(rho, |q_k|)               (across a closing edge);
+      edge-(1,2) partner:  |Q_k| >= c (|X_k| + (h0/delta1) d max(rho, |q_k|))   (at x1, x2).
+    Q_i = X_i + i h a_i is the invariant on the end chain. Returns the smallest ratio |Q_i| / bound per kind and
+    cusp (the proof gives c = 1/(16 sqrt 2) for the own cone)."""
+    rng = np.random.default_rng(seed)
+    p1 = contour.p[0]
+    nbar = _generic_null(contour)
+    eps = h0 / (DELTA1 * width)
+
+    def closes(a, b):
+        return (min(a, b), max(a, b)) in {(1, 2), (2, 3), (0, 3)}
+
+    out = {}
+    for j in range(4):
+        for d in ds:
+            for _ in range(n):
+                i = rng.choice([(j - 1) % 4, j, (j + 1) % 4])
+                w = rng.normal(size=4)
+                base = contour.x[j] + d * w / np.linalg.norm(w)
+                nb = base - contour.x[i]
+                c = 2 * fc.mdot(nbar, nb)
+                if c == 0:
+                    continue
+                x = base - fc.mdot(nb, nb) / c * nbar
+                if abs(np.linalg.norm(x - contour.x[j]) / d - 1) > 0.9:
+                    continue
+                pm, pp, D, al, be, yp, rho = contour.frame(j, x)
+                q = {j: al * be * D, (j - 1) % 4: be * D * (1 + al), (j + 1) % 4: al * D * (be - 1)}[i]
+                if q == 0:
+                    continue
+                x = x + rng.uniform(-1, 1) * abs(q) / 2 / (2 * fc.mdot(nbar, x - contour.x[i])) * nbar
+                pm, pp, D, al, be, yp, rho = contour.frame(j, x)
+                q = {j: al * be * D, (j - 1) % 4: be * D * (1 + al), (j + 1) % 4: al * D * (be - 1)}[i]
+                X = contour.invariants(x)
+                a = np.array([2 * fc.mdot(p1, x - xk) for xk in contour.x])
+                Q = abs(X[i] + 1j * null_field(contour, x, h0, width)[0] * a[i])
+                dd = np.linalg.norm(x - contour.x[j])
+                if i == j:
+                    gs = [abs(l) / abs(a[k]) for k, l in (((j - 1) % 4, be * D), ((j + 1) % 4, -al * D)) if closes(j, k)]
+                    kind, lb = "own", abs(X[i]) + eps * dd * abs(a[j]) * min(gs)
+                elif closes(i, j):
+                    kind, lb = "adjacent", max(rho, abs(q))
+                else:
+                    kind, lb = "edge (1,2) partner", abs(X[i]) + (h0 / DELTA1) * dd * max(rho, abs(q))
+                key = (j + 1, kind)
+                out[key] = min(out.get(key, np.inf), Q / lb)
+    return {k: float(v) for k, v in out.items()}
+
+
+def timelike_margin_survey(n: int = 1500, seed: int = 3, nu0: float = 1e-6, h0: float = 1e-6, width: float = 0.05,
+                           delta_c: float = 0.2, v_max: float = 1e-6, delta1: float = DELTA1) -> dict:
+    """The three conditions of the timelike reduction lemma, at points of the four cones of the '+-' square in five
+    families (near the pinch sphere, near the chords of the closing edges (3,4), (4,1), near the special base
+    points, near the cusps, generic):
+      b_i = -sigma V.(x - x_i) > 0 (the contour's own margin; counted where it fails off the edges);
+      tau_eff_i = c tau_i + (1 - c) m_i > 0 (the end chain's strictness at its zero, with the cusp cutoff c);
+      (M_T): L_h Kbar < 2 b_i + |a_i| tau_eff_i, with Kbar = sigma^2 |V^2| + 2 sigma |V.W| + 2 nu^2 rho and L_h the
+      Lipschitz constant of h along p1 (envelope slope times c, plus its cap |p1|/delta1).
+    Returns per family the number of points, the failures of b_i > 0, the largest (M_T) ratio and the smallest
+    tau_eff/tau."""
+    from .lorentzian_edges import _transverse_basis
+
+    C = fc.Contour(region="+-")
+    P1, P2, X2 = C.p[0], C.p[1], C.x[1]
+    D = 2 * fc.mdot(P1, P2)
+    E1, E2 = _transverse_basis(P1, P2)
+    basis = np.vstack([E1, E2]).T
+
+    def frame2(x):
+        y = x - X2
+        al, be = 2 * fc.mdot(y, P2) / D, 2 * fc.mdot(y, P1) / D
+        yp = y - al * P1 - be * P2
+        return yp, -fc.mdot(yp, yp), np.array([be, *np.linalg.lstsq(basis, yp, rcond=None)[0]])
+
+    B3, B4, B1 = frame2(C.x[2])[2], frame2(C.x[3])[2], frame2(C.x[0])[2]
+
+    def seg(pt, a, b):
+        t = np.clip(np.dot(pt - a, b - a) / np.dot(b - a, b - a), 0, 1)
+        return np.linalg.norm(pt - (a + t * (b - a)))
+
+    def end_data(x):
+        yp, rho, b = frame2(x)
+        nu = nu0 * min(1.0, (min(seg(b, B3, B4), seg(b, B4, B1)) / delta_c) ** 2)
+        zs = []
+        for i in range(4):
+            nn = x - C.x[i]
+            a = 2 * fc.mdot(P1, nn)
+            if a != 0:
+                zs.append(dict(i=i, a=a, s=-(fc.mdot(nn, nn) + nu * nu * rho) / a, sigma=-np.sign(a),
+                               m=-2 * nu * fc.mdot(yp, nn) / abs(a)))
+        for z in zs:
+            opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
+            z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width)
+        L = 2 * h0 / width
+        for z in zs:
+            for u in zs:
+                if z["sigma"] > 0 > u["sigma"]:
+                    L = max(L, 2 * ((-z["m"] + z["tau"]) - (u["m"] - u["tau"])) / max(abs(z["s"] - u["s"]), 1e-300))
+        lows = [(-z["m"] + z["tau"], z["s"]) for z in zs if z["sigma"] > 0]
+        ups = [(z["m"] - z["tau"], z["s"]) for z in zs if z["sigma"] < 0]
+        cap = h0 + max([abs(z["m"]) for z in zs] + [0.0])
+        hv = max(l - L * abs(sv) for l, sv in lows) if lows else (min(u + L * abs(sv) for u, sv in ups) if ups else 0.0)
+        c = min(1.0, min(np.linalg.norm(x - xi) for xi in C.x) / delta1)
+        for z in zs:
+            z["tau_eff"] = c * z["tau"] + (1 - c) * z["m"]
+        return nu, yp, rho, zs, L * c + cap * np.linalg.norm(P1) / delta1, c * float(np.clip(hv, -cap, cap))
+
+    rng = np.random.default_rng(seed)
+    q = np.array([P1[0], -P1[1], -P1[2], -P1[3]])
+    q = q / (2 * fc.mdot(P1, q))
+    e1 = _transverse_basis(P1, q)[0]
+    nbar = q + 0.37 * e1 / np.sqrt(-fc.mdot(e1, e1)) + 0.37 ** 2 * P1
+    fams = {k: [] for k in ("sphere", "chords", "special", "cusps", "generic")}
+    for _ in range(n):
+        b = rng.uniform(0.02, 0.98)
+        r = np.sqrt(D * b * (1 - b)) * (1 + 0.05 * rng.uniform(-1, 1))
+        th = rng.uniform(0, 2 * np.pi)
+        fams["sphere"].append(X2 + rng.normal() * P1 + b * P2 + r * (np.cos(th) * E1 + np.sin(th) * E2))
+        a, bb = (B3, B4) if rng.random() < 0.5 else (B4, B1)
+        pt = a + rng.uniform(0.02, 0.98) * (bb - a) + 10 ** rng.uniform(-5, -1) * rng.normal(size=3)
+        fams["chords"].append(X2 + rng.normal() * P1 + pt[0] * P2 + pt[1] * E1 + pt[2] * E2)
+        pt = [B3, B4, B1][rng.integers(3)] + 10 ** rng.uniform(-4, -1) * rng.normal(size=3)
+        fams["special"].append(X2 + rng.normal() * P1 + pt[0] * P2 + pt[1] * E1 + pt[2] * E2)
+        fams["cusps"].append(C.x[rng.integers(4)] + 10 ** rng.uniform(-6, -1) * rng.normal(size=4))
+        fams["generic"].append(C.centre + rng.normal(size=4) * rng.choice([0.3, 1, 3]))
+    out = {}
+    for name, pts in fams.items():
+        worst, cnt, bad, tmin = 0.0, 0, 0, np.inf
+        for x0 in pts:
+            for i in range(4):
+                nb = x0 - C.x[i]
+                cc = 2 * fc.mdot(nbar, nb)
+                if cc == 0:
+                    continue
+                x = x0 - fc.mdot(nb, nb) / cc * nbar
+                if np.linalg.norm(x - C.centre) > 7.5:
+                    continue
+                nu, yp, rho, zs, Lh, h = end_data(x)
+                z = [u for u in zs if u["i"] == i]
+                if not z:
+                    continue
+                V = C.field(x)
+                nv = np.linalg.norm(V)
+                sig = 1.0 if nv <= v_max else v_max / nv
+                bi = -sig * fc.mdot(V, x - C.x[i])
+                if bi <= 0:
+                    bad += C.distance_to_edges(x) > 1e-9
+                    continue
+                Wv = nu * yp + h * P1
+                Kbar = sig ** 2 * abs(fc.mdot(V, V)) + 2 * sig * abs(fc.mdot(V, Wv)) + 2 * nu * nu * rho
+                cnt += 1
+                worst = max(worst, Lh * Kbar / (2 * bi + abs(z[0]["a"]) * max(z[0]["tau_eff"], 0.0)))
+                tmin = min(tmin, z[0]["tau_eff"] / (z[0]["tau"] + 1e-300))
+        out[name] = {"points": cnt, "b_not_positive": int(bad), "max_MT_ratio": float(worst), "min_tau_eff_ratio": float(tmin)}
+    return out
+
+
 def small_B_points_in_strips(contour: fc.Contour, n: int = 20000, seed: int = 0, B_star: float = 1.2e-24) -> dict:
     """The contrapositive of the lower bound in Lemma H2: points exactly on a cone, built from frame coordinates near
     the triangle T with small rho (rho = q_i(alpha, beta), so that x0i^2 = 0), inside the ball. Counts those with
