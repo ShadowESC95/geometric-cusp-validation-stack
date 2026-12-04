@@ -460,6 +460,37 @@ def timelike_required_slope(beta: float, r: float, theta: float, T: float, nu: f
     return S
 
 
+def timelike_slice_envelope(beta: float, r: float, theta: float, T: float, nu: float, h0: float = 1e-6,
+                            width: float = 0.05):
+    """The McShane envelope on one timelike slice (cusp-local form, rotated base): lower bounds
+    l_i = -m_i + tau_i where h must be positive (sigma_i = +1), upper bounds u_k = m_k - tau_k where it must be
+    negative, with the strictness tau_i = h0 tanh(gap_i/w) + max(m_i, 0)/2 (the second term keeps the end chain
+    strict where the rotation alone separates two zeros whose real parts coincide); h(alpha) =
+    max_i (l_i - L |alpha - r_i|), clipped, L the least slope the pairs need (at least 2 h0/w). Returns
+    (h, data) with data the output of `timelike_rotated_zeros` plus tau."""
+    d = timelike_rotated_zeros(beta, r, theta, T, nu)
+    zs = list(d.values())
+    for z in zs:
+        opp = [abs(z["r"] - u["r"]) for u in zs if u["sigma"] != z["sigma"]]
+        z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width) + max(z["m"], 0.0) / 2
+    L = 2 * h0 / width
+    for z in zs:
+        for u in zs:
+            if z["sigma"] > 0 > u["sigma"]:
+                L = max(L, 2 * ((-z["m"] + z["tau"]) - (u["m"] - u["tau"])) / max(abs(z["r"] - u["r"]), 1e-300))
+    lows = [(-z["m"] + z["tau"], z["r"]) for z in zs if z["sigma"] > 0]
+    ups = [(z["m"] - z["tau"], z["r"]) for z in zs if z["sigma"] < 0]
+    cap = h0 + max([abs(z["m"]) for z in zs] + [0.0])
+
+    def h(alpha):
+        if lows:
+            v = max(l - L * abs(alpha - rr) for l, rr in lows)
+        else:
+            v = min(u + L * abs(alpha - rr) for u, rr in ups) if ups else 0.0
+        return float(np.clip(v, -cap, cap))
+    return h, d
+
+
 def timelike_rotation(beta: float, r: float, theta: float, T: float, nu0: float = 0.05, delta_c: float = 0.2) -> float:
     """The rotation nu(b) of the transverse plane at the base point b = (beta, y), |y| = r, angle theta from y4:
     nu0 min(1, (d_c/delta_c)^2), with d_c the distance in (beta, y) to the chords of the closing edges (3,4) and
@@ -587,7 +618,7 @@ def timelike_cusp_scan(cusp: int, cone: int, lams, mus, ts, cusp_cutoff=None, ph
                 zs.append(dict(s=-(dot(n, n) + nu * nu * rho) / a, sigma=-mp.sign(a), m=-2 * nu * dot(yp, n) / abs(a)))
         for z in zs:
             opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
-            z["tau"] = H0 * mp.tanh(min(opp) / W) if opp else H0
+            z["tau"] = (H0 * mp.tanh(min(opp) / W) if opp else H0) + max(z["m"], 0) / 2
         L = 2 * H0 / W
         for z in zs:
             for u in zs:
@@ -746,7 +777,7 @@ def timelike_margin_survey(n: int = 1500, seed: int = 3, nu0: float = 1e-6, h0: 
                                m=-2 * nu * fc.mdot(yp, nn) / abs(a)))
         for z in zs:
             opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
-            z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width)
+            z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width) + max(z["m"], 0.0) / 2
         L = 2 * h0 / width
         for z in zs:
             for u in zs:
@@ -781,7 +812,7 @@ def timelike_margin_survey(n: int = 1500, seed: int = 3, nu0: float = 1e-6, h0: 
         fams["generic"].append(C.centre + rng.normal(size=4) * rng.choice([0.3, 1, 3]))
     out = {}
     for name, pts in fams.items():
-        worst, cnt, bad, tmin = 0.0, 0, 0, np.inf
+        worst, cnt, bad, tmin, smin = 0.0, 0, 0, np.inf, np.inf
         for x0 in pts:
             for i in range(4):
                 nb = x0 - C.x[i]
@@ -807,7 +838,9 @@ def timelike_margin_survey(n: int = 1500, seed: int = 3, nu0: float = 1e-6, h0: 
                 cnt += 1
                 worst = max(worst, Lh * Kbar / (2 * bi + abs(z[0]["a"]) * max(z[0]["tau_eff"], 0.0)))
                 tmin = min(tmin, z[0]["tau_eff"] / (z[0]["tau"] + 1e-300))
-        out[name] = {"points": cnt, "b_not_positive": int(bad), "max_MT_ratio": float(worst), "min_tau_eff_ratio": float(tmin)}
+                smin = min(smin, z[0]["tau_eff"] / (abs(z[0]["m"]) + h0 * np.tanh(1e-3 / width)))
+        out[name] = {"points": cnt, "b_not_positive": int(bad), "max_MT_ratio": float(worst), "min_tau_eff_ratio": float(tmin),
+                     "min_strictness": float(smin)}
     return out
 
 
@@ -935,7 +968,7 @@ def timelike_homotopy_survey(kind: str, n: int = 250, seed: int = 31, variant: s
             # bounds u_k = m_k - tau_k where it must be negative; tau = h0 tanh(gap/w); slope L from the pairs
             for z in zs:
                 opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
-                z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width)
+                z["tau"] = h0 * np.tanh((min(opp) if opp else np.inf) / width) + max(z["m"], 0.0) / 2
             L = 2 * h0 / width
             for z in zs:
                 for u in zs:

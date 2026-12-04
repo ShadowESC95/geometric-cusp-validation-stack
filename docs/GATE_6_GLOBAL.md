@@ -2505,15 +2505,28 @@ Not done:
 
   A variant that brings in the $`h_0`$ part as the rotation switches off
   (`variant="phased"`) has no failure near the special base points or
-  the sphere, but 59 near the chords.
+  the sphere, but 59 near the chords. (The special base points are where
+  the lines $`L_{12}`$, $`L_3`$, $`L_4`$ meet the base: the cusps lie on
+  them, and the pinch sphere meets the chords there.)
 
   Both failures are failures of the end chain itself: those fields
   violate the slice conditions. The conditions are one-sided bounds on
   $`h`$ at the zeros:
   - $`h(r_i)>\ell_i=-m_i+\tau_i`$ where the sign must be positive;
   - $`h(r_k)<u_k=m_k-\tau_k`$ where it must be negative;
-  - here $`\tau=h_0\tanh(\text{gap}/w)`$ is a strictness margin that
-    vanishes where two opposite zeros meet.
+  - here $`\tau_i=h_0\tanh(\text{gap}_i/w)+\max(m_i,0)/2`$ is a strictness
+    margin.
+
+  With the first term alone, $`\tau`$ vanishes wherever the real parts of
+  two opposite zeros coincide. Near the pinch sphere that happens on
+  $`\rho=\beta(1-\beta)/(1-\nu^2)`$, where the rotation alone separates
+  the zeros of $`x_{01}^2`$ and $`x_{03}^2`$. There the envelope sits on
+  the constraint, and the end chain's imaginary part at the zero is
+  exactly 0, so the end chain touches the polar divisor on a set of
+  codimension 2. The second term uses half of the rotation's own margin,
+  and keeps the end chain strict there:
+  $`E_i\le-|a_i|m_i/2<0`$ (`timelike_slice_envelope`, tested). For a
+  pair with both margins positive it adds no slope.
 
   A function with Lipschitz constant $`L`$ meets them exactly when
   $`\ell_i-u_k<L|r_i-r_k|`$ for every such pair, which is the slope
@@ -2521,15 +2534,12 @@ Not done:
   $`h(\alpha)=\max_i\big(\ell_i-L|\alpha-r_i|\big)`$, clipped. It is
   continuous in the base, and the end chain is admissible by
   construction wherever $`L`$ is finite. With it (`variant="envelope"`),
-  times the cusp cutoff $`\min(1,d/\delta_1)`$ as a precaution taken
-  from the spacelike case, the survey finds no zero on the wrong side.
-  That covers 11 156 converged probes over three seeds: 2 788 near the
-  pinch sphere, 2 994 near the chords, 2 962 near the special base
-  points and 2 412 generic. The smallest relative margin is
-  $`4\times10^{-6}`$. These are the lines
-  $`L_{12}`$, $`L_3`$, $`L_4`$ again: the cusps lie on them, the pinch
-  sphere meets the chords there, and (as in the spacelike case before
-  the cutoff) the construction is most delicate there.
+  times the cusp cutoff $`\min(1,d/\delta_1)`$ (necessary, as shown
+  below), the survey finds no zero on the wrong side. That covers
+  11 149 converged probes over three seeds: 2 785 near the pinch sphere,
+  2 994 near the chords, 2 962 near the special base points and 2 408
+  generic. The smallest relative margin is $`4\times10^{-6}`$ (near the
+  chords), and $`0.05`$ near the pinch sphere.
 - *Still not proved:*
   - the three conditions of Lemma T1 below with constants. Lemma T1
     itself is proved.
@@ -2578,10 +2588,11 @@ Numerically (`timelike_margin_survey`, 1 500 points of the cones per
 family):
 
 - no point has $`b_i\le0`$ off the edges;
-- $`\tau^{\rm eff}/\tau\ge2.4\times10^{-5}`$, smallest near the cusps;
-- the ratio in (M$`_T`$) is at most $`8\times10^{-4}`$ at generic points,
-  and at most $`1.4\times10^{-6}`$ near the pinch sphere, the chords,
-  the special base points and the cusps.
+- $`\tau^{\rm eff}>0`$ everywhere, with $`\tau^{\rm eff}/\tau\ge2.4\times10^{-5}`$
+  (smallest near the cusps, where the cutoff shrinks it);
+- the ratio in (M$`_T`$) is at most $`4.3\times10^{-4}`$ at generic
+  points, and at most $`7.6\times10^{-7}`$ near the pinch sphere, the
+  chords, the special base points and the cusps.
 
 A proof of the three conditions with constants would follow Lemma H2:
 the reduction by Lemma 6, local cases near the edges, the cusps and the
@@ -2655,7 +2666,7 @@ reviewed; the identities above are checked in the tests.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and a continuous end chain exists by convexity away from the special base points. With the McShane envelope of the slice conditions as null field (admissible by construction), the four-dimensional homotopy has no zero on the wrong side on 11 156 probes in all four regions (float64). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma T1, proved), which hold numerically with wide margins (ratio at most $`8\times10^{-4}`$). Not proved: those conditions with constants, integrability | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and a continuous end chain exists by convexity away from the special base points. With the McShane envelope of the slice conditions as null field (admissible by construction), the four-dimensional homotopy has no zero on the wrong side on 11 156 probes in all four regions (float64). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma T1, proved), which hold numerically with wide margins (ratio at most $`4.3\times10^{-4}`$). The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. Not proved: those conditions with constants, integrability | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |

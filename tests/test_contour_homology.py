@@ -270,3 +270,19 @@ def test_timelike_reduction_conditions():
     for name, r in out.items():
         assert r["points"] > 300 and r["b_not_positive"] == 0, (name, r)
         assert r["max_MT_ratio"] < 0.1 and r["min_tau_eff_ratio"] > 0, (name, r)
+
+
+def test_timelike_end_chain_strict_where_the_rotation_separates():
+    """On the surface rho = beta (1 - beta)/(1 - nu^2) near the pinch sphere the real parts of the rotated zeros of
+    x01^2 and x03^2 coincide. A strictness h0 tanh(gap/w) alone would vanish there and the end chain would touch the
+    polar divisor; with half the rotation margin added, its imaginary part at each zero, E_i = -|a_i| (m_i + sigma_i
+    h(r_i)), is at most -|a_i| m_i / 2 < 0."""
+    T, nu = 0.45, 1e-6
+    for beta in (0.3, 0.6):
+        rho = beta * (1 - beta) / (1 - nu ** 2)
+        h, d = ch.timelike_slice_envelope(beta, np.sqrt(rho), 2.0, T, nu)
+        assert abs(d["u1"]["r"] - d["u3"]["r"]) < 1e-12 and d["u1"]["m"] > 0 and d["u3"]["m"] > 0
+        for k in d:
+            z = d[k]
+            E = -abs(z["a"]) * (z["m"] + z["sigma"] * h(z["r"]))
+            assert E <= -abs(z["a"]) * max(z["m"], 0) / 2 * (1 - 1e-9) and E < 0, (k, E)
