@@ -231,3 +231,23 @@ def test_timelike_envelope_near_the_special_base_points():
     simple bump fields fail."""
     out = ch.timelike_homotopy_survey("special", n=20, seed=4, variant="envelope", cusp_cutoff=0.02)
     assert out["converged"] > 60 and out["wrong_sign"] == 0
+
+
+def test_end_chain_near_the_cusps_loses_only_on_its_own_cone():
+    """Lemma H4 near x3: on the two adjacent cones the end chain dominates the contour with ratio about 1; on the
+    cusp's own cone the ratio falls linearly with the distance d (the cutoff and a_3 ~ d), a loss that costs only a
+    logarithm after the integration across the cone."""
+    out = ch.cusp_domination(fc.Contour(region="--"), 2, ds=(1e-4, 1e-5), n=400, seed=3)
+    assert out[1e-4]["adjacent_min"] > 0.5 and out[1e-5]["adjacent_min"] > 0.5
+    r = out[1e-4]["own_q05"] / out[1e-5]["own_q05"]
+    assert 3 < r < 30                                    # about a factor 10 per decade of d
+
+
+def test_timelike_cusp_cutoff_is_needed():
+    """At 60 digits near x3 (timelike square): without the cusp cutoff the envelope field stays at full size next to
+    the cusp and the displaced x03^2 has a positive imaginary part on the zero set of its real part (a zero nearby);
+    with the cutoff it is negative there."""
+    bad = ch.timelike_cusp_scan(2, 2, ["-1e-12"], ["-1e-25"], ["0.8"], cusp_cutoff=None, phis=("0.7", "2.2"))
+    good = ch.timelike_cusp_scan(2, 2, ["-1e-12"], ["-1e-25"], ["0.8"], cusp_cutoff=0.02, phis=("0.7", "2.2"))
+    assert bad["points"] > 0 and bad["max_im_over_scale"] > 0
+    assert good["points"] > 0 and good["max_im_over_scale"] < 0

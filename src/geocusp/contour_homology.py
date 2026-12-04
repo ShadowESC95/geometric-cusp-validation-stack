@@ -251,19 +251,20 @@ def margin_survey(contour: fc.Contour, n: int = 300, seed: int = 0, delta1=DELTA
 
 
 class _HighPrecisionSquare:
-    """The '--' square of `feynman_contour`, its inner field and the null field at `dps` digits, for the
-    microscopic neighbourhood of a cusp, where float64 cannot resolve the invariants."""
+    """The square of `feynman_contour` (any region), its inner field and the spacelike null field at `dps` digits,
+    for the microscopic neighbourhood of a cusp, where float64 cannot resolve the invariants."""
 
     def __init__(self, contour: fc.Contour, dps: int = 80):
         import mpmath as mp
 
-        if contour.region != "--":
-            raise ValueError("only the '--' square")
         self.mp = mp
         mp.mp.dps = dps
         c, sn = mp.cos(mp.mpf(repr(contour.angle))), mp.sin(mp.mpf(repr(contour.angle)))
         one = mp.mpf(1)
-        self.P = [[one, 0, 0, one], [-one, -sn, 0, -c], [one, 0, 0, -one], [-one, sn, 0, c]]
+        squares = {"--": [[one, 0, 0, one], [-one, -sn, 0, -c], [one, 0, 0, -one], [-one, sn, 0, c]],
+                   "+-": [[one, 0, 0, one], [one, 0, 0, -one], [-one, -sn, 0, -c], [-one, sn, 0, c]],
+                   "-+": [[-one, sn, 0, c], [one, 0, 0, one], [one, 0, 0, -one], [-one, -sn, 0, -c]]}
+        self.P = squares[contour.region]
         self.X = [[mp.mpf(0)] * 4]
         for k in range(3):
             self.X.append([a + b for a, b in zip(self.X[-1], self.P[k])])
@@ -501,6 +502,150 @@ def _generic_null(contour: fc.Contour, a: float = 0.37):
     e1 = _transverse_basis(p1, q)[0]
     e1 = e1 / np.sqrt(-fc.mdot(e1, e1))
     return q + a * e1 + a * a * p1
+
+
+def cusp_domination(contour: fc.Contour, j: int, ds=(1e-2, 1e-3, 1e-4, 1e-5, 1e-6), n: int = 1500,
+                    seed: int = 13) -> dict:
+    """Lemma H4 near the cusp x_j: the ratio |x0i^2 on Sigma_1| / |x0i^2 on Sigma| on points of the three cones
+    through x_j (moved onto the cone along a generic null direction, then off it by 1e-3 d^2), at distance about d,
+    for the cusp's own cone and the two adjacent ones separately. Returns per d the smallest ratio and its 5%
+    quantile for each."""
+    rng = np.random.default_rng(seed)
+    p1 = contour.p[0]
+    nbar = _generic_null(contour)
+    out = {}
+    for d in ds:
+        own, adj = [], []
+        for _ in range(n):
+            i = rng.choice([(j - 1) % 4, j, (j + 1) % 4])
+            w = rng.normal(size=4)
+            base = contour.x[j] + d * w / np.linalg.norm(w)
+            nb = base - contour.x[i]
+            c = 2 * fc.mdot(nbar, nb)
+            if c == 0:
+                continue
+            x = base - fc.mdot(nb, nb) / c * nbar
+            if abs(np.linalg.norm(x - contour.x[j]) / d - 1) > 0.9:
+                continue
+            x = x + 1e-3 * d * d * rng.normal(size=4)
+            q_contour = abs(contour.displaced_invariants(x)[0][i])
+            h = null_field(contour, x)[0]
+            q_end = abs(contour.invariants(x)[i] + 1j * h * 2 * fc.mdot(p1, x - contour.x[i]))
+            (own if i == j else adj).append(q_end / q_contour)
+        out[d] = {"own_min": float(np.min(own)), "own_q05": float(np.quantile(own, 0.05)),
+                  "adjacent_min": float(np.min(adj)), "adjacent_q05": float(np.quantile(adj, 0.05))}
+    return out
+
+
+def timelike_cusp_scan(cusp: int, cone: int, lams, mus, ts, cusp_cutoff=None, phis=("0.7", "2.2"), dps: int = 60,
+                       nu0: str = "1e-6", h0: str = "1e-6", width: str = "0.05", delta_c: str = "0.2") -> dict:
+    """The timelike construction (region '+-') at high precision near a cusp: end field W = nu(b) y + h p1, with h the
+    McShane envelope of the slice conditions (times the cusp cutoff if given). On the zero set of Re x0i^2(t) near
+    the line x_cusp + R p1 (solved for z^2 by fixed point from several seeds), the largest Im/scale; positive means
+    a zero of the displaced invariant nearby. As `cusp_line_scan` for the spacelike null field."""
+    S = _HighPrecisionSquare(fc.Contour(region="+-"), dps)
+    mp = S.mp
+    dot, lin = S.dot, S.lin
+    P1, P2, X2 = S.P[0], S.P[1], S.X[1]
+    D = 2 * dot(P1, P2)
+    NU0, H0, W, DC = mp.mpf(nu0), mp.mpf(h0), mp.mpf(width), mp.mpf(delta_c)
+    cut = None if cusp_cutoff is None else mp.mpf(repr(cusp_cutoff))
+
+    basis = []
+    for k in range(4):
+        seed = [mp.mpf(1) if m == k else mp.mpf(0) for m in range(4)]
+        v = lin((1, seed), (-dot(seed, P2) / (D / 2), P1), (-dot(seed, P1) / (D / 2), P2))
+        for e in basis:
+            v = lin((1, v), (dot(v, e), e))
+        if -dot(v, v) > mp.mpf("1e-12"):
+            basis.append([c / mp.sqrt(-dot(v, v)) for c in v])
+        if len(basis) == 2:
+            break
+    E1, E2 = basis
+
+    def frame2(x):
+        y = lin((1, x), (-1, X2))
+        al, be = 2 * dot(y, P2) / D, 2 * dot(y, P1) / D
+        yp = lin((1, y), (-al, P1), (-be, P2))
+        return yp, -dot(yp, yp), [be, -dot(yp, E1), -dot(yp, E2)]
+
+    B3, B4, B1 = frame2(S.X[2])[2], frame2(S.X[3])[2], frame2(S.X[0])[2]
+
+    def seg(pt, a, b):
+        ba = [q - r for q, r in zip(b, a)]
+        t = min(max(sum((q - r) * u for q, r, u in zip(pt, a, ba)) / sum(u * u for u in ba), 0), 1)
+        return mp.sqrt(sum((q - r - t * u) ** 2 for q, r, u in zip(pt, a, ba)))
+
+    def end_field(x):
+        yp, rho, b = frame2(x)
+        nu = NU0 * min(1, (min(seg(b, B3, B4), seg(b, B4, B1)) / DC) ** 2)
+        zs = []
+        for i in range(4):
+            n = lin((1, x), (-1, S.X[i]))
+            a = 2 * dot(P1, n)
+            if a != 0:
+                zs.append(dict(s=-(dot(n, n) + nu * nu * rho) / a, sigma=-mp.sign(a), m=-2 * nu * dot(yp, n) / abs(a)))
+        for z in zs:
+            opp = [abs(z["s"] - u["s"]) for u in zs if u["sigma"] != z["sigma"]]
+            z["tau"] = H0 * mp.tanh(min(opp) / W) if opp else H0
+        L = 2 * H0 / W
+        for z in zs:
+            for u in zs:
+                if z["sigma"] > 0 > u["sigma"]:
+                    L = max(L, 2 * ((-z["m"] + z["tau"]) - (u["m"] - u["tau"])) / max(abs(z["s"] - u["s"]), mp.mpf(10) ** -200))
+        lows = [(-z["m"] + z["tau"], z["s"]) for z in zs if z["sigma"] > 0]
+        ups = [(z["m"] - z["tau"], z["s"]) for z in zs if z["sigma"] < 0]
+        cap = H0 + max([abs(z["m"]) for z in zs] + [mp.mpf(0)])
+        if lows:
+            hv = max(l - L * abs(sv) for l, sv in lows)
+        else:
+            hv = min(u + L * abs(sv) for u, sv in ups) if ups else mp.mpf(0)
+        hv = min(max(hv, -cap), cap)
+        if cut is not None:
+            hv *= min(1, min(mp.sqrt(sum((q - r) ** 2 for q, r in zip(x, xi))) for xi in S.X) / cut)
+        return lin((hv, P1), (nu, yp)), hv
+
+    def Q(x, t):
+        Wv, hv = end_field(x)
+        U = lin((1 - t, S.field(x)), (t, Wv))
+        d = [xx + 1j * u - xi for xx, u, xi in zip(x, U, S.X[cone])]
+        return d[0] ** 2 - d[1] ** 2 - d[2] ** 2 - d[3] ** 2, U, hv
+
+    off = 2 * dot(S.frame_at("0.7")[0], lin((1, S.X[cusp]), (-1, S.X[cone])))
+    best, at, count = -mp.inf, None, 0
+    for lam in map(mp.mpf, lams):
+        for mu in map(mp.mpf, mus):
+            for phi in phis:
+                pbar, e = S.frame_at(phi)
+                for t in map(mp.mpf, ts):
+                    roots = set()
+                    for k in [None] + list(range(-40, -8, 2)):
+                        z2 = (lam + off) * mu + (0 if k is None else mp.mpf(10) ** k)
+                        ok = False
+                        for _ in range(60):
+                            if z2 <= 0 or z2 > mp.mpf("1e-6"):
+                                break
+                            x = lin((1, S.X[cusp]), (lam, P1), (mu, pbar), (mp.sqrt(z2), e))
+                            try:
+                                q, U, hv = Q(x, t)
+                            except (AssertionError, ValueError):
+                                break
+                            new = (lam + off) * mu - dot(U, U)
+                            if abs(new - z2) <= abs(z2) * mp.mpf(10) ** (-dps + 15):
+                                z2, ok = new, True
+                                break
+                            z2 = new
+                        if not ok or z2 <= 0 or z2 > mp.mpf("1e-6") or mp.nstr(z2, 8) in roots:
+                            continue
+                        roots.add(mp.nstr(z2, 8))
+                        x = lin((1, S.X[cusp]), (lam, P1), (mu, pbar), (mp.sqrt(z2), e))
+                        q, U, hv = Q(x, t)
+                        n = lin((1, x), (-1, S.X[cone]))
+                        scale = abs(2 * dot(U, n)) + abs(dot(n, n)) + mp.mpf(10) ** -300
+                        count += 1
+                        if q.imag / scale > best:
+                            best, at = q.imag / scale, {"lam": float(lam), "mu": float(mu), "t": float(t), "h": float(hv)}
+    return {"max_im_over_scale": float(best), "at": at, "points": count}
 
 
 def small_B_points_in_strips(contour: fc.Contour, n: int = 20000, seed: int = 0, B_star: float = 1.2e-24) -> dict:
