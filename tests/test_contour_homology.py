@@ -306,3 +306,21 @@ def test_uniform_bound_along_the_shrink():
     for R, r in out.items():
         assert r["points"] > 30 and r["min_ratio"] >= 0.25, (R, r)
         assert r["max_V2_over_b_on_cancellation"] <= 1.0, (R, r)
+
+
+def test_uniform_mass_removes_the_chord_coincidences():
+    """With a uniform mass the chord coincidences are lifted by M^2: a constant rotation below
+    nu* = sqrt(M^2 (1 - nu^2)/(T(1-T))) leaves no wrong-order coincidence and a bounded slope, also at the special
+    base points; above it, or without the mass, they come back (predictions fixed before the first run)."""
+    T = 0.727
+    assert ch.timelike_chord_coincidences(T, 0.05, 0.0, rays=24, steps=300) > 0
+    assert ch.timelike_chord_coincidences(T, 0.05, 1e-3, rays=24, steps=300) == 0
+    assert ch.timelike_chord_coincidences(T, 0.1, 1e-3, rays=24, steps=300) > 0
+    rng = np.random.default_rng(4)
+    worst = 0.0
+    for _ in range(3000):
+        b0, r0 = [(T, np.sqrt(T * (1 - T))), (1.0, 0.0), (0.0, 0.0)][rng.integers(3)]
+        e = 10 ** rng.uniform(-6, -1)
+        beta = float(np.clip(b0 + e * rng.normal(), 1e-4, 1 - 1e-4))
+        worst = max(worst, ch.timelike_required_slope(beta, abs(r0 + e * rng.normal()), e * rng.normal(), T, 0.05, 1e-3))
+    assert worst < 20

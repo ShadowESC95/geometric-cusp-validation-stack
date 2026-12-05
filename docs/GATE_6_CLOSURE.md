@@ -469,11 +469,54 @@ rendering.
 | $`\bar F^{(2)}`$ is regular at $`z=-1`$, with value $`11\pi^4/45`$ | **Partly.** arXiv:1911.10174 imposes finiteness at $`x=-1`$ as a boundary condition and expects no $`u`$-channel cut. An explicit statement of analyticity of the full two-loop function there, or the value, was not found. The value and the mean $`-11\pi^4/15`$ were confirmed from the independent expression in arXiv:2406.04294 |
 | The rule for a class of weights, with hypotheses | **Stated, not proved.** arXiv:2112.06956 assumes "a branch cut on the negative real axis only" and extends linearly from $`z^p`$; arXiv:2605.28926 eqs. (6.2)–(6.3) repeats this. No growth hypotheses and no theorem were found |
 | An explicit complex displacement of the real Minkowski domain | **Not found** for this integral. The published treatments Wick-rotate or work with parameters |
+| Leading infrared divergences as integrals of residue forms over desingularised permanent pinches | **Conjectured**, "presented here as heuristic" and checked on examples, by Corradini, Vergu and Zhang (arXiv:2609.02300, September 2026). They use ordinary blow-ups, integer propagator powers and no cross-ratio weights. On the collinear (bubble) pinch the integration contour "from 0 to −1" is left open ("the ambiguity in the choice of contour reflects the multivalued nature of the leading divergent parts"). They give no comparison with the Feynman contour as chains, and no proof of regulator independence. For the four-point insertion with a weight $`F(z)`$ these documents prove the corresponding statement and fix the contour: the $`-i0`$ selects the path between the lips of $`z=-1`$ (CUSP_LOCAL_MODEL sections 8 and 12) |
+| Which weights the rule needs: a pole of the weight in one of two quarter strips adds or subtracts its residue, and other sheets do not enter | **Not found** (CUSP_LOCAL_MODEL section 12, a check whose predictions were fixed before it was run) |
+| The weights $`(1,1,2)`$: every weight on the tie plane $`w_d=w_b+w_c`$ gives a log pole, and the real structure selects $`(1,1,2)`$ | **The power counting is standard**: the collinear scaling, and regions from Landau equations and Newton polytopes (Gardi, Herzog, Jones, Ma and Schlenk, arXiv:2211.14845). The selection by the real structure, and the smooth symmetric resolution, were **not found** (section 3 above) |
+| A uniform mass gives the same leading coefficient as dimensional regularisation | **Published in substance** at one loop (Alday, Henn, Plefka and Schuster, arXiv:0908.0684), and for the cusp anomalous dimension to three loops (Henn, Naculich, Schnitzer and Spradlin, arXiv:1001.1358). Checked here for the weight $`z^p`$ (GATE_6_BOUNDS section 4) |
+| A chain-level comparison of the Lorentzian cycle with the cycle on the exceptional divisor | **Not found**, and not completed here either (GATE_6_PROOF section 6) |
+
+Three works named in an outside assessment were not re-checked for this
+table: Ceyhan and Marcolli on exceptional divisors and periods, Hannesdottir
+et al. on Picard–Lefschetz theory with generic masses, and Berghoff and
+Panzer on relative Picard–Lefschetz theory, which excludes divergent
+integrals. They are general frameworks. None of them is cited for a
+specific statement here.
 
 So the circle between the lips of $`z=-1`$ is not a new observation. What
 these documents add is a Lorentzian position-space origin for it, an
 explicit contour, and hypotheses with a proof for the extension to a class
 of weights.
+
+**Where the five steps of an outside assessment stand.**
+
+1. *The pinch.* The polar divisor fails to cross normally exactly on the
+   collinear lines through the cusp, and these meet at the soft point. This
+   is exact (section 3); the pinch surfaces are the edge segments
+   (GATE_6_BOUNDS section 6).
+2. *The weights.* They come from the tie plane of the Newton polytope, and
+   the real structure selects $`(1,1,2)`$ (section 3). This is exact at a
+   generic point of the edge. The corner at the cusp is not checked chart by
+   chart.
+3. *The map.* $`E`$ has coordinates $`(a,z,\theta)`$, and the push-forward to
+   $`z`$ is explicit (section 3; Proposition T‴ of GATE_6_GLOBAL).
+4. *The form identity.*
+   - At the level of functionals it is Theorem G of GATE_6_GLOBAL, and the
+     edge statement holds with $`-2\pi i\,M[F]`$.
+   - As chains it is open: GATE_6_PROOF section 6, conditions 1 and 2.
+     Parts are done. In the cusp-local model the comparison is complete. For
+     spacelike diagonals there is Proposition H, with the step from the
+     contour to the end chain written without the regulator.
+5. *The physical extraction.*
+   - $`\Gamma^{(L)}=-\tfrac4LM_L`$ with checked conventions (above), and the
+     double pole $`4M[F]`$ is proved for dimensional regularisation.
+   - A uniform mass gives the same leading coefficient at one loop.
+   - Imported, not proved here: the Lagrangian-insertion identity, the
+     finiteness of $`F`$, and the exponentiation of infrared divergences
+     (GATE_6_BOUNDS section 4 states what a mass regulator would need at
+     higher loops).
+
+Not covered: the timelike diagonal as chains (GATE_6_GLOBAL section 7),
+five points, and a review by a specialist.
 
 **Normalisation.** arXiv:2112.06956 eq. (2.10) prints
 $`g\,\partial_g\Gamma=-2I[F]`$, which is a factor 4 below its own eq. (1.2).

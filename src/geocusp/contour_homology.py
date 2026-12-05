@@ -431,33 +431,62 @@ def cusp_line_scan(contour: fc.Contour, cusp: int, cone: int, lams, mus, ts, del
     return {"max_im_over_scale": float(best), "at": at, "points": count}
 
 
-def timelike_rotated_zeros(beta: float, r: float, theta: float, T: float, nu: float) -> dict:
+def timelike_rotated_zeros(beta: float, r: float, theta: float, T: float, nu: float, mass2: float = 0.0) -> dict:
     """Timelike slice (cusp_local normalisation s = 1, t = -T, 0 < T < 1) over the base rotated in the
     transverse plane, y -> (1 + i nu) y. The invariants are a_i alpha + C_i with
     w = alpha beta - rho, u1 = w + beta, u3 = w - alpha, u4 = alpha (beta - T) - T (1 - beta) - rho + c kappa,
     c = 2 sqrt(T (1 - T)), rho = r^2, kappa = r cos(theta). Returns, per invariant, a_i, C_i, the real part r_i
     of its zero in alpha, the sign sigma_i = -sign(a_i) that h must have there, and the margin
     m_i = -Im C_i / |a_i| the rotation already gives (the contour alpha + i h(alpha) separates the zero
-    correctly when sigma_i h(r_i) > -m_i)."""
+    correctly when sigma_i h(r_i) > -m_i). With mass2 = M^2 > 0 all four propagators get the mass M: C_i -> C_i - M^2
+    (the sign of the documents, x0i^2 - M^2)."""
     c = 2 * np.sqrt(T * (1 - T))
     rc = ((1 + 1j * nu) * r) ** 2
     kc = (1 + 1j * nu) * r * np.cos(theta)
     a = {"w": beta, "u1": beta, "u3": beta - 1, "u4": beta - T}
-    C = {"w": -rc, "u1": -rc + beta, "u3": -rc, "u4": -T * (1 - beta) - rc + c * kc}
+    C = {"w": -rc - mass2, "u1": -rc + beta - mass2, "u3": -rc - mass2, "u4": -T * (1 - beta) - rc + c * kc - mass2}
     return {k: {"a": a[k], "C": C[k], "zero": -C[k] / a[k], "r": -C[k].real / a[k], "sigma": -np.sign(a[k]),
                 "m": -C[k].imag / abs(a[k])} for k in a if a[k] != 0}
 
 
-def timelike_required_slope(beta: float, r: float, theta: float, T: float, nu: float) -> float:
+def timelike_required_slope(beta: float, r: float, theta: float, T: float, nu: float, mass2: float = 0.0) -> float:
     """The least slope of any h on the slice: for zeros i, j of opposite need, sigma_i h must go from above
     -m_i at r_i to below m_j at r_j, a change of at least -(m_i + m_j) over |r_i - r_j|."""
-    d = list(timelike_rotated_zeros(beta, r, theta, T, nu).values())
+    d = list(timelike_rotated_zeros(beta, r, theta, T, nu, mass2).values())
     S = 0.0
     for a in range(len(d)):
         for b in range(a + 1, len(d)):
             if d[a]["sigma"] != d[b]["sigma"] and d[a]["m"] + d[b]["m"] < 0:
                 S = max(S, -(d[a]["m"] + d[b]["m"]) / max(abs(d[a]["r"] - d[b]["r"]), 1e-300))
     return S
+
+
+def timelike_chord_coincidences(T: float, nu: float, mass2: float = 0.0, rays: int = 96, steps: int = 600,
+                                betas34=(0.75, 0.8, 0.9, 0.97), betas41=(0.05, 0.3, 0.6, 0.7)) -> int:
+    """On rays in the normal planes of the chords of (3,4) (beta > T) and (4,1) (beta < T), the number of points
+    where the real parts of the zeros of the chord pair coincide with their imaginary margins in the wrong order
+    (no graph alpha + i h(alpha) separates them there), for a constant rotation nu and a uniform mass M^2. Exactly,
+    (beta-T)(1-beta) Delta_34 = (1-T)(|y-y_c|^2 + M^2) and beta(beta-T) Delta_41 = T(|y-y_c'|^2 + M^2) at nu = 0, so
+    with the rotation the coincidences exist only if M^2 < nu^2 T(1-T)/(1-nu^2)."""
+    from scipy.optimize import brentq
+
+    count = 0
+    chords = [(b, ("u3", "u4"), np.sqrt(T / (1 - T)) * (1 - b)) for b in betas34 if b > T] + \
+             [(b, ("u1", "u4"), b * np.sqrt((1 - T) / T)) for b in betas41 if b < T]
+    for beta, pair, rc in chords:
+        for phi in np.linspace(0, 2 * np.pi, rays, endpoint=False):
+            def at(s):
+                x, y = rc + s * np.cos(phi), s * np.sin(phi)
+                return timelike_rotated_zeros(beta, np.hypot(x, y), np.arctan2(y, x), T, nu, mass2)
+            diff = lambda s: at(s)[pair[1]]["r"] - at(s)[pair[0]]["r"]
+            ss = np.geomspace(1e-6, 0.2, steps)
+            vals = [diff(v) for v in ss]
+            for k in range(steps - 1):
+                if np.sign(vals[k]) != np.sign(vals[k + 1]):
+                    d = at(brentq(diff, ss[k], ss[k + 1], xtol=1e-15))
+                    if -(d[pair[0]]["m"] + d[pair[1]]["m"]) > 0:
+                        count += 1
+    return count
 
 
 def timelike_slice_envelope(beta: float, r: float, theta: float, T: float, nu: float, h0: float = 1e-6,

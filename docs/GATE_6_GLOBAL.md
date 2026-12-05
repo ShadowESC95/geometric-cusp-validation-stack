@@ -2879,6 +2879,54 @@ Numerically:
   $`\delta_c=0.1`$ and at most 0.07 for $`\delta_c=0.2`$
   ($`\nu_0=0.05`$).
 
+*A uniform mass* (`timelike_chord_coincidences` and the `mass2` argument of
+the slice functions).
+
+- *The algebra.* Give all four propagators the mass $`M`$, with the sign of
+  these documents, $`x_{0i}^2-M^2`$. At $`\nu=0`$ the real-part separations
+  of the chord pairs are then exactly
+
+  ```math
+  (\beta-T)(1-\beta)\,\Delta_{34}=(1-T)\big(|y-y_c|^2+M^2\big),\qquad
+  \beta(\beta-T)\,\Delta_{41}=T\big(|y-y_c'|^2+M^2\big).
+  ```
+
+  So the mass lifts both chord coincidences by $`M^2`$. With a constant
+  rotation they come back only if $`M^2<\nu^2T(1-T)/(1-\nu^2)`$.
+- *The pinch persists.* The pinch of $`x_{01}^2`$ and $`x_{03}^2`$ is still
+  there, on $`\rho=\beta(1-\beta)-M^2`$. It is the support of the
+  $`s`$-channel cut, which a mass removes only above threshold
+  ($`4M^2>s`$). The rotation still separates it, by $`2\nu`$.
+- *The check.* The predictions were fixed before it was run: $`T=0.727`$,
+  96 rays per chord section, 40 000 base points with 40 % near the
+  special base points.
+
+  | Mass and rotation | Wrong-order coincidences | Largest slope |
+  | --- | --- | --- |
+  | $`M=0`$, $`\nu=0.05`$ | 376 | 437 |
+  | $`M^2=10^{-3}`$, $`\nu=0.05`$ (below the threshold 0.071) | none | 0.88 |
+  | $`M^2=10^{-3}`$, $`\nu=0.1`$ (above it) | 188 | 1319 |
+- *Uniform in $`M`$.* Along $`\nu=\kappa M`$ with $`\kappa=1.58`$, the slope
+  stays bounded as $`M\to0`$: 0.89, 0.98, 0.99 at
+  $`M^2=10^{-3},10^{-5},10^{-7}`$, with no coincidence. The worst point
+  tends to the base point of $`L_4`$.
+- *What this changes.* With a uniform mass the rotation need not be switched
+  off at the chords, so the special base points leave the construction. At
+  fixed $`M>0`$ there are also no permanent pinches on the real domain: the
+  edges and cusps lie off the mass shells. The price is the limit
+  $`M\to0`$, in which the rotation shrinks with the mass. So this trades the
+  special base points for a uniform limit.
+  - At the level of integrals that limit is controlled by the Mellin–Barnes
+    lemma of GATE_6_BOUNDS section 4: the $`\log^2M^2`$ coefficient is half
+    the double pole.
+  - As chains, the natural statement is the second difference under
+    $`M^2\to e^{2\pi i}M^2`$. Not done.
+- *A real mass confined to a region does not help.* A light one moves the
+  support of the cut by $`O(M^2/s)`$. A heavy one ($`M^2\ge s/4`$) removes the
+  $`s`$-channel cut and changes the integral. A region-dependent
+  *imaginary* term is what the rotation already is, $`-2\nu(b)\rho`$, added
+  by moving the contour, so the integral does not change.
+
 *The null field.*
 
 - *Simple bump fields fail.* A first four-dimensional check
@@ -3068,6 +3116,8 @@ cover it.
 - the closing in $`\alpha`$ over a complex base, and the relation of the
   resulting keyhole chain to the edge pieces and their poles;
 - the region $`(-,+)`$, which is not treated.
+- the massive route: chains at fixed $`M>0`$ with $`\nu=\kappa M`$, which
+  avoid the special base points (above), and their limit as $`M\to0`$.
 
 The candidate came from an exploratory run that stopped before it was
 reviewed. The slice identities are checked in the tests, and the
@@ -3126,7 +3176,7 @@ construction was reviewed, with the corrections above.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2 each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour; numerically 1) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Internal review once, corrections applied, not re-reviewed. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails; a continuous choice (median clamp) needs $`L`$ made continuous. The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. Reviewed internally, with corrections. Not proved: a continuous end field, those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2 each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour; numerically 1) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Internal review once, corrections applied, not re-reviewed. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails; a continuous choice (median clamp) needs $`L`$ made continuous. The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: a continuous end field, those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
