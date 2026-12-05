@@ -2739,14 +2739,16 @@ were fixed before the computation. $`\blacksquare`$
 
 *What it gives.*
 
-- *Item 2 of the ledger (the faces on the lines).* After this blow-up, the
-  relative faces of Proposition H and of the slices near $`L_3`$, $`L_4`$
-  lie on divisors where the form vanishes. Their periods are
-  $`O(\lambda^{2-2\operatorname{Re}p})`$.
-- *Near $`L_{12}`$.* They lie on the collinear divisor of the edge
-  $`(1,2)`$. Off the segment the Lorentzian collinear jump there is zero
-  (the edge statement, CUSP_LOCAL_MODEL section 8). That is why the face
-  integrals of Proposition H on $`L_{12}`$ beyond the cusps tend to 0.
+- *Item 2 of the ledger (the faces on the lines).* If the chains lift to
+  this blow-up (not checked; see the ledger in GATE_6_PROOF), their
+  relative faces near $`L_3`$, $`L_4`$ lie on divisors where the form
+  vanishes, with periods $`O(\lambda^{2-2\operatorname{Re}p})`$.
+- *Near $`L_{12}`$.* Those faces lie on the collinear divisor of the edge
+  $`(1,2)`$, where the form has a log pole. Off the segment the
+  Lorentzian collinear jump is zero (the edge statement, CUSP_LOCAL_MODEL
+  section 8). This is consistent with Proposition H, where the face
+  integrals on $`L_{12}`$ beyond the cusps tend to 0, but there it is
+  proved by a different argument (coarea and the rank-one structure).
 - *Item 1 (one chain from $`\Sigma_1`$ to $`K`$).* The special base points
   of the slices are where these lines meet the base. Over the blown-up
   base, the zeros move continuously, so the slice homologies form one
@@ -2759,6 +2761,105 @@ were fixed before the computation. $`\blacksquare`$
   the integrability of the keyhole family next to the divisors.
 - The cusps on the lines, where these blow-ups meet the fans of
   GATE_6_CLOSURE section 3.
+
+**Lemma S (the slices are one chain).** Write the base as $`B`$: the real
+coordinates transverse to $`p_1`$, namely $`\beta`$, the transverse
+coordinates, and the extra dimensions. For $`b\in B`$:
+- $`\gamma_b`$ is the slice of the end chain, a graph over the real line of
+  $`\alpha`$;
+- $`K_b`$ is the slice of the keyhole chain;
+- $`D_b`$ is the 2-chain in the complex $`\alpha`$-line of $`b`$ between
+  them, closed by an arc $`|\alpha|=R(b)`$ and avoiding the zeros and the
+  cuts of the weight.
+
+Let $`B_\delta`$ be $`B`$ without:
+- the $`\delta`$-tubes around the projections of the edges;
+- the $`\delta`$-tubes around the special base points of $`L_{12}`$,
+  $`L_3`$, $`L_4`$;
+- $`\{|b|>1/\delta\}`$ and $`\{m<\delta\}`$.
+
+Then $`D_\delta=\bigcup_{b\in B_\delta}\{b\}\times D_b`$ is one chain in the
+complement of the polar divisor, with
+
+```math
+\partial D_\delta=\Sigma_1|_{B_\delta}-K|_{B_\delta}+A_\delta+V_\delta .
+```
+
+Here $`A_\delta`$ is the family of arcs. $`V_\delta`$ consists of the
+*vertical* faces: over $`\partial B_\delta`$, and over the hypersurfaces of
+$`B_\delta`$ where $`D_b`$ is re-chosen (two zeros on one side meet, or a
+cut is re-routed).
+
+1. *The form vanishes identically on every vertical face.* On the set where
+   $`b`$ is real, write $`x=x(b)+\alpha p_1`$. Then
+   $`\Omega=F\,J\,db_1\wedge\dots\wedge db_{D-1}\wedge d\alpha`$, with $`J`$
+   constant and no $`d\bar\alpha`$, since $`F`$ is holomorphic. A vertical
+   face lies over a base hypersurface of dimension $`D-2`$. Any $`D`$ of its
+   tangent vectors have base components in a $`(D-2)`$-dimensional space,
+   so the base $`(D-1)`$-form vanishes on them.
+2. *The arcs.* For $`b\in B_\delta`$ the slice integrand is
+   $`O(|\alpha|^{-4})`$ times a bounded weight, with constants bounded on
+   $`B_\delta`$. Hence $`\int_{A_\delta}\Omega\to0`$ as
+   $`\inf R\to\infty`$.
+
+So $`\int_{\Sigma_1|_{B_\delta}}\Omega=\int_{K|_{B_\delta}}\Omega`$ for
+every $`\delta>0`$. As $`\delta\to0`$ the left side tends to
+$`\int_{\Sigma_1}\Omega`$ (Lemma H4). The right side tends to the integral
+over $`K`$ taken as an *iterated* integral, slices first, by dominated
+convergence with
+$`|\int_{K_b}\Omega|=|\int_{\gamma_b}\Omega|\le\int_{\gamma_b}|\Omega|`$.
+The excised pieces are the relative faces; their periods tend to 0.
+$`\blacksquare`$
+
+*Scope.* The integral over $`K`$ is the iterated one. That is how $`K`$
+enters Propositions A″, R and R′. Absolute integrability of $`K`$ as a
+chain in $`\mathbb C^D`$ is not claimed. The lemma uses no resolution:
+the special base points are excised, and the faces there are vertical or
+have vanishing periods.
+
+**How the null lines meet the cusp resolutions** (`line_junctions`).
+
+- *$`L_3`$ at $`x_3`$.* In the weighted chart of $`(Z_2,Z_3,Z_4,Z_1)`$, the
+  points $`x_3+\lambda p_1`$ have exactly $`ad-bc=0`$, since
+  $`x_{03}^2\equiv0`$ on the line, which is a null generator of the cone of
+  $`x_3`$. The invariants are $`x_{02}^2=\lambda D`$,
+  $`x_{04}^2=-2\lambda\,p_1\cdot p_3`$ and $`x_{01}^2=s+\lambda D`$.
+  - So $`a\propto x_{02}^2/x_{01}^2`$ and $`d\propto x_{04}^2/x_{01}^2`$
+    are Möbius functions of $`\lambda`$ with simple zeros.
+  - Since $`bc=ad`$ and $`b(0)=c(0)=0`$ (the cusp is the origin), $`b`$ and
+    $`c`$ have simple zeros too.
+  - So the line enters along the soft ray $`(1,1,1,1)`$. It meets the soft
+    divisor at one point of its open torus, with direction
+    $`(0.6131,-1.1730,-1.1730,2.2441)`$, all nonzero, on the strict
+    transform of its own cone. It is transversal to the soft divisor
+    there.
+- *$`L_4`$ at $`x_4`$.* The same, in the chart of $`(Z_3,Z_4,Z_1,Z_2)`$.
+- *Normal crossings at the junction.* At that point the divisor has two
+  smooth components crossing normally, and the strict transform of the line
+  lies in one of them. In coordinates $`(\mu,q,t_1,t_2)`$ with divisor
+  $`\{\mu q=0\}`$ and line $`\{q=t_1=t_2=0\}`$, the weighted blow-up along
+  the line is toric, so normal crossings are kept, in the orbifold sense.
+- *$`L_{12}`$.* It is the strict line $`a=b=c=0`$ of the edge $`(1,2)`$
+  itself. Along it, $`d\propto x_{03}^2/x_{04}^2`$ with
+  $`x_{03}^2=-\lambda D`$ and $`x_{04}^2=t+2\lambda\,p_1\cdot(x_2-x_4)`$:
+  a Möbius function of $`\lambda`$ with a simple zero. Its blow-up is the
+  edge ray $`(2,1,1,0)`$ of the cusp fan.
+
+*Numerically*, with two failures recorded:
+- *The first set-up.* L₃ and L₄ passed; for $`L_{12}`$ the formulation "$`d`$
+  linear in $`\lambda`$" was imprecise ($`d`$ is Möbius), and its tolerance
+  of $`10^{-6}`$ on $`d/\lambda`$ failed with $`9\times10^{-5}`$.
+- *The second set-up* tested the exact identities above, with a flat
+  tolerance of $`10^{-10}`$, and failed at $`\lambda=10^{-6}`$ with
+  $`1.1\times10^{-10}`$.
+  - A scaling check over $`\lambda=10^{-1}`$ to $`10^{-8}`$ found
+    $`\lambda\cdot|ad-bc|/|ad|=8.07\times10^{-17}`$ at every
+    $`\lambda`$: machine epsilon over $`\lambda`$.
+  - That is the round-off of the chart solve near a cusp, which loses one
+    digit per decade of closeness. The tolerance had not allowed for it.
+  - The test now bounds the deviations by $`100\,\varepsilon/\lambda`$;
+    the measured values are at most $`0.5\,\varepsilon/\lambda`$.
+  - The identities themselves are exact.
 
 **Proposition H at $`\varepsilon=0`$.** Assume the hypotheses of
 Proposition H. At $`\varepsilon=0`$ the chain swept by steps 1 and 2 has

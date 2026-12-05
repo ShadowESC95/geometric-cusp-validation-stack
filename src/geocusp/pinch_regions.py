@@ -221,3 +221,36 @@ def null_line_blowups() -> dict:
         zw = weights["x02"] + weights["x04"] - weights["x01"] - weights["x03"]
         out[name] = {"weights": weights, "pole_order": pole_order, "zeros_on_E": zeros, "z_weight": zw}
     return out
+
+
+def line_junctions(lams=tuple(10.0 ** (-k) for k in range(1, 9)), region: str = "--", angle: float = 1.1) -> dict:
+    """How the null lines enter the cusp resolutions (GATE_6_GLOBAL, after Lemma N). Along L3 = x3 + lam p1 (chart of
+    (Z2,Z3,Z4,Z1)) and L4 = x4 + lam p1 (chart of (Z3,Z4,Z1,Z2)): ad - bc = 0 (the line lies in its own cone) and the
+    chart constants are independent of lam; along L12 = x2 + lam p1 (chart of (Z1,Z2,Z3,Z4)): a = b = c = 0. Returned
+    as deviations times lam/eps: the chart solve near a cusp loses precision like 1/lam, so exact identities show up as
+    deviations of order eps/lam (measured: 0.36 eps/lam)."""
+    import numpy as np
+
+    from . import lorentzian_cusp as lc
+
+    Z, X = lc.real_square_twistors(region, angle)
+    p1 = X[1] - X[0]
+    eps = np.finfo(float).eps
+    dot = lambda u, v: u[0] * v[0] - u[1] * v[1] - u[2] * v[2] - u[3] * v[3]
+    out = {}
+    for name, k, order, ia, idd in [("L3", 2, [1, 2, 3, 0], (0, 1), (0, 3)), ("L4", 3, [2, 3, 0, 1], (1, 2), (1, 0))]:
+        quad, const = 0.0, []
+        for lam in lams:
+            x0 = X[k] + lam * p1
+            I = [dot(x0 - X[i], x0 - X[i]) for i in range(4)]
+            a, b, c, d = lc.chart_of_real_point(x0, Z[order])
+            quad = max(quad, abs(a * d - b * c) / abs(a * d) * lam / eps)
+            const.append((a * I[ia[0]] / I[ia[1]], d * I[idd[0]] / I[idd[1]]))
+        const = np.array(const)
+        spread = max(abs(const[j, m] / const[0, m] - 1) * lams[j] / eps for j in range(len(lams)) for m in (0, 1))
+        out[name] = {"quadric_deviation_over_eps_per_lam": float(quad), "constant_spread_over_eps_per_lam": float(spread),
+                     "direction": [complex(v) for v in np.array(lc.chart_of_real_point(X[k] + lams[-1] * p1, Z[order])) / lams[-1]]}
+    small = max(max(abs(v) for v in lc.chart_of_real_point(X[1] + lam * p1, Z)[:3]) / abs(lc.chart_of_real_point(X[1] + lam * p1, Z)[3])
+                for lam in lams)
+    out["L12"] = {"abc_over_d": float(small)}
+    return out

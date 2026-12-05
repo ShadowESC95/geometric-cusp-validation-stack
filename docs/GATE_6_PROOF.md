@@ -482,22 +482,30 @@ of chains, which the gate excludes.
 | far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$; degree $`+1`$, residue sign $`+1`$ (near end: $`-1`$ and $`-1`$) | Proposition T⁗ and the orientation check after it: each torus is one copy of the tube over the geometric cycle with the orientation of example 36 |
 
 *What is missing for condition 2 with spacelike diagonals:*
-1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices. The
-   special base points are now resolved: after the weighted blow-up
-   along the three null lines the zeros move continuously (GATE_6_GLOBAL
-   Lemma N). The chain itself, with control of its faces near the locus
-   where a zero is at infinity, is not constructed;
+1. ~~one chain from $`\Sigma_1`$ to $`K`$~~: done (GATE_6_GLOBAL Lemma S).
+   - The union of the slice chains over the base, with tubes excised, is
+     one chain.
+   - Its vertical faces carry the form identically zero, because it
+     contains the full base volume form.
+   - The excised pieces have periods tending to 0, by Lemma H4 and
+     dominated convergence.
+   - The integral over $`K`$ is the iterated one, as in Propositions A″,
+     R and R′.
+   - Not yet reviewed;
 2. a resolved space containing every row. Near the edges and the cusps
    this exists as a toric resolution (GATE_6_CLOSURE section 3): a smooth
    fan, symmetric under the real structure, with normal crossings at a
-   generic point of an edge and at the cusp corner. The faces on
-   $`L_{12}`$, $`L_3`$, $`L_4`$ now have one too (GATE_6_GLOBAL Lemma N).
+   generic point of an edge and at the cusp corner. Near $`L_{12}`$,
+   $`L_3`$, $`L_4`$ there is one too (GATE_6_GLOBAL Lemma N).
    - Along $`L_3`$ and $`L_4`$ the exceptional divisors are not polar: the
      form vanishes there.
    - Along $`L_{12}`$ the divisor is the collinear divisor of the edge
-     $`(1,2)`$, where off the segment the Lorentzian jump is zero.
-   - Not done: how these blow-ups meet the cusp fans at the cusps on the
-     lines;
+     $`(1,2)`$.
+   - At the cusps on the lines the pieces fit together with normal
+     crossings: $`L_3`$, $`L_4`$ meet the soft divisor transversally at
+     a point of its open torus, and $`L_{12}`$ is an edge ray of the cusp
+     fan (exact, after Lemma N).
+   - Not yet reviewed;
 3. ~~the orientation bookkeeping for the far-end tori~~: done. Every
    compact torus has degree $`\pm1`$ onto the tube over the geometric cycle
    in its chart: $`-1`$ at the near end, $`+1`$ at the far end. The residue
@@ -506,6 +514,22 @@ of chains, which the gate excludes.
    every end (GATE_6_GLOBAL, after Proposition T⁗). Each of the four cusp
    units is therefore one copy of the oriented geometric cycle of
    example 36.
+4. **the lifts of the chains into this resolved space**, near the edges,
+   the cusps and the lines: $`\Sigma`$, $`\Sigma_\sigma`$, the two
+   homotopies, $`\Sigma_1`$, the slice chain and $`K`$. Not checked.
+   - A scaling argument suggests that $`\Sigma`$ lifts near a generic
+     point of an edge. There the transverse part of the contour field is
+     of order $`\lambda`$ (weight 1) and its part in the plane of the edges
+     is smaller than $`\lambda^2`$. This is not proved.
+   - Along $`\{u=0\}`$ on the divisor of $`L_{12}`$, the null field of
+     $`\Sigma_1`$ is discontinuous and the form has a log pole. The face
+     there needs its own argument.
+5. **the cusp-cap estimate** of Proposition H at $`\varepsilon=0`$, which
+   is still a scaling argument.
+
+**So condition 2 with spacelike diagonals is not closed.** Items 1 to 3
+are done, with items 1 and 2 not yet reviewed. Items 4 and 5 remain, and
+after them a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the

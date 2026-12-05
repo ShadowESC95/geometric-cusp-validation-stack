@@ -49,3 +49,16 @@ def test_null_line_blowups():
     assert r["L4"]["weights"] == {"x01": 0, "x02": 0, "x03": 0, "x04": 2} and r["L4"]["pole_order"] == -1
     assert r["L12"]["weights"] == {"x01": 2, "x02": 2, "x03": 0, "x04": 0} and r["L12"]["pole_order"] == 1
     assert r["L12"]["z_weight"] == 0 and r["L3"]["z_weight"] == -2 and r["L4"]["z_weight"] == 2
+
+
+def test_line_junctions():
+    """L3 and L4 lie in their own cones (ad - bc = 0) and enter their cusps along the soft ray with all four chart
+    coordinates vanishing simply; L12 is the strict line a = b = c = 0 of the edge (1,2). A first check with a flat
+    tolerance 1e-10 failed at lam = 1e-6 because the chart solve near a cusp loses precision like 1/lam (measured
+    deviations are 0.36 eps/lam over eight decades); this test bounds the deviations by 100 eps/lam, the round-off
+    level, and the identities themselves are exact (x03^2 = 0 identically on L3, x04^2 on L4)."""
+    r = pr.line_junctions()
+    for k in ("L3", "L4"):
+        assert r[k]["quadric_deviation_over_eps_per_lam"] < 100 and r[k]["constant_spread_over_eps_per_lam"] < 100
+        assert min(abs(v) for v in r[k]["direction"]) > 0.1
+    assert r["L12"]["abc_over_d"] < 1e-12
