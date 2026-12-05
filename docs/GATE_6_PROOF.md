@@ -482,13 +482,22 @@ of chains, which the gate excludes.
 | far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$; degree $`+1`$, residue sign $`+1`$ (near end: $`-1`$ and $`-1`$) | Proposition T⁗ and the orientation check after it: each torus is one copy of the tube over the geometric cycle with the orientation of example 36 |
 
 *What is missing for condition 2 with spacelike diagonals:*
-1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices, with
-   faces on the three lines;
+1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices. The
+   special base points are now resolved: after the weighted blow-up
+   along the three null lines the zeros move continuously (GATE_6_GLOBAL
+   Lemma N). The chain itself, with control of its faces near the locus
+   where a zero is at infinity, is not constructed;
 2. a resolved space containing every row. Near the edges and the cusps
    this exists as a toric resolution (GATE_6_CLOSURE section 3): a smooth
    fan, symmetric under the real structure, with normal crossings at a
    generic point of an edge and at the cusp corner. The faces on
-   $`L_{12}`$, $`L_3`$, $`L_4`$ are not on edges and have no blow-up yet;
+   $`L_{12}`$, $`L_3`$, $`L_4`$ now have one too (GATE_6_GLOBAL Lemma N).
+   - Along $`L_3`$ and $`L_4`$ the exceptional divisors are not polar: the
+     form vanishes there.
+   - Along $`L_{12}`$ the divisor is the collinear divisor of the edge
+     $`(1,2)`$, where off the segment the Lorentzian jump is zero.
+   - Not done: how these blow-ups meet the cusp fans at the cusps on the
+     lines;
 3. ~~the orientation bookkeeping for the far-end tori~~: done. Every
    compact torus has degree $`\pm1`$ onto the tube over the geometric cycle
    in its chart: $`-1`$ at the near end, $`+1`$ at the far end. The residue

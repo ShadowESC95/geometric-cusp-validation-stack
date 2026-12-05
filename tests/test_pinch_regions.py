@@ -37,3 +37,15 @@ def test_cusp_corner_resolution():
     assert r["log_pole_exactly_on_half_space"] and r["symmetric"] and r["cones"] == 20
     assert {(1, 1, 1, 1), (0, 1, 1, 2), (2, 1, 1, 0)} <= set(r["z_coordinate_rays"]) and len(r["z_coordinate_rays"]) == 7
     assert not pr.cusp_fan_report(pr.CUSP_RAYS_PAIRS_FIRST)["symmetric"]
+
+
+def test_null_line_blowups():
+    """Expectations fixed before the run: along L3 and L4 only x03^2, resp. x04^2, has weight 2 and the form vanishes
+    to first order on the exceptional divisor (pole order -1, not a polar divisor), with the zero alpha_3 = |v|^2/u,
+    alpha_4 = T - |v|^2/u continuous where u != 0; along L12 (the extended edge (1,2)) x01^2 and x02^2 both have weight
+    2, the divisor carries a log pole and z has weight 0 (a coordinate on it)."""
+    r = pr.null_line_blowups()
+    assert r["L3"]["weights"] == {"x01": 0, "x02": 0, "x03": 2, "x04": 0} and r["L3"]["pole_order"] == -1
+    assert r["L4"]["weights"] == {"x01": 0, "x02": 0, "x03": 0, "x04": 2} and r["L4"]["pole_order"] == -1
+    assert r["L12"]["weights"] == {"x01": 2, "x02": 2, "x03": 0, "x04": 0} and r["L12"]["pole_order"] == 1
+    assert r["L12"]["z_weight"] == 0 and r["L3"]["z_weight"] == -2 and r["L4"]["z_weight"] == 2

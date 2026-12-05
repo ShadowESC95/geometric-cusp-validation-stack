@@ -2703,6 +2703,63 @@ integrable at $`\varepsilon=0`$.
   $`I_{\varepsilon_\sigma}`$. That is absolutely integrable by Lemma
   13.1′, with the logarithms as in Lemma H4, part 5.
 
+**Lemma N (the null lines resolved).**
+
+*Setting.* Use the coordinates of Proposition T′: $`|s|=1`$, $`t=-T`$,
+$`x_0=x_2+\alpha p_1+\beta p_2+(y_1,y_2)`$. The three null lines are
+- $`L_{12}=\{\beta=0,\ y=0\}`$,
+- $`L_3=\{\beta=1,\ y=0\}`$,
+- $`L_4=\{\beta=-T,\ y=(c/2,0)\}`$.
+
+Along each line take the weighted blow-up with weight 2 on the
+$`p_2`$-coordinate and 1 on each transverse coordinate. In the chart
+$`\beta-\beta_i=\mp\lambda^2u`$, $`y-y_i=\lambda v`$:
+
+- *Along $`L_3`$ and $`L_4`$.* Only $`x_{03}^2`$, respectively $`x_{04}^2`$,
+  vanishes on the exceptional divisor. Exactly,
+  $`x_{03}^2=\lambda^2(\alpha u-|v|^2)`$ and
+  $`x_{04}^2=\lambda^2((T-\alpha)u-|v|^2)`$. So:
+  - the form $`d^4x_0/\prod x_{0i}^2`$ vanishes to first order there
+    (pole order $`-1`$), and the divisor is not polar;
+  - with the weight $`z^p`$ (of weight $`\mp2`$ there) it is
+    $`O(\lambda^{1-2\operatorname{Re}p})\,d\lambda`$;
+  - the zero of the vanishing invariant is
+    $`\alpha_3=|v|^2/u`$, respectively $`\alpha_4=T-|v|^2/u`$.
+- *Along $`L_{12}`$, the extended edge $`(1,2)`$.* $`x_{01}^2`$ and
+  $`x_{02}^2`$ both vanish to order 2. So:
+  - the divisor carries a log pole, and $`z`$ is a coordinate on it: this
+    is the collinear blow-up of that edge, extended along the line;
+  - the zeros are $`\alpha_2=-|v|^2/u`$ and $`\alpha_1=-1-|v|^2/u`$, so the
+    edge segment lies between them.
+
+The zeros are continuous functions on the exceptional divisor, with values
+in $`\mathbb P^1`$; they reach $`\alpha=\infty`$ exactly on $`u=0`$. All
+of this is exact (`pinch_regions.null_line_blowups`), and the expectations
+were fixed before the computation. $`\blacksquare`$
+
+*What it gives.*
+
+- *Item 2 of the ledger (the faces on the lines).* After this blow-up, the
+  relative faces of Proposition H and of the slices near $`L_3`$, $`L_4`$
+  lie on divisors where the form vanishes. Their periods are
+  $`O(\lambda^{2-2\operatorname{Re}p})`$.
+- *Near $`L_{12}`$.* They lie on the collinear divisor of the edge
+  $`(1,2)`$. Off the segment the Lorentzian collinear jump there is zero
+  (the edge statement, CUSP_LOCAL_MODEL section 8). That is why the face
+  integrals of Proposition H on $`L_{12}`$ beyond the cusps tend to 0.
+- *Item 1 (one chain from $`\Sigma_1`$ to $`K`$).* The special base points
+  of the slices are where these lines meet the base. Over the blown-up
+  base, the zeros move continuously, so the slice homologies form one
+  family, except over $`\{u=0\}`$ in the exceptional divisors, where a zero
+  is at infinity.
+
+*What it does not give.*
+- The construction of that one chain with control of its faces. In
+  particular, the null field $`h`$ and the keyholes near $`\{u=0\}`$, and
+  the integrability of the keyhole family next to the divisors.
+- The cusps on the lines, where these blow-ups meet the fans of
+  GATE_6_CLOSURE section 3.
+
 **Proposition H at $`\varepsilon=0`$.** Assume the hypotheses of
 Proposition H. At $`\varepsilon=0`$ the chain swept by steps 1 and 2 has
 boundary $`\Sigma-\Sigma_1`$ plus faces:

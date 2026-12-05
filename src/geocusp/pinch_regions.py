@@ -185,3 +185,39 @@ def cusp_fan_report(order=CUSP_RAYS_FIXED_FIRST) -> dict:
         "z_coordinate_rays": [v for v in sorted(orders) if tie(v) == 0],
         "symmetric": {tuple(sorted(c)) for c in fan} == {tuple(sorted(swap(v) for v in c)) for c in fan},
     }
+
+
+# --------------------------------------------------------------------------
+# The null lines L12, L3, L4 through the cusps along p1 (position space)
+# --------------------------------------------------------------------------
+def null_line_blowups() -> dict:
+    """The weighted blow-up along each null line L_i = x_i + R p1, weights 2 on the p2-coordinate and 1 on each
+    transverse coordinate, in the cusp-local coordinates of the full square (|s| = 1, t = -T; Proposition T' of
+    GATE_6_GLOBAL): x0 = x2 + alpha p1 + beta p2 + (y1, y2), with
+        x02^2 = -alpha beta - rho, x01^2 = x02^2 - beta, x03^2 = x02^2 + alpha,
+        x04^2 = -T(1 - beta) - alpha (T + beta) - rho + c y1,  c = 2 sqrt(T(1+T)),  rho = y1^2 + y2^2.
+    The lines: L12 = (alpha, 0, 0, 0) (through x1 and x2), L3 = (alpha, 1, 0, 0), L4 = (alpha, -T, c/2, 0). In the chart
+    beta - beta_i = -lambda^2 u (or + for L4, L12), y - y_i = lambda v, returns for each line: the weight in lambda of
+    every invariant, the pole order of the form d^4 x0 / prod x0i^2 along lambda = 0, the zero alpha_i of the
+    vanishing invariant(s) as a function on the exceptional divisor, and whether z has weight 0 there."""
+    lam, u, T = sp.symbols("lambda u T", positive=True)
+    al, v1, v2 = sp.symbols("alpha v1 v2", real=True)
+    c = 2 * sp.sqrt(T * (1 + T))
+    out = {}
+    for name, (beta, y1, y2) in {
+            "L12": (lam ** 2 * u, lam * v1, lam * v2),
+            "L3": (1 - lam ** 2 * u, lam * v1, lam * v2),
+            "L4": (-T + lam ** 2 * u, c / 2 + lam * v1, lam * v2)}.items():
+        rho = y1 ** 2 + y2 ** 2
+        x02 = sp.expand(-al * beta - rho)
+        inv = {"x01": sp.expand(x02 - beta), "x02": x02, "x03": sp.expand(x02 + al),
+               "x04": sp.expand(-T * (1 - beta) - al * (T + beta) - rho + c * y1)}
+        weights = {k: min(m[0] for m in sp.Poly(sp.expand(e), lam).monoms()) for k, e in inv.items()}
+        # measure: d alpha d beta dy1 dy2 in the chart (alpha, lambda, u, v1, v2) restricted to u = 1: lambda^3
+        measure_weight = 3
+        pole_order = sum(weights.values()) - measure_weight
+        zeros = {k: [sp.simplify(r) for r in sp.solve(sp.expand(e / lam ** weights[k]).subs(lam, 0), al)]
+                 for k, e in inv.items() if weights[k] > 0}
+        zw = weights["x02"] + weights["x04"] - weights["x01"] - weights["x03"]
+        out[name] = {"weights": weights, "pole_order": pole_order, "zeros_on_E": zeros, "z_weight": zw}
+    return out
