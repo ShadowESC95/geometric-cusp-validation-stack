@@ -479,57 +479,58 @@ of chains, which the gate excludes.
 | $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
 | $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |
 | near end $`=`$ tube over the geometric cycle | weighted chart | exact identification of coordinates | Proposition T‴ |
-| far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$; degree $`+1`$, residue sign $`+1`$ (near end: $`-1`$ and $`-1`$) | Proposition T⁗ and the orientation check after it: each torus is one copy of the tube over the geometric cycle with the orientation of example 36 |
+| far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$; with the orientation of the Lorentzian chain, degree $`-1`$ and residue sign $`-1`$, as at the near end | Proposition T⁗ and the check after it: $`\lvert\text{degree}\rvert=1`$ and the same sign of period at all four cusps |
 
-*What is missing for condition 2 with spacelike diagonals:*
-1. ~~one chain from $`\Sigma_1`$ to $`K`$~~: done (GATE_6_GLOBAL Lemma S).
-   - The union of the slice chains over the base, with tubes excised, is
-     one chain.
-   - Its vertical faces carry the form identically zero, because it
-     contains the full base volume form.
-   - The excised pieces have periods tending to 0, by Lemma H4 and
-     dominated convergence.
-   - The integral over $`K`$ is the iterated one, as in Propositions A″,
-     R and R′.
-   - Not yet reviewed;
-2. a resolved space containing every row. Near the edges and the cusps
-   this exists as a toric resolution (GATE_6_CLOSURE section 3): a smooth
-   fan, symmetric under the real structure, with normal crossings at a
-   generic point of an edge and at the cusp corner. Near $`L_{12}`$,
-   $`L_3`$, $`L_4`$ there is one too (GATE_6_GLOBAL Lemma N).
-   - Along $`L_3`$ and $`L_4`$ the exceptional divisors are not polar: the
-     form vanishes there.
-   - Along $`L_{12}`$ the divisor is the collinear divisor of the edge
-     $`(1,2)`$.
-   - At the cusps on the lines the pieces fit together with normal
-     crossings: $`L_3`$, $`L_4`$ meet the soft divisor transversally at
-     a point of its open torus, and $`L_{12}`$ is an edge ray of the cusp
-     fan (exact, after Lemma N).
-   - Not yet reviewed;
-3. ~~the orientation bookkeeping for the far-end tori~~: done. Every
-   compact torus has degree $`\pm1`$ onto the tube over the geometric cycle
-   in its chart: $`-1`$ at the near end, $`+1`$ at the far end. The residue
-   of the form has the same sign there, determined separately from the
-   explicit forms of Lemma T1 and Proposition T″. The product is $`+1`$ at
-   every end (GATE_6_GLOBAL, after Proposition T⁗). Each of the four cusp
-   units is therefore one copy of the oriented geometric cycle of
-   example 36.
-4. **the lifts of the chains into this resolved space**, near the edges,
+*What is missing for condition 2 with spacelike diagonals* (after a third
+internal review):
+
+1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S).
+   - What is done: an identity of iterated integrals over one chain
+     $`D_\delta`$. Its vertical faces carry the form identically zero, and
+     the arcs are controlled after an exhaustion in $`|\alpha|`$. The arc
+     estimate was corrected after review.
+   - Still missing: the integral over $`K`$ is only iterated. Absolute
+     integrability of $`K`$ as a chain, or a regularisation, is needed for
+     the downstream steps as chains.
+2. *A resolved space containing every row.* Only local pieces exist:
+   - smooth fans with normal crossings at a generic point of an edge and
+     at each cusp corner (GATE_6_CLOSURE section 3);
+   - the blow-ups along $`L_{12}`$, $`L_3`$, $`L_4`$ (Lemma N);
+   - the junctions at the cusps, and two away from them.
+
+   There is no global resolved space yet. The cusp fan is not invariant
+   under the chart change at $`x_3`$, $`(a,b,c,d)\to(d,c,b,a)`$: the two
+   fans have the same rays and differ by a flop. So one fan per cusp must
+   be fixed, and the edge refinements matched along each edge between its
+   two cusps. The twistor resolutions are of the reduced, four-dimensional
+   space; the extra radial coordinate of $`D=4+2\eta`$ is not included.
+3. *Orientation.* Each compact torus has $`|\text{degree}|=1`$, and degree
+   times residue sign is $`+1`$ at every end (both $`-1`$ with the
+   orientation of the Lorentzian chain). So the four cusp units have the
+   same sign of period. The orientation "of example 36" is defined through
+   the period, with the normalisation fixed by $`F=1`$. The sign of
+   $`\Omega`$ relative to example 36's own form is not determined.
+4. **The lifts of the chains into the resolved space**, near the edges,
    the cusps and the lines: $`\Sigma`$, $`\Sigma_\sigma`$, the two
    homotopies, $`\Sigma_1`$, the slice chain and $`K`$. Not checked.
    - A scaling argument suggests that $`\Sigma`$ lifts near a generic
-     point of an edge. There the transverse part of the contour field is
-     of order $`\lambda`$ (weight 1) and its part in the plane of the edges
-     is smaller than $`\lambda^2`$. This is not proved.
+     point of an edge. This is not proved.
    - Along $`\{u=0\}`$ on the divisor of $`L_{12}`$, the null field of
-     $`\Sigma_1`$ is discontinuous and the form has a log pole. The face
-     there needs its own argument.
-5. **the cusp-cap estimate** of Proposition H at $`\varepsilon=0`$, which
+     $`\Sigma_1`$ is discontinuous where the form has a log pole.
+5. **The cusp-cap estimate** of Proposition H at $`\varepsilon=0`$, which
    is still a scaling argument.
+6. **The twisted local system on the divisors.** The exponents are
+   non-integer ($`\eta`$, $`2\eta`$, and $`2\eta-1`$ on the divisor of
+   $`L_{12}`$), and $`F`$ branches on that divisor, where $`z`$ is a
+   coordinate. So faces there need regularisation, not only "period
+   tends to 0".
+7. **The homotopy from the radius-$`R`$ tori to the tubes over $`C`$**,
+   with $`O(\sqrt R)`$ corrections and branches. It is an argument, not
+   yet a chain with faces.
 
-**So condition 2 with spacelike diagonals is not closed.** Items 1 to 3
-are done, with items 1 and 2 not yet reviewed. Items 4 and 5 remain, and
-after them a review of the whole assembled argument.
+**So condition 2 with spacelike diagonals is not closed.** Items 1 and 3
+are in place as stated, item 2 locally, and items 4 to 7 remain, followed
+by a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
@@ -589,7 +590,10 @@ gate is closed, provided the analytic standards of condition 1 are met
 - (b) every cutoff and every face controlled, with the order of the
   limits stated and each interchange justified;
 - (c) the cycle reached identified with the geometric cycle of example 36,
-  including its orientation (+1) and the normalisation of section 1;
+  with the same sign of period at every cusp and the normalisation of
+  section 1, fixed by $`F=1`$. The sign of the form relative to example
+  36's own form must be determined as well; otherwise this check is
+  vacuous;
 - (d) the reviews that the rest of the work has had.
 
 So the requirements of condition 1 are transferred, not dropped. Only its
@@ -599,11 +603,14 @@ particular construction, the capped lift, becomes one of two routes.
 - dropping any of (a) to (c);
 - comparing with a cycle other than that of example 36;
 - choosing the criterion after seeing which route works. That is why it is
-  written down now, before items 1 and 2 above are closed.
+  written down now, before the ledger above is closed.
 
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above, of which items 1 and 2 remain;
+- (b) is the ledger above, of which items 4 to 7 remain, item 2 holds
+  only locally and item 1 only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
-  each cusp unit is one copy of the oriented cycle.
+  each cusp unit covers the tube once, with the same sign of period at
+  every cusp. The sign of the form relative to example 36's own form is
+  still open, so (c) is not yet met in full.

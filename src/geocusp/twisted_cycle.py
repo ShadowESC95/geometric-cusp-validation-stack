@@ -691,7 +691,10 @@ def torus_degrees(n: int = 16, R: float = 0.02, region: str = "--", angle: float
     (2 pi i)^-3 dlog a ^ dlog z ^ dlog d over |beta| (or |b|) = R, |y| (or |Y|) = R, x on the unit circle. The
     transverse direction is taken orthogonal to the far edge, where the invariants depend on rho only and the
     maps are single-valued; a, z, d are the exact invariant ratios of Propositions T-triple-prime and
-    T-quadruple-prime. Expected: -1 at the near end, +1 at both far-end corners."""
+    T-quadruple-prime. The tori are oriented with b, beta, y, Y counterclockwise and x clockwise, in each chart's own
+    convention. Expected: -1 at the near end, +1 at both far-end corners. As parts of the Lorentzian chain (beta
+    increasing) the far tori enter with b clockwise, so all three are -1 there; the degree alone is chart-dependent
+    (the two charts at x3 differ by (a,b,c,d) -> (d,c,b,a)), only degree times residue sign is not."""
     from . import lorentzian_cusp as lc
     from . import lorentzian_edges as le
 

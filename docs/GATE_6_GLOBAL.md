@@ -735,9 +735,11 @@ On the corners the invariants are exact:
   $`x_{01}^2=-(1-b)(1+bY)`$, $`x_{04}^2=-bTN`$, with $`N\to1`$.
 
 So $`a\propto b`$, $`d\propto bY`$ and $`ad-bc\propto b^2xY`$. Hence
-$`z=-(ad-bc)/(ad)\propto x`$. The constants are those of the table: the
-first chart constant squared is $`s/t`$, respectively $`t/s`$, as in
-Proposition T‴. The corrections are $`O(b)`$ and $`O(\sqrt Y)`$, the latter
+$`z=-(ad-bc)/(ad)\propto x`$. In both charts at $`x_3`$ the first chart
+constant squared is $`s/t`$: $`a=\sqrt{s/t}\,x_{02}^2/x_{01}^2`$,
+respectively $`\sqrt{s/t}\,x_{04}^2/x_{01}^2`$, up to sign. With
+$`x_{02}^2/x_{01}^2\to bT/(T+1)`$ and $`x_{04}^2/x_{01}^2\to bT`$ this gives
+the column $`a`$ of the table. At the near end it is $`t/s`$. The corrections are $`O(b)`$ and $`O(\sqrt Y)`$, the latter
 through $`W`$ and $`N`$, which contain $`\sqrt P`$. $`\blacksquare`$
 
 *Numerically* (`far_end_chart_dictionary`; 40 points of each torus, the
@@ -746,14 +748,17 @@ point built in Minkowski space and its chart solved from the twistors):
 | $`\vert b\vert=\vert Y\vert`$ | $`\vert a/(bk_a)-1\vert`$ | $`\vert z/x+1\vert`$ | $`\vert d/(bYk_d)-1\vert`$ |
 | --- | --- | --- | --- |
 | $`10^{-4}`$ | $`3.2\times10^{-2}`$ | $`3.3\times10^{-2}`$ | $`2.3\times10^{-6}`$ |
-| $`10^{-6}`$ | $`3.3\times10^{-3}`$ | $`3.4\times10^{-3}`$ | $`2.6\times10^{-4}`$ |
+| $`10^{-6}`$ | $`3.3\times10^{-3}`$ | $`3.6\times10^{-3}`$ | $`2.0\times10^{-4}`$ (round-off) |
 | $`10^{-8}`$ | $`3.3\times10^{-4}`$ | (float64 noise) | (float64 noise) |
 
 The rows are the larger of the two corners. The criterion set before the
 run asked for the spread to fall at least linearly with the size. It falls
 like the square root, which is the $`O(\sqrt Y)`$ correction of the proof.
-At $`10^{-8}`$, $`d`$ is of size $`bY=10^{-16}`$, below what double
-precision resolves.
+The $`d`$ entry is already round-off at $`10^{-6}`$
+($`\varepsilon/|bY|\approx2\times10^{-4}`$); at $`10^{-8}`$, $`d`$ is of size
+$`bY=10^{-16}`$, below what double precision resolves. The $`d`$ column
+falls like $`|bY|`$ at corner 1 and like $`|b|\sqrt{|Y|}`$ at corner 2
+before round-off.
 
 So the four units of the double pole are carried by:
 - at the near-end cusps, one tube over the geometric cycle each, with the
@@ -774,29 +779,42 @@ geometric cycle in its chart.
 - *Set-up.* The transverse direction is taken orthogonal to the far edge.
   There the invariants depend on $`\rho`$ only, and the maps are
   single-valued; $`a`$, $`z`$, $`d`$ are the exact invariant ratios above.
-- *Degrees* (trapezoid rule on the 3-torus, stable under refinement):
-  $`-1`$ at the near end, and $`+1`$ at both far-end corners. So no torus
-  wraps the tube twice through the $`\mathbb Z/2`$ orbifold point.
-- *Residue signs*, determined separately from the explicit forms:
-  - At the near end, Lemma T1 gives
-    $`\Psi^*\Omega_0=-f\,\frac{d\beta}\beta\frac{dy}y\frac{dx}x=-f\,d\log a\wedge d\log z\wedge d\log d`$
-    at leading order.
-  - At both far-end corners, Proposition T″ gives
-    $`+f\,d\log a\wedge d\log z\wedge d\log d`$.
-- *Product.* Degree times sign is $`+1`$ at every end, in agreement with the
-  periods. So every compact torus is exactly one copy of the tube over the
-  geometric cycle, with the orientation of example 36: the one whose period
-  is $`+(2\pi i)^3M[F]`$.
+- *Degrees* (trapezoid rule, stable under refinement), of the tori with
+  $`b`$, $`\beta`$, $`y`$, $`Y`$ counterclockwise and $`x`$ clockwise: $`-1`$
+  at the near end, $`+1`$ at both far corners. As parts of the regularised
+  Lorentzian chain, oriented by $`\beta`$ increasing, the far tori enter
+  with $`b`$ clockwise (Lemma T2 applied to $`-(0,R_b]`$). So all three have
+  degree $`-1`$. So each torus covers the $`(a,z,d)`$ torus once; the single
+  covering in the fibre angle rests on the statement after Proposition T‴.
+- *Residue signs.* The pull-back of $`t\Omega_0`$ is
+  $`-F\,d\log a\wedge d\log z\wedge d\log d`$ at all three ends: exactly in
+  the slice $`\kappa=0`$, checked to 28–32 digits. Proposition T″'s
+  displayed integrands, for $`b`$ increasing, are minus the pull-backs.
+- *Product.* $`(-1)(-1)=+1`$ at every end. Each degree on its own depends
+  on the chart. The two charts at $`x_3`$ differ by
+  $`(a,b,c,d)\to(d,c,b,a)`$, which reverses
+  $`d\log a\wedge d\log z\wedge d\log d`$. Only the product is
+  chart-independent.
+- *What this establishes.* Each compact torus has $`|\text{degree}|=1`$
+  onto the $`(a,z,d)`$ torus. The four cusp units carry the same sign of
+  period. The orientation "of example 36" is here *defined* through the
+  period: the one whose period is $`+(2\pi i)^3M[F]`$, with the
+  normalisation fixed by $`F=1`$ (section 4). The sign of $`\Omega`$
+  relative to example 36's own form $`da\,db\,dc\,dd/(a\,d\,(ad-bc))`$, with
+  its radial-last convention, is not determined here; Proposition T‴
+  still carries a $`\pm`$.
 
 A first set-up of this check was ill-posed and is recorded. It fixed a
 transverse angle at which the far propagator depends on $`\sqrt\rho`$.
 That root changes sign around the loops, so the 3-torus was not closed, and
 the integrals did not converge to integers.
 
-The degrees are computed in the slice orthogonal to the far edge. The
-transverse angle enters the far propagator only at subleading order, so
-this is the degree of the reduced (angle-integrated) map, which is what
-the propositions use.
+The degrees are computed in the slice orthogonal to the far edge. This is
+the degree of the leading-order map, which does not depend on the
+transverse angle; at leading order the reduced form is $`F`$ times the
+form in the slice $`\kappa=0`$. (An earlier version of this paragraph
+gave the signs in the chart's own convention, $`+1`$ at the far end; an
+internal review corrected that.)
 
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the
@@ -2721,28 +2739,36 @@ $`\beta-\beta_i=\mp\lambda^2u`$, $`y-y_i=\lambda v`$:
   $`x_{04}^2=\lambda^2((T-\alpha)u-|v|^2)`$. So:
   - the form $`d^4x_0/\prod x_{0i}^2`$ vanishes to first order there
     (pole order $`-1`$), and the divisor is not polar;
-  - with the weight $`z^p`$ (of weight $`\mp2`$ there) it is
-    $`O(\lambda^{1-2\operatorname{Re}p})\,d\lambda`$;
+  - $`z`$ has weight $`-2`$ on the divisor of $`L_3`$ and $`+2`$ on that
+    of $`L_4`$, so with the weight $`z^p`$ the form is
+    $`O(\lambda^{1-2\operatorname{Re}p})\,d\lambda`$ along $`L_3`$ and
+    $`O(\lambda^{1+2\operatorname{Re}p})\,d\lambda`$ along $`L_4`$, that is
+    $`O(\lambda^{1-2|\operatorname{Re}p|})\,d\lambda`$;
   - the zero of the vanishing invariant is
     $`\alpha_3=|v|^2/u`$, respectively $`\alpha_4=T-|v|^2/u`$.
 - *Along $`L_{12}`$, the extended edge $`(1,2)`$.* $`x_{01}^2`$ and
   $`x_{02}^2`$ both vanish to order 2. So:
   - the divisor carries a log pole, and $`z`$ is a coordinate on it: this
     is the collinear blow-up of that edge, extended along the line;
-  - the zeros are $`\alpha_2=-|v|^2/u`$ and $`\alpha_1=-1-|v|^2/u`$, so the
-    edge segment lies between them.
+  - the zeros are $`\alpha_2=-|v|^2/u`$ and $`\alpha_1=-1-|v|^2/u`$. They
+    differ by 1; the interval between them is the edge segment $`(-1,0)`$
+    translated by $`-|v|^2/u`$, and is the segment itself only on
+    $`\{v=0\}`$.
 
 The zeros are continuous functions on the exceptional divisor, with values
 in $`\mathbb P^1`$; they reach $`\alpha=\infty`$ exactly on $`u=0`$. All
 of this is exact (`pinch_regions.null_line_blowups`), and the expectations
-were fixed before the computation. $`\blacksquare`$
+were fixed before the computation. In $`D=4+2\eta`$ the measure weight is
+$`3+2\eta`$, and the pole on the divisor of $`L_{12}`$ is
+$`\lambda^{2\eta-1}d\lambda`$. The $`u`$-chart is a $`\mathbb Z/2`$
+orbifold chart. $`\blacksquare`$
 
 *What it gives.*
 
 - *Item 2 of the ledger (the faces on the lines).* If the chains lift to
   this blow-up (not checked; see the ledger in GATE_6_PROOF), their
   relative faces near $`L_3`$, $`L_4`$ lie on divisors where the form
-  vanishes, with periods $`O(\lambda^{2-2\operatorname{Re}p})`$.
+  vanishes, with periods $`O(\lambda^{2-2|\operatorname{Re}p|})`$.
 - *Near $`L_{12}`$.* Those faces lie on the collinear divisor of the edge
   $`(1,2)`$, where the form has a log pole. Off the segment the
   Lorentzian collinear jump is zero (the edge statement, CUSP_LOCAL_MODEL
@@ -2787,8 +2813,13 @@ complement of the polar divisor, with
 
 Here $`A_\delta`$ is the family of arcs. $`V_\delta`$ consists of the
 *vertical* faces: over $`\partial B_\delta`$, and over the hypersurfaces of
-$`B_\delta`$ where $`D_b`$ is re-chosen (two zeros on one side meet, or a
-cut is re-routed).
+$`B_\delta`$ where $`D_b`$ is re-chosen. That happens where two zeros on one
+side meet, where a cut is re-routed, or where a zero passes through
+$`\alpha=\infty`$ (the hyperplanes $`a_i=0`$). The other potential faces are
+not there: zeros cannot cross the graph (Proposition H (a)), and the meetings
+of keyholes with arcs have codimension 2. (The $`\delta`$-tubes are in
+fact redundant: every edge and special point lies at $`m=0`$, which the
+excision $`\{m<\delta\}`$ already removes.)
 
 1. *The form vanishes identically on every vertical face.* On the set where
    $`b`$ is real, write $`x=x(b)+\alpha p_1`$. Then
@@ -2797,10 +2828,29 @@ cut is re-routed).
    face lies over a base hypersurface of dimension $`D-2`$. Any $`D`$ of its
    tangent vectors have base components in a $`(D-2)`$-dimensional space,
    so the base $`(D-1)`$-form vanishes on them.
-2. *The arcs.* For $`b\in B_\delta`$ the slice integrand is
-   $`O(|\alpha|^{-4})`$ times a bounded weight, with constants bounded on
-   $`B_\delta`$. Hence $`\int_{A_\delta}\Omega\to0`$ as
-   $`\inf R\to\infty`$.
+2. *The arcs.* On the slice of $`b`$, $`x_{0i}^2=X_i+a_i\alpha`$, with
+   $`a_1=a_2=\beta s`$, $`a_3=(\beta-1)s`$, $`a_4=(\beta+T)s`$, and
+   $`(a_i,X_i)\ne(0,0)`$ on $`B_\delta`$ (equality only on $`L_i`$, at
+   $`m=0`$).
+   - Take $`R(b)\ge2\max_{a_i\ne0}|X_i/a_i|`$, piecewise constant in $`b`$;
+     its jumps add vertical faces.
+   - On $`|\alpha|=R(b)`$, $`|x_{0i}^2|\ge\max(|a_i|R/2,|X_i|)`$. At most
+     two invariants (near $`\beta=0`$) do not grow with $`R`$, and where one
+     is constant $`|z|\le C(\delta)R`$. Hence
+     $`\int_{\rm arc}|\Omega|\le C(\delta)/R`$ uniformly on $`B_\delta`$.
+   - $`R(b)`$ is unbounded near $`\beta\in\{0,1,-T\}`$, where a zero of the
+     slice passes through $`\alpha=\infty`$ and changes group. There the
+     slice integrand decays only like $`|\alpha|^{-2}`$ ($`\beta=0`$) or
+     $`|\alpha|^{\sigma-3}`$ ($`\beta=1,-T`$): measured, the arc integral
+     falls like $`R^{-1}`$ at $`\beta=0`$ and $`R^{\sigma-2}`$ at
+     $`\beta=1`$.
+   - So $`D_\delta`$ is unbounded, and Stokes' theorem is applied to
+     $`D_\delta\cap\{|\alpha|\le R_0\}`$. Its face at $`|\alpha|=R_0`$ is
+     not vertical; it obeys the same bound and tends to 0 as
+     $`R_0\to\infty`$.
+
+   (An earlier version claimed a uniform $`O(|\alpha|^{-4})`$ decay; an
+   internal review found it false near those hyperplanes.)
 
 So $`\int_{\Sigma_1|_{B_\delta}}\Omega=\int_{K|_{B_\delta}}\Omega`$ for
 every $`\delta>0`$. As $`\delta\to0`$ the left side tends to
@@ -2808,12 +2858,16 @@ $`\int_{\Sigma_1}\Omega`$ (Lemma H4). The right side tends to the integral
 over $`K`$ taken as an *iterated* integral, slices first, by dominated
 convergence with
 $`|\int_{K_b}\Omega|=|\int_{\gamma_b}\Omega|\le\int_{\gamma_b}|\Omega|`$.
-The excised pieces are the relative faces; their periods tend to 0.
-$`\blacksquare`$
+The excised chains $`(\Sigma_1-K)|_{B\setminus B_\delta}`$ are the
+relative faces; their periods tend to 0. $`\blacksquare`$
 
-*Scope.* The integral over $`K`$ is the iterated one. That is how $`K`$
-enters Propositions A″, R and R′. Absolute integrability of $`K`$ as a
-chain in $`\mathbb C^D`$ is not claimed. The lemma uses no resolution:
+*Scope.* The lemma is an identity of iterated integrals over one chain
+$`D_\delta`$. The integral over $`K`$ is the iterated one, as $`K`$ enters
+Propositions A″, R and R′. Absolute integrability of $`K`$ as a chain in
+$`\mathbb C^D`$ (or a regularisation of it) is not claimed. That is a
+real gap for the downstream steps "as chains". The strip of holomorphy of
+$`f`$ over the region swept by $`D_b`$ is inherited from Proposition H,
+step 3. The lemma uses no resolution:
 the special base points are excised, and the faces there are vertical or
 have vanishing periods.
 
@@ -2836,9 +2890,21 @@ have vanishing periods.
 - *$`L_4`$ at $`x_4`$.* The same, in the chart of $`(Z_3,Z_4,Z_1,Z_2)`$.
 - *Normal crossings at the junction.* At that point the divisor has two
   smooth components crossing normally, and the strict transform of the line
-  lies in one of them. In coordinates $`(\mu,q,t_1,t_2)`$ with divisor
-  $`\{\mu q=0\}`$ and line $`\{q=t_1=t_2=0\}`$, the weighted blow-up along
-  the line is toric, so normal crossings are kept, in the orbifold sense.
+  lies in one of them.
+  - The order of blow-ups matters: first the cusp fan, then the strict
+    transform of the line.
+  - In coordinates $`(\mu,q,t_1,t_2)`$ with divisor $`\{\mu q=0\}`$ and line
+    $`\{q=t_1=t_2=0\}`$, with weight 2 on $`q`$ (the cone's equation) and 1
+    on $`t`$, the blow-up of the strict transform is toric. So normal
+    crossings are kept, in the orbifold sense.
+  - This agrees with Lemma N away from $`x_3`$, because
+    $`x_{03}^2=\alpha(1-\beta)-|y|^2\equiv\alpha(1-\beta)`$ modulo weight-2
+    terms. At the junction the unit $`\alpha\to0`$, and Lemma N's
+    coordinates degenerate there.
+- *Two junctions away from the cusps.* $`x_3-p_1\in L_3\cap`$cone$`(x_1)`$
+  and $`x_4+p_1\in L_4\cap`$cone$`(x_2)`$. They are transverse, and normal
+  crossings hold there by a hand check. The chart of $`x_3`$ breaks down at
+  $`x_3-p_1`$.
 - *$`L_{12}`$.* It is the strict line $`a=b=c=0`$ of the edge $`(1,2)`$
   itself. Along it, $`d\propto x_{03}^2/x_{04}^2`$ with
   $`x_{03}^2=-\lambda D`$ and $`x_{04}^2=t+2\lambda\,p_1\cdot(x_2-x_4)`$:
@@ -2857,8 +2923,17 @@ have vanishing periods.
     $`\lambda`$: machine epsilon over $`\lambda`$.
   - That is the round-off of the chart solve near a cusp, which loses one
     digit per decade of closeness. The tolerance had not allowed for it.
+  - More precisely (an internal review),
+    $`\lambda|ad-bc|/|ad|=9.2,\ 8.2`$, then $`8.07\times10^{-17}`$ for
+    $`\lambda\le10^{-3}`$. That is an absolute error of order $`\varepsilon`$
+    in the chart coordinates, from the float64 twistors and the float64
+    solve, hence a relative error $`\varepsilon/\lambda`$ in quantities of
+    size $`\lambda`$. In 60-digit arithmetic on the same float64 twistors
+    it is still $`1.3\times10^{-17}/\lambda`$.
   - The test now bounds the deviations by $`100\,\varepsilon/\lambda`$;
-    the measured values are at most $`0.5\,\varepsilon/\lambda`$.
+    the measured values are at most $`0.5\,\varepsilon/\lambda`$. That bound
+    was set after the failure, on the basis of the scaling check. A cleaner
+    test would use exact twistors.
   - The identities themselves are exact.
 
 **Proposition H at $`\varepsilon=0`$.** Assume the hypotheses of
