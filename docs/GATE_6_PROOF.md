@@ -484,9 +484,10 @@ of chains, which the gate excludes.
 *What is missing for condition 2 with spacelike diagonals:*
 1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices, with
    faces on the three lines;
-2. a resolved space containing every row. The weights: a smooth fan with
-   normal crossings exists at a generic point of an edge (GATE_6_CLOSURE
-   section 3). The cusp corner is not checked, and the faces on
+2. a resolved space containing every row. Near the edges and the cusps
+   this exists as a toric resolution (GATE_6_CLOSURE section 3): a smooth
+   fan, symmetric under the real structure, with normal crossings at a
+   generic point of an edge and at the cusp corner. The faces on
    $`L_{12}`$, $`L_3`$, $`L_4`$ are not on edges and have no blow-up yet;
 3. the orientation bookkeeping for the far-end tori. They are now
    identified with tubes over the geometric cycle on the divisors of both

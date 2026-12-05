@@ -103,3 +103,85 @@ def fan_report() -> dict:
         "real_structure_fixes_only_112": [v for v in tie if (v[1], v[0], v[2]) == v] == [(1, 1, 2)],
         "pole_orders": {v: sorted(o) for v, o in by_ray.items()},
     }
+
+
+# --------------------------------------------------------------------------
+# The cusp corner, a = b = c = d = 0 (four variables)
+# --------------------------------------------------------------------------
+CUSP_RAYS_FIXED_FIRST = [(1, 1, 1, 1), (0, 1, 1, 2), (2, 1, 1, 0), (0, 1, 1, 1), (1, 1, 1, 0),
+                         (0, 1, 0, 1), (0, 0, 1, 1), (1, 1, 0, 0), (1, 0, 1, 0)]
+CUSP_RAYS_PAIRS_FIRST = [(1, 1, 1, 1), (0, 1, 0, 1), (0, 0, 1, 1), (1, 1, 0, 0), (1, 0, 1, 0), (0, 1, 1, 2),
+                         (2, 1, 1, 0), (0, 1, 1, 1), (1, 1, 1, 0)]
+
+
+def _star(fan, v):
+    out = []
+    for cone in fan:
+        lam = list(sp.Matrix(cone).T.LUsolve(sp.Matrix(v)))
+        if all(x >= 0 for x in lam):
+            out.extend(tuple(v if k == i else g for k, g in enumerate(cone)) for i, x in enumerate(lam) if x > 0)
+        else:
+            out.append(cone)
+    return out
+
+
+def cusp_fan(order=CUSP_RAYS_FIXED_FIRST, symmetric_refinement: bool = True):
+    """Star subdivisions of the orthant of (w_a, w_b, w_c, w_d) at the given rays, then at the primitive sum of the
+    generators of any non-smooth cone (and at its mirror under b <-> c if symmetric_refinement)."""
+    from math import gcd
+
+    swap = lambda v: (v[0], v[2], v[1], v[3])
+    fan = [((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))]
+    for v in order:
+        fan = _star(fan, v)
+    for _ in range(30):
+        bad = [c for c in fan if abs(sp.Matrix(c).det()) != 1]
+        if not bad:
+            break
+        s = [sum(x) for x in zip(*bad[0])]
+        g = 0
+        for x in s:
+            g = gcd(g, int(x))
+        v = tuple(int(x) // g for x in s)
+        fan = _star(fan, v)
+        if symmetric_refinement and swap(v) != v:
+            fan = _star(fan, swap(v))
+    return fan
+
+
+def cusp_fan_report(order=CUSP_RAYS_FIXED_FIRST) -> dict:
+    """Smoothness, refinement of the tie hyperplane w_a + w_d = w_b + w_c, resolution of the strict transform of
+    ad - bc in every chart (one monomial a single variable to the power 1, or a constant), pole order of the form
+    along every ray, and symmetry under the real structure b <-> c."""
+    fan = cusp_fan(order)
+    u = sp.symbols("u1:5")
+    tie = lambda v: v[0] + v[3] - v[1] - v[2]
+    swap = lambda v: (v[0], v[2], v[1], v[3])
+    resolved, orders = True, {}
+    for cone in fan:
+        A, B, C, D = [sp.Mul(*[u[j] ** cone[j][i] for j in range(4)]) for i in range(4)]
+        f = sp.expand(A * D - B * C)
+        P = sp.Poly(f, *u)
+        common = sp.Mul(*[u[j] ** min(m[j] for m in P.monoms()) for j in range(4)])
+        terms = sp.Add.make_args(sp.expand(sp.simplify(f / common)))
+        if not (len(terms) == 2 and any(t.is_number or (len(t.free_symbols) == 1 and sp.Poly(t, *u).total_degree() == 1)
+                                        for t in (abs(x) if x.is_number else -x if x.could_extract_minus_sign() else x
+                                                  for x in terms))):
+            resolved = False
+        jac = sp.Matrix([[sp.diff(x, uj) for uj in u] for x in (A, B, C, D)]).det()
+        num, den = sp.fraction(sp.together(sp.factor(sp.simplify(jac / (A * D * f)))))
+        for j, uj in enumerate(u):
+            kn = sp.Poly(num, uj).monoms()[-1][0] if num.has(uj) else 0
+            kd = sp.Poly(den, uj).monoms()[-1][0] if den.has(uj) else 0
+            orders.setdefault(cone[j], set()).add(kd - kn)
+    return {
+        "cones": len(fan),
+        "rays": sorted({v for c in fan for v in c}),
+        "smooth": all(abs(sp.Matrix(c).det()) == 1 for c in fan),
+        "refines_tie_hyperplane": all(all(tie(v) >= 0 for v in c) or all(tie(v) <= 0 for v in c) for c in fan),
+        "strict_transform_resolved": resolved,
+        "log_pole_exactly_on_half_space": all((orders[v] == {1}) == (tie(v) >= 0) for v in orders
+                                              if v not in ((0, 1, 0, 0), (0, 0, 1, 0))),
+        "z_coordinate_rays": [v for v in sorted(orders) if tie(v) == 0],
+        "symmetric": {tuple(sorted(c)) for c in fan} == {tuple(sorted(swap(v) for v in c)) for c in fan},
+    }

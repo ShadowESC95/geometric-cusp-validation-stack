@@ -24,3 +24,16 @@ def test_pole_order_on_the_half_space():
     """Off the tie plane but in the half-space w_d >= w_b + w_c the divisor still carries a log pole, with z = oo on it."""
     r = pr.analyse_cone(((1, 0, 2), (0, 1, 0), (0, 0, 1)))
     assert r["index"] == 1 and r["orders"][0] == 1
+
+
+def test_cusp_corner_resolution():
+    """The cusp corner in four variables: inserting the rays fixed by the real structure first gives a smooth fan,
+    symmetric under b <-> c, refining the tie hyperplane, with the strict transform of ad - bc resolved in every chart,
+    log poles exactly on the half-space w_a + w_d >= w_b + w_c, and z a coordinate on seven tie rays including the soft
+    ray (1,1,1,1) and the two edges' rays. Inserting the mirror pairs first (the order set before the first run)
+    gives the same rays but a fan that is not symmetric."""
+    r = pr.cusp_fan_report()
+    assert r["smooth"] and r["refines_tie_hyperplane"] and r["strict_transform_resolved"]
+    assert r["log_pole_exactly_on_half_space"] and r["symmetric"] and r["cones"] == 20
+    assert {(1, 1, 1, 1), (0, 1, 1, 2), (2, 1, 1, 0)} <= set(r["z_coordinate_rays"]) and len(r["z_coordinate_rays"]) == 7
+    assert not pr.cusp_fan_report(pr.CUSP_RAYS_PAIRS_FIRST)["symmetric"]

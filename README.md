@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **650 tests** and **63 worked example groups**, all passing
+- **651 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -53,7 +53,7 @@ Here and in the documents, "reviewed" and "independently checked" mean internal 
 | --- | --- |
 | One-loop chart, brackets and canonical form | Exact (computer algebra) |
 | Blow-up residues at the cusp, ordinary and weighted | Exact |
-| Where the weights $`(1,1,2)`$ come from: the divisors with a log pole and $`z`$ as a coordinate are those of the tie plane $`w_d=w_b+w_c`$, and the real structure selects $`(1,1,2)`$ among them | Exact (computer algebra) near a generic point of the edge, with fixed expectations; the corner at the cusp not checked chart by chart |
+| Where the weights $`(1,1,2)`$ come from: the divisors with a log pole and $`z`$ as a coordinate are those of the tie plane $`w_d=w_b+w_c`$, and the real structure selects $`(1,1,2)`$ among them | Exact (computer algebra) at a generic point of the edge and at the cusp corner (a smooth fan, symmetric under the real structure, normal crossings in all 20 charts); expectations fixed before the run, one of them (symmetry) met only with a changed order of subdivision |
 | Two-loop integrand: scaling and order dependence of residues | Exact |
 | Two-loop integrand derived from the inequalities of its region | Exact (re-derivation of a published form) |
 | Residue recursion for that form: coordinates to zero or infinity in every order, and the quadric, to every depth | Exact: 10 080 and 29 920 residues compared with the forms of the faces from their inequalities, no mismatch |
@@ -137,7 +137,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 650 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 651 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -422,7 +422,7 @@ src/geocusp/      implementation
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            650 tests
+tests/            651 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

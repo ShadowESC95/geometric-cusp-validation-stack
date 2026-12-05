@@ -199,10 +199,38 @@ run had two errors in the test itself: a degenerate cone in the fan, and the
 strict transforms of $`b=0`$, $`c=0`$ counted as divisors. Once those were
 fixed, all four hold.
 
-**What is not done.** The corner at the cusp, where the soft ray
-$`(1,1,1,1)`$ is needed in the four variables $`(a,b,c,d)`$. There the tie
-cone is a cone over a square, and $`(1,1,1,1)`$ is its centre. That
-resolution is not checked chart by chart.
+**The corner at the cusp** (`cusp_fan_report`). In the four variables
+$`(a,b,c,d)`$ the form has a pole of order
+$`1-\max(0,\,w_b+w_c-w_a-w_d)`$, and $`z`$ is a coordinate on the divisor
+exactly on the tie hyperplane $`w_a+w_d=w_b+w_c`$. The intersection of that
+hyperplane with the orthant is a cone over a square, whose centre is the
+soft ray $`(1,1,1,1)`$.
+
+The expectations were set before the run: a smooth fan from the soft ray,
+the four tie rays of the square and the rays of the two edges' fans. With
+the rays fixed by $`b\leftrightarrow c`$ inserted first, the fan has
+these properties:
+
+- It has 20 cones on 13 rays and is smooth.
+- It is symmetric under the real structure $`b\leftrightarrow c`$.
+- Every cone lies on one side of the tie hyperplane.
+- In every chart the strict transform of $`ad-bc`$ is resolved: one of its
+  monomials is a single variable to the power 1, or a constant. So the
+  divisor has normal crossings.
+- The form has a log pole exactly on the rays of the half-space
+  $`w_a+w_d\ge w_b+w_c`$.
+- $`z`$ is a coordinate on seven divisors: the soft ray $`(1,1,1,1)`$, the
+  four tie rays, and the two edge rays $`(0,1,1,2)`$ (the edge $`(2,3)`$) and
+  $`(2,1,1,0)`$ (the edge $`(1,2)`$).
+- The other two new rays, $`(0,1,1,1)`$ and $`(1,1,1,0)`$, carry no pole.
+
+The order set before the run inserted the mirror pairs first. It gives the
+same rays and the same properties except symmetry: subdivisions at $`v`$
+and at its mirror do not commute while they share a cone. Inserting the
+fixed ray $`v+\bar v`$ first separates them.
+
+What this does not cover: the faces of GATE_6_GLOBAL Proposition H on the
+null lines $`L_{12}`$, $`L_3`$, $`L_4`$, which are not on edges.
 
 **Reality conditions.** Let $`Z_1,\dots,Z_4`$ be the momentum twistors of a
 real light-like square, $`x_i=(Z_{i-1}Z_i)`$, and
@@ -503,9 +531,10 @@ of weights.
    is exact (section 3); the pinch surfaces are the edge segments
    (GATE_6_BOUNDS section 6).
 2. *The weights.* They come from the tie plane of the Newton polytope, and
-   the real structure selects $`(1,1,2)`$ (section 3). This is exact at a
-   generic point of the edge. The corner at the cusp is not checked chart by
-   chart.
+   the real structure selects $`(1,1,2)`$ (section 3). This is exact, at a
+   generic point of the edge and at the cusp corner, where a smooth fan
+   symmetric under the real structure resolves the divisor to normal
+   crossings.
 3. *The map.* $`E`$ has coordinates $`(a,z,\theta)`$, and the push-forward to
    $`z`$ is explicit (section 3; Proposition T‴ of GATE_6_GLOBAL).
 4. *The form identity.*
