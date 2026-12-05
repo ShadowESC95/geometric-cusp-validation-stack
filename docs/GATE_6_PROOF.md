@@ -507,6 +507,34 @@ section 12).
 - For weights holomorphic on the strip $`|\operatorname{Im}\log z|<\pi`$,
   which includes the physical ones, there is no such class.
 
+### Five points (scoping; nothing computed)
+
+*Local statements, which should carry over.* Each depends only on the two
+edges at a cusp and on the weight near them:
+- the cusp-local model;
+- the edge statement, $`-2\pi i\,M[F]`$ on the segment;
+- the weights and their selection by the real structure;
+- the identification of the compact chains at the ends of an edge piece
+  with tubes over the geometric cycle (Propositions T‴, T⁗).
+
+*Global statements, which do not.* Each uses the geometry of the square:
+- the contour and its certificate (GATE_6_CONTOUR);
+- Proposition H;
+- the split of the integrand into two edge pieces by the slab;
+- the timelike analysis.
+
+*The weight.* At five points the insertion function depends on several
+cross-ratios. Near an edge it becomes a function of that edge's variable
+$`z`$ and of the position along the edge. The double pole needs its limit
+at the cusps. Universality of $`\Gamma_{\rm cusp}`$ suggests that limit is
+the four-point function, cusp by cusp. That is the content of a real test.
+- *A first test that could fail.* Take the two-loop five-point function
+  (Chicherin and Henn, arXiv:2204.00329; three loops in arXiv:2512.17881)
+  in the collinear limit of one edge. Compare its edge jump with
+  $`-2\pi i\,M[\bar F^{(1)}]`$, and the double pole with five cusp units.
+- *Why it comes second.* The main claim is four-point, so this follows the
+  four-point chain-level identity.
+
 *A proposed amendment, not applied.* Condition 1 asks for the regulated
 comparison of the capped lift of sections 2 to 5. The position-space route
 reaches the tube over the geometric cycle without the capped lift. If

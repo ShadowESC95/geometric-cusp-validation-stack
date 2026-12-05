@@ -47,6 +47,8 @@ here by an exact computation. The conditions are listed under
 
 ## Status at a glance
 
+Here and in the documents, "reviewed" and "independently checked" mean internal reviews by AI subagents run locally (the same model family); no specialist has reviewed this work (last row of the table). Checks marked as set before the run had their pass criteria written down before the computation.
+
 | Result | Status |
 | --- | --- |
 | One-loop chart, brackets and canonical form | Exact (computer algebra) |
