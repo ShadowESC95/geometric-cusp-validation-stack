@@ -442,3 +442,73 @@ and finite-regulator evaluations on both patches check these statements.
    identity fails, identify the surviving relative class and compute its
    contribution in the normalization of section 1. A matching scalar number
    in the absence of this boundary calculation does not close the gate.
+
+### The target in twisted homology, and a ledger of the chain
+
+*The target.* For generic $`\eta`$ (and $`p`$), work in regularised twisted
+homology of the complement of the polar divisor. There the cycle of a
+segment against $`\beta^\eta`$ is $`(e^{2\pi i\eta}-1)^{-1}`$ times a circle
+plus the rest of the segment (Aomoto–Kita; GATE_6_GLOBAL Theorem T). For
+spacelike diagonals, condition 2 then asks for
+
+```math
+[\Sigma]=\sum_{\text{near ends}}\frac{[T_c]}{(e^{2\pi i\eta}-1)^2}
++\sum_{\text{far ends}}\frac{[T^{(1)}_c]+[T^{(2)}_c]}{(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)}+[R],
+```
+
+with these ingredients:
+- $`T_c`$ is the tube over the geometric cycle at the cusp $`c`$.
+- $`T^{(1)}_c`$ and $`T^{(2)}_c`$ are the two corner tori at the far end of
+  an edge piece.
+- $`R`$ is a sum of chains with at most one regularised circle, whose
+  periods have at most a simple pole at $`\eta=0`$.
+- All of this holds modulo relative faces whose periods tend to zero.
+
+The double pole, $`4M[F]`$, is the image of the first two terms. Without
+this form the comparison would be an identity of integrals presented as one
+of chains, which the gate excludes.
+
+*Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
+
+| Step | Where | Relative faces and their control | Status |
+| --- | --- | --- | --- |
+| $`\Sigma\to\Sigma_\sigma`$ (shrink) | position space, $`\varepsilon=0`$ | infinity, $`m=0`$ (none at the edges: the identity there); coarea sequences | Lemma H5′, Proposition H at $`\varepsilon=0`$; one internal review, corrections applied, re-review pending |
+| $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5, Proposition H at $`\varepsilon=0`$; as above |
+| $`\Sigma_1\to K`$ (closing in $`\alpha`$) | each slice over the base minus three points | none within a slice; joined by Fubini (Lemma H4) | **not one chain** |
+| $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
+| $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |
+| near end $`=`$ tube over the geometric cycle | weighted chart | exact identification of coordinates | Proposition T‴ |
+| far end: two corner tori | charts at the next cusp | periods computed (together one unit) | **not shown to be tubes over the geometric cycle** |
+
+*What is missing for condition 2 with spacelike diagonals:*
+1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices, with
+   faces on the three lines;
+2. a resolved space containing every row. The weights: a smooth fan with
+   normal crossings exists at a generic point of an edge (GATE_6_CLOSURE
+   section 3). The cusp corner is not checked, and the faces on
+   $`L_{12}`$, $`L_3`$, $`L_4`$ are not on edges and have no blow-up yet;
+3. the identification of the far-end corner tori with tubes over the
+   geometric cycle at the next cusp, or else the surviving class they
+   leave.
+
+A check that can fail was added at the push-forward level. For a weight
+with poles, the Lorentzian collinear coefficient differs from the
+unit-circle mean by the residues in two quarter strips (CUSP_LOCAL_MODEL
+section 12).
+
+- Those residues change the double pole. So they are not in $`[R]`$, which
+  has at most simple poles.
+- They are an extra class among the leading terms: in the $`L`$-plane, a
+  small circle around each such pole, with the sign of its quarter strip.
+- So for such weights the identity above fails. The surviving class is
+  identified at the push-forward level, though not yet as a chain.
+- For weights holomorphic on the strip $`|\operatorname{Im}\log z|<\pi`$,
+  which includes the physical ones, there is no such class.
+
+*A proposed amendment, not applied.* Condition 1 asks for the regulated
+comparison of the capped lift of sections 2 to 5. The position-space route
+reaches the tube over the geometric cycle without the capped lift. If
+items 1 to 3 above are closed, condition 2 is met without condition 1.
+The proposal is that condition 1 then becomes optional: one of two routes,
+not a requirement. This changes the gate, so it is recorded here as a
+proposal only.
