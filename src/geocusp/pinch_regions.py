@@ -5,10 +5,13 @@ In the chart A = Z1 + a Z3 + b Z4, B = Z2 + c Z3 + d Z4 the form is da db dc dd 
 
 - pinch_locus: the polar divisor {a d (ad - bc) = 0} fails to have normal crossings exactly on the two null lines
   through the cusp, b = c = d = 0 (the edge (2,3)) and a = b = c = 0 (the edge (1,2)), which meet at the cusp.
-- fan_report: near a generic point of the edge (a a unit) the weights w = (w_b, w_c, w_d) of a toric blow-up give
-  the form a log pole exactly on the tie plane w_d = w_b + w_c; the (1,1,2) blow-up alone leaves a Z/2 orbifold
-  point; a smooth fan symmetric under b <-> c exists with the extra rays (1,0,1), (0,1,1) (log poles, swapped by
-  the real structure) and (1,1,1) (no pole); the real structure fixes only (1,1,2) among the tie rays.
+- fan_report: near a generic point of the edge (a a unit) a toric blow-up with weights w = (w_b, w_c, w_d) gives
+  the form a pole of order 1 - max(0, w_b + w_c - w_d): a log pole on the half-space w_d >= w_b + w_c, and z
+  (1 + z = bc/(ad), of weight w_b + w_c - w_d) is a coordinate on the divisor exactly on the tie plane
+  w_d = w_b + w_c (off it z is identically infinity there, or -1 where there is no pole). The (1,1,2) blow-up
+  alone leaves a Z/2 orbifold point; a smooth fan symmetric under b <-> c exists with the extra rays (1,0,1),
+  (0,1,1) (log poles, swapped by the real structure) and (1,1,1) (no pole); the real structure fixes only (1,1,2)
+  among the tie rays.
 """
 from __future__ import annotations
 
@@ -94,7 +97,7 @@ def fan_report() -> dict:
         "symmetric_fan_smooth_and_nc": all(r["index"] == 1 and r["normal_crossings"] for r in rsym),
         # exceptional rays: a log pole exactly on the tie plane; of the coordinate rays, e_d (the strict transform
         # of d = 0, a component of the polar divisor) has a log pole and e_b, e_c (z = -1) none
-        "log_poles_exactly_on_tie_rays": all(by_ray[v] == {1} for v in tie)
+        "log_poles_on_the_half_space_rays": all(by_ray[v] == {1} for v in tie)
         and all(max(by_ray[v]) <= 0 for v in by_ray if v not in tie and v != (0, 0, 1))
         and by_ray[(0, 0, 1)] == {1} and by_ray[(1, 0, 0)] == {0} and by_ray[(0, 1, 0)] == {0},
         "real_structure_fixes_only_112": [v for v in tie if (v[1], v[0], v[2]) == v] == [(1, 1, 2)],

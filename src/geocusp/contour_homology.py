@@ -927,7 +927,9 @@ def shrink_uniform_bound(contour: fc.Contour, radii=(0.5, 2, 5, 1e2, 1e4, 1e6), 
     """Lemma H5': along the shrink x + i lam V, sigma <= lam <= 1, the smallest value of
     |x0i^2(x + i lam V)| / |x0i^2(x + i sigma V)|, at points of the cones (moved along a generic null direction) at
     the given distances from the centre, including the cancellation set X = lam*^2 V^2 and its neighbourhood.
-    Also the largest |V^2| / b on {|X| < 2|V^2|}, which the proof needs to be at most 1. The lemma gives 1/4."""
+    Also the largest |V^2| / b on {|X| < 2|V^2|}, which the proof needs to be at most 1. The lemma gives 1/4.
+    In float64 the cancellation set is reached at radii >= 1e2 only for lam* close to 1; points with b < 0 are
+    skipped and the blend zone is not sampled (a 40-digit check with exact placement is described in the text)."""
     rng = np.random.default_rng(seed)
     nbar = _generic_null(contour)
 

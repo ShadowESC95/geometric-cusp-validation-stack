@@ -16,5 +16,11 @@ def test_weights_of_the_blow_up():
     r = pr.fan_report()
     assert r["112_alone_orbifold_index_2"]
     assert r["symmetric_fan_smooth_and_nc"]
-    assert r["log_poles_exactly_on_tie_rays"]
+    assert r["log_poles_on_the_half_space_rays"]
     assert r["real_structure_fixes_only_112"]
+
+
+def test_pole_order_on_the_half_space():
+    """Off the tie plane but in the half-space w_d >= w_b + w_c the divisor still carries a log pole, with z = oo on it."""
+    r = pr.analyse_cone(((1, 0, 2), (0, 1, 0), (0, 0, 1)))
+    assert r["index"] == 1 and r["orders"][0] == 1

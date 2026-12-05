@@ -36,8 +36,8 @@ the contour to the end chain is also written at $`\varepsilon=0`$
 directly: Stokes' theorem on the swept chain with tubes cut out around
 the edges and the null lines, whose face integrals tend to zero along
 sequences of radii (GATE_6_GLOBAL, Lemmas H5, H5′ and Proposition H at
-$`\varepsilon=0`$; internal review once, corrections applied, not
-re-reviewed).
+$`\varepsilon=0`$; reviewed internally twice, corrections applied; the
+cusp-cap estimate is a scaling argument).
 
 In terms of section 6 below: condition 2 asks for a comparison chain of
 this kind, with control of the periods of its relative faces. In
@@ -46,8 +46,9 @@ constructed:
 
 - from the contour to the end chain at $`\varepsilon=0`$, with tubes
   around the edges and the null lines whose face integrals tend to zero
-  along sequences of radii (the faces themselves lie in the polar
-  divisor, so they have no periods);
+  along sequences of radii (the relative faces lie in the polar divisor,
+  where the form is not defined; what is shown is that the tube-face
+  integrals tend to 0);
 - from the end chain to the keyhole chain, slice by slice.
 
 Three things are still missing:
@@ -472,8 +473,8 @@ of chains, which the gate excludes.
 
 | Step | Where | Relative faces and their control | Status |
 | --- | --- | --- | --- |
-| $`\Sigma\to\Sigma_\sigma`$ (shrink) | position space, $`\varepsilon=0`$ | infinity, $`m=0`$ (none at the edges: the identity there); coarea sequences | Lemma H5′, Proposition H at $`\varepsilon=0`$; one internal review, corrections applied, re-review pending |
-| $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5, Proposition H at $`\varepsilon=0`$; as above |
+| $`\Sigma\to\Sigma_\sigma`$ (shrink) | position space, $`\varepsilon=0`$ | infinity, $`m=0`$ (none at the edges: the identity there); coarea sequences | Lemma H5′, Proposition H at $`\varepsilon=0`$; reviewed internally (H5′ once, the proposition twice), corrections applied |
+| $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5 (reviewed internally twice), Proposition H at $`\varepsilon=0`$; as above |
 | $`\Sigma_1\to K`$ (closing in $`\alpha`$) | each slice over the base minus three points | none within a slice; joined by Fubini (Lemma H4) | **not one chain** |
 | $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
 | $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |

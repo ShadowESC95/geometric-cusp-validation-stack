@@ -154,20 +154,26 @@ $`y_\perp\sim\lambda`$, $`\alpha\sim\lambda^2`$.
 - Near a generic point of the edge ($`a`$ a unit), the components $`d=0`$
   and $`d=bc/a`$ are tangent along the line.
 
-**The weights.** A toric blow-up with weights $`w=(w_b,w_c,w_d)`$ gives the
-form a pole of order $`w_b+w_c+w_d-\min(2w_d,\,w_b+w_c+w_d)`$ along its
-exceptional divisor. So:
+**The weights.** Take a toric blow-up with weights $`w=(w_b,w_c,w_d)`$.
+Along its exceptional divisor the form has a pole of order
+$`1-\max(0,\,w_b+w_c-w_d)`$, and $`1+z=bc/(ad)`$ has weight
+$`w_b+w_c-w_d`$. So:
 
-- the pole is a log pole exactly on the *tie plane* $`w_d=w_b+w_c`$, where
-  $`d^2`$ and $`bcd`$ balance. This is the Newton-polytope condition of the
-  method of regions.
-- there is no pole elsewhere. The ordinary blow-up $`(1,1,1)`$ has none,
-  which is the zero radial residue noted above.
-- $`z`$ has weight 0 on the tie plane, so it is a coordinate on every such
-  divisor.
+- The pole is a log pole on the closed half-space $`w_d\ge w_b+w_c`$.
+- There is no pole where $`w_d<w_b+w_c`$. There $`z\equiv-1`$ on the
+  divisor. The ordinary blow-up $`(1,1,1)`$ is of this kind, which is the
+  zero radial residue noted above.
+- $`z`$ is a non-constant coordinate on the divisor exactly on the *tie
+  plane* $`w_d=w_b+w_c`$, where $`d^2`$ and $`bcd`$ balance. This is the
+  Newton-polytope condition of the method of regions.
+- Off the tie plane, inside the half-space, $`z\equiv\infty`$ on the
+  divisor. For example $`(1,0,2)`$ gives a log pole but no function of
+  $`z`$.
 
-So the propagator asymptotics do not single out $`(1,1,2)`$: $`(1,0,1)`$ and
-$`(0,1,1)`$ also give log poles with $`z`$ a coordinate. What singles it out
+So the propagator asymptotics, with the requirement that the residue be a
+function of $`z`$, single out the tie plane. They do not single out
+$`(1,1,2)`$ within it: $`(1,0,1)`$ and $`(0,1,1)`$ also give log poles with
+$`z`$ a coordinate. What singles it out
 is the real structure. On the real slice $`|c|\propto|b|`$ (the reality
 conditions below), and the involution exchanging $`b`$ and $`c`$ fixes, among
 the primitive tie rays, only $`(1,1,2)`$. It swaps $`(1,0,1)`$ and
@@ -185,7 +191,10 @@ reaches.
   strict transforms of $`b=0`$ and $`c=0`$ are not counted: they are $`z=-1`$,
   where neither the form nor $`z^p`$ is singular.
 
-These four statements were set before the computation was run. The first
+These four statements were set before the computation was run. (An
+earlier version of this paragraph said that the log poles lie exactly on
+the tie plane. The fan checked has no off-tie ray in the half-space other
+than $`e_d`$, so the check did not see the difference.) The first
 run had two errors in the test itself: a degenerate cone in the fan, and the
 strict transforms of $`b=0`$, $`c=0`$ counted as divisors. Once those were
 fixed, all four hold.
@@ -471,7 +480,7 @@ rendering.
 | An explicit complex displacement of the real Minkowski domain | **Not found** for this integral. The published treatments Wick-rotate or work with parameters |
 | Leading infrared divergences as integrals of residue forms over desingularised permanent pinches | **Conjectured**, "presented here as heuristic" and checked on examples, by Corradini, Vergu and Zhang (arXiv:2609.02300, September 2026). They use ordinary blow-ups, integer propagator powers and no cross-ratio weights. On the collinear (bubble) pinch the integration contour "from 0 to −1" is left open ("the ambiguity in the choice of contour reflects the multivalued nature of the leading divergent parts"). They give no comparison with the Feynman contour as chains, and no proof of regulator independence. For the four-point insertion with a weight $`F(z)`$ these documents prove the corresponding statement and fix the contour: the $`-i0`$ selects the path between the lips of $`z=-1`$ (CUSP_LOCAL_MODEL sections 8 and 12) |
 | Which weights the rule needs: a pole of the weight in one of two quarter strips adds or subtracts its residue, and other sheets do not enter | **Not found** (CUSP_LOCAL_MODEL section 12, a check whose predictions were fixed before it was run) |
-| The weights $`(1,1,2)`$: every weight on the tie plane $`w_d=w_b+w_c`$ gives a log pole, and the real structure selects $`(1,1,2)`$ | **The power counting is standard**: the collinear scaling, and regions from Landau equations and Newton polytopes (Gardi, Herzog, Jones, Ma and Schlenk, arXiv:2211.14845). The selection by the real structure, and the smooth symmetric resolution, were **not found** (section 3 above) |
+| The weights $`(1,1,2)`$: the weights on the tie plane $`w_d=w_b+w_c`$ are those whose divisor carries a log pole with $`z`$ as a coordinate, and the real structure selects $`(1,1,2)`$ | **The power counting is standard**: the collinear scaling, and regions from Landau equations and Newton polytopes (Gardi, Herzog, Jones, Ma and Schlenk, arXiv:2211.14845). The selection by the real structure, and the smooth symmetric resolution, were **not found** (section 3 above) |
 | A uniform mass gives the same leading coefficient as dimensional regularisation | **Published in substance** at one loop (Alday, Henn, Plefka and Schuster, arXiv:0908.0684), and for the cusp anomalous dimension to three loops (Henn, Naculich, Schnitzer and Spradlin, arXiv:1001.1358). Checked here for the weight $`z^p`$ (GATE_6_BOUNDS section 4) |
 | A chain-level comparison of the Lorentzian cycle with the cycle on the exceptional divisor | **Not found**, and not completed here either (GATE_6_PROOF section 6) |
 
