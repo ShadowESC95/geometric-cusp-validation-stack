@@ -549,10 +549,37 @@ the four-point function, cusp by cusp. That is the content of a real test.
 - *Why it comes second.* The main claim is four-point, so this follows the
   four-point chain-level identity.
 
-*A proposed amendment, not applied.* Condition 1 asks for the regulated
-comparison of the capped lift of sections 2 to 5. The position-space route
-reaches the tube over the geometric cycle without the capped lift. If
-items 1 to 3 above are closed, condition 2 is met without condition 1.
-The proposal is that condition 1 then becomes optional: one of two routes,
-not a requirement. This changes the gate, so it is recorded here as a
-proposal only.
+*A proposed amendment, not applied; the gate stands as written until it is accepted.*
+
+**Why.** Condition 1 prescribes one way to obtain the regulated comparison:
+the capped lift in Feynman parameters, through the rim collisions
+(sections 2 to 5). Condition 2 states what has to be proved. The
+position-space route (GATE_6_GLOBAL section 7) is a second way to prove
+condition 2. It reaches the tube over the geometric cycle of example 36
+without the capped lift.
+
+**The proposal.** If condition 2 is proved by some comparison chain, the
+gate is closed, provided the analytic standards of condition 1 are met
+*for that chain*:
+- (a) one fixed regulator and prescription for both cycles;
+- (b) every cutoff and every face controlled, with the order of the
+  limits stated and each interchange justified;
+- (c) the cycle reached identified with the geometric cycle of example 36,
+  including its orientation (+1) and the normalisation of section 1;
+- (d) the reviews that the rest of the work has had.
+
+So the requirements of condition 1 are transferred, not dropped. Only its
+particular construction, the capped lift, becomes one of two routes.
+
+**What would not be acceptable:**
+- dropping any of (a) to (c);
+- comparing with a cycle other than that of example 36;
+- choosing the criterion after seeing which route works. That is why it is
+  written down now, before items 1 and 2 above are closed.
+
+**For the position-space route:**
+- (a) is dimensional regularisation, with the $`-i0`$ removed as chains
+  (Proposition H at $`\varepsilon=0`$);
+- (b) is the ledger above, of which items 1 and 2 remain;
+- (c) is Propositions T‴ and T⁗ and the orientation check after them:
+  each cusp unit is one copy of the oriented cycle.
