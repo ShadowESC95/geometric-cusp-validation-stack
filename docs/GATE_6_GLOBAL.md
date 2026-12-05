@@ -763,9 +763,40 @@ So the four units of the double pole are carried by:
   half the near-end factor at $`\eta\to0`$.
 
 The periods confirm this: each torus has period $`(2\pi i)^3M[F]`$, by
-Propositions T′ and T″. The orientation of the $`z`$-loop differs between
-the two ends; Proposition A′ shows that the periods add, and the sign
-bookkeeping as chains is not written out.
+Propositions T′ and T″.
+
+*Orientation* (`torus_degrees`). Let $`\varphi`$ be the closed form
+$`(2\pi i)^{-3}\,d\log a\wedge d\log z\wedge d\log d`$ on the complement of
+$`\{a=0\}`$, $`\{d=0\}`$, $`\{z=0\}`$ and $`\{z=\infty\}`$. Its integral over
+a compact torus is the degree of that torus onto the tube over the
+geometric cycle in its chart.
+
+- *Set-up.* The transverse direction is taken orthogonal to the far edge.
+  There the invariants depend on $`\rho`$ only, and the maps are
+  single-valued; $`a`$, $`z`$, $`d`$ are the exact invariant ratios above.
+- *Degrees* (trapezoid rule on the 3-torus, stable under refinement):
+  $`-1`$ at the near end, and $`+1`$ at both far-end corners. So no torus
+  wraps the tube twice through the $`\mathbb Z/2`$ orbifold point.
+- *Residue signs*, determined separately from the explicit forms:
+  - At the near end, Lemma T1 gives
+    $`\Psi^*\Omega_0=-f\,\frac{d\beta}\beta\frac{dy}y\frac{dx}x=-f\,d\log a\wedge d\log z\wedge d\log d`$
+    at leading order.
+  - At both far-end corners, Proposition T″ gives
+    $`+f\,d\log a\wedge d\log z\wedge d\log d`$.
+- *Product.* Degree times sign is $`+1`$ at every end, in agreement with the
+  periods. So every compact torus is exactly one copy of the tube over the
+  geometric cycle, with the orientation of example 36: the one whose period
+  is $`+(2\pi i)^3M[F]`$.
+
+A first set-up of this check was ill-posed and is recorded. It fixed a
+transverse angle at which the far propagator depends on $`\sqrt\rho`$.
+That root changes sign around the loops, so the 3-torus was not closed, and
+the integrals did not converge to integers.
+
+The degrees are computed in the slice orthogonal to the far edge. The
+transverse angle enters the far propagator only at subleading order, so
+this is the degree of the reduced (angle-integrated) map, which is what
+the propositions use.
 
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the

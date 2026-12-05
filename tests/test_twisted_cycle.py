@@ -445,3 +445,13 @@ def test_far_end_corner_tori_are_tubes_over_the_geometric_cycle():
         dev = tc.far_end_chart_dictionary(corner, sizes=(1e-4, 1e-6), points=30)["deviations"]
         assert dev[1e-6]["a"] < 1e-2 and dev[1e-6]["z"] < 1e-2 and dev[1e-4]["d"] < 1e-4, (corner, dev)
         assert dev[1e-6]["a"] < 0.3 * dev[1e-4]["a"] and dev[1e-6]["z"] < 0.3 * dev[1e-4]["z"], (corner, dev)
+
+
+def test_compact_tori_have_degree_one_onto_the_tube():
+    """Each compact torus is one copy of the tube over the geometric cycle in its chart: degree -1 at the near end and
+    +1 at both far-end corners (no double covering through the Z/2 orbifold point). The residue of the form has the
+    opposite sign at the near end (Lemma T1: -f dbeta/beta dy/y dx/x = -f dlog a dlog z dlog d) and the same sign at
+    the far end (Proposition T-double-prime), so every end carries the oriented geometric cycle with factor +1."""
+    deg = tc.torus_degrees(n=16)
+    assert abs(deg["near"] + 1) < 1e-6
+    assert abs(deg["far corner 2"] - 1) < 1e-6 and abs(deg["far corner 1"] - 1) < 1e-6

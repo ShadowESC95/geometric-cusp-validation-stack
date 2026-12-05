@@ -685,6 +685,80 @@ def far_end_chart_dictionary(corner: int, sizes=(1e-4, 1e-6), points: int = 40, 
     return {"T": float(T), "deviations": out}
 
 
+def torus_degrees(n: int = 16, R: float = 0.02, region: str = "--", angle: float = 1.1) -> dict:
+    """Orientation bookkeeping (GATE_6_GLOBAL, after Proposition T-quadruple-prime): the degree of each compact
+    torus onto the tube over the geometric cycle in its weighted chart, as the integral of
+    (2 pi i)^-3 dlog a ^ dlog z ^ dlog d over |beta| (or |b|) = R, |y| (or |Y|) = R, x on the unit circle. The
+    transverse direction is taken orthogonal to the far edge, where the invariants depend on rho only and the
+    maps are single-valued; a, z, d are the exact invariant ratios of Propositions T-triple-prime and
+    T-quadruple-prime. Expected: -1 at the near end, +1 at both far-end corners."""
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+
+    Z, X = lc.real_square_twistors(region, angle)
+    p1, p2 = X[1] - X[0], X[2] - X[1]
+    s, t = le.msq(p1 + p2), le.msq(X[3] - X[1])
+    e1, e2 = le._transverse_basis(p1, p2)
+    T = t / s
+    dot = lambda u, v: u[0] * v[0] - u[1] * v[1] - u[2] * v[2] - u[3] * v[3]
+    _th = np.linspace(0, 2 * np.pi, 3601)
+    _as = _th[int(np.argmax([dot(np.cos(q) * e1 + np.sin(q) * e2, X[1] - X[3]) for q in _th]))]
+    E_ = np.cos(_as) * e1 + np.sin(_as) * e2          # far-edge transverse direction
+    EP = -np.sin(_as) * e1 + np.cos(_as) * e2         # orthogonal to it: kappa = 0 along EP
+
+
+    def inv(x0):
+        return [dot(x0 - X[i], x0 - X[i]) for i in range(4)]
+
+
+    def near(beta, y, x):
+        alpha = y * (x + beta * (1 - x))
+        rho = abs(s) * beta * (1 - beta) * (1 - x) * y
+        # transverse vector sqrt(rho) EP enters the invariants only through rho (EP . p1 = EP . p2 = 0, EP . E_ = 0)
+        I = inv(X[1] + alpha * p1 + beta * p2)
+        I = [Ii - rho for Ii in I]                     # (x0 - X_i)^2 = (base - X_i)^2 + (sqrt(rho) EP)^2 = ... - rho
+        I01, I02, I03, I04 = I
+        return np.array([I01 / I04, I02 * I04 * s / (I01 * I03 * t), I03 / I04])
+
+
+    def corner(c):
+        k = np.sqrt(T / (T + 1))
+        C2 = 2 * np.sqrt(T * (1 + T))
+
+        def f(b, Y, x):
+            if c == 2:
+                P2 = (T + 1 - b) * (1 - x) * Y / (T + 1)
+                ve, vp2 = b * k, b * b * P2                       # q = pi/2: v = b k E_ + b sqrt(P2) EP
+                a_ = (-T - (ve ** 2 + vp2) / b + C2 * ve / b) / (T + 1 - b) + Y
+                base = X[1] + b * a_ * p1 + (1 - b) * p2 + np.sqrt(abs(s)) * ve * E_
+                I = [Ii - abs(s) * vp2 for Ii in inv(base)]
+                I01, I02, I03, I04 = I
+                return np.array([I02 / I01, I03 * I01 / (I02 * I04), I04 / I01])
+            A, P = Y * (1 - b * (1 - x)), (1 - b) * (1 - x) * Y
+            rho_n = b * b * P                                      # q = pi/2: transverse along EP, kappa = 0
+            base = X[1] + b * A * p1 + (1 - b) * p2
+            I = [Ii - abs(s) * rho_n for Ii in inv(base)]
+            I01, I02, I03, I04 = I
+            return np.array([I04 / I01, I03 * I01 / (I04 * I02), I02 / I01])
+        return f
+
+
+    def degree(fun, R1, R2, n, h=1e-6):
+        ph = 2 * np.pi * np.arange(n) / n
+        tot = 0j
+        for p_ in ph:
+            for q_ in ph:
+                for r_ in ph:
+                    pt = lambda dp, dq, dr: fun(R1 * np.exp(1j * (p_ + dp)), R2 * np.exp(1j * (q_ + dq)), -np.exp(-1j * (r_ + dr)))
+                    f0 = pt(0, 0, 0)
+                    J = [(pt(h, 0, 0) - pt(-h, 0, 0)) / (2 * h) / f0, (pt(0, h, 0) - pt(0, -h, 0)) / (2 * h) / f0,
+                         (pt(0, 0, h) - pt(0, 0, -h)) / (2 * h) / f0]
+                    tot += np.linalg.det(np.array(J).T)
+        return tot * (2 * np.pi / n) ** 3 / (2j * np.pi) ** 3
+
+    return {"near": degree(near, R, R, n), "far corner 2": degree(corner(2), R, R, n),
+            "far corner 1": degree(corner(1), R, R, n)}
+
 def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
                       edge_piece: bool = False) -> dict:
     """Plain numbers for the solver: how far the Lorentzian chain is attached to the local chains.

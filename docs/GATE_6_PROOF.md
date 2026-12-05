@@ -479,7 +479,7 @@ of chains, which the gate excludes.
 | $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
 | $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |
 | near end $`=`$ tube over the geometric cycle | weighted chart | exact identification of coordinates | Proposition T‴ |
-| far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$ | Proposition T⁗: tubes over the geometric cycle on the divisors of the two edges at that cusp; the orientation bookkeeping as chains is not written out |
+| far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$; degree $`+1`$, residue sign $`+1`$ (near end: $`-1`$ and $`-1`$) | Proposition T⁗ and the orientation check after it: each torus is one copy of the tube over the geometric cycle with the orientation of example 36 |
 
 *What is missing for condition 2 with spacelike diagonals:*
 1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices, with
@@ -489,11 +489,14 @@ of chains, which the gate excludes.
    fan, symmetric under the real structure, with normal crossings at a
    generic point of an edge and at the cusp corner. The faces on
    $`L_{12}`$, $`L_3`$, $`L_4`$ are not on edges and have no blow-up yet;
-3. the orientation bookkeeping for the far-end tori. They are now
-   identified with tubes over the geometric cycle on the divisors of both
-   edges at the next cusp (GATE_6_GLOBAL Proposition T⁗). Their $`z`$-loop
-   runs as $`z=-x`$, against $`z=-1/x`$ at the near end, and only the
-   periods are known to add.
+3. ~~the orientation bookkeeping for the far-end tori~~: done. Every
+   compact torus has degree $`\pm1`$ onto the tube over the geometric cycle
+   in its chart: $`-1`$ at the near end, $`+1`$ at the far end. The residue
+   of the form has the same sign there, determined separately from the
+   explicit forms of Lemma T1 and Proposition T″. The product is $`+1`$ at
+   every end (GATE_6_GLOBAL, after Proposition T⁗). Each of the four cusp
+   units is therefore one copy of the oriented geometric cycle of
+   example 36.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
