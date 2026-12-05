@@ -27,7 +27,7 @@ the published three-loop weight, whose analytic hypotheses are proved
 here by an exact computation. The conditions are listed under
 [Scope and limits](#scope-and-limits).
 
-- **641 tests** and **63 worked example groups**, all passing
+- **647 tests** and **63 worked example groups**, all passing
 - Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
 - MIT licensed
 
@@ -51,6 +51,7 @@ here by an exact computation. The conditions are listed under
 | --- | --- |
 | One-loop chart, brackets and canonical form | Exact (computer algebra) |
 | Blow-up residues at the cusp, ordinary and weighted | Exact |
+| Where the weights $`(1,1,2)`$ come from: log poles exactly on the tie plane $`w_d=w_b+w_c`$, and the real structure selects $`(1,1,2)`$ among them | Exact (computer algebra) near a generic point of the edge, with fixed expectations; the corner at the cusp not checked chart by chart |
 | Two-loop integrand: scaling and order dependence of residues | Exact |
 | Two-loop integrand derived from the inequalities of its region | Exact (re-derivation of a published form) |
 | Residue recursion for that form: coordinates to zero or infinity in every order, and the quadric, to every depth | Exact: 10 080 and 29 920 residues compared with the forms of the faces from their inequalities, no mismatch |
@@ -62,6 +63,8 @@ here by an exact computation. The conditions are listed under
 | Explicit integration contour, all kinematic regions | Constructed; conditions verified in interval arithmetic for every light-like square |
 | Regulated integral of $`z^p`$ equals the Mellin–Barnes form | Written proof, for $`\vert\operatorname{Re}p\vert`$ below the regulator |
 | Double pole equals $`4M[F]`$ for the weights $`\bar F^{(0)},\bar F^{(1)},\bar F^{(2)}`$ | Written proof, at every square where the certificate passes; the certificate is verified in interval arithmetic for every light-like square, with constants scaled with the square near the degenerate ones |
+| A uniform (Coulomb-branch) mass gives the same leading coefficient, half the double pole, for $`z^p`$ | Mellin–Barnes lemma; direct quadrature within the pre-set bound in 16 cases; known in substance (Alday–Henn–Plefka–Schuster); one loop only |
+| Which weights the unit-circle rule needs: poles in two quarter strips of $`\vert\operatorname{Im}\log z\vert<\pi`$ add or subtract their residue, other sheets do not enter | Pre-set negative control on the collinear coefficient, 21 cases; the full double pole for such weights not computed |
 | Cusp-local model: a light-like triangle, double pole $`\sin\pi p/(\pi p)`$ | Exact closed form |
 | Double pole is the sum of the four cusp-local models, without Mellin–Barnes | Written proof (parametric integral). All three regions; independently checked |
 | Exact formula for the cusp-local model of a general weight: $`F`$ on the path between the lips of $`z=-1`$, smeared over width $`\eta`$ | Written proof for the model defined through its parametric form; independently checked |
@@ -132,7 +135,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'
 
-make test        # 641 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 647 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
 make examples    # 63 example groups, about three minutes
 ```
 
@@ -412,10 +415,12 @@ src/geocusp/      implementation
   twisted_cycle.py                      the Lorentzian chain as a regularised twisted cycle: the model, the corners and tubes of an edge piece, the faces of its chain
   contour_homology.py                   from the contour to the keyhole chain: the null field, the margin, the zero without the cusp cutoff (80 digits)
   cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics, the single pole of an edge piece
+  coulomb.py                            a uniform (Coulomb-branch) mass as the regulator: the massive box against the Mellin-Barnes expansion
+  pinch_regions.py                      the collinear pinch in the twistor chart and the weights of its blow-up (exact)
   hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py              command line and desktop window
 examples/         63 worked example groups (python -m examples.run_suite)
-tests/            641 tests
+tests/            647 tests
 docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
 external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

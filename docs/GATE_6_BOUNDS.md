@@ -309,6 +309,75 @@ So:
 The test `test_hard_cutoff_is_not_an_admissible_regulator_for_growing_weights`
 records this behaviour.
 
+*A uniform mass, by contrast* (`coulomb`, `tests/test_coulomb.py`).
+
+**The regulator.** Give all four propagators the same mass $`M`$, and build
+the weight from the massive invariants: $`\hat z^p`$, with
+$`\hat x_{0i}^2=x_{0i}^2-M^2`$. For the weight $`z^p`$ this is the
+four-dimensional box with powers $`(1+p,1-p,1+p,1-p)`$ and $`U^2M^2`$ added
+to its second Symanzik polynomial. This is the one-loop Coulomb-branch
+regulator of Alday, Henn, Plefka and Schuster (arXiv:0908.0684).
+
+**The lemma.** Split $`(A+M^2)^{-2}`$ by a Mellin–Barnes integral in
+$`M^2`$. With $`B(w)`$ the box above in $`D=4-2w`$ dimensions, normalised by
+$`\Gamma(2+w)/\prod_i\Gamma(a_i)`$,
+
+```math
+I_M=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\Gamma(-w)\,(M^2)^w\,B(w)\,dw,\qquad -2<c<0,
+```
+
+on a line in the strip where the parametric integral of $`B`$ converges.
+Write $`B(w)=P_{-2}/w^2+P_{-1}/w+P_0+\dots`$ and $`L=\log M^2`$. The poles
+to the right are at $`w=0`$ (triple) and at the positive integers, so
+
+```math
+I_M=\tfrac12P_{-2}L^2+(P_{-1}+\gamma P_{-2})L+\big(P_0+\gamma P_{-1}+(\tfrac{\gamma^2}2+\tfrac{\pi^2}{12})P_{-2}\big)+O(M^2L^2).
+```
+
+- The coefficient of $`L^2`$ is half the double pole. For every $`p`$, the
+  leading coefficient is the same functional, $`2M[z^p]`$ up to the factor
+  $`st(s/t)^p`$.
+- At $`p=0`$ this is $`2\log(M^2/{-s})\log(M^2/{-t})-\pi^2`$, the known
+  one-loop result; the $`\gamma`$ terms cancel.
+- This is the Mellin inverse of the remark that the extra dimensions of
+  $`D=4+2\eta`$ act as an integrated mass. It is a check of the
+  normalisation and of the scheme independence of the leading coefficient,
+  not a new result.
+
+**The check, set before it was run.**
+- Prediction: $`|st(s/t)^pI_M-S(L)|\le50\,M^2L^2`$ for $`M^2\le10^{-4}`$, with
+  $`S(L)`$ the three terms above.
+- The Laurent coefficients come from the continued box of
+  `lorentzian_edges`.
+- $`I_M`$ is computed by direct quadrature. The $`u`$-integral is in closed
+  form, $`A^{-s/2}C^{s/2-2}\Phi_s(\kappa)`$, with $`\Phi_s`$ a Chebyshev
+  series on $`[0,1]`$; this is stable at the double root.
+
+| $`p`$ | $`M^2=10^{-4}`$ | $`10^{-5}`$ | $`10^{-6}`$ | $`10^{-7}`$ |
+| --- | --- | --- | --- | --- |
+| $`10^{-4}`$ | 3.53 | 3.91 | 4.14 | 4.30 |
+| $`0.2`$ | 3.69 | 4.07 | 4.29 | 4.44 |
+| $`-0.3`$ | 2.65 | 2.93 | 3.09 | 3.21 |
+| $`0.25+0.15i`$ | 3.79 | 4.18 | 4.41 | 4.56 |
+
+The table gives $`|st(s/t)^pI_M-S(L)|/(M^2L^2)`$, at $`s=-1.0928`$,
+$`t=-2.9072`$, with the quadrature converged to $`10^{-9}`$ relative. All 16
+cases pass. At $`M^2=10^{-7}`$ the expansion matches to about $`2\times10^{-7}`$
+relative.
+
+**Scope.**
+- This is one loop. At higher loops the Coulomb-branch regulator also gives
+  masses to the outer propagators of the other loops. The function $`F`$ then
+  depends on the mass.
+- So the higher-loop statement needs an assumption: $`F_M\to F(\hat z)`$
+  where $`x_{0i}^2\gg M^2`$, with an integrable majorant, and the region
+  $`x_{0i}^2\lesssim M^2`$ contributes at most a single logarithm.
+- That amounts to the regulator independence of $`\Gamma_{\rm cusp}`$. It is
+  checked to three loops in the literature (Henn, Naculich, Schnitzer and
+  Spradlin, arXiv:1001.1358), not proved.
+- If $`F`$ is evaluated at the massless $`z`$ instead of $`\hat z`$, the lemma
+  does not apply. That case is not computed here.
+
 ## 5. Item 2: dimensional regularisation
 
 **Local density with the dimensional weight.** In $`D=4-2\epsilon`$ the

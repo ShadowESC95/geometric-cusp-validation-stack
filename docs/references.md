@@ -46,4 +46,12 @@
 
 23. SageMath, in the modular distribution passagemath (version 10.8.14). https://github.com/passagemath/passagemath. Used in `external/sage/twisted_cohomology.py` for the Orlik–Solomon algebra and the Aomoto complex.
 
+24. D. Corradini, C. Vergu, S.-Q. Zhang, *Residues on Permanent Pinches: Finite Integrals and Leading Divergences*, arXiv:2609.02300 (2026). Conjectures, as a heuristic checked on examples, that leading IR divergences are integrals of residue forms over desingularised permanent-pinch varieties (ordinary blow-ups, integer powers, no cross-ratio weights; the integration contour on the bubble pinch is left ambiguous, "the ambiguity in the choice of contour reflects the multivalued nature of the leading divergent parts"). For the four-point insertion the Lorentzian -i0 fixes that contour: the path between the lips of z = -1 (CUSP_LOCAL_MODEL section 12).
+
+25. L. F. Alday, J. M. Henn, J. Plefka, T. Schuster, *Scattering into the fifth dimension of N=4 super Yang-Mills*, JHEP 01 (2010) 077, arXiv:0908.0684. The Coulomb-branch (Higgs) regulator; the one-loop box at small mass.
+
+26. J. M. Henn, S. G. Naculich, H. J. Schnitzer, M. Spradlin, *Higgs-regularized three-loop four-gluon amplitude in N=4 SYM: exponentiation and Regge limits*, JHEP 04 (2010) 038, arXiv:1001.1358. The cusp anomalous dimension in the Higgs regulator, to three loops.
+
+27. E. Gardi, F. Herzog, S. Jones, Y. Ma, J. Schlenk, *The on-shell expansion: from Landau equations to the Newton polytope*, JHEP 07 (2023) 197, arXiv:2211.14845. Regions of the method of regions from the Landau equations and the Newton polytope.
+
 The software adapters in this repository are capability mappings, not claims that each package is a direct proof tool for the amplituhedron itself.

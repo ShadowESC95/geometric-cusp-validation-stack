@@ -143,6 +143,58 @@ exact statement is $`1+z=\rho|s|/(q_1x_{03}^2)`$. What is established about
 the weights $`(1,1,2)`$ is that they match the scaling orders
 $`y_\perp\sim\lambda`$, $`\alpha\sim\lambda^2`$.
 
+*Where the weights come from* (exact; `pinch_regions`, `tests/test_pinch_regions.py`).
+
+**The pinch.**
+- The polar divisor $`\{a\,d\,(ad-bc)=0\}`$ fails to have normal crossings
+  exactly on the two null lines through the cusp: $`b=c=d=0`$ (the edge
+  $`(2,3)`$) and $`a=b=c=0`$ (the edge $`(1,2)`$).
+- These are the collinear permanent pinches, and they meet at the soft one.
+  The pair $`a=0`$, $`d=0`$ always crosses normally.
+- Near a generic point of the edge ($`a`$ a unit), the components $`d=0`$
+  and $`d=bc/a`$ are tangent along the line.
+
+**The weights.** A toric blow-up with weights $`w=(w_b,w_c,w_d)`$ gives the
+form a pole of order $`w_b+w_c+w_d-\min(2w_d,\,w_b+w_c+w_d)`$ along its
+exceptional divisor. So:
+
+- the pole is a log pole exactly on the *tie plane* $`w_d=w_b+w_c`$, where
+  $`d^2`$ and $`bcd`$ balance. This is the Newton-polytope condition of the
+  method of regions.
+- there is no pole elsewhere. The ordinary blow-up $`(1,1,1)`$ has none,
+  which is the zero radial residue noted above.
+- $`z`$ has weight 0 on the tie plane, so it is a coordinate on every such
+  divisor.
+
+So the propagator asymptotics do not single out $`(1,1,2)`$: $`(1,0,1)`$ and
+$`(0,1,1)`$ also give log poles with $`z`$ a coordinate. What singles it out
+is the real structure. On the real slice $`|c|\propto|b|`$ (the reality
+conditions below), and the involution exchanging $`b`$ and $`c`$ fixes, among
+the primitive tie rays, only $`(1,1,2)`$. It swaps $`(1,0,1)`$ and
+$`(0,1,1)`$. So $`(1,1,2)`$ is the divisor that the Lorentzian real cycle
+reaches.
+
+**Smoothness.**
+- The $`(1,1,2)`$ blow-up alone gives normal crossings in all three charts,
+  with a $`\mathbb Z/2`$ orbifold point: the cone
+  $`\{e_b,e_c,(1,1,2)\}`$ has index 2.
+- A smooth fan symmetric under $`b\leftrightarrow c`$ also needs the rays
+  $`(1,0,1)`$ and $`(0,1,1)`$, which carry log poles and are swapped by the
+  real structure, and $`(1,1,1)`$, which carries no pole.
+- In all seven of its charts the divisor has normal crossings. The
+  strict transforms of $`b=0`$ and $`c=0`$ are not counted: they are $`z=-1`$,
+  where neither the form nor $`z^p`$ is singular.
+
+These four statements were set before the computation was run. The first
+run had two errors in the test itself: a degenerate cone in the fan, and the
+strict transforms of $`b=0`$, $`c=0`$ counted as divisors. Once those were
+fixed, all four hold.
+
+**What is not done.** The corner at the cusp, where the soft ray
+$`(1,1,1,1)`$ is needed in the four variables $`(a,b,c,d)`$. There the tie
+cone is a cone over a square, and $`(1,1,1,1)`$ is its centre. That
+resolution is not checked chart by chart.
+
 **Reality conditions.** Let $`Z_1,\dots,Z_4`$ be the momentum twistors of a
 real light-like square, $`x_i=(Z_{i-1}Z_i)`$, and
 $`h(Z,Z')=\lambda^\dagger\mu'-\mu^\dagger\lambda'`$. A line is a real point
