@@ -628,6 +628,63 @@ def chart_dictionary(region: str = "--", angle: float = 1.1, points: int = 120, 
             "cross_ratio_identity": float(np.abs(rows[:, 3]).max()), "on_divisor": on_divisor}
 
 
+def far_end_chart_dictionary(corner: int, sizes=(1e-4, 1e-6), points: int = 40, seed: int = 0,
+                             region: str = "--", angle: float = 1.1) -> dict:
+    """The far-end corner tori of Proposition T-double-prime (GATE_6_GLOBAL section 7) in the weighted chart at the next
+    cusp x_3 (Proposition T-quadruple-prime). Corner 2 (the edge (3,4)) in the chart of the twistors (Z2, Z3, Z4, Z1),
+    corner 1 (the edge (2,3)) in that of (Z3, Z2, Z1, Z4). To leading order in b and Y:
+        corner 2: a = sqrt(s/t) T/(T+1) b,  d = sqrt(t/s) (T+1)/T b Y,  z = -x;
+        corner 1: a = sqrt(t/s) b,          d = sqrt(s/t) b Y,          z = -x,
+    with T = t/s. Returns, per size of |b| = |Y|, the largest relative deviations from these on random points of the
+    torus; they decrease like the square root of the size (float64 limits sizes below about 1e-7)."""
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+
+    Z, X = lc.real_square_twistors(region, angle)
+    p1, p2 = X[1] - X[0], X[2] - X[1]
+    s, t = le.msq(p1 + p2), le.msq(X[3] - X[1])
+    T = t / s
+    e1, e2 = le._transverse_basis(p1, p2)
+    dot = lambda u, v: u[0] * v[0] - u[1] * v[1] - u[2] * v[2] - u[3] * v[3]
+    th = np.linspace(0, 2 * pi, 3601)
+    a_star = th[int(np.argmax([dot(np.cos(q) * e1 + np.sin(q) * e2, X[1] - X[3]) for q in th]))]
+    e = np.cos(a_star) * e1 + np.sin(a_star) * e2           # far-edge transverse direction (c kappa > 0)
+    ep = -np.sin(a_star) * e1 + np.cos(a_star) * e2
+    c = 2 * np.sqrt(T * (1 + T))
+
+    def root(alpha, beta, ve, vp):
+        return X[1] + alpha * p1 + beta * p2 + np.sqrt(abs(s)) * (ve * e + vp * ep)
+
+    def point(b, Y, x, q):
+        if corner == 2:
+            k = np.sqrt(T / (T + 1))
+            P2 = (T + 1 - b) * (1 - x) * Y / (T + 1)
+            ve, vp = b * (k + np.sqrt(P2) * np.cos(q)), b * np.sqrt(P2) * np.sin(q)
+            a = (-T - (ve ** 2 + vp ** 2) / b + c * ve / b) / (T + 1 - b) + Y
+            return root(b * a, 1 - b, ve, vp)
+        A, P = Y * (1 - b * (1 - x)), (1 - b) * (1 - x) * Y
+        r = b * np.sqrt(P)
+        return root(b * A, 1 - b, r * np.cos(q), r * np.sin(q))
+
+    order = [1, 2, 3, 0] if corner == 2 else [2, 1, 0, 3]
+    ka, kd = ((np.sqrt(s / t) * T / (T + 1), np.sqrt(t / s) * (T + 1) / T) if corner == 2
+              else (np.sqrt(t / s), np.sqrt(s / t)))
+    rng = np.random.default_rng(seed)
+    out = {}
+    for size in sizes:
+        dev = [0.0, 0.0, 0.0]
+        for _ in range(points):
+            b = size * np.exp(2j * pi * rng.uniform())
+            Y = size * np.exp(2j * pi * rng.uniform())
+            x = -np.exp(-1j * rng.uniform(-3, 3))
+            a, bb, cc, d = lc.chart_of_real_point(point(b, Y, x, rng.uniform(0, 2 * pi)), Z[order])
+            z = bb * cc / (a * d) - 1
+            dev = [max(dev[0], abs(a / (b * ka) - 1)), max(dev[1], abs(d / (b * Y * kd) - 1)),
+                   max(dev[2], abs(z / x + 1))]
+        out[size] = {"a": dev[0], "d": dev[1], "z": dev[2]}
+    return {"T": float(T), "deviations": out}
+
+
 def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
                       edge_piece: bool = False) -> dict:
     """Plain numbers for the solver: how far the Lorentzian chain is attached to the local chains.

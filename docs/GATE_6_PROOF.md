@@ -478,7 +478,7 @@ of chains, which the gate excludes.
 | $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
 | $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |
 | near end $`=`$ tube over the geometric cycle | weighted chart | exact identification of coordinates | Proposition T‴ |
-| far end: two corner tori | charts at the next cusp | periods computed (together one unit) | **not shown to be tubes over the geometric cycle** |
+| far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$ | Proposition T⁗: tubes over the geometric cycle on the divisors of the two edges at that cusp; the orientation bookkeeping as chains is not written out |
 
 *What is missing for condition 2 with spacelike diagonals:*
 1. one chain from $`\Sigma_1`$ to $`K`$, assembled from the slices, with
@@ -487,9 +487,11 @@ of chains, which the gate excludes.
    normal crossings exists at a generic point of an edge (GATE_6_CLOSURE
    section 3). The cusp corner is not checked, and the faces on
    $`L_{12}`$, $`L_3`$, $`L_4`$ are not on edges and have no blow-up yet;
-3. the identification of the far-end corner tori with tubes over the
-   geometric cycle at the next cusp, or else the surviving class they
-   leave.
+3. the orientation bookkeeping for the far-end tori. They are now
+   identified with tubes over the geometric cycle on the divisors of both
+   edges at the next cusp (GATE_6_GLOBAL Proposition T⁗). Their $`z`$-loop
+   runs as $`z=-x`$, against $`z=-1/x`$ at the near end, and only the
+   periods are known to add.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the

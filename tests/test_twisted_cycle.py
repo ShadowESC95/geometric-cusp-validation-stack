@@ -435,3 +435,13 @@ def test_report_and_argument_checks():
     for bad in (dict(eta=0.0), dict(eta=1.2), dict(R=1.0), dict(R=0.0)):
         with pytest.raises(ValueError):
             tc.decomposition(lambda L: L, **{"eta": 0.3, "R": 0.5, **bad})
+
+
+def test_far_end_corner_tori_are_tubes_over_the_geometric_cycle():
+    """Proposition T-quadruple-prime: in the weighted chart at x3 the far-end corner tori have a, d, z equal to
+    constants times b, b Y and -x to leading order, so they are tubes over the geometric cycle on the exceptional
+    divisors of the two edges at x3; the deviations decrease like the square root of the size."""
+    for corner in (1, 2):
+        dev = tc.far_end_chart_dictionary(corner, sizes=(1e-4, 1e-6), points=30)["deviations"]
+        assert dev[1e-6]["a"] < 1e-2 and dev[1e-6]["z"] < 1e-2 and dev[1e-4]["d"] < 1e-4, (corner, dev)
+        assert dev[1e-6]["a"] < 0.3 * dev[1e-4]["a"] and dev[1e-6]["z"] < 0.3 * dev[1e-4]["z"], (corner, dev)

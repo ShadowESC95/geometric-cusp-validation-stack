@@ -694,6 +694,77 @@ of the weights $`(1,1,2)`$: one turn of $`y`$ with the full transverse
 circle is one turn of $`\lambda`$ with the fibre angle in $`[0,\pi)`$,
 the range in Lemma G1.
 
+**Proposition T⁗ (the compact chains at the far end are tubes over the
+geometric cycle).** Take the two corners of Proposition T″ at the far end
+$`\beta\to1`$ (the cusp $`x_3`$), with $`T=t/s`$ and $`|s|=1`$. Use the
+weighted chart of GATE_6_CLOSURE section 3 at $`x_3`$:
+- for corner 2 (the edge $`(3,4)`$), the chart of the twistors
+  $`(Z_2,Z_3,Z_4,Z_1)`$;
+- for corner 1 (the edge $`(2,3)`$), that of $`(Z_3,Z_2,Z_1,Z_4)`$.
+
+In each chart the strict line is that edge, and $`a=0`$ is $`x_3`$. To
+leading order in $`b`$ and $`Y`$:
+
+| | $`a`$ | $`d`$ | $`z`$ |
+| --- | --- | --- | --- |
+| corner 2 | $`\sqrt{s/t}\,\frac{T}{T+1}\,b`$ | $`\sqrt{t/s}\,\frac{T+1}{T}\,bY`$ | $`-x`$ |
+| corner 1 | $`\sqrt{t/s}\;b`$ | $`\sqrt{s/t}\;bY`$ | $`-x`$ |
+
+So, for small radii, each corner torus
+$`\{|b|=R_b\}\times\{|Y|=R_Y\}\times\ell`$ is a tube over the geometric
+cycle. It lies on the exceptional divisor of the weighted blow-up along its
+own edge at $`x_3`$, with the loop of $`z`$ traversed as $`z=-x`$; at the
+near end it was $`z=-1/x`$. The argument of Proposition T‴ then applies
+unchanged: Lemma T2 holds for any closed curve around the puncture.
+
+*Proof.* The identities behind Proposition T‴ are identities between
+brackets, so they hold for every labelling of the square.
+- In the chart of $`(Z_2,Z_3,Z_4,Z_1)`$, the products
+  $`a\,x_{01}^2/x_{02}^2`$, $`d\,x_{01}^2/x_{04}^2`$ and
+  $`(ad-bc)\,x_{01}^2/x_{03}^2`$ are constants.
+- In the chart of $`(Z_3,Z_2,Z_1,Z_4)`$, so are $`a\,x_{01}^2/x_{04}^2`$,
+  $`d\,x_{01}^2/x_{02}^2`$ and $`(ad-bc)\,x_{01}^2/x_{03}^2`$.
+
+On the corners the invariants are exact:
+- corner 2 (Proposition T″): $`x_{03}^2=b^2xY`$,
+  $`x_{04}^2=-(T+1-b)\,bY`$, $`x_{02}^2=-bW`$, with $`W\to T/(T+1)`$;
+- corner 1, from $`\alpha=bA`$, $`\rho=b^2P`$:
+  $`x_{02}^2=-b(1-b)Y`$, $`x_{03}^2=b^2xY`$,
+  $`x_{01}^2=-(1-b)(1+bY)`$, $`x_{04}^2=-bTN`$, with $`N\to1`$.
+
+So $`a\propto b`$, $`d\propto bY`$ and $`ad-bc\propto b^2xY`$. Hence
+$`z=-(ad-bc)/(ad)\propto x`$. The constants are those of the table: the
+first chart constant squared is $`s/t`$, respectively $`t/s`$, as in
+Proposition T‴. The corrections are $`O(b)`$ and $`O(\sqrt Y)`$, the latter
+through $`W`$ and $`N`$, which contain $`\sqrt P`$. $`\blacksquare`$
+
+*Numerically* (`far_end_chart_dictionary`; 40 points of each torus, the
+point built in Minkowski space and its chart solved from the twistors):
+
+| $`\vert b\vert=\vert Y\vert`$ | $`\vert a/(bk_a)-1\vert`$ | $`\vert z/x+1\vert`$ | $`\vert d/(bYk_d)-1\vert`$ |
+| --- | --- | --- | --- |
+| $`10^{-4}`$ | $`3.2\times10^{-2}`$ | $`3.3\times10^{-2}`$ | $`2.3\times10^{-6}`$ |
+| $`10^{-6}`$ | $`3.3\times10^{-3}`$ | $`3.4\times10^{-3}`$ | $`2.6\times10^{-4}`$ |
+| $`10^{-8}`$ | $`3.3\times10^{-4}`$ | (float64 noise) | (float64 noise) |
+
+The rows are the larger of the two corners. The criterion set before the
+run asked for the spread to fall at least linearly with the size. It falls
+like the square root, which is the $`O(\sqrt Y)`$ correction of the proof.
+At $`10^{-8}`$, $`d`$ is of size $`bY=10^{-16}`$, below what double
+precision resolves.
+
+So the four units of the double pole are carried by:
+- at the near-end cusps, one tube over the geometric cycle each, with the
+  factor $`(e^{2\pi i\eta}-1)^{-2}`$;
+- at the far-end cusps, two tubes each, one on each edge's divisor, with the
+  factor $`\big((e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)\big)^{-1}`$, which is
+  half the near-end factor at $`\eta\to0`$.
+
+The periods confirm this: each torus has period $`(2\pi i)^3M[F]`$, by
+Propositions T′ and T″. The orientation of the $`z`$-loop differs between
+the two ends; Proposition A′ shows that the periods add, and the sign
+bookkeeping as chains is not written out.
+
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the
 prescription realised as in CUSP_LOCAL_MODEL section 8: $`\alpha`$ and
