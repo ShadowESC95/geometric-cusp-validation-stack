@@ -54,4 +54,39 @@
 
 27. E. Gardi, F. Herzog, S. Jones, Y. Ma, J. Schlenk, *The on-shell expansion: from Landau equations to the Newton polytope*, JHEP 07 (2023) 197, arXiv:2211.14845. Regions of the method of regions from the Landau equations and the Newton polytope.
 
+
+## Recent work on the same objects (checked December 2026)
+
+Each entry was found on arXiv and its number checked; the one-line notes say only how it bears on this repository.
+
+28. S. Paranjape, M. Skowronek, M. Spradlin, A. Volovich, H.-C. Weng, *Landau analysis of one-cycle negative geometries*, arXiv:2604.22683 (2026). The four-point one-cycle negative geometries are singular only at $`z\in\{-1,0,\infty\}`$. Individual geometries can therefore be singular at $`z=-1`$; the unit-circle rule needs the full $`F^{(L)}`$ regular there (CUSP_LOCAL_MODEL section 12, the quarter-strip rule).
+29. T. V. Brown, J. M. Henn, E. Mazzucchelli, J. Trnka, *All-loop leading singularities of Wilson loops*, arXiv:2503.17185 (2025).
+30. D. Chicherin, J. Henn, E. Mazzucchelli, J. Trnka, Q. Yang, S.-Q. Zhang, *Geometric Landau analysis and symbol bootstrap*, arXiv:2508.05443 (2025).
+31. D. Chicherin, J. M. Henn, *Symmetry properties of Wilson loops with a Lagrangian insertion*, arXiv:2202.05596 (2022).
+32. D. Chicherin, J. M. Henn, *Pentagon Wilson loop with Lagrangian insertion at two loops in N=4 super Yang-Mills theory*, JHEP 07 (2022) 038, arXiv:2204.00329. The data a five-point test of the edge statement would need (GATE_6_PROOF, five points).
+33. S. Abreu, D. Chicherin, V. Sotnikov, S. Zoia, *Two-loop five-point two-mass planar integrals and double Lagrangian insertions in a Wilson loop*, JHEP 10 (2024) 167, arXiv:2408.05201.
+34. D. Chicherin, J. Henn, J. Trnka, S.-Q. Zhang, *Positivity properties of five-point two-loop Wilson loops with Lagrangian insertion*, JHEP 04 (2025) 022, arXiv:2410.11456.
+35. S. Carrôlo, D. Chicherin, J. Henn, Q. Yang, Y. Zhang, *Hexagonal Wilson loop with Lagrangian insertion at two loops in N=4 super Yang-Mills theory*, JHEP 07 (2025) 214, arXiv:2505.01245.
+36. D. Chicherin, J. Henn, Y. Xu, S.-Q. Zhang, Y. Zhang, *Three-loop pentagonal Wilson loop with Lagrangian insertion*, arXiv:2512.17881 (2025).
+37. R. Glew, T. Lukowski, *Positive and negative ladders in loop space*, arXiv:2411.14989 (2024).
+38. Z. Li, *Integrating the full four-loop negative geometries and all-loop ladder-type negative geometries in ABJM theory*, arXiv:2402.17023 (2024).
+39. M. Lagares, *Line defects and scattering amplitudes in the context of the AdS/CFT correspondence*, PhD thesis, arXiv:2509.14018 (2025).
+40. E. Mazzucchelli, *Positive singularities and volumes in scattering amplitudes*, PhD thesis, arXiv:2608.15606 (2026).
+41. W. Flieger, J. Henn, A. Schreiber, J. Trnka, *Two-loop four-point amplitudes on the Coulomb branch of N=4 super Yang-Mills*, arXiv:2501.09454 (2025).
+42. F. Calisto, S. Hegde, M. Lagares, E. Mazzucchelli, *Deformed amplituhedra and interpolating anomalous dimensions on the Coulomb branch*, arXiv:2610.39052 (2026). Related to the uniform-mass regulator of GATE_6_BOUNDS section 4.
+
+## Landau analysis, pinches and integration cycles
+
+43. L. D. Landau, *On analytic properties of vertex parts in quantum field theory*, Nucl. Phys. 13 (1959) 181; S. Coleman, R. E. Norton, *Singularities in the physical region*, Nuovo Cim. 38 (1965) 438. Pinch surfaces of the integration contour.
+44. C. Vergu, *Landau analysis in momentum space with massless particles: an amuse bouche*, arXiv:2512.12763 (2025).
+45. C. Fevola, S. Mizera, S. Telen, *Landau singularities revisited: computational algebraic geometry for Feynman integrals*, Phys. Rev. Lett. 132 (2024) 101601, arXiv:2311.14669.
+46. H. S. Hannesdottir, A. J. McLeod, M. D. Schwartz, C. Vergu, *Implications of the Landau equations for iterated integrals*, arXiv:2109.09744 (2021); H. Hannesdottir, A. McLeod, M. D. Schwartz, C. Vergu, *The Landau bootstrap*, arXiv:2410.02424 (2024).
+47. H. S. Hannesdottir, S. Mizera, *What is the iε for the S-matrix?*, arXiv:2204.02988. Contour deformations and the iε, compare GATE_6_CONTOUR.
+48. M. Kapranov, *Landau singularities and convex geometry*, arXiv:2609.27508 (2026).
+49. W. Flieger, W. J. Torres Bobadilla, *Landau and leading singularities in arbitrary space-time dimensions*, arXiv:2210.09872; J. Henn, R. Ma, K. Yan, Y. Zhang, *Four-dimensional differential equations for the leading divergences of dimensionally-regulated loop integrals*, arXiv:2211.13967.
+50. M. Berghoff, E. Panzer, *Hierarchies in relative Picard–Lefschetz theory*, J. Geom. Phys. 216 (2025) 105539, arXiv:2212.06661. Picard–Lefschetz theory for Feynman integrals; divergent integrals are left aside there, which is where Gate 6 sits.
+51. Ö. Ceyhan, M. Marcolli, *Feynman integrals and motives of configuration spaces*, Commun. Math. Phys. (2012), arXiv:1012.5485. Blow-ups and residues in position space.
+52. P. Mastrolia, S. Mizera, *Feynman integrals and intersection theory*, JHEP 02 (2019) 139, arXiv:1810.03818; S. Mizera, *Status of intersection theory and Feynman integrals*, arXiv:2002.10476; G. Brunello, V. Chestnov, G. Crisanti, H. Frellesvig, M. K. Mandal, P. Mastrolia, *Intersection numbers, polynomial division and relative cohomology*, arXiv:2401.01897. Twisted (co)homology, the setting of the target of GATE_6_PROOF section 6.
+53. M. Beneke, V. A. Smirnov, *Asymptotic expansion of Feynman integrals near threshold*, Nucl. Phys. B 522 (1998) 321, arXiv:hep-ph/9711391; A. Pak, A. Smirnov, *Geometric approach to asymptotic expansion of Feynman integrals*, Eur. Phys. J. C 71 (2011) 1626, arXiv:1011.4863. The method of regions; the tie plane of GATE_6_CLOSURE section 3 is its Newton-polytope condition.
+
 The software adapters in this repository are capability mappings, not claims that each package is a direct proof tool for the amplituhedron itself.
