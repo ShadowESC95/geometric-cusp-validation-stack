@@ -674,7 +674,9 @@ $`|y|=R`$ over $`C`$: a tube around $`E`$ over the geometric cycle. At
 $`\eta=0`$ the reduced form has the residue
 $`\pm F\,\frac{da}{a}\wedge\frac{dz}{z}`$ on $`y=0`$, whose period over
 the circle and the loop is $`(2\pi i)^2M[F]`$; the tube gives $`2\pi i`$
-times that, which is $`P_0`$. The integral of $`\omega`$ over the fibre
+times that, which is $`P_0`$. (The overall sign of the comparison with
+example 36's cycle is settled after Proposition T⁗, in "The sign relative
+to example 36".) The integral of $`\omega`$ over the fibre
 angle is $`2\pi i\,\frac{da}{a}\wedge\frac{dz}{z}`$ (Lemma G1), so this
 is $`\int_CF\omega`$.
 
@@ -799,10 +801,9 @@ geometric cycle in its chart.
   onto the $`(a,z,d)`$ torus. The four cusp units carry the same sign of
   period. The orientation "of example 36" is here *defined* through the
   period: the one whose period is $`+(2\pi i)^3M[F]`$, with the
-  normalisation fixed by $`F=1`$ (section 4). The sign of $`\Omega`$
-  relative to example 36's own form $`da\,db\,dc\,dd/(a\,d\,(ad-bc))`$, with
-  its radial-last convention, is not determined here; Proposition T‴
-  still carries a $`\pm`$.
+  normalisation fixed by $`F=1`$ (section 4). The sign relative to
+  example 36's own form $`da\,db\,dc\,dd/(a\,d\,(ad-bc))`$, with its
+  radial-last convention, is settled in the next paragraph.
 
 A first set-up of this check was ill-posed and is recorded. It fixed a
 transverse angle at which the far propagator depends on $`\sqrt\rho`$.
@@ -815,6 +816,57 @@ transverse angle; at leading order the reduced form is $`F`$ times the
 form in the slice $`\kappa=0`$. (An earlier version of this paragraph
 gave the signs in the chart's own convention, $`+1`$ at the far end; an
 internal review corrected that.)
+
+**The sign relative to example 36.** Write
+$`w=da\,db\,dc\,dd/(a\,d\,(ad-bc))`$ in the chart $`(Z_1,Z_2,Z_3,Z_4)`$ and
+$`U=\{a\ne0,\ d\ne0,\ bc\ne ad\}`$, the complement of the four cones
+$`x_{0i}^2=0`$ in the chart.
+
+- *Topology.* $`(a,d,b,c)\mapsto(a,d,b,c/(ad))`$ identifies $`U`$ with
+  $`(\mathbb C^*)^2\times(\mathbb C^2\setminus\{bc'=1\})`$. The second factor
+  has Poincaré polynomial $`1+t+t^2`$ (Gysin), so $`H_4(U;\mathbb Z)=\mathbb Z`$
+  (Künneth). The tube over example 36's cycle has $`w`$-period
+  $`(2\pi i)^4\ne0`$, so $`w`$ detects $`H_4(U;\mathbb Z)`$: two 4-cycles in
+  $`U`$ with equal $`w`$-periods are homologous.
+- *The near-end compact chain* is $`\operatorname{sign}(-J_0)`$ times the
+  torus of Lemma T1 ($`\beta`$, $`y`$ counterclockwise, $`x`$ clockwise, in
+  that order) times the real transverse circle (last), with
+  $`J_0=\det[p_1,p_2,e_1,e_2]`$. The sign is that of
+  $`\det\partial x_0/\partial(\alpha,\rho,\beta,\theta)=-J_0/2`$: the standard
+  orientation of $`\mathbb R^4`$ against the order $`(\alpha,\rho,\beta)`$ in
+  which $`\Omega_\eta`$ is written and the model integral is a positive
+  measure (CUSP_LOCAL_MODEL section 8).
+- *Result.* Its $`w`$-period is $`+(2\pi i)^4`$
+  (`twisted_cycle.example36_orientation`: $`1.0000000000`$, stable in the
+  number of points). So in $`H_4(U;\mathbb Z)`$ the near-end compact chain
+  is $`+1`$ times the tube over example 36's capped cycle, with its
+  orientation $`(\arg a,\arg z,\theta,\arg r)`$.
+- *Independently* (an internal review, without the chain conventions above):
+  $`w=-4i\,x_{13}^2x_{24}^2\,d^4x_0/\prod_ix_{0i}^2`$ in every cyclic and
+  reflected labelling, in twelve settings; with the transverse circle
+  oriented so that $`(\alpha,\rho,\beta,\theta)`$ is the standard orientation,
+  $`\oint_\theta w=2\pi i\,\Omega_0`$ ($`|s|=1`$, far propagator frozen); and
+  each cusp contributes $`+M[F]/\eta^2`$. Together these give the same
+  sign. The review also checked the far corners directly in four
+  dimensions, at $`x_3`$ and at $`x_1`$, and the near end at $`x_4`$ (where
+  $`\operatorname{sign}(-J_0)=-1`$): all $`+1`$.
+- *Scope.*
+  - This is a statement about classes in $`H_4(U;\mathbb Z)`$, at
+    $`\eta=0`$, for single-valued $`F`$. It is not a chain identity.
+  - For weights with branches the periods of $`F\,w`$ over the two
+    chains agree, $`(2\pi i)^4M[F]`$, numerically to $`10^{-9}`$ for
+    $`z^{0.3}`$, $`z^{-0.4}`$ and $`\log^2z+\pi^2`$, with the branch
+    continued along each chain and cut at the cap. $`H_4(U;\mathbb Z)`$
+    does not cover that case, which needs local coefficients.
+  - $`U`$ does not distinguish the cusps: all four tubes are one class
+    there. Which cusp a unit belongs to still rests on Propositions T‴
+    and T⁗.
+  - The near-end chain is the leading compact chain of the regularised
+    reduced chain. The step from the real chain to it is still an
+    identity of iterated integrals (Lemma S).
+  - The function checks the near end only for $`s<0`$ at $`x_2`$ and
+    refuses a torus too large to be in $`U`$ (at radius $`0.5`$ the period
+    is not an integer).
 
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the

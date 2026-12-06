@@ -51,20 +51,19 @@ constructed:
   integrals tend to 0);
 - from the end chain to the keyhole chain, slice by slice.
 
-Three things are still missing:
-
-- the faces lie in the polar divisor and are not put in a resolved
-  (blown-up) complement; those on the null lines are not on edges;
-- the passage from the end chain to the keyhole chain is a family of
-  slice homologies over the base minus three points, joined by Fubini,
-  not one chain;
-- the comparison is with the keyhole chain, not with the geometric cycle
-  of the capped lift.
+What is still missing is listed, item by item, in the ledger at the end
+of section 6 ("What is missing for condition 2 with spacelike
+diagonals"). In short: the slice homologies are one chain for iterated
+integrals only (Lemma S); the resolutions exist locally but not as one
+space; the chains are not yet lifted into it; and the faces on the
+divisors need the twisted local system.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done
-on it.
+on it. Under the amendment adopted at the end of section 6, the gate can
+also close through condition 2 alone, by a chain that meets condition 1's
+analytic standards; that has not happened.
 
 **Update.** [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md) compares the two chains by
 a different route, in position space at a light-like edge, without the
@@ -507,9 +506,14 @@ internal review):
 3. *Orientation.* Each compact torus has $`|\text{degree}|=1`$, and degree
    times residue sign is $`+1`$ at every end (both $`-1`$ with the
    orientation of the Lorentzian chain). So the four cusp units have the
-   same sign of period. The orientation "of example 36" is defined through
-   the period, with the normalisation fixed by $`F=1`$. The sign of
-   $`\Omega`$ relative to example 36's own form is not determined.
+   same sign of period. In $`H_4(U;\mathbb Z)\cong\mathbb Z`$ ($`U`$ the
+   complement of the four cones), at $`\eta=0`$ and for single-valued
+   $`F`$, the near-end compact chain is $`+1`$ times the tube over example
+   36's cycle with example 36's own orientation (GATE_6_GLOBAL, "The sign
+   relative to example 36"; reviewed internally, with a second route that
+   does not use the chain conventions, and direct checks at the other
+   cusps). For weights with branches the periods agree numerically; the
+   class statement needs local coefficients (item 6).
 4. **The lifts of the chains into the resolved space**, near the edges,
    the cusps and the lines: $`\Sigma`$, $`\Sigma_\sigma`$, the two
    homotopies, $`\Sigma_1`$, the slice chain and $`K`$. Not checked.
@@ -574,7 +578,9 @@ the four-point function, cusp by cusp. That is the content of a real test.
 - *Why it comes second.* The main claim is four-point, so this follows the
   four-point chain-level identity.
 
-*A proposed amendment, not applied; the gate stands as written until it is accepted.*
+*Amendment, adopted on 6 December 2026, before condition 2 is decided.
+It changes which routes may close the gate, not what closing requires.
+The gate is still open.*
 
 **Why.** Condition 1 prescribes one way to obtain the regulated comparison:
 the capped lift in Feynman parameters, through the rim collisions
@@ -583,7 +589,7 @@ position-space route (GATE_6_GLOBAL section 7) is a second way to prove
 condition 2. It reaches the tube over the geometric cycle of example 36
 without the capped lift.
 
-**The proposal.** If condition 2 is proved by some comparison chain, the
+**The amendment.** If condition 2 is proved by some comparison chain, the
 gate is closed, provided the analytic standards of condition 1 are met
 *for that chain*:
 - (a) one fixed regulator and prescription for both cycles;
@@ -612,5 +618,9 @@ particular construction, the capped lift, becomes one of two routes.
   only locally and item 1 only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
-  every cusp. The sign of the form relative to example 36's own form is
-  still open, so (c) is not yet met in full.
+  every cusp, and the near-end compact chain is $`+1`$ times example 36's
+  oriented tube in $`H_4(U;\mathbb Z)`$ at $`\eta=0`$ for single-valued $`F`$
+  (GATE_6_GLOBAL, "The sign relative to example 36"). For weights with
+  branches only the periods are compared. So (c) is met for the sign and
+  the normalisation; it is not yet met for multivalued weights as
+  classes.

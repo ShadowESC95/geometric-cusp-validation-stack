@@ -455,3 +455,18 @@ def test_compact_tori_have_degree_one_onto_the_tube():
     deg = tc.torus_degrees(n=16)
     assert abs(deg["near"] + 1) < 1e-6
     assert abs(deg["far corner 2"] - 1) < 1e-6 and abs(deg["far corner 1"] - 1) < 1e-6
+
+
+def test_near_end_unit_is_plus_example36_tube():
+    """Amendment (c): the Lorentzian near-end compact chain (with the real transverse circle) is +1 times the tube over
+    example 36's capped cycle, in example 36's own chart and orientation. The local complement has H_4 = Z, detected
+    by the twistor form, so equal periods mean homologous chains. Criteria fixed before the first run: example 36's
+    tube gives (2 pi i)^4 to 1e-6; the Lorentzian chain an integer of modulus 1 to 1e-6; and the chart forms at the
+    other cusps, cyclic and reflected, equal the form of (Z1, Z2, Z3, Z4) (to 1e-7 here: finite-difference noise).
+    Classes in H_4(U; Z) at eta = 0, single-valued F."""
+    rep = tc.example36_orientation(n=8)
+    assert abs(rep["example36"] - 1) < 1e-6
+    assert abs(rep["lorentzian"] - round(rep["lorentzian"].real)) < 1e-6 and abs(abs(rep["lorentzian"]) - 1) < 1e-6
+    assert rep["eps"] == 1
+    for value, spread in rep["chart_ratios"].values():          # exactly 1; finite differences give ~1e-8
+        assert abs(value - 1) < 1e-7 and spread < 1e-7

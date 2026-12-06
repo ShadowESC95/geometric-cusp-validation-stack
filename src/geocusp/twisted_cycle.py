@@ -762,6 +762,98 @@ def torus_degrees(n: int = 16, R: float = 0.02, region: str = "--", angle: float
     return {"near": degree(near, R, R, n), "far corner 2": degree(corner(2), R, R, n),
             "far corner 1": degree(corner(1), R, R, n)}
 
+
+def example36_orientation(n: int = 10, R: float = 0.02, region: str = "--", angle: float = 1.1) -> dict:
+    """The sign of the Lorentzian near-end compact chain relative to example 36's oriented tube (GATE_6_GLOBAL,
+    section 7, "The sign relative to example 36"). A statement about classes in H_4(U; Z), at eta = 0, for
+    single-valued F.
+
+    Both are 4-cycles in the complement of {a d (ad - bc) = 0} in the chart (Z1, Z2, Z3, Z4), whose fourth homology
+    is Z (the complement is (C*)^2 times C^2 minus a smooth conic). So one closed form decides the relation: the
+    twistor form w = da db dc dd / (a d (ad - bc)), F = 1.
+      - example36: the period of w over the tube over the capped cycle of examples/weighted_boundary_cycle.py,
+        b = r u, c = r v, d = r^2, orientation (arg a, arg z, theta in [0, pi]) with r last, over (2 pi i)^4.
+      - lorentzian: the period of w over the near-end compact torus (beta, y counterclockwise, x clockwise, in that
+        order; Lemma T1) times the real transverse circle (last), over (2 pi i)^4. Evaluated as
+        G(x0) d^4x0 with d^4x0 = J0 (1/2) D3 dbeta dy dx dth; the full sum over th makes the branch of sqrt(rho)
+        irrelevant (n even).
+      - orientation_of_real_chain: sign det d x0 / d(alpha, rho, beta, th) = sign(-J0), J0 = det[p1, p2, e1, e2]:
+        the standard orientation of R^4 against the order (alpha, rho, beta) of Omega_eta, th last.
+      - eps = orientation_of_real_chain * round(lorentzian).
+      - chart_ratios: w in the charts at the other cusps (cyclic and reflected) over w in (Z1, Z2, Z3, Z4), as forms
+        on position space, at six random complex points (first value and spread)."""
+    import itertools
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+
+    Z, X = lc.real_square_twistors(region, angle)
+    p1, p2 = X[1] - X[0], X[2] - X[1]
+    if le.msq(p1 + p2) >= 0:
+        raise ValueError("Lemma T1 needs s < 0 at x2")
+    s_abs = abs(le.msq(p1 + p2))
+    e1, e2 = le._transverse_basis(p1, p2)
+    J0 = float(np.linalg.det(np.array([p1, p2, e1, e2]).T).real)
+    norm = (2j * np.pi) ** 4
+
+    def chart(x0, order):
+        return np.array(lc.chart_of_real_point(x0, Z[list(order)]))
+
+    def G(x0, order=(0, 1, 2, 3), h=1e-5):
+        J = np.empty((4, 4), complex)
+        for m in range(4):
+            dx = np.zeros(4)
+            dx[m] = h
+            J[:, m] = (chart(x0 + dx, order) - chart(x0 - dx, order)) / (2 * h)
+        a, b, c, d = chart(x0, order)
+        return np.linalg.det(J) / (a * d * (a * d - b * c))
+
+    ang = 2 * np.pi * np.arange(n) / n
+    half = 2 * np.pi * (np.arange(n) + 0.5) / n
+    tot = 0j
+    for psi, chi, xi in itertools.product(ang, ang, half):
+        beta, y, x = R * np.exp(1j * psi), R * np.exp(1j * chi), -np.exp(-1j * xi)
+        alpha = y * (x + beta * (1 - x))
+        rho = s_abs * beta * (1 - beta) * (1 - x) * y
+        D3 = np.linalg.det(np.array([
+            [y * (1 - x), x + beta * (1 - x), y * (1 - beta)],
+            [1, 0, 0],
+            [s_abs * (1 - 2 * beta) * (1 - x) * y, s_abs * beta * (1 - beta) * (1 - x), -s_abs * beta * (1 - beta) * y]]))
+        sq = np.sqrt(rho)
+        g = sum(G(X[1] + alpha * p1 + beta * p2 + sq * (np.cos(t) * e1 + np.sin(t) * e2)) for t in ang)
+        tot += g * J0 * 0.5 * D3 * (1j * beta) * (1j * y) * (1j * np.exp(-1j * xi))
+    lorentzian = tot * (2 * np.pi / n) ** 4 / norm
+
+    def tube_point(q, Ra=0.3, Rr=0.2):
+        a, z, r = Ra * np.exp(1j * q[0]), np.exp(1j * q[1]), Rr * np.exp(1j * q[3])
+        u = np.sqrt(abs(a * (z + 1))) * np.exp(1j * q[2])
+        return np.array([a, r * u, r * a * (z + 1) / u, r * r])
+
+    tot = 0j
+    for q in itertools.product(ang, half, np.pi * (np.arange(n) + 0.5) / n, ang):
+        q = np.array(q)
+        J = np.empty((4, 4), complex)
+        for m in range(4):
+            dq = np.zeros(4)
+            dq[m] = 1e-6
+            J[:, m] = (tube_point(q + dq) - tube_point(q - dq)) / 2e-6
+        a, b, c, d = tube_point(q)
+        tot += np.linalg.det(J) / (a * d * (a * d - b * c))
+    example36 = tot * (2 * np.pi / n) ** 3 * (np.pi / n) / norm
+
+    rng = np.random.default_rng(7)
+    pts = [X[1] + 0.3 * (rng.normal(size=4) + 1j * rng.normal(size=4)) for _ in range(6)]
+    base = np.array([G(q) for q in pts])
+    ratios = {}
+    for name, order in (("x3 cyclic", (1, 2, 3, 0)), ("x3 reflected", (2, 1, 0, 3)),
+                        ("x4 cyclic", (2, 3, 0, 1)), ("x1 cyclic", (3, 0, 1, 2))):
+        r = np.array([G(q, order) for q in pts]) / base
+        ratios[name] = (complex(r[0]), float(np.max(np.abs(r - r[0]))))
+    if abs(lorentzian - round(lorentzian.real)) > 1e-6:
+        raise RuntimeError("period not an integer: torus radius too large or n too small")
+    sign = float(np.sign(-J0))
+    return {"example36": complex(example36), "lorentzian": complex(lorentzian), "orientation_of_real_chain": sign,
+            "eps": sign * round(lorentzian.real), "chart_ratios": ratios}
+
 def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
                       edge_piece: bool = False) -> dict:
     """Plain numbers for the solver: how far the Lorentzian chain is attached to the local chains.
