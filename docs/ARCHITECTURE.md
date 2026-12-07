@@ -28,7 +28,7 @@ separate processes and never imported.
                      |
                      v
   the two integration cycles                         contour_homology.py, twisted_cycle.py,
-  (contour -> keyhole chain -> tubes over the         pinch_regions.py
+  (contour -> keyhole chain -> tubes over the         twisted_basis.py, pinch_regions.py
   geometric cycle; resolutions; the global space)
 ```
 

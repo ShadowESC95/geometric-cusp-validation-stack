@@ -468,6 +468,56 @@ The double pole, $`4M[F]`$, is the image of the first two terms. Without
 this form the comparison would be an identity of integrals presented as one
 of chains, which the gate excludes.
 
+*The size of the space, and the double pole on a basis*
+(`geocusp.twisted_basis`; criteria fixed before each run).
+
+- *Dimension 3.* In Baikov variables $`z_i=x_{0i}^2`$ the integral is
+  $`\int d^4z\,G^{\gamma}\prod_iz_i^{\beta_i}`$, with $`G`$ the Gram
+  determinant and $`\gamma=(D-5)/2`$. The master function has 3 critical
+  points on $`\{G\prod z_i\ne0\}`$, in all four draws (the prediction, 3,
+  was fixed before the run). That is the signed Euler characteristic, and
+  the dimension of the twisted cohomology for non-resonant exponents.
+  - For the exponents of $`z^p`$ non-resonance holds when $`p`$ and $`\eta`$
+    are not integers. An internal review computed the GKZ facet values
+    ($`\nu_i=1\pm p`$, $`|\nu|-D/2=2-\eta`$, and $`\eta`$ on the four
+    collinear facets), the normalised volume (3) and Newton
+    non-degeneracy.
+  - The resonance sits at $`\eta=0`$, on the collinear facets: the
+    divisors over the edges. The count alone cannot see it; it is 3 there
+    too.
+- *The double pole for every power.* In the one-fold Mellin–Barnes form of
+  the box with indices $`(1+q,1-q,1+q,1-q)`$, the only pinch as
+  $`\eta\to0`$ is between $`w=q-1`$ and $`w=q-1+\eta`$, both double poles.
+  Its residue gives the double pole $`4M[z^q]`$ for every $`q`$, in one
+  normalisation. The Lorentzian period equals this function on the strip
+  $`|\operatorname{Re}q|<\eta`$, so this is its continuation. Numerically,
+  $`q=p-2,\dots,p+2`$ agree to $`10^{-11}`$.
+- *A basis.* $`z^{p-1}w`$, $`z^pw`$ and $`z^{p+1}w`$ are independent: closing
+  the contour splits each period into three local behaviours at
+  $`T/S=0`$, and the $`3\times3`$ determinant does not vanish (stable
+  between 30 and 60 digits).
+  - The first criterion of this test failed: the determinant over the
+    product of the column norms was $`6\times10^{-8}`$ and
+    $`7\times10^{-13}`$. It falls like $`\eta^5`$ whatever the rank,
+    because the columns grow like $`\eta^{-3}`$. The failure is recorded,
+    and the second criterion was fixed before its run.
+- *What this gives.* The double-pole identity $`4M[F]`$ holds for the three
+  weights of a basis of the twisted cohomology.
+  - For $`z^{p\pm1}`$ this goes beyond Theorem G. Their Lorentzian
+    integrals diverge, so they are not in its class of weights.
+  - It is still an identity of numbers, weight by weight. It does not
+    extend by linearity: $`M[F]`$ is defined for forms $`F(z)w`$ only.
+- *What it does not give: a statement about classes.* That needs three
+  things, all open:
+  - a frame of cycles that stays a basis at $`\eta=0`$ (the frame of local
+    solutions degenerates there, its normalised determinant proportional
+    to $`\eta`$);
+  - the tube as a twisted cycle for $`\eta\ne0`$;
+  - a map from the position-space chains to the Baikov space.
+- Reviewed internally. The review re-derived the formula, checked it
+  against Feynman parameters to $`10^{-12}`$, and corrected the scope as
+  stated here.
+
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 
 | Step | Where | Relative faces and their control | Status |

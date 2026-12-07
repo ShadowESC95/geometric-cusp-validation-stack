@@ -37,7 +37,7 @@ polar divisor.
 
 At a glance:
 
-- **674 tests** and **63 worked example groups**, all passing
+- **677 tests** and **63 worked example groups**, all passing
 - Python 3.10 or later; core dependencies NumPy, SciPy, SymPy, mpmath, Matplotlib, pandas; optional JAX, python-flint, pySecDec, VTK, Pillow
 - A desktop window, **Cusp Studio**: solver pages, a 1D-to-nD explorer, and renders through matplotlib, VTK, ParaView, Blender, SALOME and FreeCAD ([docs/STUDIO.md](docs/STUDIO.md))
 - MIT licensed. No review by a specialist yet: "reviewed" in this repository means internal reviews
@@ -174,7 +174,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'          # add ,render for VTK and Pillow; ,rigorous for python-flint
 
-make test        # 674 tests, about forty minutes
+make test        # 677 tests, about forty minutes
 make examples    # 63 example groups, about three minutes
 make studio      # Cusp Studio, the desktop window
 ```
@@ -502,6 +502,7 @@ src/geocusp/                 implementation
   cusp_local.py                             position space: edge pieces, keyholes, timelike kinematics, the quarter-strip rule
   contour_homology.py                       from the contour to the keyhole chain; the timelike construction
   twisted_cycle.py                          the chains as twisted cycles: the model, the corners and tubes, the sign, weights with branches
+  twisted_basis.py                          the twisted cohomology in Baikov variables (dimension 3); the double pole on a basis
   pinch_regions.py                          the collinear pinch, the weights of its blow-up, the global octahedral resolution (exact)
   coulomb.py                                a uniform (Coulomb-branch) mass as the regulator
   hpl.py, hpl_exact.py                      harmonic polylogarithms; exact expansion at z = -1
@@ -510,7 +511,7 @@ src/geocusp/                 implementation
   studio/                                   Cusp Studio: pages, the n-dimensional explorer, the job runner and worker
   (others)                                  the wider campaign: matrix model, continuum, amplituhedron sampler, bridges
 examples/                    63 worked example groups (python -m examples.run_suite)
-tests/                       674 tests
+tests/                       677 tests
 docs/                        derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/                     runners for the wider campaign; make_gate6_figures.py; install_desktop_entry.py
 external/                    pysecdec, arb and sage: working checks with outside packages; the rest are untested templates

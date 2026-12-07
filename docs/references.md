@@ -98,6 +98,9 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 58. Blender (Blender Foundation), https://www.blender.org/. Renders with the Cycles path tracer, and `.blend` files.
 59. SALOME, https://www.salome-platform.org/, and FreeCAD, https://www.freecad.org/. The scenes as exact solids (STEP, BREP, STL), through SALOME's GEOM module and FreeCAD's Part workbench.
 60. C. Geuzaine, J.-F. Remacle, *Gmsh: a three-dimensional finite element mesh generator with built-in pre- and post-processing facilities*, Int. J. Numer. Meth. Engng 79 (2009) 1309. Surface meshes of the exported STEP files.
+61. P. A. Baikov, *Explicit solutions of the multi-loop integral recurrence relations and its application*, Nucl. Instrum. Meth. A 389 (1997) 347, arXiv:hep-ph/9611449. The Baikov variables of `twisted_basis`.
+62. R. N. Lee, A. A. Pomeransky, *Critical points and number of master integrals*, JHEP 11 (2013) 165, arXiv:1308.6676. The count of critical points behind the dimension 3.
+63. J. Huh, *The maximum likelihood degree of a very affine variety*, Compos. Math. 149 (2013) 1245, arXiv:1207.0553; T. Bitoun, C. Bogner, R. P. Klausen, E. Panzer, *Feynman integral relations from parametric annihilators*, Lett. Math. Phys. 109 (2019) 497, arXiv:1712.09215. The number of critical points as the signed Euler characteristic, and as the number of master integrals.
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are
