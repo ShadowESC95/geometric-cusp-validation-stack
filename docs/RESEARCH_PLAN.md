@@ -36,8 +36,8 @@ section 6. The open steps, roughly in the order they depend on each other:
    exponents $`\eta`$, $`2\eta`$, $`2\eta-1`$ and the branches of $`F`$; the
    torus is then not a twisted cycle and the statement needs the
    regularisation.
-5. **The far-end corner tori** with branches (the near end is done at
-   $`\eta=0`$).
+5. **Weights with branches at $`\eta\ne0`$** (at $`\eta=0`$ both ends are
+   done, for both diagonals spacelike).
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.

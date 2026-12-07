@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **673 pytest tests and 63 example groups**. This page says how
+The suite has **674 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-670 passed, 3 skipped          (about forty minutes)
+671 passed, 3 skipped          (about forty minutes)
 PASS: all 63 example groups    (about three minutes)
 ```
 

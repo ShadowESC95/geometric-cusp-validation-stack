@@ -927,6 +927,99 @@ def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8,
             "example36": {k: complex(tube[k] / (norm * m)) for k, (_, m) in weights.items()},
             "max_abs_re_L": float(re_max), "max_im_L_minus_pi": float(im_excess)}
 
+
+def far_end_lifted_periods(corner: int, ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8, nxi: int = 16,
+                           R_b: float = 0.002, R_Y: float = 0.0008, region: str = "--", angle: float = 1.1) -> dict:
+    """Weights with branches at the far end (GATE_6_GLOBAL section 7, "Weights with branches"): the far-end corner torus
+    `corner` (1: the edge (2,3); 2: the edge (3,4); both at the cusp x3, Proposition T-double-prime) against the lifted
+    tube, on the cover where L = log z is single-valued.
+
+    The torus: b = R_b e^{i psi}, Y = R_Y e^{i chi} counterclockwise, x = -e^{-i xi} clockwise, the transverse angle q
+    last; as a part of the Lorentzian chain it carries the sign sign(-J0) * (-1). At the far end the global cross-ratio
+    is z ~ -1/x (the chart coordinate at x3 is 1/z: the cyclic relabelling inverts the cross-ratio), so the lift is
+    L = i xi + Log(z e^{-i xi}), xi in (-pi, pi), cut at the cap x = 1 where the transverse circle collapses. The square
+    roots are continuous products and the offset x0 - x3 is computed directly (no cancellation). The form is the global
+    w = -4i s t d^4x0 / prod x0i^2, equal to the chart form at every cusp.
+
+    Returns the period of F w over the torus divided by (2 pi i)^4 M[F], for F = 1, z^p (each p), log^2 z + pi^2 and
+    log^4 z, and the range of L on the quadrature nodes (max |Re L|, max |Im L| - pi). Near the caps L is a small
+    disc around +-i pi, of radius O(R_Y/T). The tori must be small: |Re L| grows like 2 sqrt(2 R_Y (1+T)/T), so the
+    radii must shrink with T; the defaults keep L near the unit-circle segment for T >~ 0.1 (at R_b = 0.05 it
+    reaches |Re L| = 0.6, and 2.0 at angle 2.3). Both diagonals must be spacelike (T > 0).
+
+    The second edge piece (near end at x4, far corners at x1) is congruent to this one: with both diagonals
+    spacelike the relabelling i -> i+2 is a proper orthochronous rotation."""
+    import itertools
+    import math
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+
+    if corner not in (1, 2):
+        raise ValueError("corner must be 1 or 2")
+    eta = np.diag([1.0, -1.0, -1.0, -1.0])
+    msq = lambda v: (lambda w: w @ eta @ w)(np.asarray(v, complex))
+    Z, X = lc.real_square_twistors(region, angle)
+    p1, p2 = X[1] - X[0], X[2] - X[1]
+    s_loc = msq(p1 + p2).real
+    s, t = msq(X[2] - X[0]).real, msq(X[3] - X[1]).real
+    if s >= 0:
+        raise ValueError("the corner parametrisation needs s < 0")
+    e1, e2 = le._transverse_basis(p1, p2)
+    J0 = float(np.linalg.det(np.array([p1, p2, e1, e2]).T).real)
+    T = t / s
+    if not T > 0:
+        raise ValueError("the corners of Proposition T'' need both diagonals spacelike (T = t/s > 0); "
+                         "for T < -1 corner 2 is centred at v* = -b k e")
+    grid = np.linspace(0, 2 * np.pi, 3601)
+    a_s = grid[int(np.argmax([np.real((np.cos(q) * e1 + np.sin(q) * e2) @ eta @ (X[1] - X[3])) for q in grid]))]
+    E, Ep = np.cos(a_s) * e1 + np.sin(a_s) * e2, -np.sin(a_s) * e1 + np.cos(a_s) * e2
+    sq, k, C2 = math.sqrt(abs(s_loc)), math.sqrt(T / (T + 1)), 2 * math.sqrt(T * (1 + T))
+
+    def offset(psi, chi, xi, q):                            # x0 - x3
+        b, Y = R_b * np.exp(1j * psi), R_Y * np.exp(1j * chi)
+        x = -np.exp(-1j * xi)
+        root_1mx = math.sqrt(2 * math.cos(xi / 2)) * np.exp(-1j * xi / 4)
+        root_Y = math.sqrt(R_Y) * np.exp(1j * chi / 2)
+        if corner == 1:
+            A = Y * (1 - b * (1 - x))
+            r = b * np.sqrt(1 - b) * root_1mx * root_Y
+            return b * A * p1 - b * p2 + sq * r * (np.cos(q) * E + np.sin(q) * Ep)
+        rootP2 = np.sqrt((T + 1 - b) / (T + 1)) * root_1mx * root_Y
+        ve, vp = b * (k + rootP2 * np.cos(q)), b * rootP2 * np.sin(q)
+        a_ = (-T - (ve ** 2 + vp ** 2) / b + C2 * ve / b) / (T + 1 - b) + Y
+        return b * a_ * p1 - b * p2 + sq * (ve * E + vp * Ep)
+
+    weights = {"1": (lambda L: 1.0 + 0 * L, 1.0)}
+    weights.update({f"z^{p}": (lambda L, p=p: np.exp(p * L), np.sin(np.pi * p) / (np.pi * p)) for p in ps})
+    weights["log^2 z + pi^2"] = (lambda L: L * L + np.pi ** 2, 2 * np.pi ** 2 / 3)
+    weights["log^4 z"] = (lambda L: L ** 4, np.pi ** 4 / 5)
+    x3 = X[2]
+    shifts = [x3 - X[i] for i in range(4)]
+    ang = 2 * np.pi * np.arange(n) / n
+    gx, gw = np.polynomial.legendre.leggauss(nxi)
+    tot = {key: 0j for key in weights}
+    re_max, im_excess, h = 0.0, -np.inf, 1e-6
+    for psi, chi in itertools.product(ang, ang):
+        for xi, wx in zip(np.pi * gx, np.pi * gw):
+            for q in ang:
+                d0 = offset(psi, chi, xi, q)
+                cols = []
+                for m in range(4):
+                    e = [0.0] * 4
+                    e[m] = h
+                    cols.append((offset(psi + e[0], chi + e[1], xi + e[2], q + e[3]) -
+                                 offset(psi - e[0], chi - e[1], xi - e[2], q - e[3])) / (2 * h))
+                I = [msq(d0 + shifts[i]) for i in range(4)]
+                g = -4j * s * t / (I[0] * I[1] * I[2] * I[3]) * np.linalg.det(np.array(cols).T)
+                L = 1j * xi + np.log(I[1] * I[3] * s / (I[0] * I[2] * t) * np.exp(-1j * xi))
+                re_max, im_excess = max(re_max, abs(L.real)), max(im_excess, abs(L.imag) - np.pi)
+                for key, (f, _) in weights.items():
+                    tot[key] += g * f(L) * wx
+    scale = (2 * np.pi / n) ** 3 / (2j * np.pi) ** 4
+    sign = float(np.sign(-J0)) * -1.0
+    return {"ratios": {key: complex(sign * tot[key] * scale / m) for key, (_, m) in weights.items()},
+            "max_abs_re_L": float(re_max), "max_im_L_minus_pi": float(im_excess)}
+
 def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
                       edge_piece: bool = False) -> dict:
     """Plain numbers for the solver: how far the Lorentzian chain is attached to the local chains.

@@ -482,3 +482,17 @@ def test_near_end_chain_is_the_lifted_tube_for_weights_with_branches():
         for value in rep[side].values():
             assert abs(value - 1) < 1e-7
     assert rep["max_abs_re_L"] < 0.3 and rep["max_im_L_minus_pi"] < 0.05
+
+
+def test_far_end_tori_are_the_lifted_tube_for_weights_with_branches():
+    """The two far-end corner tori (at x3) on the cover where log z is single-valued. Criteria fixed before the run
+    (the second run; the first, with the wrong lift and then at larger tori, is recorded in GATE_6_GLOBAL, "Weights
+    with branches"): at radii 0.002 and 0.0008, both corners give ratio 1 to 1e-6 for F = 1, z^p at five exponents
+    (one complex), log^2 z + pi^2 and log^4 z, and L stays near the unit-circle segment on the quadrature nodes
+    (|Re L| < 0.3, |Im L| < pi + 0.05)."""
+    with pytest.raises(ValueError):
+        tc.far_end_lifted_periods(1, region="-+", angle=1.1)
+    for corner in (1, 2):
+        rep = tc.far_end_lifted_periods(corner, n=8, nxi=16)
+        assert all(abs(v - 1) < 1e-6 for v in rep["ratios"].values()), rep["ratios"]
+        assert rep["max_abs_re_L"] < 0.3 and rep["max_im_L_minus_pi"] < 0.05

@@ -45,12 +45,13 @@ settle that.** What it proves:
     the tube once; the near-end compact chain is $`+1`$ times example 36's
     oriented tube in the fourth homology of the complement of the four
     cones, at $`\eta=0`$; and, for weights with branches, as classes on the
-    cover where $`\log z`$ is single-valued.
+    cover where $`\log z`$ is single-valued, at both ends of an edge piece
+    (both diagonals spacelike).
 - **Open** (the ledger of GATE_6_PROOF section 6): the lifts of the chains
   into the global resolved space of [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md)
   section 3; the integrability of the keyhole chain as a chain; the cusp
-  caps; the twisted local system on the divisors for $`\eta\ne0`$; the
-  far-end tori with branches. With a timelike diagonal, a candidate chain
+  caps; the twisted local system on the divisors for $`\eta\ne0`$ (where
+  the tori are not twisted cycles). With a timelike diagonal, a candidate chain
   over a rotated transverse base resolves the pinch but is not proved: an
   internal review found that its end field must first be made continuous
   (end of section 7).
@@ -847,8 +848,8 @@ $`x_{0i}^2=0`$ in the chart.
   $`\oint_\theta w=2\pi i\,\Omega_0`$ ($`|s|=1`$, far propagator frozen); and
   each cusp contributes $`+M[F]/\eta^2`$. Together these give the same
   sign. The review also checked the far corners directly in four
-  dimensions, at $`x_3`$ and at $`x_1`$, and the near end at $`x_4`$ (where
-  $`\operatorname{sign}(-J_0)=-1`$): all $`+1`$.
+  dimensions, at $`x_3`$ and at $`x_1`$, and the near end at $`x_4`$: all
+  $`+1`$.
 - *Scope.*
   - This is a statement about classes in $`H_4(U;\mathbb Z)`$, at
     $`\eta=0`$, for single-valued $`F`$. It is not a chain identity.
@@ -865,8 +866,8 @@ $`x_{0i}^2=0`$ in the chart.
     refuses a torus too large to be in $`U`$ (at radius $`0.5`$ the period
     is not an integer).
 
-**Weights with branches** (`twisted_cycle.near_end_lifted_periods`; at
-$`\eta=0`$, near end).
+**Weights with branches** (`twisted_cycle.near_end_lifted_periods` and
+`far_end_lifted_periods`; at $`\eta=0`$).
 
 - *The cover.* In $`U\cong(\mathbb C^*)^2_{a,d}\times X`$, with
   $`X=\mathbb C^2\setminus\{bc'=1\}`$ and $`z=bc'-1`$, take the cover
@@ -918,6 +919,60 @@ $`\eta=0`$, near end).
     Agreement is to $`4\times10^{-13}`$ or better.
   - The review also gave a cell-by-cell computation of the twisted
     homology of $`X`$: dimensions $`(0,0,1)`$ for a non-trivial monodromy.
+- *The far end* (`twisted_cycle.far_end_lifted_periods`; both diagonals
+  spacelike). The two corner tori at $`x_3`$ of Proposition T″ (corner 1
+  next to the edge $`(2,3)`$, corner 2 next to $`(3,4)`$) lift the same way.
+  - *The lift.* At the far end the global cross-ratio is $`z\simeq-1/x`$:
+    the chart coordinate at $`x_3`$ of Proposition T⁗ is $`1/z`$, since the
+    cyclic relabelling of the twistors inverts the cross-ratio (their
+    product is 1 to $`10^{-14}`$). So the lift has the near-end form,
+    $`L=i\xi+\operatorname{Log}(z\,e^{-i\xi})`$ with $`x=-e^{-i\xi}`$, cut at
+    the cap $`x=1`$. There the transverse circle collapses for both corners
+    (for corner 2 to its centre), so the chain is closed.
+  - *Orientation.* $`\operatorname{sign}(-J_0)\cdot(-1)\cdot(b,Y,x,q)`$, with
+    $`x`$ clockwise, as found before for $`F=1`$.
+  - *Two failed runs, kept.* The first took $`z\simeq-x`$ from
+    Proposition T⁗ and used $`L=-i\xi+\operatorname{Log}(z\,e^{i\xi})`$. It
+    failed: ratios from $`-0.5`$ to $`6.5`$, and $`\operatorname{Im}L`$ up to
+    $`\pi+1.71`$. With the lift corrected and the criteria unchanged, the
+    pre-set radii $`R_b=0.05`$, $`R_Y=0.02`$ gave ratio 1 but took $`L`$ out
+    of $`N`$: $`|\operatorname{Re}L|`$ up to $`0.6`$, and up to $`2.0`$ at the
+    second shape, where the quadrature also converged slowly. Both are
+    recorded in the scripts.
+  - *The check* (second run, criteria fixed before it, radii
+    $`R_b=0.002`$, $`R_Y=0.0008`$, the offset $`x_0-x_3`$ computed
+    directly). Both corners, at two shapes: ratio 1 to $`3\times10^{-8}`$
+    for $`z^p`$ at five exponents (one complex), $`\log^2z+\pi^2`$ and
+    $`\log^4z`$; on the quadrature nodes $`|\operatorname{Re}L|\le0.21`$ and
+    $`|\operatorname{Im}L|<\pi`$.
+  - *Radius.* $`|\operatorname{Re}L|`$ grows like
+    $`2\sqrt{2R_Y(1+T)/T}`$, with $`T=t/s`$, so the radii must shrink with
+    $`T`$. The family of tori between the two radii stays in $`U`$ (an
+    internal review: the smallest invariant along it is bounded below), so
+    the class does not change.
+  - *Internal review.* An independent implementation, with exact Jacobians
+    by automatic differentiation, gives 1 to $`10^{-12}`$ (the
+    $`3\times10^{-8}`$ above is finite-difference noise). It checked:
+    - the lift against $`-1/x`$, and the degenerate faces at
+      $`\xi=\pm\pi`$ for both corners;
+    - the orientation from the real chain at four shapes, for both corners;
+    - eleven further exponents near and away from the integers, and
+      weights with poles outside $`N`$;
+    - negative controls (poles inside the torus's range of $`L`$ but off
+      the segment), which fail as they should.
+
+    By dense sampling up to the caps, $`|\operatorname{Im}L|\le\pi+5\times10^{-3}`$:
+    near a cap $`L`$ is a small disc around $`\pm i\pi`$, inside $`N`$.
+  - *The other edge piece.* With both diagonals spacelike the relabelling
+    $`i\to i+2`$ is a proper orthochronous rotation, so the second edge
+    piece (near end at $`x_4`$, far corners at $`x_1`$) is congruent to the
+    first; the review checked it numerically at three shapes. So the
+    statement holds at all four cusps.
+  - With a timelike diagonal ($`T<-1`$) corner 2 is centred elsewhere, and
+    the function refuses that case.
+  - Once closedness and $`L\subset N`$ hold, the period for $`F=1`$ fixes
+    the class. The other weights check the set-up of the lift; they are not
+    independent evidence.
 - *What the radius check does not test.* Independence of the radius $`R`$
   checks only that the family stays in $`U`$, and the quadrature. A chain
   cut at a fixed $`x\ne1`$ has radius-independent periods too, because its
@@ -929,8 +984,12 @@ $`\eta=0`$, near end).
     around the $`\beta`$ and $`y`$ circles. The torus is then not a
     twisted cycle, and it carries $`(e^{2\pi i\eta}-1)^{-2}`$; the
     regularised statement is open.
-  - It covers the near end only. The far-end corner tori should follow
-    the same way but are not done.
+  - It covers both ends of both edge pieces, with both diagonals
+    spacelike.
+  - Proposition T″ assumes $`F`$ holomorphic on a strip. For weights
+    holomorphic only on $`N`$, tying the Lorentzian double pole to the
+    tori needs a variant of T″ that keeps the bidisc's values of $`L`$ in
+    $`N`$. At small radii that variant holds, but it is not written.
   - It covers the compact chain only. The step from the real chain to it
     is still Lemma S.
 

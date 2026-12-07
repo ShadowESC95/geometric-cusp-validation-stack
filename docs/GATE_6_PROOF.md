@@ -516,9 +516,10 @@ internal review):
    relative to example 36"; reviewed internally, with a second route that
    does not use the chain conventions, and direct checks at the other
    cusps). For weights with branches the same holds as classes on the
-   cover where $`\log z`$ is single-valued, at $`\eta=0`$ and the near
-   end, for every weight holomorphic near the unit circle (GATE_6_GLOBAL,
-   "Weights with branches").
+   cover where $`\log z`$ is single-valued, at $`\eta=0`$ and at both ends
+   of both edge pieces (both diagonals spacelike), for every weight
+   holomorphic near the unit circle (GATE_6_GLOBAL, "Weights with
+   branches").
 4. **The lifts of the chains into the resolved space**, near the edges,
    the cusps and the lines: $`\Sigma`$, $`\Sigma_\sigma`$, the two
    homotopies, $`\Sigma_1`$, the slice chain and $`K`$. Not checked.
@@ -534,17 +535,26 @@ internal review):
    coordinate. So faces there need regularisation, not only "period
    tends to 0".
 7. **From the radius-$`R`$ tori to the tubes over $`C`$, with branches.**
-   - At the near end and $`\eta=0`$ this is settled as a homology on the
-     cover where $`\log z`$ is single-valued: there is one class, so it
-     holds for every weight holomorphic near the unit circle
-     (GATE_6_GLOBAL, "Weights with branches"; reviewed internally).
-   - Still open: the far-end corner tori, and $`\eta\ne0`$, where the
-     torus is not a twisted cycle and the statement needs the
-     regularisation.
+   - At $`\eta=0`$ this is settled as a homology on the cover where
+     $`\log z`$ is single-valued: there is one class, so it holds for
+     every weight holomorphic near the unit circle (GATE_6_GLOBAL,
+     "Weights with branches"; reviewed internally).
+     - The near end was done first.
+     - The far-end corner tori followed, once the lift was taken from the
+       global cross-ratio ($`z\simeq-1/x`$ there). Two runs failed first:
+       a wrong lift, then tori too large for the neighbourhood of the
+       segment. Both failures are recorded.
+     - The second edge piece is congruent to the first, by a proper
+       rotation.
+     - All of this is for both diagonals spacelike.
+   - Still open: $`\eta\ne0`$, where the torus is not a twisted cycle and
+     the statement needs the regularisation; and, for weights holomorphic
+     only near the segment, a variant of Proposition T″ that keeps the
+     bidisc's values of $`L`$ there.
 
 **So condition 2 with spacelike diagonals is not closed.** Items 1, 2 and 3
-are in place as stated (item 1 for iterated integrals only), item 7 at the
-near end and $`\eta=0`$, and items 4, 5, 6 and the rest of 7 remain,
+are in place as stated (item 1 for iterated integrals only), item 7 at
+$`\eta=0`$, and items 4, 5, 6 and the rest of 7 remain,
 followed by a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
