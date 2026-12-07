@@ -214,9 +214,15 @@ these properties:
 - It has 20 cones on 13 rays and is smooth.
 - It is symmetric under the real structure $`b\leftrightarrow c`$.
 - Every cone lies on one side of the tie hyperplane.
-- In every chart the strict transform of $`ad-bc`$ is resolved: one of its
-  monomials is a single variable to the power 1, or a constant. So the
-  divisor has normal crossings.
+- Every cone lies on one side of the tie hyperplane, so in every chart the
+  strict transform of $`ad-bc`$ is a unit, or a unit times
+  $`(1-\text{monomial})`$. It is then smooth and transverse to every
+  coordinate stratum, so the divisor has normal crossings. (An earlier
+  version gave as the reason that one monomial is a single variable or a
+  constant. That inference is invalid: $`u_i-u_j`$ does not cross
+  $`u_i=0`$ and $`u_j=0`$ normally. The conclusion held for this fan only
+  because it respects the tie hyperplane. An internal review found the
+  gap, and the check in `cusp_fan_report` now requires a constant term.)
 - The form has a log pole exactly on the rays of the half-space
   $`w_a+w_d\ge w_b+w_c`$.
 - $`z`$ is a coordinate on seven divisors: the soft ray $`(1,1,1,1)`$, the
@@ -230,7 +236,109 @@ and at its mirror do not commute while they share a cone. Inserting the
 fixed ray $`v+\bar v`$ first separates them.
 
 What this does not cover: the faces of GATE_6_GLOBAL Proposition H on the
-null lines $`L_{12}`$, $`L_3`$, $`L_4`$, which are not on edges.
+null lines $`L_{12}`$, $`L_3`$, $`L_4`$, which are not on edges. This fan
+also depends on the chart: at $`x_3`$ the two charts give fans that differ
+by a flop. The next paragraph replaces it by one global space.
+
+**One global resolved space** (`pinch_regions.octahedral_resolution`).
+Work on $`G(2,4)`$, the lines $`AB`$ in twistor space: complexified,
+conformally compactified position space. The torus $`T`$ of twistor
+rescalings acts on it.
+
+- *The configuration.*
+  - *Fixed points.* $`T`$ has six fixed points, the lines $`(ij)`$: the
+    four cusps and two points $`q_{13}=(13)`$, $`q_{24}=(24)`$. These two
+    are null-separated from all four cusps; the real structure exchanges
+    them, so neither is real.
+  - *Invariant lines.* There are twelve: the pencils of lines through
+    $`Z_i`$ in a plane $`Z_iZ_jZ_k`$. Four are the edges of the square, and
+    eight join a cusp to $`q_{13}`$ or $`q_{24}`$.
+  - *Invariant surfaces.* There are eleven: the eight $`\alpha`$/$`\beta`$
+    planes, and three quadrics $`Q(ij|kl)\cong\mathbb P^1\times\mathbb P^1`$,
+    the lines meeting two opposite fixed lines.
+  - Points, lines and planes are the vertices, edges and faces of the
+    octahedron $`\Delta(2,4)`$; the quadrics are its three inner squares.
+- *The chart at $`x_2`$.* Up to normalisation, $`a=-\langle AB14\rangle`$,
+  $`b=\langle AB13\rangle`$, $`c=-\langle AB24\rangle`$,
+  $`d=\langle AB23\rangle`$, $`ad-bc=\langle AB12\rangle`$, and
+  $`\langle AB34\rangle=1`$.
+  - So $`b=0`$ and $`c=0`$ are the light cones of $`q_{13}`$ and $`q_{24}`$.
+  - The four lines and four planes through $`x_2`$ are coordinate
+    subspaces. The edges are $`\{b=c=d=0\}`$ and $`\{a=b=c=0\}`$, the lines
+    to $`q_{13}`$, $`q_{24}`$ are $`\{a=b=d=0\}`$, $`\{a=c=d=0\}`$, and the
+    planes are $`\{a=b=0\},\{c=d=0\},\{b=d=0\},\{a=c=0\}`$.
+  - No other stratum meets the chart: the subgroup $`t\mapsto(1,1,t,t)`$
+    of $`T`$ scales $`a,b,c,d`$ by $`t`$, so every closed $`T`$-invariant set
+    meeting it contains $`x_2`$.
+- *The construction.* Blow up, in order:
+  1. the six fixed points;
+  2. the twelve lines;
+  3. on every line, the closure of $`E_{\rm line}`$ intersected with the
+     strict transform of the light cone of either endpoint (the two agree
+     off the endpoints, because the two cones are tangent along the line);
+  4. the eight planes.
+
+  The quadrics are not blown up; the divisors already cross normally along
+  them. Within each step the centres are disjoint when they are blown up,
+  so their order does not matter. The result is invariant under $`S_4`$
+  (permutations of $`Z_1,\dots,Z_4`$) and under the real structure, and is
+  defined without chart choices once the order of the four steps is
+  fixed. It is not minimal.
+- *Result at $`x_2`$* (criteria fixed before the run). At $`x_2`$ the steps
+  are star subdivisions at:
+  - (1) $`(1,1,1,1)`$;
+  - (2) $`(0,1,1,1),(1,1,1,0),(1,1,0,1),(1,0,1,1)`$;
+  - (3) $`(0,1,1,2),(2,1,1,0),(1,2,0,1),(1,0,2,1)`$;
+  - (4) $`(0,1,0,1),(0,0,1,1),(1,1,0,0),(1,0,1,0)`$.
+
+  The checks:
+  - Every star is an ordinary blow-up, and the fan is smooth after every
+    step, with no repair: 28 cones on 17 rays.
+  - Every cone lies on one side of the tie hyperplane. So the total
+    transform of all six Plücker divisors, $`abcd\,(ad-bc)`$, has normal
+    crossings. An internal review checked this independently in all 28
+    charts with Gröbner bases.
+  - The fan is invariant under the stabiliser of $`(12)`$ in $`S_4`$ and
+    under $`b\leftrightarrow c`$.
+  - The face $`w_a=0`$ is the edge fan above.
+- *Globally.* The six charts $`\{\langle AB\,kl\rangle\ne0\}`$ cover
+  $`G(2,4)`$, and they are $`S_4`$-equivalent. Each preimage is the toric
+  variety of the same fan. So the space is smooth, and the boundary has
+  normal crossings, everywhere.
+- *The flop is gone.* The eight lines to $`q_{13}`$, $`q_{24}`$ are what
+  remove it. Without them the plane centres meet, for example
+  $`\alpha(1)\cap\beta(123)`$ is the line from $`x_2`$ to $`q_{13}`$. The
+  result then depends on the order: four different fans over twelve
+  orders, two of them not symmetric.
+- *A recorded failure.* The first attempt did step 3 on the square edges
+  only. It failed its pre-set criterion: four cones cross the tie
+  hyperplane, where the strict transform is $`u_1-u_3`$, not normal
+  crossing with $`b=0`$ or $`c=0`$. The reason is that the light cones of
+  $`q_{13}`$, $`q_{24}`$ are tangent to that of $`x_2`$ along the lines
+  joining them, just as the cones of $`x_2`$ and $`x_3`$ are tangent along
+  the edge.
+- *What it gives.*
+  - $`z`$ extends to a regular map from the space to $`\mathbb P^1`$,
+    because every cone lies on one side of the tie hyperplane.
+  - $`z`$ varies along nine divisors at $`x_2`$, each a log pole. The other
+    divisors have $`z`$ fixed at $`0`$, $`-1`$ or $`\infty`$. Only three of
+    the nine meet the real Lorentzian slice: the soft divisor and the two
+    edge divisors $`(0,1,1,2)`$, $`(2,1,1,0)`$. The divisors over the
+    planes, the lines to $`q_{13}`$, $`q_{24}`$ and those points have no
+    real points.
+- *Scope.*
+  - This new fan does not refine the 13-ray fan above; it replaces it.
+    Results tied to particular cones of the old fan need re-deriving. The
+    edge fan is unchanged.
+  - Only the reduced four-dimensional space is resolved. There is no
+    radial direction for $`D=4+2\eta`$.
+  - The lines $`L_3`$, $`L_4`$ of GATE_6_GLOBAL Lemma N are not
+    $`T`$-invariant and are not blown up. The divisor needs no repair
+    along them, but if the chains need those blow-ups they come on top.
+  - $`L_{12}`$ is the edge $`(1,2)`$: steps 2 and 3 give a smooth
+    refinement of Lemma N's weighted blow-up there.
+  - The lifts of the chains into this space are a separate question,
+    not addressed here.
 
 **Reality conditions.** Let $`Z_1,\dots,Z_4`$ be the momentum twistors of a
 real light-like square, $`x_i=(Z_{i-1}Z_i)`$, and

@@ -1,6 +1,6 @@
 # Cusp benchmark validation
 
-The benchmark snapshot contains **655 pytest tests and 63 example groups**.
+The benchmark snapshot contains **656 pytest tests and 63 example groups**.
 The 60th example group was added in commit
 `ab067d159aa92c3abef94b4eaf8cb69eaaaa3a33` on `main`. The example runner defines the coverage of this snapshot.
 

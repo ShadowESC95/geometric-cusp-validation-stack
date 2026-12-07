@@ -151,7 +151,7 @@ def cusp_fan(order=CUSP_RAYS_FIXED_FIRST, symmetric_refinement: bool = True):
 
 def cusp_fan_report(order=CUSP_RAYS_FIXED_FIRST) -> dict:
     """Smoothness, refinement of the tie hyperplane w_a + w_d = w_b + w_c, resolution of the strict transform of
-    ad - bc in every chart (one monomial a single variable to the power 1, or a constant), pole order of the form
+    ad - bc in every chart (after removing the common monomial, one of the two terms is a constant), pole order of the form
     along every ray, and symmetry under the real structure b <-> c."""
     fan = cusp_fan(order)
     u = sp.symbols("u1:5")
@@ -164,9 +164,10 @@ def cusp_fan_report(order=CUSP_RAYS_FIXED_FIRST) -> dict:
         P = sp.Poly(f, *u)
         common = sp.Mul(*[u[j] ** min(m[j] for m in P.monoms()) for j in range(4)])
         terms = sp.Add.make_args(sp.expand(sp.simplify(f / common)))
-        if not (len(terms) == 2 and any(t.is_number or (len(t.free_symbols) == 1 and sp.Poly(t, *u).total_degree() == 1)
-                                        for t in (abs(x) if x.is_number else -x if x.could_extract_minus_sign() else x
-                                                  for x in terms))):
+        # Normal crossings need a constant term: then the strict transform is {monomial = constant}, smooth and
+        # transverse to every coordinate stratum. A strict transform u_i - u_j is NOT normal crossing with u_i = 0 and
+        # u_j = 0 (an earlier version of this check accepted it; an internal review found the gap).
+        if not (len(terms) == 2 and any(t.is_number for t in terms)):
             resolved = False
         jac = sp.Matrix([[sp.diff(x, uj) for uj in u] for x in (A, B, C, D)]).det()
         num, den = sp.fraction(sp.together(sp.factor(sp.simplify(jac / (A * D * f)))))
@@ -254,3 +255,85 @@ def line_junctions(lams=tuple(10.0 ** (-k) for k in range(1, 9)), region: str = 
                 for lam in lams)
     out["L12"] = {"abc_over_d": float(small)}
     return out
+
+
+# --------------------------------------------------------------------------
+# One global resolved space: the octahedral construction on G(2,4)
+# --------------------------------------------------------------------------
+# Fixed points of the torus of twistor rescalings on G(2,4): the four cusps and the quad-cut points q13 = (13),
+# q24 = (24). Invariant lines: the twelve pencils (four square edges, eight cusp-to-quad-cut lines). Invariant planes:
+# the eight alpha/beta planes. Blow up in order of the steps below; in the chart at x2 (a ~ <14>, b ~ <13>, c ~ <24>,
+# d = <23>, ad - bc = <12>) each step is a star subdivision at these rays.
+OCTAHEDRAL_STEPS = [
+    [(1, 1, 1, 1)],                                              # (1) the fixed point x2
+    [(0, 1, 1, 1), (1, 1, 1, 0), (1, 1, 0, 1), (1, 0, 1, 1)],    # (2) edge (2,3), edge (1,2), x2-q13, x2-q24
+    [(0, 1, 1, 2), (2, 1, 1, 0), (1, 2, 0, 1), (1, 0, 2, 1)],    # (3) E_line cap cone of the far endpoint
+    [(0, 1, 0, 1), (0, 0, 1, 1), (1, 1, 0, 0), (1, 0, 1, 0)],    # (4) beta(123), alpha(2), alpha(1), beta(124)
+]
+# The first attempt had step (3) on the square edges only; four cones then cross the tie hyperplane (the light cones of
+# q13 and q24 are tangent to that of x2 along the lines joining them), so it is not snc for b = 0, c = 0.
+OCTAHEDRAL_STEPS_EDGES_ONLY = [OCTAHEDRAL_STEPS[0], OCTAHEDRAL_STEPS[1], OCTAHEDRAL_STEPS[2][:2], OCTAHEDRAL_STEPS[3]]
+
+
+def octahedral_resolution(steps=OCTAHEDRAL_STEPS, random_orders: int = 30, seed: int = 11) -> dict:
+    """The chart at x2 of the octahedral resolution (GATE_6_CLOSURE section 3, "One global resolved space"): an S4- and
+    real-structure-invariant log resolution of (G(2,4), the six Plucker divisors), defined without chart choices once
+    the order of the four steps is fixed. The six fixed-point charts cover G(2,4) and each preimage is the toric variety
+    of this fan.
+
+    Returns: whether every star is an ordinary blow-up (the sum of the generators of the minimal cone) and the fan is
+    smooth after every step; whether the centres of each step are pairwise disjoint when blown up (so the order inside
+    a step is irrelevant), confirmed on random orders; whether every cone lies on one side of the tie hyperplane (snc for
+    a, b, c, d and ad - bc); invariance under the stabiliser of (12) in S4; whether the face w_a = 0 is the edge fan;
+    the rays carrying z as a coordinate; the numbers of cones and rays."""
+    import random
+
+    def minimal(fan, v):
+        for cone in fan:
+            lam = list(sp.Matrix(cone).T.LUsolve(sp.Matrix(v)))
+            if all(x >= 0 for x in lam):
+                return cone, lam
+
+    def build(order_steps):
+        fan = [((1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))]
+        ordinary, smooth, disjoint = True, True, True
+        for step in order_steps:
+            mins = {}
+            for v in step:
+                cone, lam = minimal(fan, v)
+                ordinary &= all(x in (0, 1) for x in lam)
+                mins[v] = frozenset(g for g, x in zip(cone, lam) if x > 0)
+            for i, v in enumerate(step):
+                for w in step[i + 1:]:
+                    disjoint &= not any(mins[v] | mins[w] <= set(c) for c in fan)
+            for v in step:
+                fan = _star(fan, v)
+                smooth &= all(abs(sp.Matrix(c).det()) == 1 for c in fan)
+        return fan, ordinary, smooth, disjoint
+
+    as_set = lambda fan: {tuple(sorted(c)) for c in fan}
+    fan, ordinary, smooth, disjoint = build(steps)
+    ref = as_set(fan)
+    rnd = random.Random(seed)
+    same = all(as_set(build([rnd.sample(s, len(s)) for s in steps])[0]) == ref for _ in range(random_orders))
+    tie = lambda v: v[0] + v[3] - v[1] - v[2]
+    perms = {"(a,c)(b,d)": (2, 3, 0, 1), "(a,b)(c,d)": (1, 0, 3, 2), "(a,d)(b,c)": (3, 2, 1, 0), "b<->c": (0, 2, 1, 3)}
+    face = set()
+    for c in fan:
+        rays = [v for v in c if v[0] == 0]
+        if len(rays) == 3:
+            face.add(tuple(sorted(v[1:] for v in rays)))
+    rays = sorted({v for c in fan for v in c})
+    return {
+        "cones": len(fan),
+        "rays": len(rays),
+        "ordinary_blowups": ordinary,
+        "smooth_after_every_step": smooth,
+        "centres_disjoint_within_steps": disjoint,
+        "random_orders_agree": same,
+        "refines_tie_hyperplane": all(min(tie(v) for v in c) >= 0 or max(tie(v) for v in c) <= 0 for c in fan),
+        "symmetries": {k: {tuple(sorted(tuple(v[p[i]] for i in range(4)) for v in c)) for c in fan} == ref
+                       for k, p in perms.items()},
+        "edge_face_is_edge_fan": face == {tuple(sorted(c)) for c in FAN_SYMMETRIC},
+        "z_coordinate_rays": [v for v in rays if tie(v) == 0 and v not in ((0, 1, 0, 0), (0, 0, 1, 0))],
+    }

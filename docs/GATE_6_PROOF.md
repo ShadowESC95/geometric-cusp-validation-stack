@@ -54,9 +54,9 @@ constructed:
 What is still missing is listed, item by item, in the ledger at the end
 of section 6 ("What is missing for condition 2 with spacelike
 diagonals"). In short: the slice homologies are one chain for iterated
-integrals only (Lemma S); the resolutions exist locally but not as one
-space; the chains are not yet lifted into it; and the faces on the
-divisors need the twisted local system.
+integrals only (Lemma S); one global resolved space now exists
+(GATE_6_CLOSURE section 3), but the chains are not yet lifted into it;
+and the faces on the divisors need the twisted local system.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -491,18 +491,21 @@ internal review):
    - Still missing: the integral over $`K`$ is only iterated. Absolute
      integrability of $`K`$ as a chain, or a regularisation, is needed for
      the downstream steps as chains.
-2. *A resolved space containing every row.* Only local pieces exist:
-   - smooth fans with normal crossings at a generic point of an edge and
-     at each cusp corner (GATE_6_CLOSURE section 3);
-   - the blow-ups along $`L_{12}`$, $`L_3`$, $`L_4`$ (Lemma N);
-   - the junctions at the cusps, and two away from them.
-
-   There is no global resolved space yet. The cusp fan is not invariant
-   under the chart change at $`x_3`$, $`(a,b,c,d)\to(d,c,b,a)`$: the two
-   fans have the same rays and differ by a flop. So one fan per cusp must
-   be fixed, and the edge refinements matched along each edge between its
-   two cusps. The twistor resolutions are of the reduced, four-dimensional
-   space; the extra radial coordinate of $`D=4+2\eta`$ is not included.
+2. *A resolved space containing every row.* There is now one global
+   space (GATE_6_CLOSURE section 3, "One global resolved space").
+   - It is the blow-up of $`G(2,4)`$ along the strata of the octahedral
+     configuration: six fixed points, twelve lines, a $`(1,1,2)`$ step on
+     every line, eight planes.
+   - It is smooth, with normal crossings for all six Plücker divisors.
+   - It is invariant under $`S_4`$ and the real structure, and defined
+     without chart choices once the order of the steps is fixed. So the
+     flop at $`x_3`$ and the matching of edge refinements no longer arise.
+   - It was reviewed internally, with an independent check in all 28
+     charts. A first attempt failed its pre-set criterion; that is
+     recorded.
+   - What it does not include: the radial coordinate of $`D=4+2\eta`$;
+     the blow-ups along $`L_3`$, $`L_4`$ (not $`T`$-invariant; the form
+     vanishes there, Lemma N); and the lifts of the chains (item 4).
 3. *Orientation.* Each compact torus has $`|\text{degree}|=1`$, and degree
    times residue sign is $`+1`$ at every end (both $`-1`$ with the
    orientation of the Lorentzian chain). So the four cusp units have the
@@ -532,9 +535,9 @@ internal review):
    with $`O(\sqrt R)`$ corrections and branches. It is an argument, not
    yet a chain with faces.
 
-**So condition 2 with spacelike diagonals is not closed.** Items 1 and 3
-are in place as stated, item 2 locally, and items 4 to 7 remain, followed
-by a review of the whole assembled argument.
+**So condition 2 with spacelike diagonals is not closed.** Items 1, 2 and 3
+are in place as stated (item 1 for iterated integrals only), and items 4
+to 7 remain, followed by a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
@@ -614,8 +617,8 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above, of which items 4 to 7 remain, item 2 holds
-  only locally and item 1 only for iterated integrals;
+- (b) is the ledger above, of which items 4 to 7 remain and item 1
+  holds only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

@@ -62,3 +62,23 @@ def test_line_junctions():
         assert r[k]["quadric_deviation_over_eps_per_lam"] < 100 and r[k]["constant_spread_over_eps_per_lam"] < 100
         assert min(abs(v) for v in r[k]["direction"]) > 0.1
     assert r["L12"]["abc_over_d"] < 1e-12
+
+
+def test_octahedral_resolution_is_one_global_space():
+    """Ledger item 2. Blowing up G(2,4) along the strata of the octahedral configuration (six fixed points, twelve lines,
+    the (1,1,2) step on every line, eight planes) needs no chart choices once the order of the steps is fixed, and
+    resolves all six Plucker divisors. Criteria fixed
+    before the run: in the chart at x2, ordinary blow-ups, smooth after every step, centres disjoint within each step
+    (order irrelevant), every cone on one side of the tie hyperplane, invariant under the stabiliser of (12) in S4 and
+    b <-> c, and the face w_a = 0 equal to the edge fan. The first attempt (step (3) on the square edges only) failed
+    the tie-hyperplane criterion; that failure is kept as a test as well."""
+    rep = pr.octahedral_resolution(random_orders=10)
+    assert (rep["cones"], rep["rays"]) == (28, 17)
+    assert rep["ordinary_blowups"] and rep["smooth_after_every_step"]
+    assert rep["centres_disjoint_within_steps"] and rep["random_orders_agree"]
+    assert rep["refines_tie_hyperplane"] and all(rep["symmetries"].values()) and rep["edge_face_is_edge_fan"]
+    assert len(rep["z_coordinate_rays"]) == 9
+    first = pr.octahedral_resolution(pr.OCTAHEDRAL_STEPS_EDGES_ONLY, random_orders=0)
+    assert first["smooth_after_every_step"] and not first["refines_tie_hyperplane"]
+    assert not pr.cusp_fan_report([v for s in pr.OCTAHEDRAL_STEPS_EDGES_ONLY for v in s])["strict_transform_resolved"]
+    assert pr.cusp_fan_report([v for s in pr.OCTAHEDRAL_STEPS for v in s])["strict_transform_resolved"]
