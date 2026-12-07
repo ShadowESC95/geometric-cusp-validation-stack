@@ -7,10 +7,11 @@ integral, and the Lorentzian edge chain (the coefficient of the collinear
 singularity at a light-like edge, divided by -2*pi*i). See
 docs/GATE_6_FUNCTIONAL.md, docs/GATE_6_CLOSURE.md and docs/GATE_6_BOUNDS.md.
 
-Run ``python -m geocusp.solver`` to open the desktop window, or use the
-``functional``, ``edge``, ``two-loop``, ``contour``, ``cd`` and ``rim``
-subcommands in a terminal. Everything runs in this process: there is no
-server and no network access.
+Run ``python -m geocusp.solver`` to open the original desktop window,
+``python -m geocusp.solver studio`` (or ``geocusp-studio``) for Cusp Studio,
+or use the ``functional``, ``edge``, ``two-loop``, ``contour``, ``cd`` and
+``rim`` subcommands in a terminal. Everything runs on this machine: there is
+no server and no network access.
 """
 from __future__ import annotations
 
@@ -956,7 +957,8 @@ def rim_slice(t: float, lam: float, s: float) -> dict:
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(prog="geocusp-solver", description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command")
-    sub.add_parser("gui", help="open the desktop window (default)")
+    sub.add_parser("gui", help="open the original desktop window (default)")
+    sub.add_parser("studio", help="open Cusp Studio: every page, the n-dimensional explorer and the renders")
 
     fun = sub.add_parser("functional", help="evaluate the three functionals on a weight")
     fun.add_argument("--logs", type=float, nargs="*", default=[pi**2, 0, 1],
@@ -1103,6 +1105,10 @@ def main(argv=None) -> None:
     rim.add_argument("--s", type=float, default=.27)
 
     args = parser.parse_args(argv)
+    if args.command == "studio":
+        from .studio import main as studio
+
+        raise SystemExit(studio([]))
     if args.command in (None, "gui"):
         try:
             from .solver_gui import run

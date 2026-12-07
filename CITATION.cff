@@ -1,14 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 title: "Geometric Cusp Validation Stack"
-abstract: "Symbolic and numerical study of the four-point cusp geometry of the loop amplituhedron in planar N=4 super Yang-Mills: blow-ups and residues, the two-loop logarithm integrand, and the contour that extracts the cusp anomalous dimension."
+abstract: "Symbolic and numerical study of the four-point light-like Wilson loop with a Lagrangian insertion in planar N=4 super Yang-Mills: where the unit-circle rule for the cusp anomalous dimension comes from in the Lorentzian position-space integral, the double pole 4M[F] derived from the real domain, the resolution of the polar divisor, and the comparison of the Lorentzian and geometric integration cycles; with written proofs, checks set before they were run, a desktop studio and renders."
 type: software
 authors:
   - name: "ShadowESC95"
-version: 3.1.0
+version: 3.2.0
 license: MIT
 repository-code: "https://github.com/ShadowESC95/geometric-cusp-validation-stack"
 keywords:
+  - light-like Wilson loop
+  - Lagrangian insertion
   - amplituhedron
   - scattering amplitudes
   - cusp anomalous dimension

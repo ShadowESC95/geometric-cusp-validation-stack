@@ -1,4 +1,4 @@
-.PHONY: install fast full test examples amp gallery manifest backends clean
+.PHONY: install fast full test examples amp gallery manifest backends studio renders tools desktop-entry clean
 install:
 	python -m pip install -e '.[all,test]'
 fast:
@@ -14,6 +14,14 @@ manifest:
 	PYTHONPATH=src python scripts/build_manifest.py
 backends:
 	PYTHONPATH=src python scripts/backend_report.py
+studio:
+	PYTHONPATH=src python -m geocusp.studio
+renders:
+	PYTHONPATH=src python -m geocusp.render all --backend matplotlib --backend paraview --backend blender
+tools:
+	PYTHONPATH=src python -m geocusp.render tools
+desktop-entry:
+	PYTHONPATH=src python scripts/install_desktop_entry.py
 
 test:
 	PYTHONPATH=src pytest -q
