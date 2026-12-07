@@ -515,8 +515,10 @@ internal review):
    36's cycle with example 36's own orientation (GATE_6_GLOBAL, "The sign
    relative to example 36"; reviewed internally, with a second route that
    does not use the chain conventions, and direct checks at the other
-   cusps). For weights with branches the periods agree numerically; the
-   class statement needs local coefficients (item 6).
+   cusps). For weights with branches the same holds as classes on the
+   cover where $`\log z`$ is single-valued, at $`\eta=0`$ and the near
+   end, for every weight holomorphic near the unit circle (GATE_6_GLOBAL,
+   "Weights with branches").
 4. **The lifts of the chains into the resolved space**, near the edges,
    the cusps and the lines: $`\Sigma`$, $`\Sigma_\sigma`$, the two
    homotopies, $`\Sigma_1`$, the slice chain and $`K`$. Not checked.
@@ -531,13 +533,19 @@ internal review):
    $`L_{12}`$), and $`F`$ branches on that divisor, where $`z`$ is a
    coordinate. So faces there need regularisation, not only "period
    tends to 0".
-7. **The homotopy from the radius-$`R`$ tori to the tubes over $`C`$**,
-   with $`O(\sqrt R)`$ corrections and branches. It is an argument, not
-   yet a chain with faces.
+7. **From the radius-$`R`$ tori to the tubes over $`C`$, with branches.**
+   - At the near end and $`\eta=0`$ this is settled as a homology on the
+     cover where $`\log z`$ is single-valued: there is one class, so it
+     holds for every weight holomorphic near the unit circle
+     (GATE_6_GLOBAL, "Weights with branches"; reviewed internally).
+   - Still open: the far-end corner tori, and $`\eta\ne0`$, where the
+     torus is not a twisted cycle and the statement needs the
+     regularisation.
 
 **So condition 2 with spacelike diagonals is not closed.** Items 1, 2 and 3
-are in place as stated (item 1 for iterated integrals only), and items 4
-to 7 remain, followed by a review of the whole assembled argument.
+are in place as stated (item 1 for iterated integrals only), item 7 at the
+near end and $`\eta=0`$, and items 4, 5, 6 and the rest of 7 remain,
+followed by a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
@@ -623,7 +631,7 @@ particular construction, the capped lift, becomes one of two routes.
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's
   oriented tube in $`H_4(U;\mathbb Z)`$ at $`\eta=0`$ for single-valued $`F`$
-  (GATE_6_GLOBAL, "The sign relative to example 36"). For weights with
-  branches only the periods are compared. So (c) is met for the sign and
-  the normalisation; it is not yet met for multivalued weights as
-  classes.
+  (GATE_6_GLOBAL, "The sign relative to example 36"), and for weights
+  with branches as classes on the cover where $`\log z`$ is single-valued
+  ("Weights with branches"). So (c) is met at the near end, at
+  $`\eta=0`$; the far-end corner tori and $`\eta\ne0`$ are not done.

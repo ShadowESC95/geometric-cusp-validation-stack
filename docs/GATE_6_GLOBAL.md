@@ -1,64 +1,63 @@
 # Gate 6: the two cycles on the line of log z
 
-**Status.** [GATE_6_PROOF.md](GATE_6_PROOF.md) left one question open: are
-the geometric cycle and the Lorentzian Feynman cycle globally the same,
-with a comparison chain between them and every collision of moving poles
-accounted for? **This document does not answer that.** It proves a weaker
-statement: after push-forward to $`L=\log z`$ the two cycles define the
-same functional on holomorphic weights, in the leading infrared term, at
-every light-like square and with a rate. For the integral over the
-contour no comparison chain is given, and GATE_6_PROOF section 6, items 1
-and 2, stay open as written. Section 7 gives a comparison chain in the
-cusp-local model: there the Lorentzian chain on a slab through the cusp
-is homologous to a regularised chain whose leading part is a compact
-chain around the two exceptional divisors, with the period of the capped
-cycle at $`\eta=0`$. For the full integrand, with the transverse
-angle integrated, the keyhole chain of an edge piece in tubes around
-the edge and around the next edge is homologous to three regularised
-local chains at the corners plus chains with one circle or none; the
-compact chain at the near end is a tube over the geometric cycle; and
-the three corner terms account for the whole double pole of the edge
-piece. Away from the tubes the chain is treated one divisor at a time,
-with the circle of the keyhole kept where it cannot be shrunk
-(Propositions R and R′ with Lemma M, written out in full and
-reviewed with corrections), and the faces
-reproduce the exact single pole of the edge piece. With spacelike
-diagonals and $`0<\eta<\tfrac12`$ the passage from $`\Sigma`$ to the
-keyhole chain is a homology in the sense of Proposition H: a homology at
-fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals,
-relative to the edges and the null lines through the cusps along
-$`p_1`$. The null field now vanishes at the cusps; without that, the
-earlier construction has a genuine zero within $`10^{-11}`$ of $`x_3`$.
-Lemmas H1 to H4 are proved and reviewed, with corrections. The
-last two to be completed were the lower bound in Lemma H2 and Lemma H4,
-the integrability of the end chain at $`\varepsilon=0`$, region by
-region with explicit local bounds at the cusps. The step from
-$`\Sigma`$ to the end chain is also written at $`\varepsilon=0`$
-directly (Lemmas H5, H5′ and Proposition H at $`\varepsilon=0`$), with
-tubes around the edges and the lines whose face integrals tend to zero
-along sequences of radii. A first internal review found gaps there (the
-shrink step, the right side of (M) next to the closing edges inside the
-cusp balls, the rank-one band at the edge $`(1,2)`$, the lines for
-$`t<1`$, the order of the limits). A second internal review, after
-their correction, found the step proved in substance, with seven local
-errors, now corrected. The cusp-cap estimate is still a scaling
-argument. With a timelike diagonal it is not available. A candidate
-chain over a rotated transverse base resolves the pinch but is not
-proved; an internal review found that its end field must first be made
-continuous (end of section 7).
+**Status.** [GATE_6_PROOF.md](GATE_6_PROOF.md) asks whether the geometric
+cycle and the Lorentzian Feynman cycle are the same as chains: a comparison
+chain between them, with every face controlled. **This document does not
+settle that.** What it proves:
 
-The weaker statement is Theorem U of
-[GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, together with two
-elementary lemmas (G1, G2) and one piece of bookkeeping (G3). An earlier
-draft of this document claimed more: that the identification on the line
-of $`\log z`$ settles the global question, and that no chain between the
-two cycles can exist. A separate review found both claims unsupported,
-and the second false. They are withdrawn; section 8 says what is open.
+- **Theorem G** (sections 1 to 6). After push-forward to $`L=\log z`$ the
+  two cycles define the same functional on holomorphic weights, in the
+  leading infrared term, at every light-like square and with a rate. It is
+  Theorem U of [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md) restated, with two
+  elementary lemmas (G1, G2) and one piece of bookkeeping (G3). An earlier
+  draft claimed more: that this settles the global question, and that no
+  chain between the two cycles can exist. A review found both claims
+  unsupported and the second false; they are withdrawn.
+- **The comparison as chains, step by step** (section 7):
+  - *Cusp-local model.* The Lorentzian chain on a slab through the cusp is
+    homologous to a regularised chain whose leading part is a compact chain
+    around the two exceptional divisors, with the period of the capped cycle
+    at $`\eta=0`$.
+  - *Full integrand, in tubes around the edges.* The keyhole chain of an
+    edge piece is homologous to three regularised corner chains plus chains
+    with at most one circle; the compact chains are tubes over the geometric
+    cycle (exactly at the near end, Proposition T‴; to leading order at the
+    far end, Proposition T⁗); the three corner terms account for the whole
+    double pole of the edge piece.
+  - *Outside the tubes.* One divisor at a time, with the circle of the
+    keyhole kept where it cannot be shrunk (Propositions R and R′ with
+    Lemma M; reviewed, with corrections); the faces reproduce the exact
+    single pole of the edge piece.
+  - *From the contour $`\Sigma`$ to the keyhole chain* (spacelike diagonals,
+    $`0<\eta<\tfrac12`$). A homology in the sense of Proposition H, relative
+    to the edges and the null lines through the cusps along $`p_1`$: at
+    fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals
+    (Lemmas H1 to H4, reviewed, with corrections). The null field vanishes
+    at the cusps; without that, the earlier construction has a genuine zero
+    within $`10^{-11}`$ of $`x_3`$. Also written at $`\varepsilon=0`$
+    directly (Lemmas H5, H5′ and Proposition H at $`\varepsilon=0`$), with
+    tubes whose face integrals tend to zero along sequences of radii;
+    reviewed internally twice, with corrections. The cusp-cap estimate is
+    still a scaling argument.
+  - *The slices as one chain* (Lemma S, an identity of iterated integrals),
+    *the null lines* (Lemma N) and *their junctions with the cusps*.
+  - *Orientation and the sign against example 36.* Each compact torus covers
+    the tube once; the near-end compact chain is $`+1`$ times example 36's
+    oriented tube in the fourth homology of the complement of the four
+    cones, at $`\eta=0`$; and, for weights with branches, as classes on the
+    cover where $`\log z`$ is single-valued.
+- **Open** (the ledger of GATE_6_PROOF section 6): the lifts of the chains
+  into the global resolved space of [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md)
+  section 3; the integrability of the keyhole chain as a chain; the cusp
+  caps; the twisted local system on the divisors for $`\eta\ne0`$; the
+  far-end tori with branches. With a timelike diagonal, a candidate chain
+  over a rotated transverse base resolves the pinch but is not proved: an
+  internal review found that its end field must first be made continuous
+  (end of section 7).
 
 In all three kinematic regions the Lorentzian side rests on the
-computer-verified certificate of
-[GATE_6_CONTOUR.md](GATE_6_CONTOUR.md). Nothing here has been read by a
-specialist.
+computer-verified certificate of [GATE_6_CONTOUR.md](GATE_6_CONTOUR.md).
+The reviews are internal; nothing here has been read by a specialist.
 
 Code: `geocusp.solver.global_equivalence`,
 `python -m geocusp.solver equivalence`.
@@ -853,11 +852,9 @@ $`x_{0i}^2=0`$ in the chart.
 - *Scope.*
   - This is a statement about classes in $`H_4(U;\mathbb Z)`$, at
     $`\eta=0`$, for single-valued $`F`$. It is not a chain identity.
-  - For weights with branches the periods of $`F\,w`$ over the two
-    chains agree, $`(2\pi i)^4M[F]`$, numerically to $`10^{-9}`$ for
-    $`z^{0.3}`$, $`z^{-0.4}`$ and $`\log^2z+\pi^2`$, with the branch
-    continued along each chain and cut at the cap. $`H_4(U;\mathbb Z)`$
-    does not cover that case, which needs local coefficients.
+  - For weights with branches, $`H_4(U;\mathbb Z)`$ does not apply
+    directly. The next paragraph covers them, at $`\eta=0`$ and the near
+    end, on the cover where $`\log z`$ is single-valued.
   - $`U`$ does not distinguish the cusps: all four tubes are one class
     there. Which cusp a unit belongs to still rests on Propositions T‴
     and T⁗.
@@ -867,6 +864,75 @@ $`x_{0i}^2=0`$ in the chart.
   - The function checks the near end only for $`s<0`$ at $`x_2`$ and
     refuses a torus too large to be in $`U`$ (at radius $`0.5`$ the period
     is not an integer).
+
+**Weights with branches** (`twisted_cycle.near_end_lifted_periods`; at
+$`\eta=0`$, near end).
+
+- *The cover.* In $`U\cong(\mathbb C^*)^2_{a,d}\times X`$, with
+  $`X=\mathbb C^2\setminus\{bc'=1\}`$ and $`z=bc'-1`$, take the cover
+  $`\tilde X=\{(b,c',L):e^L=bc'-1\}`$ on which $`L=\log z`$ is single-valued.
+  Restrict it to $`\tilde X_N=L^{-1}(N)`$, with $`N`$ a contractible
+  neighbourhood of the segment $`\{\operatorname{Re}L=0,\ |\operatorname{Im}L|\le\pi\}`$
+  (for example $`|\operatorname{Re}L|<0.3`$, $`|\operatorname{Im}L|<\pi+0.05`$).
+- *Topology.* $`L:\tilde X_N\to N`$ is a Lefschetz fibration with fibre
+  $`\mathbb C^*`$. Its two critical values $`\pm i\pi`$ (where $`z=-1`$)
+  both have the fibre circle as vanishing cycle. So
+  $`\tilde X_N\simeq S^2`$, and
+  $`H_4\big((\mathbb C^*)^2\times\tilde X_N;\mathbb Z\big)\cong\mathbb Z`$.
+  The generator is the lift of example 36's tube: its capped cycle lifts
+  to a 2-sphere, with the fibre circle collapsing at both ends
+  $`L=\pm i\pi`$.
+- *The near-end chain lifts to a closed chain.* Continue $`L`$ along it,
+  $`L=i\xi+\operatorname{Log}(z\,e^{-i\xi})`$ with $`x=-e^{-i\xi}`$ and
+  $`\xi\in(-\pi,\pi)`$.
+  - The two ends of the $`x`$-loop sit at $`x=1`$, where $`\rho=0`$ and
+    the transverse circle collapses. So they leave no boundary.
+  - Its values of $`L`$ stay in $`N`$: on the sampled points at
+    $`R=0.02`$, $`|\operatorname{Re}L|\le0.11`$ and
+    $`|\operatorname{Im}L|<\pi`$. At $`R=0.05`$ an independent dense
+    sampling found $`|\operatorname{Im}L|\le\pi+0.014`$.
+  - So the lifted chain is $`m`$ times the lifted tube, and one period
+    gives $`m=1`$.
+- *Consequence.* For every weight $`F`$ holomorphic on $`N`$,
+  $`\int F\,w`$ over the near-end chain equals $`\int F\,w`$ over example
+  36's tube, which is $`(2\pi i)^4M[F]`$. This includes:
+  - $`z^p`$ for every complex $`p`$;
+  - polynomials in $`\log z`$;
+  - the benchmark weights $`\bar F^{(0)},\dots,\bar F^{(3)}`$. They are
+    regular at $`z=-1`$, so they are holomorphic near $`L=\pm i\pi`$.
+
+  $`N`$ hugs the unit-circle segment rather than a full strip. The
+  two-loop weight's polylogarithms have cuts on $`\operatorname{Im}L=\pm\pi`$
+  away from $`z=-1`$.
+- *Checks* (criteria fixed before the run).
+  - At $`R=0.02`$, for $`z^p`$ at five exponents (one complex),
+    $`\log^2z+\pi^2`$ and $`\log^4z`$, both periods over
+    $`(2\pi i)^4M[F]`$ are 1 to $`1.4\times10^{-12}`$.
+  - An internal review checked independently:
+    - sixteen exponents near and away from the integers;
+    - five kinematic settings;
+    - ten exact forms;
+    - the Fourier coefficients of the relation on the cyclic cover;
+    - weights with poles outside $`N`$.
+
+    Agreement is to $`4\times10^{-13}`$ or better.
+  - The review also gave a cell-by-cell computation of the twisted
+    homology of $`X`$: dimensions $`(0,0,1)`$ for a non-trivial monodromy.
+- *What the radius check does not test.* Independence of the radius $`R`$
+  checks only that the family stays in $`U`$, and the quadrature. A chain
+  cut at a fixed $`x\ne1`$ has radius-independent periods too, because its
+  faces lie in the 3-folds $`x=\text{const}`$, where the 4-form vanishes.
+  Closedness comes from $`\rho=0`$ at $`x=1`$.
+- *Scope.*
+  - This is a homology (a 5-chain on the cover), not a homotopy, and it is
+    at $`\eta=0`$ only. For $`\eta\ne0`$, $`\rho^\eta`$ has monodromy
+    around the $`\beta`$ and $`y`$ circles. The torus is then not a
+    twisted cycle, and it carries $`(e^{2\pi i\eta}-1)^{-2}`$; the
+    regularised statement is open.
+  - It covers the near end only. The far-end corner tori should follow
+    the same way but are not done.
+  - It covers the compact chain only. The step from the real chain to it
+    is still Lemma S.
 
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the

@@ -854,6 +854,79 @@ def example36_orientation(n: int = 10, R: float = 0.02, region: str = "--", angl
     return {"example36": complex(example36), "lorentzian": complex(lorentzian), "orientation_of_real_chain": sign,
             "eps": sign * round(lorentzian.real), "chart_ratios": ratios}
 
+
+def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8, nxi: int = 16, R: float = 0.02,
+                            region: str = "--", angle: float = 1.1) -> dict:
+    """Weights with branches at eta = 0 (GATE_6_GLOBAL section 7, "Weights with branches").
+
+    On the cover of U where L = log z is single-valued, restricted to a contractible neighbourhood N of the segment
+    {Re L = 0, |Im L| <= pi}, the class of the lifted tube over example 36's capped cycle generates H_4 = Z. The
+    near-end compact chain, with L continued along it (L = i xi + Log(z e^{-i xi}), x = -e^{-i xi}, xi in (-pi, pi)),
+    lifts to a closed chain there: the transverse circle collapses at x = 1, the two ends of the x-loop. So one period
+    fixes it, and every weight F holomorphic on N has the same period over both chains, (2 pi i)^4 M[F].
+
+    Returns, for F = z^p (each p) and the weights log^2 z + pi^2 and log^4 z: the period over the near-end chain and over
+    example 36's lifted tube divided by (2 pi i)^4 M[F]; and the range of L on the chain (max |Re L|, max |Im L| - pi),
+    which must lie in N. Gauss-Legendre in xi (the cut at the cap), trapezoid rule in the other angles."""
+    import itertools
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+
+    Z, X = lc.real_square_twistors(region, angle)
+    p1, p2 = X[1] - X[0], X[2] - X[1]
+    s, t = le.msq(p1 + p2), le.msq(X[3] - X[1])
+    if s >= 0:
+        raise ValueError("the near-end chain of Lemma T1 needs s < 0 at x2")
+    e1, e2 = le._transverse_basis(p1, p2)
+    J0 = float(np.linalg.det(np.array([p1, p2, e1, e2]).T).real)
+    norm = (2j * np.pi) ** 4
+    dot = lambda u, v: u[0] * v[0] - u[1] * v[1] - u[2] * v[2] - u[3] * v[3]
+    weights = {f"z^{p}": (lambda L, p=p: np.exp(p * L), np.sin(np.pi * p) / (np.pi * p)) for p in ps}
+    weights["log^2 z + pi^2"] = (lambda L: L * L + np.pi ** 2, 2 * np.pi ** 2 / 3)
+    weights["log^4 z"] = (lambda L: L ** 4, np.pi ** 4 / 5)
+
+    def chart(x0):
+        return np.array(lc.chart_of_real_point(x0, Z))
+
+    def G(x0, h=1e-5):
+        J = np.empty((4, 4), complex)
+        for m in range(4):
+            dx = np.zeros(4)
+            dx[m] = h
+            J[:, m] = (chart(x0 + dx) - chart(x0 - dx)) / (2 * h)
+        a, b, c, d = chart(x0)
+        return np.linalg.det(J) / (a * d * (a * d - b * c))
+
+    ang = 2 * np.pi * np.arange(n) / n
+    gx, gw = np.polynomial.legendre.leggauss(nxi)
+    lor = {k: 0j for k in weights}
+    re_max, im_excess = 0.0, -np.inf
+    for (psi, chi), (xi, wx) in itertools.product(itertools.product(ang, ang), zip(np.pi * gx, np.pi * gw)):
+        beta, y, x = R * np.exp(1j * psi), R * np.exp(1j * chi), -np.exp(-1j * xi)
+        alpha = y * (x + beta * (1 - x))
+        rho = abs(s) * beta * (1 - beta) * (1 - x) * y
+        D3 = np.linalg.det(np.array([
+            [y * (1 - x), x + beta * (1 - x), y * (1 - beta)], [1, 0, 0],
+            [abs(s) * (1 - 2 * beta) * (1 - x) * y, abs(s) * beta * (1 - beta) * (1 - x), -abs(s) * beta * (1 - beta) * y]]))
+        sq = np.sqrt(rho)
+        jac = J0 * 0.5 * D3 * (1j * beta) * (1j * y) * (1j * np.exp(-1j * xi)) * wx * (2 * np.pi / n) ** 3
+        for th in ang:
+            x0 = X[1] + alpha * p1 + beta * p2 + sq * (np.cos(th) * e1 + np.sin(th) * e2)
+            I = [dot(x0 - X[i], x0 - X[i]) for i in range(4)]
+            L = 1j * xi + np.log(I[1] * I[3] * s / (I[0] * I[2] * t) * np.exp(-1j * xi))
+            re_max, im_excess = max(re_max, abs(L.real)), max(im_excess, abs(L.imag) - np.pi)
+            g = G(x0) * jac
+            for k, (f, _) in weights.items():
+                lor[k] += g * f(L)
+    sign = float(np.sign(-J0))
+    tube = {k: 0j for k in weights}
+    for phi, wp in zip(np.pi * gx, np.pi * gw):        # the lifted tube: w pulls back to 2 dpsi dphi dtheta domega
+        for k, (f, _) in weights.items():
+            tube[k] += 2 * (1j) ** 4 * f(1j * phi) * wp * (2 * np.pi) ** 2 * np.pi
+    return {"lorentzian": {k: complex(sign * lor[k] / (norm * m)) for k, (_, m) in weights.items()},
+            "example36": {k: complex(tube[k] / (norm * m)) for k, (_, m) in weights.items()},
+            "max_abs_re_L": float(re_max), "max_im_L_minus_pi": float(im_excess)}
+
 def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
                       edge_piece: bool = False) -> dict:
     """Plain numbers for the solver: how far the Lorentzian chain is attached to the local chains.
