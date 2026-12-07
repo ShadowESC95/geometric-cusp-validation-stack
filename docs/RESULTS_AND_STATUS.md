@@ -1,51 +1,51 @@
-# Current local status
+# Results and status
 
-The v3 stack is designed to expose, rather than hide, failures.
+A one-page summary. The full table, with every qualification, is in the
+[README](../README.md#status-at-a-glance); the proofs are in the documents it
+links. "Reviewed" means internal reviews; no specialist has reviewed this
+work.
 
-## Exact one-loop findings
+## Proved (written proofs, reviewed internally)
 
-The source chart canonical form is
+- **The edge statement.** At a light-like edge the real integration region,
+  with the Feynman $`-i0`$, maps to a path between the two lips of $`z=-1`$.
+  The collinear singularity has jump $`-2\pi i\,M[F]`$ on the edge segment
+  and none off it (GATE_6_CLOSURE).
+- **The double pole $`4M[F]`$** of the dimensionally regulated integral, for
+  the three benchmark weights and $`z^p`$, uniformly over the light-like
+  square, by two routes: an explicit contour with a certificate verified in
+  interval arithmetic (GATE_6_CONTOUR, GATE_6_BOUNDS), and the real
+  Lorentzian domain, as four cusp-local terms, with no contour (CUSP_LOCAL_MODEL).
+- **The single pole** of each edge piece and of the regulated integral.
+- **Holomorphy of the two- and three-loop weights at $`z=-1`$**, the second as
+  an exact identity in rational arithmetic.
+- **Which weights the rule needs**: holomorphy on the principal strip; poles
+  in two quarter strips change the answer by their residue, other sheets do
+  not enter (a negative control set before the run).
 
-```math
-\Omega_4^{(1)}=d\log x\wedge d\log y\wedge d\log z_0\wedge d\log w.
-```
+## Exact (computer algebra)
 
-For the adjacent-propagator blow-up
+- The one- and two-loop charts, forms and residues; the two-loop integrand
+  from its inequalities; the region is not a positive geometry in the strict
+  sense.
+- Where the weights $`(1,1,2)`$ come from (the tie plane and the real
+  structure), and one global resolved space: the octahedral blow-up of
+  $`G(2,4)`$, smooth with normal crossings and no chart choices.
 
-```math
-y=\rho\eta,
-\qquad
-w=\rho,
-```
+## The chain-level identity (Gate 6): open
 
-the exceptional residue is nonzero and proportional to
+The Lorentzian cycle is compared with four copies of the geometric cycle step
+by step: from the contour to the keyhole chain (Proposition H, also at zero
+Feynman regulator), the slices as one chain (Lemma S), the tubes at the
+edges and cusps, the orientation, the sign against example 36, and weights
+with branches at the near end. Still missing: the lifts of the chains into
+the global resolved space, the integrability of the keyhole chain as a chain,
+the cusp-cap estimate, the twisted statement for $`\eta\ne0`$, and the far-end
+tori with branches. With a timelike diagonal, one edge piece is not treated
+as a chain. The ledger is in GATE_6_PROOF section 6.
 
-```math
-\frac{dx}{x}\wedge\frac{d\eta}{\eta}\wedge\frac{dz_0}{z_0}.
-```
+## Checks that do not go through the argument
 
-The cross-ratio is
-
-```math
-z=\frac{z_0}{x}\eta,
-```
-
-so the projective normal coordinate and the established contour variable are related by an exact multiplicative map.
-
-For the homogeneous blow-up of the strict collinear line, the radial residue is zero at a generic point. The weighted blow-up with weights (1, 1, 2) in (b, c, d) yields a nonzero radial residue and preserves a variable cross-ratio. The one-loop CLI reports both checks.
-
-## Two-loop finding
-
-The collective blow-up gives the rational scalar scaling
-
-```math
-I_4^{(2)}\sim \rho^{-4},
-```
-
-with radial Jacobian $`\rho^3d\rho`$, giving a logarithmic differential-form scaling.
-
-The mutual bracket couples the two loop directions, so independent one-loop residue factorization is not a valid two-loop prescription.
-
-## Validation philosophy
-
-These are not claims that the user's full theory is proven. They are computationally testable structural results from the specified model/benchmark.
+A numerical integral over the contour itself; the regulated box from
+pySecDec; Arb enclosures of the reference values; a uniform mass as a second
+regulator.

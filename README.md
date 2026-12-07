@@ -1,44 +1,55 @@
 # Geometric Cusp Validation Stack
 
-A symbolic and numerical study of the four-point cusp geometry of the loop
-amplituhedron in planar N=4 super Yang–Mills: blow-ups and residues of the
-canonical form, the two-loop logarithm integrand, and the contour that
-extracts the cusp anomalous dimension.
+A symbolic and numerical study of the four-point light-like Wilson loop with
+a Lagrangian insertion in planar N=4 super Yang–Mills. The cusp anomalous
+dimension is a unit-circle average of the insertion function,
+$`\Gamma^{(L)}=-\tfrac4L\,M[\bar F^{(L-1)}]`$ with
+$`M[F]=\tfrac1{2\pi}\oint F`$. This repository asks where that circle comes
+from in the Lorentzian position-space integral over the insertion point, and
+how far the answer goes as a statement about integration cycles rather than
+numbers. It also covers the geometry behind it: blow-ups and residues of the
+canonical form, the two-loop logarithm integrand, the resolution of the
+polar divisor.
 
-It has two main results.
+**Main results.**
 
-- **The Lorentzian origin of the contour.** At a light-like edge the real
-  integration region, with the Feynman prescription, maps to a path between
-  the two lips of $`z=-1`$; the unit circle is one representative.
-- **The four-cusp decomposition.** The double pole of the integral is a sum
-  of four terms, one per cusp (proved for its Feynman-parameter form). Each
-  term is a triangle with two light-like sides, and is derived from the
-  real Lorentzian domain as an iterated integral: it is supported on the
-  edge segment, and it factorises into the position along the edge, the
-  collinear scale and the path between the lips.
+- **The edge statement.** At a light-like edge the real integration region,
+  with the Feynman $`-i0`$, maps to a path between the two lips of
+  $`z=-1`$; the unit circle is one representative. The collinear
+  singularity has jump $`-2\pi i\,M[F]`$ on the edge segment and none off it.
+- **The four-cusp decomposition.** The double pole of the regulated integral
+  is $`4M[F]`$, a sum of four cusp terms, each a triangle with two
+  light-like sides. It is derived from the real Lorentzian domain, for the
+  three benchmark weights and $`z^p`$, uniformly over the light-like square.
+- **Which weights the rule needs.** Poles in two quarter strips of
+  $`|\operatorname{Im}\log z|<\pi`$ add or subtract their residue; other
+  sheets do not enter. So the rule needs holomorphy on the principal strip.
+- **The geometry.** The weights $`(1,1,2)`$ of the blow-up that carries the
+  unit-circle functional are picked by the tie plane and the Lorentzian
+  real structure. One global resolved space exists: the blow-up of $`G(2,4)`$
+  along the strata of an octahedral configuration, smooth with normal
+  crossings, with no chart choices.
+- **The cycles.** The Lorentzian chain is compared with four copies of the
+  geometric cycle step by step. The near-end compact chain is $`+1`$ times
+  the geometric cycle as a homology class, for every weight holomorphic near
+  the unit circle. The full chain-level identity is **not** proved; the
+  open steps are listed in the [status table](#status-at-a-glance).
 
-Together they explain the known contour rule and give two proofs of it for
-the three benchmark weights. One is in position space, for the Feynman
-integral defined as the limit of the real integral with
-$`-i\varepsilon`$: first for spacelike diagonals, and since extended to
-a timelike diagonal. The other covers all three kinematic regions and is
-conditional on a computer-verified certificate. Both apply as well to
-the published three-loop weight, whose analytic hypotheses are proved
-here by an exact computation. The conditions are listed under
-[Scope and limits](#scope-and-limits).
+At a glance:
 
-- **656 tests** and **63 worked example groups**, all passing
-- Core dependencies: NumPy, SciPy, SymPy, mpmath; optional: JAX and python-flint for three of the tests, pySecDec for an outside check
-- MIT licensed
+- **673 tests** and **63 worked example groups**, all passing
+- Python 3.10 or later; core dependencies NumPy, SciPy, SymPy, mpmath, Matplotlib, pandas; optional JAX, python-flint, pySecDec, VTK, Pillow
+- A desktop window, **Cusp Studio**: solver pages, a 1D-to-nD explorer, and renders through matplotlib, VTK, ParaView, Blender, SALOME and FreeCAD ([docs/STUDIO.md](docs/STUDIO.md))
+- MIT licensed. No review by a specialist yet: "reviewed" in this repository means internal reviews
 
 ## Contents
 
 - [Status at a glance](#status-at-a-glance)
 - [Quick start](#quick-start)
+- [Cusp Studio, the solver and the figures](#cusp-studio-the-solver-and-the-figures)
 - [What is computed](#what-is-computed)
 - [The contour result](#the-contour-result)
 - [The four-cusp decomposition](#the-four-cusp-decomposition)
-- [Solver](#solver)
 - [Documentation](#documentation)
 - [Repository layout](#repository-layout)
 - [Scope and limits](#scope-and-limits)
@@ -47,13 +58,19 @@ here by an exact computation. The conditions are listed under
 
 ## Status at a glance
 
-Here and in the documents, "reviewed" and "independently checked" mean internal reviews; no specialist has reviewed this work (last row of the table). Checks marked as set before the run had their pass criteria written down before the computation.
+"Reviewed" and "independently checked" mean internal reviews; no specialist
+has reviewed this work (last row). Checks marked as set before the run had
+their pass criteria written down before the computation; failures are kept
+in the documents.
+
+**Geometry and the contour rule.**
 
 | Result | Status |
 | --- | --- |
 | One-loop chart, brackets and canonical form | Exact (computer algebra) |
 | Blow-up residues at the cusp, ordinary and weighted | Exact |
-| Where the weights $`(1,1,2)`$ come from: the divisors with a log pole and $`z`$ as a coordinate are those of the tie plane $`w_d=w_b+w_c`$, and the real structure selects $`(1,1,2)`$ among them | Exact (computer algebra) at a generic point of the edge and at the cusp corner (a smooth fan, symmetric under the real structure, normal crossings in all 20 charts); expectations fixed before the run, one of them (symmetry) met only with a changed order of subdivision |
+| Where the weights $`(1,1,2)`$ come from: the divisors with a log pole and $`z`$ as a coordinate are those of the tie plane $`w_d=w_b+w_c`$, and the real structure selects $`(1,1,2)`$ among them | Exact (computer algebra) at a generic point of an edge and at the cusp corner. The cusp fan (20 charts) depended on the chart; it is replaced by the global space below |
+| One global resolved space: the blow-up of $`G(2,4)`$ along the strata of the octahedral configuration (the four cusps and the two complex points null-separated from all four, the twelve null lines joining them, a $`(1,1,2)`$ step on every line, the eight planes) | Exact at the six fixed points (28 cones, smooth after every step, normal crossings for all six Plücker divisors, invariant under $`S_4`$ and the real structure); the six charts cover $`G(2,4)`$. Reviewed internally, with an independent check in all 28 charts. A first attempt failed its pre-set criterion and is recorded |
 | Two-loop integrand: scaling and order dependence of residues | Exact |
 | Two-loop integrand derived from the inequalities of its region | Exact (re-derivation of a published form) |
 | Residue recursion for that form: coordinates to zero or infinity in every order, and the quadric, to every depth | Exact: 10 080 and 29 920 residues compared with the forms of the faces from their inequalities, no mismatch |
@@ -62,11 +79,16 @@ Here and in the documents, "reviewed" and "independently checked" mean internal 
 | Cusp coefficients $`\Gamma^{(1)}, \Gamma^{(2)}, \Gamma^{(3)}`$ from the contour rule | Reproduced from published weights |
 | Lorentzian edge chain equals the unit-circle mean | Computed to $`10^{-8}`$ in every case tested |
 | Two-loop weight is regular at $`z=-1`$ | Proved |
+| Which weights the unit-circle rule needs: poles in two quarter strips of $`\vert\operatorname{Im}\log z\vert<\pi`$ add or subtract their residue, other sheets do not enter | Pre-set negative control on the collinear coefficient, 21 cases; the full double pole for such weights not computed |
+| Three-loop weight from the literature: circle mean against the known four-loop coefficient, planar and non-planar | Agrees to $`10^{-13}`$ and $`10^{-10}`$. A check on a known value, not a prediction. The hypotheses of the theorem are proved for this weight: holomorphy at $`z=-1`$ is an exact identity in $`\mathbb Q[i\pi,\zeta_3,\zeta_5]`$, computed in rational arithmetic (`geocusp.hpl_exact`), and the growth bound follows |
+
+**The double pole.**
+
+| Result | Status |
+| --- | --- |
 | Explicit integration contour, all kinematic regions | Constructed; conditions verified in interval arithmetic for every light-like square |
 | Regulated integral of $`z^p`$ equals the Mellin–Barnes form | Written proof, for $`\vert\operatorname{Re}p\vert`$ below the regulator |
 | Double pole equals $`4M[F]`$ for the weights $`\bar F^{(0)},\bar F^{(1)},\bar F^{(2)}`$ | Written proof, at every square where the certificate passes; the certificate is verified in interval arithmetic for every light-like square, with constants scaled with the square near the degenerate ones |
-| A uniform (Coulomb-branch) mass gives the same leading coefficient, half the double pole, for $`z^p`$ | Mellin–Barnes lemma; direct quadrature within the pre-set bound in 16 cases; known in substance (Alday–Henn–Plefka–Schuster); one loop only |
-| Which weights the unit-circle rule needs: poles in two quarter strips of $`\vert\operatorname{Im}\log z\vert<\pi`$ add or subtract their residue, other sheets do not enter | Pre-set negative control on the collinear coefficient, 21 cases; the full double pole for such weights not computed |
 | Cusp-local model: a light-like triangle, double pole $`\sin\pi p/(\pi p)`$ | Exact closed form |
 | Double pole is the sum of the four cusp-local models, without Mellin–Barnes | Written proof (parametric integral). All three regions; independently checked |
 | Exact formula for the cusp-local model of a general weight: $`F`$ on the path between the lips of $`z=-1`$, smeared over width $`\eta`$ | Written proof for the model defined through its parametric form; independently checked |
@@ -74,100 +96,172 @@ Here and in the documents, "reviewed" and "independently checked" mean internal 
 | Full integrand: support in a null slab and exact split into two edge pieces | Written proof; independently checked |
 | Leading term at both ends of an edge piece: one unit of $`M[z^p]`$ each | Closed form; independently checked |
 | Each edge piece equals its two leading terms up to a single pole | Written proof for an explicit cube representation, uniform in $`\eta`$; independently checked |
-| The single pole of each edge piece and of the regulated integral | Written proof. An edge piece is $`\kappa_\eta(2/\eta^2)\mathcal L_\eta[F]+O(1)`$ with the regulated circle functional $`\mathcal L_\eta`$: it has no single pole of its own, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals (corollary to the one-dimensional form, CUSP_LOCAL_MODEL section 11.5). $`\epsilon^2st\,I_\eta[F]`$ (units $`\vert t\vert=1`$) is $`4M[F]+2\eta[(\log(s/t)+2\gamma_E)M[F]+M_{\log}[F]]+O(\eta^2)`$, with $`\log(s/t)=\log\vert s/t\vert+i\pi`$ in both timelike regions (GATE_6_BOUNDS Corollary M′, from the Mellin–Barnes form). The two derivations agree, the coefficient is confirmed to $`10^{-11}`$ at three points, and the single poles that pySecDec found for the box are those of the closed form to $`10^{-10}`$ with spacelike diagonals and within pySecDec's error, $`2\times10^{-9}`$, with a timelike one. Independently checked, with corrections |
+| Each edge piece as a single integral of a $`{}_2F_1`$ | Exact: agrees with the cube integral and the box to $`10^{-15}`$ |
+| The single pole of each edge piece and of the regulated integral | Written proof. An edge piece is $`\kappa_\eta(2/\eta^2)\mathcal L_\eta[F]+O(1)`$ with the regulated circle functional $`\mathcal L_\eta`$: it has no single pole of its own, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals (CUSP_LOCAL_MODEL section 11.5). $`\epsilon^2st\,I_\eta[F]`$ (units $`\vert t\vert=1`$) is $`4M[F]+2\eta[(\log(s/t)+2\gamma_E)M[F]+M_{\log}[F]]+O(\eta^2)`$, with $`\log(s/t)=\log\vert s/t\vert+i\pi`$ in both timelike regions (GATE_6_BOUNDS Corollary M′). The two derivations agree to $`10^{-11}`$ at three points; pySecDec's single poles for the box agree to $`10^{-10}`$ (spacelike) and within its error, $`2\times10^{-9}`$ (timelike). Independently checked, with corrections |
 | Double pole of the full integral from the Lorentzian domain, weight $`z^p`$, spacelike diagonals | Written proof; independently checked. Iterated integral in a fixed order, $`-i0`$ removed first |
 | The same for the three benchmark weights: double pole $`4M[F]`$, spacelike diagonals | Written proof; independently checked. Same iterated integral; no contour, certificate or Mellin–Barnes |
 | The same with the $`-i0`$ removed last: the limit of the absolutely convergent real integral | Written proof; independently checked (one range corrected on review) |
-| The Feynman integral equals the integral over the global contour | Written proof, resting on the certificate (verified for every square) and on the properties of the contour in $`D`$ dimensions, which are now proved in full (GATE_6_CONTOUR Appendix A, GATE_6_PHASE section 9.8); independently checked |
+| Absolute convergence over $`\mathbb R^D`$ at positive displacement | Proved, with the exact range of powers: a criterion for arbitrary exponents that is necessary and sufficient (CUSP_LOCAL_MODEL Lemmas 13.1′, 13.1″) |
+| The Feynman integral equals the integral over the global contour | Written proof, resting on the certificate (verified for every square) and on the properties of the contour in $`D`$ dimensions, proved in full (GATE_6_CONTOUR Appendix A, GATE_6_PHASE section 9.8); independently checked |
 | The edge jump equals the residue of the collinear pole | Written proof; independently checked; numerically exact |
 | The two edge pieces add up to the box function; meromorphy in $`\eta`$ for $`z^p`$ | Follows from the contour link; independently checked; identity confirmed numerically to 12 digits |
 | Meromorphy in $`\eta`$ near 0 for the three benchmark weights, all regions: a pole of order at most two | Written proof (Theorem M of GATE_6_BOUNDS), same conditions as the contour result; the continuation formula is confirmed numerically to $`10^{-21}`$ |
 | The double pole is uniform in the square: $`\vert\epsilon^2st\,I_\eta[F]-4M[F]\vert\le C_F\,\eta\,(1+\vert\log\vert s/t\vert\vert)`$ at every light-like square, all regions | Written proof (Theorem U of GATE_6_BOUNDS), from the Mellin–Barnes form and its reflection $`s\leftrightarrow t`$; independently checked, confirmed numerically for $`\vert s/t\vert`$ from $`10^{-12}`$ to $`10^{12}`$. The logarithm is the known $`\log(st)/\epsilon`$ of the box |
-| Geometric and Lorentzian cycles give the same functional on holomorphic weights after push-forward to $`\log z`$ | Theorem G of GATE_6_GLOBAL: at every light-like square, with a rate; this is Theorem U restated with two elementary lemmas; independently checked. No chain-level comparison of the two cycles: GATE_6_PROOF section 6 remains open, and an earlier claim that this document settles it was withdrawn on review |
-| The Lorentzian chain attached to the geometric cycle near the cusps, as chains (cusp-local model) | GATE_6_GLOBAL section 7. In the cusp-local model: an explicit polynomial map resolves the cusp, and the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). For the full integrand, with the transverse angle integrated: in tubes around the edge and around the next edge the keyhole chain of an edge piece is homologous to three regularised local chains at the corners, with weights $`1,\tfrac12,\tfrac12`$, plus chains with one circle or none (Proposition A″, two uses of Cauchy's theorem, confirmed to $`10^{-14}`$); the compact chain at the near end is a tube over the geometric cycle; and the edge piece minus the three corner terms has a single pole only (confirmed numerically against the cube integral). Independently checked, with corrections. Outside the tubes the chain is treated one divisor at a time (Proposition R for $`p<0`$; Proposition R′, with the circle of the keyhole kept, for $`-1<\operatorname{Re}p<1-\eta`$ and for weights holomorphic on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; parts 2 and 3, near the cusp $`x_3`$ and the rest, written out in three charts with a lemma for moving boundaries and reviewed with corrections; the last two steps, at the tube around the edge (3,4) and a dominating function for the rest, written out afterwards and reviewed with two corrections): the faces, with coefficients $`1,1,1,\tfrac12`$, reproduce the exact single pole of the edge piece (the divisor over $`x_3`$ exactly, the rest to $`10^{-6}`$). With spacelike diagonals and $`0<\eta<\tfrac12`$ the contour of GATE_6_CONTOUR and the keyhole chain are homologous in the sense of Proposition H: a homology at fixed $`\varepsilon`$ relative to the edges and the null lines through the cusps along $`p_1`$, then $`\varepsilon\to0`$ on the integrals (shrink, straight homotopy to a null field along $`p_1`$ that vanishes at the cusps, closing in $`\alpha`$). Lemmas H1–H4 are proved and reviewed, with corrections (the last, Lemma H4, the integrability of the end chain at $`\varepsilon=0`$, region by region with explicit bounds at the cusps); the step from $`\Sigma`$ to the end chain is also written at $`\varepsilon=0`$ directly, with tubes around the edges and lines whose face integrals tend to zero along sequences of radii (Lemma H5 reviewed internally twice and Lemma H5′ once, corrections applied; the cusp-cap estimate is a scaling argument). The slice homologies to $`K`$ assemble into one chain for iterated integrals (Lemma S: the form vanishes on the vertical faces; the arc bound corrected after an internal review); absolute integrability of $`K`$ as a chain is not proved. One global resolved space now exists: the blow-up of $`G(2,4)`$ along the strata of the octahedral configuration (the four cusps and the two complex points null-separated from all four, the twelve null lines joining them, the eight planes), smooth with normal crossings for all six Plücker divisors, invariant under $`S_4`$ and the real structure, with no chart choices (reviewed internally; a first attempt failed its criterion and is recorded). The chains are not yet lifted into it. Each compact torus covers the tube over the geometric cycle once, with the same sign of period at all four cusps; in the fourth homology of the complement of the four cones ($`\cong\mathbb Z`$), at $`\eta=0`$ for single-valued weights, the near-end compact chain is $`+1`$ times example 36's oriented tube (reviewed internally, with a second independent route; for weights with branches only the periods are compared). An amendment adopted before the outcome lets the gate close through condition 2 alone, by a chain meeting condition 1's analytic standards; the gate is still open. Still open for condition 2: the lifts of the chains into the global space, integrability of the keyhole chain as a chain, the cusp caps, the twisted local system on the divisors, and the homotopy from the tori to the tubes (GATE_6_PROOF, ledger). Not done: with a timelike diagonal, the piece in which $`x_{01}^2`$ changes sign on the cut (a candidate chain over a rotated transverse base resolves the pinch; with the McShane envelope of the slice conditions as null field the four-dimensional homotopy from the contour has no wrong-sign zero on 11 149 probes, and it reduces to three pointwise conditions that hold on the sampled points; an internal review found the envelope discontinuous and unbounded next to the null hyperplane through $`x_3`$, where they fail, so a continuous end field, those conditions with constants, the Stokes step and integrability are not proved; with a uniform mass and a rotation proportional to it the special base points disappear from the slice construction, uniformly as the mass goes to zero, but that limit as chains is not done) (the other timelike piece satisfies the tube identity, with its second far corner on the prolongation of the next edge). Two constraints are explicit: the attachment is necessarily local (the far propagator vanishes on the global product chain), and the rotated ray of the model is not a chain for the full integrand |
-| A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Computed: agrees with the proved value to about $`10^{-3}`$, within its statistical error, in five runs: the weight $`1`$ at two squares, and $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at the first (GATE_6_CONTOUR section 12 D); independently checked. A paired comparison on the same lines resolves the displacement: the contour integral equals the residue sum to $`4\times10^{-6}`$, and leaving out the Jacobian is detected at five standard errors. Not done with a timelike diagonal |
-| The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
-| The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
-| Three-loop weight from the literature: circle mean against the known four-loop coefficient, planar and non-planar | Agrees to $`10^{-13}`$ and $`10^{-10}`$. A check on a known value, not a prediction. The hypotheses of the theorem are proved for this weight: holomorphy at $`z=-1`$ is an exact identity in $`\mathbb Q[i\pi,\zeta_3,\zeta_5]`$, computed in rational arithmetic (`geocusp.hpl_exact`), and the growth bound follows |
-| A timelike diagonal in position space | Exact slab and keyhole structure; each edge piece is a one-dimensional integral whose continuation converges absolutely with a proved $`O(1/\eta)`$ remainder, and the two add up to the continued box to $`10^{-16}`$. Derived in timelike kinematics, with no global contour in $`x_0`$ and no Mellin–Barnes: for $`z^p`$, $`|\operatorname{Re}p|<1-\eta`$, both signs, in both timelike regions, the integral with the displacement removed last (taken as an iterated integral at positive displacement, where every step converges absolutely) is the sum of the two continued pieces. The iterated integral with the displacement removed first exists only for one sign of $`\operatorname{Re}p`$ in each region (two opposite light cones meet) and equals the same sum there. By superposition the double pole is $`4M[F]`$ for the three benchmark weights, without the contour. Four independent reviews, no error found in the final form. The iterated integral is the unordered integral over $`\mathbb R^D`$ wherever that converges absolutely, which is proved for $`-(1-2\eta)<\operatorname{Re}p<\tfrac12-\eta`$ in the region $`s<0<t`$ and the mirror interval in the other (CUSP_LOCAL_MODEL Lemma 13.1, a complete estimate that replaces the earlier power counting). A direct computation organised differently reproduces the total to $`10^{-6}`$–$`10^{-8}`$ at eight points |
+| A uniform (Coulomb-branch) mass gives the same leading coefficient, half the double pole, for $`z^p`$ | Mellin–Barnes lemma; direct quadrature within the pre-set bound in 16 cases; known in substance (Alday–Henn–Plefka–Schuster); one loop only |
+| A timelike diagonal in position space | Exact slab and keyhole structure; each edge piece is a one-dimensional integral whose continuation converges absolutely with a proved $`O(1/\eta)`$ remainder, and the two add up to the continued box to $`10^{-16}`$. For $`z^p`$, $`\vert\operatorname{Re}p\vert<1-\eta`$, both signs, in both timelike regions, the integral with the displacement removed last (an iterated integral at positive displacement, where every step converges absolutely) is the sum of the two continued pieces, with no global contour and no Mellin–Barnes. The iterated integral with the displacement removed first exists only for one sign of $`\operatorname{Re}p`$ in each region (two opposite light cones meet) and equals the same sum there. By superposition the double pole is $`4M[F]`$ for the three benchmark weights. Four independent reviews, no error found in the final form. The iterated integral is the unordered integral over $`\mathbb R^D`$ wherever that converges absolutely, proved for $`-(1-2\eta)<\operatorname{Re}p<\tfrac12-\eta`$ in the region $`s<0<t`$ and the mirror interval in the other (CUSP_LOCAL_MODEL Lemma 13.1). A direct computation organised differently reproduces the total to $`10^{-6}`$–$`10^{-8}`$ at eight points |
 | Phase of the cross-ratio on the contour, timelike diagonal | Proved: $`\vert\arg z\vert\le2\pi+0.1908`$ for every square, with a suitable contour at each square, and exactly $`2\pi`$ outside the ball of radius $`2R`$, under explicit conditions on the constants checked in interval arithmetic (GATE_6_PHASE); also for the contour in $`D`$ dimensions. Seven rounds of automated review. The exact value $`2\pi`$ inside that ball is false in general: a review found admissible constants with an excess of order $`10^{-7}`$ |
 | The box from Feynman parameters, from the Mellin–Barnes form and continued through $`\eta=0`$ | Agree to $`10^{-9}`$ or better for $`\eta`$ from 0.99 down to $`10^{-10}`$, spacelike and timelike, and for $`p`$ up to the ends of its range. The parameter quadratures were wrong below $`\eta\approx0.01`$ until every long range was done in closed form; an independent review then found further failures at the ends of the range of $`p`$, repaired the same way |
-| Absolute convergence over $`\mathbb R^D`$ at positive displacement | Proved, with the exact range of powers: a criterion for arbitrary exponents that is necessary and sufficient (CUSP_LOCAL_MODEL Lemmas 13.1′, 13.1″) |
-| Each edge piece as a single integral of a $`{}_2F_1`$ | Exact: agrees with the cube integral and the box to $`10^{-15}`$ |
+| A numerical integral over the contour itself, with no Feynman parameters and no Mellin–Barnes form, spacelike diagonals | Agrees with the proved value to about $`10^{-3}`$, within its statistical error, in five runs: the weight $`1`$ at two squares, and $`z^{0.2}`$, $`z^{0.1+0.4i}`$ and $`\log^2z+\pi^2`$ at the first (GATE_6_CONTOUR section 12 D); independently checked. A paired comparison on the same lines resolves the displacement: the contour integral equals the residue sum to $`4\times10^{-6}`$, and leaving out the Jacobian is detected at five standard errors. Not done with a timelike diagonal |
+| The regulated box by sector decomposition, with an outside code (pySecDec) | Double pole, single pole and finite part agree with the proved expansion to $`10^{-10}`$ with spacelike diagonals and to $`10^{-8}`$ in both timelike regions; it confirms the phase for $`t>0`$ that a review had corrected (GATE_6_BOUNDS section 5) |
+| The Mellin–Barnes values used as references | Enclosed rigorously with Arb ball arithmetic, radius below $`10^{-24}`$; the quadrature values lie inside |
+
+**The two cycles (Gate 6).** The aim is an identity between the Lorentzian
+integration cycle and four copies of the geometric cycle on the weighted
+divisor (example 36), as chains. The steps, in order:
+
+| Step | Status |
+| --- | --- |
+| The same functional on holomorphic weights, after push-forward to $`\log z`$ | Theorem G of GATE_6_GLOBAL, at every light-like square, with a rate (Theorem U restated with two elementary lemmas); independently checked. Not a statement about chains; an earlier claim that it settles the question was withdrawn on review |
+| Cusp-local model, as chains | An explicit polynomial map resolves the cusp; the Lorentzian chain on a slab through the cusp is homologous to a regularised chain whose leading part is a compact chain around the two exceptional divisors, with coefficient $`(e^{2\pi i\eta}-1)^{-2}`$ (Theorems T and A; A for weights growing more slowly than $`\vert z\vert^\eta`$). Written proof; independently checked (GATE_6_GLOBAL section 7) |
+| Full integrand, in tubes around the edges | The keyhole chain of an edge piece is homologous to three regularised corner chains, with weights $`1,\tfrac12,\tfrac12`$, plus chains with one circle or none (Proposition A″, confirmed to $`10^{-14}`$). The compact chains are tubes over the geometric cycle: at the near end exactly (Proposition T‴), at the far end to leading order (Proposition T⁗). The edge piece minus the three corner terms has a single pole only. Independently checked, with corrections |
+| Full integrand, outside the tubes | One divisor at a time (Proposition R for $`p<0`$; Proposition R′, with the keyhole's circle kept, for $`-1<\operatorname{Re}p<1-\eta`$ and for weights holomorphic on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$): the faces, with coefficients $`1,1,1,\tfrac12`$, reproduce the exact single pole of the edge piece. Written out in three charts; reviewed, with corrections |
+| From the contour to the keyhole chain (spacelike diagonals, $`0<\eta<\tfrac12`$) | A homology in the sense of Proposition H: shrink, straight homotopy to a null field along $`p_1`$ that vanishes at the cusps, closing in $`\alpha`$; Lemmas H1–H4 proved and reviewed, with corrections. Also written at zero Feynman regulator (Lemmas H5, H5′, Proposition H at $`\varepsilon=0`$), with tubes whose face integrals tend to zero; reviewed internally twice, corrections applied. The cusp-cap estimate is still a scaling argument |
+| The slice homologies as one chain (Lemma S) | The form vanishes identically on the vertical faces; the arcs are controlled after an exhaustion in $`\vert\alpha\vert`$. An identity of iterated integrals over one chain; absolute integrability of the keyhole chain as a chain is not proved. Reviewed internally; the arc bound was corrected |
+| Orientation and sign against the geometric cycle | Each compact torus covers the tube once, with the same sign of period at all four cusps. In the fourth homology of the complement of the four cones ($`\cong\mathbb Z`$), at $`\eta=0`$, the near-end compact chain is $`+1`$ times example 36's oriented tube (period $`+(2\pi i)^4`$ to $`10^{-10}`$). Reviewed internally, with a second route and direct checks at the other cusps |
+| Weights with branches ($`\eta=0`$, near end) | On the cover where $`\log z`$ is single-valued, $`H_4\cong\mathbb Z`$ is generated by the lifted capped tube, and the near-end chain lifts to a closed chain: one class for every weight holomorphic near the unit circle ($`z^p`$ for every complex $`p`$, polynomials in $`\log z`$, the benchmark weights). Periods agree to $`1.4\times10^{-12}`$. Reviewed internally |
+| **The chain-level identity (condition 2)** | **Open.** Still missing: the lifts of the chains into the global resolved space; integrability of the keyhole chain as a chain; the cusp-cap estimate; the twisted local system on the divisors for $`\eta\ne0`$; the far-end tori with branches. An amendment, adopted before the outcome is known, lets condition 2 close the gate on its own, under condition 1's analytic standards (GATE_6_PROOF section 6) |
+| A timelike diagonal, as chains | Not done. In the piece where $`x_{01}^2`$ changes sign on the cut, two propagators pinch the real line from opposite sides, so the chain must leave the real transverse domain. A chain over a rotated transverse base resolves the pinch; its null field (the McShane envelope of the slice conditions) has no wrong-sign zero on 11 149 probes, but an internal review found it discontinuous next to the null hyperplane through $`x_3`$. With a uniform mass and a rotation proportional to it the special base points disappear, uniformly as the mass goes to zero; that limit as chains is not done |
 | Review by a specialist | **Not done** |
+
+Two constraints are explicit: the attachment of the two chains is
+necessarily local (the far propagator vanishes on the global product chain),
+and the rotated ray of the cusp-local model is not a chain for the full
+integrand.
 
 ![A numerical integral over the contour itself against the proved values](docs/figures/direct_integral.png)
 
 ![The phase of the cross-ratio on the contour reaches plus and minus two pi](docs/figures/phase_map.png)
 
-The first figure compares a numerical integral over the contour itself
-with the proved value, in five runs. The second shows the
-phase of $`z`$ on a slice through the square. Four more figures are in
-GATE_6_CONTOUR, GATE_6_BOUNDS and GATE_6_GLOBAL; `scripts/make_gate6_figures.py`
-draws all of them.
+The first figure compares a numerical integral over the contour itself with
+the proved value, in five runs. The second shows the phase of $`z`$ on a
+slice through the square. Four more figures are in GATE_6_CONTOUR,
+GATE_6_BOUNDS and GATE_6_GLOBAL; `scripts/make_gate6_figures.py` draws all
+six.
 
-The contour argument was written and machine-checked in one working
-session. An internal review found one substantial gap and several smaller
-ones, which are repaired in the documents. A second internal review of the
-repairs found them correct in substance and added qualifications, which are
-stated. Since then separate automated reviews, each with its own
-high-precision implementation of the contour, have gone through the
-contour document part by part: the properties of the contour, in four
-dimensions and written out in full for $`D`$ dimensions; the chain from
-the contour integral to the Mellin–Barnes form; and the phase bound. They
-found the argument correct in substance and a number of defects, all
-repaired: one certificate condition coded with a factor missing
-(harmless numerically; every cover was rerun), one bound in a limit
-lemma that did not hold where it was used, statements that were not
-precise, conditions used but not listed, a sign in a normalisation, and a
-claim about integer extra dimensions that is false (the argument uses
-$`4<D<5`$). The list is in
-[GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) section 13. Two checks that do
-not go through the argument have been added: a numerical integral over
-the contour itself, and an evaluation of the regulated box by an outside
-code. Both agree with the proved values. It has not been read
-by a specialist. Treat it as a proposed proof.
+**How the contour argument was checked.** It was written and machine-checked
+in one working session. An internal review found one substantial gap and
+several smaller ones, which are repaired in the documents; a second internal
+review found the repairs correct in substance and added qualifications. Since
+then separate automated reviews, each with its own high-precision
+implementation of the contour, have gone through the contour document part by
+part: the properties of the contour, in four dimensions and in $`D`$
+dimensions; the chain from the contour integral to the Mellin–Barnes form;
+and the phase bound. They found the argument correct in substance and a
+number of defects, all repaired: one certificate condition coded with a
+factor missing (harmless numerically; every cover was rerun), one bound in a
+limit lemma that did not hold where it was used, imprecise statements,
+conditions used but not listed, a sign in a normalisation, and a false claim
+about integer extra dimensions (the argument uses $`4<D<5`$). The list is in
+[GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) section 13. Two checks that do not
+go through the argument agree with the proved values: a numerical integral
+over the contour itself, and the regulated box from an outside code. Treat
+it as a proposed proof until a specialist has read it.
 
 ## Quick start
-
-Python 3.10 or later.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test]'          # add ,render for VTK and Pillow; ,rigorous for python-flint
 
-make test        # 656 tests, about half an hour; six are skipped (three need the files of arXiv:1911.10174, three need JAX or python-flint)
+make test        # 673 tests, about forty minutes
 make examples    # 63 example groups, about three minutes
+make studio      # Cusp Studio, the desktop window
 ```
 
-Individual pieces:
+`make test` skips tests whose inputs are absent: three need the data files of
+arXiv:1911.10174 (not distributed here), three need JAX or python-flint, one
+needs an extended `long double`, the window test needs a display, and each
+external program (ParaView, Blender, SALOME, FreeCAD) is tested only where it
+is installed.
+
+From a terminal:
 
 ```bash
-PYTHONPATH=src python -m geocusp.solver                       # desktop window
-PYTHONPATH=src python -m geocusp.solver functional            # the four functionals on a weight
-PYTHONPATH=src python -m geocusp.solver edge --position 0.4   # Lorentzian edge chain
-PYTHONPATH=src python -m geocusp.solver two-loop              # three-loop coefficient
-PYTHONPATH=src python -m geocusp.solver contour --region=+-   # survey of the contour, with the range of arg z
-PYTHONPATH=src python -m geocusp.solver certificate           # the inequalities the contour proof needs
-PYTHONPATH=src python -m geocusp.solver threshold --sigma 0.3 # convergence of |z^p|: needs |Re p| < eta
-PYTHONPATH=src python -m geocusp.solver cusp                  # the regulated cusp term of a weight, two ways
+PYTHONPATH=src python -m geocusp.studio                        # Cusp Studio (geocusp-studio after pip install)
+PYTHONPATH=src python -m geocusp.render list                   # the figures and the programs found here
+PYTHONPATH=src python -m geocusp.render octahedron --backend blender
+PYTHONPATH=src python -m geocusp.solver functional             # the four functionals on a weight
+PYTHONPATH=src python -m geocusp.solver edge --position 0.4    # Lorentzian edge chain
+PYTHONPATH=src python -m geocusp.solver two-loop               # three-loop coefficient
+PYTHONPATH=src python -m geocusp.solver contour --region=+-    # survey of the contour, with the range of arg z
+PYTHONPATH=src python -m geocusp.solver certificate            # the inequalities the contour proof needs
+PYTHONPATH=src python -m geocusp.solver threshold --sigma 0.3  # convergence of |z^p|: needs |Re p| < eta
+PYTHONPATH=src python -m geocusp.solver cusp                   # the regulated cusp term of a weight, two ways
 PYTHONPATH=src python -m geocusp.solver edge-piece --exponent 0.3 --ratio 2.5   # an edge piece against the box
-PYTHONPATH=src python -m geocusp.solver slab --region=-+      # support and keyholes along a null direction
+PYTHONPATH=src python -m geocusp.solver slab --region=-+       # support and keyholes along a null direction
 PYTHONPATH=src python -m geocusp.solver interval --low 1.0 --high 1.2            # certificate in interval arithmetic
-PYTHONPATH=src python -m geocusp.solver phase --region=+-     # proved bound on |arg z|, timelike diagonal
+PYTHONPATH=src python -m geocusp.solver phase --region=+-      # proved bound on |arg z|, timelike diagonal
 PYTHONPATH=src python -m geocusp.solver phase --region=-+ --low 2.2 --high 2.21  # the same in interval arithmetic
-PYTHONPATH=src python -m geocusp.solver box --eta 1e-4        # the box three ways, valid for small eta
+PYTHONPATH=src python -m geocusp.solver box --eta 1e-4         # the box three ways, valid for small eta
 PYTHONPATH=src python -m geocusp.solver uniform --region=-+ --eta 1e-3   # the double pole from |s/t| = 1e-12 to 1e12
 PYTHONPATH=src python -m geocusp.solver direct --lines 256 --processes 4  # a numerical integral over the contour itself
 PYTHONPATH=src python -m geocusp.solver equivalence --ratio 0.376          # both cycles on the line of log z
 PYTHONPATH=src python -m geocusp.solver twisted --etas 0.3 0.1 0.01       # the cusp-local chain as a twisted cycle
-PYTHONPATH=src python -m geocusp.solver attachment                        # the three corners of an edge piece, full integrand
+PYTHONPATH=src python -m geocusp.solver attachment                        # the three corners of an edge piece
 PYTHONPATH=src python -m geocusp.solver singlepole                        # the single pole of an edge piece and of the box
 PYTHONPATH=src python -m geocusp.solver converge --powers 1.3 0.7 1.3 0.7 --eta 0.1   # convergence over R^D
-PYTHONPATH=src python -m geocusp.solver holomorphy            # exact expansion of the weights at z = -1
-PYTHONPATH=src python -m examples.lorentzian_all_cusps        # one example group
+PYTHONPATH=src python -m geocusp.solver holomorphy             # exact expansion of the weights at z = -1
+PYTHONPATH=src python -m examples.lorentzian_all_cusps         # one example group
 ```
+
+## Cusp Studio, the solver and the figures
+
+**Cusp Studio** ([guide](docs/STUDIO.md)) is the desktop window. Every number
+it shows is computed on your machine; there is no server and no network
+access. Its pages:
+
+- the original solver pages (the functionals of a weight, the Lorentzian edge
+  chain, the contour, position space, the regulated-cap programme);
+- pages for the newer results: the quarter-strip rule with poles you place,
+  the double pole three ways with its uniformity and single pole, the
+  Coulomb mass, the timelike construction with a mass, the fans and the
+  global resolved space, the cycles (degrees, the sign against example 36,
+  weights with branches), and the ledger of what is open;
+- an **n-dimensional explorer** (1D to 8D): position space in coordinates
+  adapted to the square, the cusp-local model, the real slice of the twistor
+  chart, or a function you type, seen along a line, on a slice, on three
+  planes, or as objects of $`\mathbb R^4`$ rotated in four dimensions; the
+  light cones and the cap $`z=-1`$ drawn as zero sets; roots along a line and
+  a Newton solver for chosen equations; export to VTK and contours in ParaView;
+- a **render studio** and a page that lists the programs installed.
+
+Long computations run in a separate process and can be cancelled; the
+window stays responsive.
+
+**The render command**, `geocusp-render`, draws the same scenes from a
+terminal: the light-like square with its light cones, the octahedron of
+strata, the fan at a cusp, the capped cycle and the quarter-strip figure.
+It renders with matplotlib, VTK, ParaView (an image and a `.pvsm` state) or
+Blender (Cycles, and a `.blend` file), and exports exact solids through
+SALOME or FreeCAD (STEP, BREP, STL and a document). Every program draws the
+same scene, so the pictures mean the same thing. OpenFOAM, Elmer,
+Code_Saturne and FDS are detected and listed but not used: these integrals
+are not flow, structural or fire problems.
+
+**`geocusp.solver`** evaluates four functionals of a weight
+$`F=\sum_kc_k\log^kz+Az^p`$: the circle mean, the period over the capped
+cycle on the weighted divisor, the Mellin–Barnes double pole, and the
+Lorentzian edge chain. It also handles the two-loop weight, surveys the
+integration contour in any of the three kinematic regions, evaluates the
+certificate of its conditions and shows the convergence threshold for
+powers. For the position-space derivation it evaluates the regulated cusp
+term of a weight, an edge piece with its two end terms and the remainder,
+the integral along a null direction with its keyholes, and the certificate
+in interval arithmetic over a range of squares. Every function is available
+from the command line as shown in [Quick start](#quick-start);
+`geocusp-solver gui` opens the original window and `geocusp-solver studio`
+opens Cusp Studio.
 
 ## What is computed
 
@@ -232,9 +326,9 @@ the code returns
 | 3 | published two-loop weight | $`-11\pi^4/15`$ | $`44\pi^4/45`$ |
 
 The overall constant of the rule is fixed at one loop. Orders two and three
-check the published rule and the transcribed weights against known values. The weights themselves are taken from the
-literature; the one-loop-lower weight is also recomputed here from its
-parameter integral.
+check the published rule and the transcribed weights against known values.
+The weights themselves are taken from the literature; the one-loop-lower
+weight is also recomputed here from its parameter integral.
 
 ## The contour result
 
@@ -250,9 +344,9 @@ edge produces a collinear singularity whose coefficient is
 
 The factor $`M[F]`$ arises because the image of the real integration region
 in the $`\log z`$ plane is a path from one lip of $`z=-1`$ to the other,
-which can be deformed to the unit circle. The path
-leaves the principal sheet, with $`|\arg z|\le2\pi`$, and the weighted
-blow-up above is exactly the collinear scaling of the edge.
+which can be deformed to the unit circle. The path leaves the principal
+sheet, with $`|\arg z|\le2\pi`$, and the weighted blow-up above is exactly
+the collinear scaling of the edge.
 
 What supports it:
 
@@ -285,18 +379,19 @@ What it does not do:
   other than the one used (the null coordinate first).
 - The three-loop value from the edge chain equals the circle mean by
   Cauchy's theorem, so it is not an independent check.
-- With a timelike diagonal, the bound $`|\arg z|\le2\pi`$ on the
-  contour holds on the contours surveyed but is not a property of the
+- With a timelike diagonal, the bound $`|\arg z|\le2\pi`$ on the contour
+  holds on the contours surveyed but is not a property of the
   construction: a review found admissible constants for which the phase
   exceeds $`2\pi`$ by about $`10^{-7}`$ inside the ball of radius $`2R`$.
   What is proved is the bound the argument needs, below $`3\pi`$, and a
   much closer one ([GATE_6_PHASE](docs/GATE_6_PHASE.md)): at most
-  $`2\pi+0.1908`$ for every square, in interval arithmetic, and exactly $`2\pi`$ outside that ball.
+  $`2\pi+0.1908`$ for every square, in interval arithmetic, and exactly
+  $`2\pi`$ outside that ball.
 
 Earlier statements found to be wrong and corrected in the documents: the
 exchange of integrals was claimed on lines where the integral does not
-converge absolutely; a hard cutoff on the collinear invariants does
-not reproduce the double pole for weights that grow at $`z\to0,\infty`$, and
+converge absolutely; a hard cutoff on the collinear invariants does not
+reproduce the double pole for weights that grow at $`z\to0,\infty`$; and
 dimensional regularisation cannot be treated as a real shift on a
 four-dimensional contour.
 
@@ -332,8 +427,8 @@ $`\eta-1<\operatorname{Re}p<1+\eta`$, the result is
 
 and the four cusps add to the known coefficient. The derivation is for the
 iterated integral in a fixed order (the light-cone coordinate $`\alpha`$
-first); the integral is not absolutely convergent, and other orders are
-not treated.
+first); the integral is not absolutely convergent, and other orders are not
+treated.
 
 For the full integrand, with the far propagator, the same contour closing
 is still exact. All four invariants are linear in $`\alpha`$, and the
@@ -345,87 +440,80 @@ $`(2,3)`$ and one for the edge $`(4,1)`$.
 
 That the full integral equals the sum of the four cusp terms up to a single
 pole is proved for the Feynman-parameter form, by elementary estimates on
-the simplex, in all three regions. In position space the leading term at each
-end of each edge piece is computed, and each gives one unit: at the near
-end one pole from the endpoint and one from a collinear limit, at the far
-end half a pole from the endpoint and two collinear limits. The estimate
-that the rest is a single pole is proved, in variables in which each edge
-piece is a positive integral over a cube. This gives the double pole of
-the full integral from the Lorentzian domain for the weight $`z^p`$ and
-spacelike diagonals, as an iterated integral in a fixed order with the
-$`-i0`$ removed first, and by superposition for the three benchmark
-weights: the double pole is $`4M[F]`$. This route uses no global contour,
-no certificate and no Mellin–Barnes. With a timelike diagonal each edge
-piece continues to an explicit convergent integral carrying two units,
-and in those kinematics the integral is proved to be their sum, by an
-explicit change of variables, with a direct numerical computation as a
-check. See
+the simplex, in all three regions. In position space the leading term at
+each end of each edge piece is computed, and each gives one unit: at the
+near end one pole from the endpoint and one from a collinear limit, at the
+far end half a pole from the endpoint and two collinear limits. The
+estimate that the rest is a single pole is proved, in variables in which
+each edge piece is a positive integral over a cube. This gives the double
+pole of the full integral from the Lorentzian domain for the weight $`z^p`$
+and spacelike diagonals, as an iterated integral in a fixed order with the
+$`-i0`$ removed first, and by superposition for the three benchmark weights:
+the double pole is $`4M[F]`$. This route uses no global contour, no
+certificate and no Mellin–Barnes. With a timelike diagonal each edge piece
+continues to an explicit convergent integral carrying two units, and in
+those kinematics the integral is proved to be their sum, by an explicit
+change of variables, with a direct numerical computation as a check. See
 [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md).
-
-## Solver
-
-`geocusp.solver` evaluates four functionals of a weight
-$`F=\sum_kc_k\log^kz+Az^p`$: the circle mean, the period over the capped
-cycle on the weighted divisor, the Mellin–Barnes double pole, and the
-Lorentzian edge chain. It also handles the two-loop weight, surveys the
-integration contour in any of the three kinematic regions, evaluates the
-certificate of its conditions, and shows the convergence threshold for
-powers. For the position-space derivation it evaluates the regulated cusp
-term of a weight, an edge piece with its two end terms and the remainder,
-the integral along a null direction with its keyholes in any kinematic
-region, and the certificate in interval arithmetic over a range of
-squares. It runs locally, with no server and no network access.
-The desktop window needs Tk; every function is also available from the
-command line as shown in [Quick start](#quick-start).
 
 ## Documentation
 
+**Start here:** [GATE_6_CLOSURE](docs/GATE_6_CLOSURE.md) for the edge
+statement, then section 7 of [GATE_6_BOUNDS](docs/GATE_6_BOUNDS.md) for the
+status of every statement about the double pole, then section 6 of
+[GATE_6_PROOF](docs/GATE_6_PROOF.md) for the ledger of the chain-level
+identity.
+
 | Document | Contents |
 | --- | --- |
-| [GATE_6_CLOSURE](docs/GATE_6_CLOSURE.md) | The edge statement and the comparison of the two integration chains |
-| [GATE_6_BOUNDS](docs/GATE_6_BOUNDS.md) | All cusps and regions, error bounds, the regulator, the expansion through first order in $`\eta`$, and a status table |
-| [GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) | The explicit contour, its certificate, convergence, and the regulated integral; in an appendix, its properties in $`D`$ dimensions written out; section 13 lists the reviews and what remains |
-| [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md) | The cusp-local triangle, and the double pole as a sum over cusps without Mellin–Barnes; the edge pieces and their single pole |
-| [GATE_6_FUNCTIONAL](docs/GATE_6_FUNCTIONAL.md) | The functionals on the Mellin family, and the solver |
-| [FROM_GEOMETRY](docs/FROM_GEOMETRY.md) | The two-loop form from its inequalities; the membership test for the sampler |
+| [GATE_6_CLOSURE](docs/GATE_6_CLOSURE.md) | The edge statement; the comparison of the two integration chains at an edge; where the weights $`(1,1,2)`$ come from; the global resolved space |
+| [GATE_6_BOUNDS](docs/GATE_6_BOUNDS.md) | All cusps and regions, error bounds, the regulator (including a uniform mass), the expansion through first order in $`\eta`$, and a status table |
+| [GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) | The explicit contour, its certificate, convergence, and the regulated integral; its properties in $`D`$ dimensions (appendix); section 13 lists the reviews and what remains |
 | [GATE_6_PHASE](docs/GATE_6_PHASE.md) | The phase of the cross-ratio on the contour with a timelike diagonal: a bound close to $`2\pi`$, with its conditions |
+| [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md) | The cusp-local triangle; the double pole as a sum over cusps without Mellin–Barnes; the edge pieces and their single pole; the quarter-strip rule (section 12); timelike kinematics |
+| [GATE_6_GLOBAL](docs/GATE_6_GLOBAL.md) | The two cycles: the same functional on the line of $`\log z`$ (Theorem G); as chains (section 7): the cusp-local model, tubes around the edges, one divisor at a time, Proposition H, Lemmas S and N, the sign against example 36, weights with branches; the relation to gluon amplitudes, polygons and spin chains |
+| [GATE_6_PROOF](docs/GATE_6_PROOF.md) | The gate's conditions, the adopted amendment, and the ledger of what is open for the chain-level identity (section 6); the earlier regulated-cap approach and its obstruction (sections 2 to 5) |
+| [GATE_6_FUNCTIONAL](docs/GATE_6_FUNCTIONAL.md) | The functionals on the Mellin family, and the solver |
 | [THREE_LOOP_WEIGHT](docs/THREE_LOOP_WEIGHT.md) | The published three-loop function: its circle mean against the four-loop coefficient, and whether the theorem applies to it |
-| [GATE_6_GLOBAL](docs/GATE_6_GLOBAL.md) | The two cycles: the same functional on the line of $`\log z`$; as chains, a comparison in the cusp-local model, in tubes around the edges and one divisor at a time outside them, with what is still open (a global homology); and the relation to gluon amplitudes, polygons and spin chains |
-| [GATE_6_PROOF](docs/GATE_6_PROOF.md) | The earlier regulated-cap approach and its obstruction |
+| [FROM_GEOMETRY](docs/FROM_GEOMETRY.md) | The two-loop form from its inequalities; the membership test for the sampler |
 | [MATHEMATICAL_MODEL](docs/MATHEMATICAL_MODEL.md) | Charts, forms and integrands used by the code |
+| [STUDIO](docs/STUDIO.md) | Cusp Studio, the n-dimensional explorer and the render command |
 | [BENCHMARK_VALIDATION](docs/BENCHMARK_VALIDATION.md) | How to reproduce the suite, and what each check establishes |
 | [Example guide](examples/README.md) | The 63 example groups with their derivations |
 | [References](docs/references.md) | Papers and software |
 
-Start with GATE_6_CLOSURE, then section 7 of GATE_6_BOUNDS for the status of
-every statement.
+The other documents in `docs/` (ARCHITECTURE, RESEARCH_PLAN,
+RESEARCH_PROTOCOL, RESULTS_AND_STATUS, SOFTWARE_MATRIX, OPTIONAL_INSTALL and
+the run records) describe the code layout, the working method and the wider
+campaign.
 
 ## Repository layout
 
 ```text
-src/geocusp/      implementation
-  residue.py, negative_geometry.py      one- and two-loop algebra
-  benchmark.py, contours.py             weights and the contour rule
-  lorentzian_cusp.py, lorentzian_edges.py   the edge chain, all cusps and regions
-  feynman_contour.py, schwinger.py      the contour, its certificate, the regulated integral
-  certificate_iv.py                     the certificate in interval arithmetic
-  phase_bound.py, phase_bound_iv.py     the phase of the cross-ratio on the contour, timelike diagonal
-  scaled_limit.py                       both certificates up to the degenerate squares, in scaled variables
-  contour_mp.py                         the contour in arbitrary precision, for the regions where float64 fails
-  contour_integral.py                   a numerical integral over the contour itself
-  rigorous.py                           Arb enclosures of the Mellin–Barnes values (optional python-flint)
-  twisted_cycle.py                      the Lorentzian chain as a regularised twisted cycle: the model, the corners and tubes of an edge piece, the faces of its chain
-  contour_homology.py                   from the contour to the keyhole chain: the null field, the margin, the zero without the cusp cutoff (80 digits)
-  cusp_local.py                         position space: edge pieces, keyholes, timelike kinematics, the single pole of an edge piece
-  coulomb.py                            a uniform (Coulomb-branch) mass as the regulator: the massive box against the Mellin-Barnes expansion
-  pinch_regions.py                      the collinear pinch in the twistor chart, the weights of its blow-up, and the global octahedral resolution (exact)
-  hpl.py, hpl_exact.py                  harmonic polylogarithms; exact expansion at z = -1
-  solver.py, solver_gui.py              command line and desktop window
-examples/         63 worked example groups (python -m examples.run_suite)
-tests/            656 tests
-docs/             derivations and status; docs/figures and docs/data hold the figures and the runs behind them
-scripts/          runners for the wider campaign; make_gate6_figures.py draws the figures
-external/         pysecdec, arb and sage: working checks with outside packages; the rest are untested templates
+src/geocusp/                 implementation
+  residue.py, negative_geometry.py          one- and two-loop algebra
+  benchmark.py, contours.py                 the weights and the contour rule
+  lorentzian_cusp.py, lorentzian_edges.py   the edge chain, all cusps and regions; the twistors of a real square
+  feynman_contour.py, schwinger.py          the contour, its certificate, the regulated integral
+  certificate_iv.py, scaled_limit.py        the certificate in interval arithmetic, up to the degenerate squares
+  phase_bound.py, phase_bound_iv.py         the phase of the cross-ratio on the contour, timelike diagonal
+  contour_mp.py, contour_integral.py        the contour in arbitrary precision; a numerical integral over it
+  rigorous.py                               Arb enclosures of the Mellin–Barnes values (optional python-flint)
+  cusp_local.py                             position space: edge pieces, keyholes, timelike kinematics, the quarter-strip rule
+  contour_homology.py                       from the contour to the keyhole chain; the timelike construction
+  twisted_cycle.py                          the chains as twisted cycles: the model, the corners and tubes, the sign, weights with branches
+  pinch_regions.py                          the collinear pinch, the weights of its blow-up, the global octahedral resolution (exact)
+  coulomb.py                                a uniform (Coulomb-branch) mass as the regulator
+  hpl.py, hpl_exact.py                      harmonic polylogarithms; exact expansion at z = -1
+  solver.py, solver_gui.py                  command line and the original window
+  render/                                   scenes and their backends: matplotlib, VTK, ParaView, Blender, SALOME, FreeCAD
+  studio/                                   Cusp Studio: pages, the n-dimensional explorer, the job runner and worker
+  (others)                                  the wider campaign: matrix model, continuum, amplituhedron sampler, bridges
+examples/                    63 worked example groups (python -m examples.run_suite)
+tests/                       673 tests
+docs/                        derivations and status; docs/figures and docs/data hold the figures and the runs behind them
+scripts/                     runners for the wider campaign; make_gate6_figures.py; install_desktop_entry.py
+external/                    pysecdec, arb and sage: working checks with outside packages; the rest are untested templates
 ```
 
 ## Scope and limits
@@ -448,46 +536,43 @@ external/         pysecdec, arb and sage: working checks with outside packages; 
   is not evidence for any identification.
 - **The earlier regulated-cap programme** of GATE_6_PROOF is bypassed, not
   resolved.
-- **The two cycles are not shown to be homologous globally.** They give
-  the same functional (GATE_6_GLOBAL, Theorem G), and as chains they are
-  compared in the cusp-local model, in tubes around the edges, and one
-  divisor at a time outside them. With spacelike diagonals the contour
-  and the keyhole chain are homologous in the sense of Proposition H (at
-  fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals),
-  with all its lemmas proved and reviewed, with corrections. With a timelike
-  diagonal one of the
-  two edge pieces is not treated as a chain: in it two propagators pinch
-  the real line from opposite sides on a surface away from the edges,
-  so its chain must leave the real transverse domain.
+- **The two cycles are not shown to be homologous as chains.** They give the
+  same functional (Theorem G); the near-end compact chain is the geometric
+  cycle as a homology class at $`\eta=0`$; the steps from the contour to the
+  compact chains are in place in the forms stated above. The lifts into the
+  global resolved space, the integrability of the keyhole chain, the cusp
+  caps, the twisted statement for $`\eta\ne0`$ and the far-end tori with
+  branches are open. With a timelike diagonal one edge piece is not treated
+  as a chain at all.
 - **No specialist review.**
 
 ## Other components
 
 The repository began as a wider programme linking a matrix model, emergent
-geometry, the amplituhedron and an entropy source. Only the amplituhedron and
-contour parts are developed. The rest are separate sandboxes with no derived
-link between them:
+geometry, the amplituhedron and an entropy source. Only the amplituhedron
+and contour parts are developed. The rest are separate sandboxes with no
+derived link between them:
 
-- `matrix_model.py`: Langevin simulation of a small bosonic Yang–Mills matrix
-  integral. It has no fermions and is not the IKKT model.
-- `continuum.py`: a one-dimensional diffusion equation with a source inserted
-  by hand.
+- `matrix_model.py`: Langevin simulation of a small bosonic Yang–Mills
+  matrix integral. It has no fermions and is not the IKKT model.
+- `continuum.py`: a one-dimensional diffusion equation with a source
+  inserted by hand.
 - `amplituhedron.py`: samples the positive Grassmannian and pushes forward.
-  The samples are now tested by the sign-flip characterisation, which does
-  not use the construction. The `canonical_proxy` weight is a visual aid,
-  not the canonical form.
+  The samples are tested by the sign-flip characterisation, which does not
+  use the construction. The `canonical_proxy` weight is a visual aid, not the
+  canonical form.
 - `physics_maps.py`: declared ansätze, not results.
-- `external/`: two of the adapters are now used for the cusp calculation.
-  `external/pysecdec` evaluates the regulated box by sector decomposition
-  and compares it with the proved expansion; it is run by hand and its
-  results are recorded there. `external/arb` prints rigorous enclosures of
-  the Mellin–Barnes values, and the code behind it is tested when
-  python-flint is installed. `external/sage/twisted_cohomology.py`
-  computes the twisted cohomology of the resolved cusp-local model with
-  Sage (run by hand; output recorded in the file). The others (FEniCSx, Firedrake, deal.II, Meep,
-  QuTiP, OpenFOAM and so on) are short templates for partial differential
-  equations, electromagnetism and quantum dynamics. They have no bearing on
-  this integral and none is exercised by the tests.
+- `external/`: three adapters are used for the cusp calculation.
+  `external/pysecdec` evaluates the regulated box by sector decomposition and
+  compares it with the proved expansion (run by hand; results recorded
+  there). `external/arb` prints rigorous enclosures of the Mellin–Barnes
+  values; the code behind it is tested when python-flint is installed.
+  `external/sage/twisted_cohomology.py` computes the twisted cohomology of
+  the resolved cusp-local model with Sage (run by hand; output recorded in
+  the file). The others (FEniCSx, Firedrake, deal.II, Meep, QuTiP, OpenFOAM
+  and so on) are short templates for partial differential equations,
+  electromagnetism and quantum dynamics. They have no bearing on this
+  integral and none is exercised by the tests.
 
 `make full` runs that wider campaign.
 

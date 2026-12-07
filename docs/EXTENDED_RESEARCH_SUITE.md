@@ -1,10 +1,14 @@
 # Extended research suite
 
-This document defines the experiments that the Python stack is intended to orchestrate. Each layer has a different falsification target.
+The experiments of the wider campaign and how to run them. Sections B, C, D
+and I feed the cusp calculation; the others (A, E, F, G, H) are separate
+sandboxes with no derived link to the cusp results or to each other (see
+[ARCHITECTURE](ARCHITECTURE.md)). Each section names what would count as a
+failure. `make full` runs the campaign.
 
 ## A. Positive Grassmannian / amplituhedron support
 
-For the user's support equation
+For the support equation proposed in the wider programme
 
 ```math
 \Omega^{(k,n)}\sim \int \frac{d^{k\times n}C}{\mathrm{Vol}[GL(k)]}
@@ -52,7 +56,7 @@ PYTHONPATH=src python scripts/run_benchmark.py
 
 ## E. Matrix substrate
 
-An IKKT-like Langevin probe is included for commutator density, eigenvalue spectrum and autocorrelation diagnostics. It is a numerical exploration of the matrix substrate and is not a proof of the emergent QFT dictionary.
+A Langevin probe of a small bosonic Yang–Mills matrix integral, for commutator density, eigenvalue spectrum and autocorrelation diagnostics. It has no fermions and is not the IKKT model; it explores the matrix substrate and proves nothing about an emergent dictionary.
 
 ```bash
 PYTHONPATH=src python -m geocusp.matrix_cli --N 12 --D 4 --g 0.7 --steps 10000 --thermalization 2000
@@ -72,4 +76,4 @@ VASP, Geant4, Meep and OpenFOAM are downstream validators for specific derived c
 
 ## I. Certification
 
-SageMath/Macaulay2/Singular should be used for algebraic-variety and singular-locus calculations. python-flint/Arb should be used where a numerical statement needs a certified enclosure. pySecDec is reserved for a genuinely derived regulated parameter integral.
+In use for the cusp calculation: python-flint (Arb) for certified enclosures of the Mellin–Barnes values, mpmath's interval arithmetic for the certificate and the phase bound, pySecDec for the regulated box (a derived parameter integral, `external/pysecdec`), and Sage (passagemath) for the twisted cohomology of the resolved cusp-local model (`external/sage`). Macaulay2 and Singular templates exist for singular-locus calculations but are not used; the resolutions here are done with SymPy.

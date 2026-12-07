@@ -1,17 +1,25 @@
 # Gate 6: the Lorentzian chain on the weighted divisor
 
-**Status.** This document gives a chain-level comparison between the
-Lorentzian Feynman contour and the capped weighted-divisor cycle, by a route
-that does not use the regulated cap of [GATE_6_PROOF.md](GATE_6_PROOF.md).
-The local statement (sections 2 to 6) rests on exact algebraic identities and
-is confirmed numerically to $`10^{-7}`$ or better. The passage from the local
-statement to the double pole of the full integral (section 7) is treated in
-[GATE_6_BOUNDS.md](GATE_6_BOUNDS.md), which also corrects one statement of
-section 7: the double pole must be taken with an analytic regulator, not a
-hard cutoff.
-The derivation was produced and machine-checked in one session and has not
-been reviewed by a specialist. Section 8 lists exactly what is and is not
-established.
+**Status.** This document compares the Lorentzian Feynman contour with the
+capped weighted-divisor cycle locally, at a light-like edge, by a route that
+does not use the regulated cap of [GATE_6_PROOF.md](GATE_6_PROOF.md). It
+contains:
+
+- **the edge statement** (sections 2 to 6): the real integration region,
+  with the $`-i0`$, maps to a path between the two lips of $`z=-1`$; exact
+  algebraic identities, confirmed numerically to $`10^{-7}`$ or better;
+- **the weights and the resolutions** (section 3): where the weights
+  $`(1,1,2)`$ come from, the fans at an edge and at a cusp, and one global
+  resolved space, the octahedral blow-up of $`G(2,4)`$;
+- **the passage to the double pole** (section 7), treated in full in
+  [GATE_6_BOUNDS.md](GATE_6_BOUNDS.md), which also corrects one statement of
+  section 7: the double pole must be taken with an analytic regulator, not a
+  hard cutoff.
+
+The comparison of the two cycles as global chains is in
+[GATE_6_GLOBAL.md](GATE_6_GLOBAL.md) section 7 and is still open. The
+reviews are internal; nothing here has been read by a specialist. Section 8
+lists exactly what is and is not established.
 
 Code: `src/geocusp/lorentzian_cusp.py`. Tests: `tests/test_gate6_closure.py`.
 Example 61: `examples/lorentzian_cusp_contour.py`.

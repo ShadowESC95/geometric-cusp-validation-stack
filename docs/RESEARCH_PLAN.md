@@ -1,150 +1,52 @@
-# Research plan: adversarial validation stack
+# Research plan
 
-## Experiment A — user-defined amplituhedron pushforward
+The original plan (experiments A to H) and what became of each, then the
+current plan. The cusp work (B to F) grew into the contour and chain-level
+programme of the GATE_6 documents; G and H belong to the wider campaign and
+were not pursued beyond sandboxes.
 
-Test
+## The original experiments and their outcome
 
-```math
-\Omega^{(k,n)}=
-\int\frac{d^{k\times n}C}{\mathrm{Vol}[GL(k)]}
-\delta^{(4k)}(Y-CZ)I(C).
-```
+| Experiment | What it asked | Outcome |
+| --- | --- | --- |
+| A. Amplituhedron pushforward | Push the positive Grassmannian forward to $`Y=CZ`$ and look at its support | Sampler built and tested by the sign-flip characterisation (agrees with linear programming at $`k=1`$). A sandbox: no result about the cusp depends on it |
+| B. One-loop boundary blow-up | In the chart $`AB=\begin{pmatrix}1&x&0&-y\\0&z_0&1&w\end{pmatrix}`$, blow up $`y=w=0`$ with $`y=\rho\eta`$, $`w=\rho`$ | Done, exact: a simple radial pole with residue $`1/(x\eta z_0)`$, and $`z=\eta z_0/x`$ |
+| C. Strict cusp chart | Is the tangential coordinate along the strict line the contour variable? | No: the ordinary blow-up of the strict line has zero radial residue. The weighted blow-up $`(1,1,2)`$ has a nonzero residue and $`z`$ as a coordinate; why those weights is now derived (the tie plane and the real structure) |
+| D. Linking contour | Is $`\oint d\eta/\eta=\oint dz/z`$ evidence that the circle is a linking cycle? | No: the relation is immediate from $`z=\eta z_0/x`$ and is not evidence for any identification. The real question, where the circle comes from, is answered by the edge statement (GATE_6_CLOSURE) |
+| E. Two-loop collective scaling | The radial power of the two-loop integrand under $`y_i,w_i\sim\rho`$ | Done, exact: $`\rho^{-4}`$, a logarithmic radial pole; the 24 orders of iterated residues give four distinct values, so one-loop residues do not factorise |
+| F. Contour benchmark | The circle means of the finite weights against known coefficients, without using $`\Gamma_{\rm cusp}`$ as input | Done: $`\Gamma^{(1)},\Gamma^{(2)},\Gamma^{(3)}`$ reproduced from the published weights |
+| G. Matrix substrate | Langevin sampling of a bosonic Yang–Mills matrix integral | A sandbox (`matrix_model.py`); no fermions, not the IKKT model; no link to the cusp results |
+| H. Downstream layers | Export to PDE, electromagnetic, quantum and materials codes | Not pursued; the adapters in `external/` are templates |
 
-Compare:
+## The current plan
 
-1. direct positive-Grassmannian point-cloud pushforward,
-2. Gaussian regularized delta/KDE,
-3. standard $`A_{n,k,4}`$-style pushforward.
+The aim is the chain-level identity between the Lorentzian integration cycle
+and four copies of the geometric cycle (Gate 6, condition 2). What is in
+place and what is open is the ledger of [GATE_6_PROOF](GATE_6_PROOF.md)
+section 6. The open steps, roughly in the order they depend on each other:
 
-Primary plots: affine convex hull for k=1, Plücker-PCA cloud for k=2, positivity margins, and kernel-density slices.
+1. **The lifts** of the chains (the contour, its shrink, the two
+   homotopies, the end chain, the keyhole chain) into the global resolved
+   space, near the edges, the cusps and the null lines.
+2. **Integrability of the keyhole chain** as a chain, or a regularisation of
+   it; Lemma S gives only an identity of iterated integrals.
+3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator,
+   written out (it is a scaling argument now).
+4. **The twisted local system on the divisors** for $`\eta\ne0`$: the
+   exponents $`\eta`$, $`2\eta`$, $`2\eta-1`$ and the branches of $`F`$; the
+   torus is then not a twisted cycle and the statement needs the
+   regularisation.
+5. **The far-end corner tori** with branches (the near end is done at
+   $`\eta=0`$).
+6. **A timelike diagonal** as chains: a continuous end field, the Stokes
+   step, integrability; or the uniform-mass route with its limit
+   $`M\to0`$.
+7. **Five points**: the edge statement and the cusp units should carry over
+   cusp by cusp. A first test that could fail: the edge jump of the two-loop
+   pentagon function (Chicherin and Henn, arXiv:2204.00329) against
+   $`-2\pi i\,M[\bar F^{(1)}]`$.
+8. **A review by a specialist.**
 
-## Experiment B — one-loop boundary blow-up
-
-Use
-
-```math
-AB=\begin{pmatrix}1&x&0&-y\\0&z_0&1&w\end{pmatrix}
-```
-
-and
-
-```math
-\Omega_4^{(1)}=d\log x\wedge d\log y\wedge d\log z_0\wedge d\log w.
-```
-
-Blow up $`y=w=0`$ with $`y=\rho\eta,\ w=\rho`$. Verify symbolically that the total form has a simple radial pole and that
-
-```math
-z_{\rm cross}=\frac{\eta z_0}{x}.
-```
-
-## Experiment C — strict cusp chart
-
-Use a separate $`U_{12}`$ Grassmannian chart near
-
-```math
-Z_A=Z_i,\qquad Z_B=Z_{i-1}+\alpha Z_{i+1}.
-```
-
-Test whether $`\alpha`$ is the same as the contour variable. The code is expected to show that it is not generically: $`\alpha`$ is tangential while the contour variable can live in projectivized normal data.
-
-## Experiment D — linking contour
-
-Complexify $`\eta\in\mathbb C^\times`$ and use
-
-```math
-C_B: \eta=Re^{i\varphi}.
-```
-
-Because
-
-```math
-z_{\rm cross}=\frac{z_0}{x}\eta,
-```
-
-we have
-
-```math
-\oint_{C_B}\frac{d\eta}{\eta}
-=
-\oint_{C_z}\frac{dz}{z}
-=2\pi i
-```
-
-for the corresponding homology class.
-
-This is the strongest one-loop evidence in favour of interpreting $`C_B`$ as a linking cycle in the exceptional divisor.
-
-## Experiment E — two-loop collective scaling
-
-Use
-
-```math
-\widetilde I_4^{(2)}
-=
--\frac{n_{12}}{D_1D_2\langle ABCD\rangle}
-```
-
-in the normalized four-point chart.
-
-Scale
-
-```math
-y_i=\rho a_i,\qquad w_i=\rho b_i.
-```
-
-The tree-graph power count predicts
-
-```math
-I^{(L)}\sim\rho^{-2L},
-\qquad
-d^{2L}q\sim\rho^{2L-1}d\rho,
-```
-
-so
-
-```math
-\Omega^{(L)}\sim\frac{d\rho}{\rho}\wedge\omega_{\rm exc}^{(L)}.
-```
-
-At L=2 the exact code expands the full integrand and reports the leading coefficient after factoring $`\rho^{-4}`$.
-
-## Experiment F — perturbative contour benchmark
-
-Use the established finite functions
-
-```math
-F^{(0)}(z)=-1,
-\qquad
-F^{(1)}(z)=\log^2z+\pi^2.
-```
-
-Evaluate the circle-contour averages numerically at increasing precision and compare against analytic moments.
-
-Do not use the known $`\Gamma_{\rm cusp}`$ coefficient as an input to the geometric period.
-
-## Experiment G — matrix substrate
-
-Sample the Euclideanized matrix action
-
-```math
-S_E=-\frac{N}{4g^2}\sum_{\mu,\nu}\mathrm{Tr}[X_\mu,X_\nu]^2
-```
-
-using Langevin dynamics. Track commutator density and eigenvalue spectra.
-
-This probes the proposed substrate but does not establish a continuum gauge dictionary by itself.
-
-## Experiment H — downstream physical layers
-
-Export geometric effective fields to:
-
-- FEniCSx/Firedrake/deal.II: boundary PDEs,
-- FiPy/OpenFOAM: entropy-source transport,
-- Meep/COMSOL: gauge/EM propagation,
-- Kwant: boundary quantum transport,
-- QuTiP: open-system entropy dynamics,
-- VASP: vacuum-field import,
-- Geant4: effective-mass phenomenology.
-
-Each backend is an independent consistency check, not a substitute for the exact geometry.
+Every new step is prototyped outside the repository first, with its pass
+criteria written down before it is run (see
+[RESEARCH_PROTOCOL](RESEARCH_PROTOCOL.md)).

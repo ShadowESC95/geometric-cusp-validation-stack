@@ -1,43 +1,34 @@
-# Scientific software matrix
+# Software matrix
 
-## Core exact/algebraic layer
+What each piece of software does in this repository, and how much depends on
+it. "Core" means the results depend on it; "check" means it confirms a result
+obtained otherwise; "figures" and "export" mean it draws or exports geometry
+and proves nothing.
 
-**SymPy** — exact rational/algebraic manipulation, determinants, symbolic substitutions, residue limits.
+| Software | Role | Used for |
+| --- | --- | --- |
+| NumPy, SciPy | core | arrays, quadrature, special functions, root finding |
+| SymPy | core | exact algebra: charts, residues, blow-ups, fans, the normal-crossings checks |
+| mpmath | core | arbitrary precision (contours where float64 fails, up to 150 digits; the Mellin–Barnes forms; the timelike edge pieces) and interval arithmetic (`mpmath.iv`) for the certificate and the phase bound |
+| python-flint (Arb) | check | rigorous ball enclosures of the Mellin–Barnes values (radius below 1e-24) |
+| JAX | check | automatic differentiation of the contour's Jacobian, against finite differences |
+| pySecDec | check | the regulated box by sector decomposition, compared with the proved expansion (`external/pysecdec`) |
+| Sage (passagemath) | check | the twisted cohomology of the resolved cusp-local model (`external/sage`) |
+| Matplotlib | figures | every figure in `docs/figures`, the window's plots, the default renderer |
+| VTK (Python) | figures | renders inside the Python process; reading back the VTK files in the tests |
+| ParaView | figures | scientific renders, ParaView states, contours of the explorer's slices |
+| Blender | figures | photorealistic renders and `.blend` files |
+| SALOME, FreeCAD | export | the scenes as exact solids: STEP, BREP, STL, a study or document |
+| Gmsh | export | a surface mesh of an exported STEP |
+| Tk | interface | the desktop windows |
+| OpenFOAM, Elmer, Code_Saturne, FDS | none | detected and listed; not used (these integrals are not flow, structural or fire problems) |
 
-**SageMath / Macaulay2 / Singular** — ideal membership, radicals, singular loci, dimension, blow-up/variety experiments.
+No software is used to make a result come out: every check has a criterion
+written before it is run, and failures are recorded in the documents.
 
-**FORM** — high-performance symbolic HEP expressions when the SymPy expression graph becomes too large.
+## The wider campaign
 
-**Cadabra / xAct** — tensor/effective-field-theory algebra once the emergent metric is defined.
-
-## Period/integration layer
-
-**mpmath** — arbitrary-precision complex contour work.
-
-**python-flint/Arb** — rigorous ball arithmetic and certified contour bounds.
-
-**pySecDec** — regulated parameter integrals after a genuine integral representation has been derived.
-
-## Continuum layer
-
-**FEniCSx**, **Firedrake/PETSc**, **deal.II**, **FiPy**, **COMSOL** — PDE/variational/transport cross-checks.
-
-## Field/transport layer
-
-**Meep** — Maxwell/FDTD propagation from derived boundary constitutive data.
-
-**Kwant** — lattice boundary-mode / transport calculation.
-
-**QuTiP** — density-matrix dynamics, dissipation, entropy.
-
-## Microscopic/downstream layer
-
-**VASP** — local potential and charge-density field import for vacuum/VEV parameter studies.
-
-**Geant4** — particle propagation/detector-level downstream consequences.
-
-**OpenFOAM** — coarse-grained transport and irreversibility probes.
-
-## What is deliberately NOT done
-
-No package is used to retroactively force the conjecture to work. Each backend has a failure criterion and its outputs are stored separately under `results/` and `figures/`.
+The older sandboxes (see ARCHITECTURE) come with templates for FEniCSx,
+Firedrake, deal.II, FiPy, COMSOL, Meep, Kwant, QuTiP, OpenFOAM, VASP, Geant4,
+FORM, Cadabra, xAct, Macaulay2 and Singular in `external/`. They are not used
+for the cusp calculation, and none is exercised by the tests.

@@ -1,6 +1,6 @@
 # Results from the build machine (18 Sep 2026)
 
-This file records only computations actually run in the current build environment. Optional external packages such as FEniCSx, Firedrake, Meep, QuTiP, Kwant, VASP, FORM, OpenFOAM, COMSOL, deal.II, SageMath, Arb/python-flint and pySecDec were not installed in this environment; their adapters were syntax-checked only where possible and are intended for the user's own scientific-computing environment.
+This file records only computations actually run in the current build environment. Optional external packages such as FEniCSx, Firedrake, Meep, QuTiP, Kwant, VASP, FORM, OpenFOAM, COMSOL, deal.II, SageMath, Arb/python-flint and pySecDec were not installed in this environment; their adapters were syntax-checked only where possible and are intended for a separate scientific-computing environment.
 
 ## Core test suite
 
@@ -10,7 +10,7 @@ build; the current suite and its expected output are in
 
 ## Amplituhedron pushforward
 
-User-defined k=2,n=6 pushforward: 8000 samples, positive-minor minimum $`1.18896\times10^{-5}`$, mean margin 0.0698003.
+Proposed (wider-programme) k=2, n=6 pushforward: 8000 samples, positive-minor minimum $`1.18896\times10^{-5}`$, mean margin 0.0698003.
 
 Standard A-style k=2,n=6 pushforward: 8000 samples, positive-minor minimum $`2.82289\times10^{-6}`$, 15 Plücker coordinates.
 

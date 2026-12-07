@@ -9,9 +9,13 @@ make examples
 ```
 
 The examples print their numerical and symbolic checks and raise an error on
-a failed assertion. The full research campaign remains available with
-`make full`. It covers the repository's sampling, matrix, and continuum runs
-and uses the optional JAX dependency.
+a failed assertion. One more example is not part of the suite:
+`PYTHONPATH=src python -m examples.mellin_functional` (about half a minute)
+evaluates the capped-cycle period, the unit-circle mean and the double pole on
+$`z^p`$ and on powers of $`\log z`$ ([GATE_6_FUNCTIONAL](../docs/GATE_6_FUNCTIONAL.md));
+its values are the references in `tests/test_solver.py`. The full research
+campaign remains available with `make full`: the sampling, matrix and
+continuum runs, using the optional JAX dependency.
 
 | Command | Checks |
 | --- | --- |
@@ -1736,4 +1740,7 @@ The capped cycle realizes the benchmark scalar contour on the complex
 weighted divisor. The [Gate 6 proof](../docs/GATE_6_PROOF.md) records the
 regulated-cap comparison and its transverse rim collisions.
 [GATE_6_CLOSURE.md](../docs/GATE_6_CLOSURE.md) compares the chains directly at
-a light-like edge.
+a light-like edge. The examples check numbers (periods, jumps, coefficients),
+not chains: the comparison of the two cycles as chains, and what is still open
+for it, is in [GATE_6_GLOBAL.md](../docs/GATE_6_GLOBAL.md) section 7 and the
+ledger of [GATE_6_PROOF.md](../docs/GATE_6_PROOF.md) section 6.

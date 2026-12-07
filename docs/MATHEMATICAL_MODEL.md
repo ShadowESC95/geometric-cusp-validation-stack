@@ -1,8 +1,8 @@
 # Mathematical model implemented by the stack
 
-## 1. User-defined geometric pushforward
+## 1. The proposed pushforward (wider programme)
 
-The user's proposed object is retained as a formal template:
+The pushforward proposed in the wider programme is kept as a formal template:
 
 ```math
 \Omega^{(k,n)}

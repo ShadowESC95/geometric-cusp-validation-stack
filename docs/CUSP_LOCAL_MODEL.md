@@ -3,7 +3,13 @@
 The question: does the local structure at a cusp determine the double pole
 of the whole integral directly?
 
-**Answer.** Largely, with one step still missing. Proved here, for the
+**Answer.** Yes, for $`z^p`$ and the three benchmark weights, in all three
+kinematic regions: the double pole $`4M[F]`$ is derived from the Lorentzian
+domain (items 1 to 12 below). Not treated: other orders of integration at
+zero displacement (the null coordinate is integrated first; at positive
+displacement the order is immaterial wherever the integral converges
+absolutely), and, with a timelike diagonal, absolute convergence over
+$`\mathbb R^D`$ outside the range of Lemma 13.1. Proved here, for the
 weight $`z^p`$ and then for the class of weights of GATE_6_BOUNDS Lemma 3
 (items 1 to 3 for $`|\operatorname{Re}p|<1`$, item 4 for
 $`\eta-1<\operatorname{Re}p<1+\eta`$):

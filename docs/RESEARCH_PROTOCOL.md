@@ -1,107 +1,48 @@
-# Research Protocol: adversarial validation
+# Research protocol
 
-The core hypothesis to test is not merely
+How results are produced and recorded here, and the gates the original
+programme set itself.
 
-`R_B = Gamma_cusp`.
+## Working rules
 
-The operational question is whether a geometrically defined period constructed from the user's signed/canonical geometry is mathematically identical to the established contour functional after all required residue and pushforward operations.
+1. **Criteria before the run.** A check states its pass criterion (a
+   tolerance, an expected count, a sign) in the script or test before it is
+   first run. A criterion is never loosened afterwards to make a result
+   pass; if it turns out to be the wrong criterion, that is written down,
+   and the failure stays in the record.
+2. **Failures are kept.** Documents list what failed and why (for example a
+   first construction that missed its criterion, a quadrature that was wrong
+   below some regulator, a claim withdrawn on review).
+3. **Prototype outside the repository.** New mathematics is tried outside
+   the repository first and lands only if it survives its checks and a
+   review; otherwise the repository is left untouched.
+4. **Reviews.** Each new proof gets an internal review: an independent pass
+   that re-derives and recomputes, and whose corrections are applied and
+   recorded. "Reviewed" in this repository means that; no specialist has
+   reviewed the work.
+5. **Status labels.** Every statement is labelled: exact (computer algebra),
+   written proof, computed (numerics with stated precision), argued
+   (a scaling argument or sketch), or open.
+6. **Provenance.** Record the source formula, conventions (coupling,
+   orientation), the external data, the chart, the seed, the precision, the
+   versions and the commit.
 
-## Gate 0 — data provenance
+## The gates of the original programme
 
-Record:
+| Gate | Question | Status |
+| --- | --- | --- |
+| 0. Provenance | Are formulas, conventions and versions recorded? | In the documents and tests |
+| 1. Amplituhedron support | Does the pushforward stay in the positive domain? | Sampler tested (sign-flip characterisation); a sandbox |
+| 2. One-loop cusp geometry | Exact brackets; the blow-up $`y=\rho\eta`$, $`w=\rho`$ gives a simple pole and $`z=\eta z_0/x`$ | Done, exact |
+| 3. Strict cusp | Is the strict line itself the logarithmic divisor? | No (zero radial residue); the weighted blow-up $`(1,1,2)`$ is, and its weights are derived |
+| 4. Contour and linking | Is the $`z`$-image of a cycle around the deleted locus the contour? | Superseded: the edge statement derives the contour from the Lorentzian integral |
+| 5. Two-loop collective geometry | Radial power and order dependence of iterated residues | Done, exact: $`\rho^{-4}`$; the orders give four values |
+| 6. Cusp extraction | Does a geometrically defined period equal the established contour functional, with no fitted normalisation? | As numbers: yes. The double pole is $`4M[F]`$ for the benchmark weights and $`z^p`$ (proved), and the two cycles give the same functional on weights holomorphic on a strip with growth conditions (Theorem G). As chains: open (GATE_6_PROOF section 6) |
+| 7. Continuum layer | A boundary PDE from the geometric source | Not pursued |
+| 8. Quantum layer | Hamiltonian or open-system dynamics | Not pursued |
+| 9. Phenomenological layer | Materials and particle codes | Not pursued |
 
-- exact source formula;
-- coupling convention;
-- orientation convention;
-- external data `Z`;
-- gauge chart;
-- random seed;
-- precision;
-- backend versions;
-- git commit.
-
-## Gate 1 — amplituhedron support
-
-For each sample `C`:
-
-1. verify every required ordered minor is positive;
-2. compute `Y=CZ`;
-3. compute normalized Plücker coordinates;
-4. compare two independent positive charts;
-5. visualize support and boundary concentration.
-
-Failure condition: a purported positive pushforward leaves the positive domain beyond floating-point tolerance.
-
-## Gate 2 — one-loop cusp geometry
-
-Compute exact chart brackets and confirm
-
-`<AB12>=y`, `<AB23>=w`, `<AB34>=z0`, `<AB14>=x`.
-
-Then blow up
-
-`y=rho*eta`, `w=rho`.
-
-Verify symbolically that the exceptional form contains a simple `d rho/rho` pole and that
-
-`z=(z0/x)*eta`.
-
-Failure condition: the residue depends on arbitrary defining-function choices or the `z` map fails to preserve the expected `dlog` class.
-
-## Gate 3 — strict cusp falsification
-
-Blow up the strict line
-
-`ZA=Zi`, `ZB=Z_{i-1}+alpha Z_{i+1}`.
-
-Compute the radial residue exactly.
-
-Current result in the supplied chart: zero. This means the strict line is not itself the required simple logarithmic divisor.
-
-## Gate 4 — contour/linking test
-
-Construct a nontrivial cycle around the deleted singular locus and compute its `z` image.
-
-Use both ordinary winding and, when Arb is installed, interval-enclosed winding/certification.
-
-Failure condition: the cycle is null-homologous in the punctured boundary or the contour functional cannot be recovered from the `z` image.
-
-## Gate 5 — two-loop collective geometry
-
-Use the exact two-loop negative-geometry form, then:
-
-- derive the mutual bracket;
-- perform collective blow-up;
-- measure the radial power;
-- compare symbolic and numerical scaling;
-- identify whether an iterated residue is order-independent.
-
-Failure condition: different residue orders yield incompatible forms without a mathematically specified normal-crossing/blow-up resolution.
-
-## Gate 6 — independent cusp extraction
-
-Do not fit a normalization.
-
-Use the established finite function `F(g,z)` and compare:
-
-`I[F]` versus your geometric period `R_B`.
-
-The target relation is the source convention's RG extraction equation, with the sign/orientation dictionary recorded explicitly.
-
-The [benchmark validation record](BENCHMARK_VALIDATION.md) describes the
-completed suite. The [Gate 6 proof](GATE_6_PROOF.md) records the outstanding
-regulated and oriented chain comparisons.
-
-## Gate 7 — continuum layer
-
-Only after the geometric source term is fixed, export it to FEniCSx/Firedrake/deal.II/FiPy/COMSOL.
-
-Test existence, uniqueness, stability and convergence of the boundary PDE.
-
-## Gate 8 — quantum layer
-
-Only after the Hamiltonian/open-system map is explicitly specified, test it in Kwant/QuTiP.
-
-## Gate 9 — phenomenological layer
-
-VASP and Geant4 are downstream consistency checks, never substitutes for the geometric proof.
+Gate 6 is the one the GATE_6 documents are about.
+[BENCHMARK_VALIDATION](BENCHMARK_VALIDATION.md) describes the test suite;
+[GATE_6_PROOF](GATE_6_PROOF.md) the conditions for closing Gate 6 and what
+is still open.

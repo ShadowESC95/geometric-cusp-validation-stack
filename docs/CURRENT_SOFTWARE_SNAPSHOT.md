@@ -1,13 +1,32 @@
-# Current software snapshot
+# Software snapshot
 
-Checked against project documentation on 2026-09-18. The stack avoids pinning native/HPC packages because site toolchains differ; install the version supported by the user's machine and record it in `results/manifest.json`.
+The versions with which the current results were produced and the full test
+suite was run (December 2026). Nothing is pinned to these versions;
+`requirements-core.txt` and `pyproject.toml` give the minimum versions.
 
-- FEniCSx/DOLFINx: official documentation currently exposes DOLFINx 0.11.0.post0 and UFL 2026.1.0, with development `main` documentation also available.
-- Firedrake: current documentation exposes an actively tested development `main` branch; stable installation should follow the site's pinned environment.
-- deal.II: 9.8.0 is current in the project news feed as of 2026-08-09.
-- FiPy: current documentation is 4.0.3+development snapshot and describes a finite-volume PDE framework.
-- QuTiP: current documentation lists 5.3.1 as the latest release.
-- OpenFOAM: version 14 was released 2026-07-14, with patch release 20260724 documented in July 2026.
-- pySecDec: current project repository describes sector-decomposition evaluation of dimensionally regulated parameter integrals.
+| Python packages | Version |
+| --- | --- |
+| Python | 3.14.4 |
+| NumPy | 2.5.4 |
+| SciPy | 1.18.1 |
+| SymPy | 1.14.0 |
+| mpmath | 1.3.0 |
+| Matplotlib | 3.11.2 |
+| python-flint | 0.9.0 |
+| JAX | 0.12.0.1 |
+| VTK | 9.7.2 |
+| Pillow | 13.0.0 |
+| pandas | 3.1.1 |
+| pytest | 9.2.0 |
 
-The repository's backend adapters are version-aware in documentation but deliberately not hard-pinned to a single native installation.
+| Outside programs | Version | Where it was used |
+| --- | --- | --- |
+| pySecDec | 1.6.6 | `external/pysecdec` (its own environment) |
+| passagemath (Sage) | 10.8.14 | `external/sage/twisted_cohomology.py` (its own environment) |
+| ParaView | 6.0.1 | renders; needs `--no-mpi` with pvbatch |
+| Blender | 5.3.0 | renders |
+| SALOME | 9.16.0 | CAD export |
+| FreeCAD | 26.3.0 | CAD export |
+| Gmsh | 4.14.0 | surface meshes |
+
+`geocusp-render tools` prints the programs and versions found on any machine.

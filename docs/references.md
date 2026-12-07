@@ -89,4 +89,16 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 52. P. Mastrolia, S. Mizera, *Feynman integrals and intersection theory*, JHEP 02 (2019) 139, arXiv:1810.03818; S. Mizera, *Status of intersection theory and Feynman integrals*, arXiv:2002.10476; G. Brunello, V. Chestnov, G. Crisanti, H. Frellesvig, M. K. Mandal, P. Mastrolia, *Intersection numbers, polynomial division and relative cohomology*, arXiv:2401.01897. Twisted (co)homology, the setting of the target of GATE_6_PROOF section 6.
 53. M. Beneke, V. A. Smirnov, *Asymptotic expansion of Feynman integrals near threshold*, Nucl. Phys. B 522 (1998) 321, arXiv:hep-ph/9711391; A. Pak, A. Smirnov, *Geometric approach to asymptotic expansion of Feynman integrals*, Eur. Phys. J. C 71 (2011) 1626, arXiv:1011.4863. The method of regions; the tie plane of GATE_6_CLOSURE section 3 is its Newton-polytope condition.
 
-The software adapters in this repository are capability mappings, not claims that each package is a direct proof tool for the amplituhedron itself.
+## Software for the computations, figures and geometry
+
+54. A. Meurer et al., *SymPy: symbolic computing in Python*, PeerJ Computer Science 3 (2017) e103. The exact algebra: charts, residues, blow-ups, fans and the normal-crossings checks.
+55. The mpmath developers, *mpmath: a Python library for arbitrary-precision floating-point arithmetic*, https://mpmath.org/. Arbitrary precision and the interval arithmetic (`mpmath.iv`) of the certificate and the phase bound.
+56. J. D. Hunter, *Matplotlib: A 2D graphics environment*, Computing in Science & Engineering 9 (2007) 90. Every figure in `docs/figures`, the windows' plots, the default renderer.
+57. ParaView (Kitware), https://www.paraview.org/, and VTK, https://vtk.org/. Scientific renders through `pvbatch`, ParaView states, contours of the explorer's slices; in-process VTK renders.
+58. Blender (Blender Foundation), https://www.blender.org/. Renders with the Cycles path tracer, and `.blend` files.
+59. SALOME, https://www.salome-platform.org/, and FreeCAD, https://www.freecad.org/. The scenes as exact solids (STEP, BREP, STL), through SALOME's GEOM module and FreeCAD's Part workbench.
+60. C. Geuzaine, J.-F. Remacle, *Gmsh: a three-dimensional finite element mesh generator with built-in pre- and post-processing facilities*, Int. J. Numer. Meth. Engng 79 (2009) 1309. Surface meshes of the exported STEP files.
+
+The figures and exports illustrate the geometry; no result depends on them.
+The adapters in `external/` for the wider campaign (items 4 to 12) are
+capability mappings, not tools used for the cusp calculation.
