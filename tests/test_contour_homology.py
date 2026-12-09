@@ -324,3 +324,12 @@ def test_uniform_mass_removes_the_chord_coincidences():
         beta = float(np.clip(b0 + e * rng.normal(), 1e-4, 1 - 1e-4))
         worst = max(worst, ch.timelike_required_slope(beta, abs(r0 + e * rng.normal()), e * rng.normal(), T, 0.05, 1e-3))
     assert worst < 20
+
+
+def test_time_margin_next_to_L12():
+    """Lemma H5'': |x0J^2(x + i U_t)| >= (h0/w) max(|X_J|, 2(1-t) b_J). Next to L12 beyond x2 (the own cone and
+    the (1,2) partner) the first run found the smallest ratio to max(|X_J|, (1-t) b_J) equal to 1 on 7872
+    points; here a subset, against the lemma's constant h0/w."""
+    C = fc.Contour(region="--")
+    assert ch.time_margin_ratio(C, cusp=1, deltas=(1e-2,)) >= 1e-6 / 0.05
+

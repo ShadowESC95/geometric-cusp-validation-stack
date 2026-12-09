@@ -38,10 +38,10 @@ The Lorentzian cycle is compared with four copies of the geometric cycle step
 by step: from the contour to the keyhole chain (Proposition H, also at zero
 Feynman regulator), the slices as one chain (Lemma S), the tubes at the
 edges and cusps, the orientation, the sign against example 36, and weights
-with branches at the near end. Still missing: the lifts of the chains into
+with branches at both ends (at $`\eta=0`$). Still missing: the lifts of the chains into
 the global resolved space, the integrability of the keyhole chain as a chain,
-the cusp-cap estimate, the twisted statement for $`\eta\ne0`$, and the far-end
-tori with branches. With a timelike diagonal, one edge piece is not treated
+and the twisted statement for $`\eta\ne0`$. The far-end tori with branches
+(at $`\eta=0`$) and the cusp-cap estimate are now done. With a timelike diagonal, one edge piece is not treated
 as a chain. The ledger is in GATE_6_PROOF section 6.
 
 ## Checks that do not go through the argument

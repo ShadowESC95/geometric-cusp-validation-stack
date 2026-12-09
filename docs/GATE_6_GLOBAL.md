@@ -37,8 +37,8 @@ settle that.** What it proves:
     within $`10^{-11}`$ of $`x_3`$. Also written at $`\varepsilon=0`$
     directly (Lemmas H5, H5′ and Proposition H at $`\varepsilon=0`$), with
     tubes whose face integrals tend to zero along sequences of radii;
-    reviewed internally twice, with corrections. The cusp-cap estimate is
-    still a scaling argument.
+    reviewed internally twice, with corrections. The faces next to the
+    cusps are written out (Lemmas H5″ and H7; reviewed internally twice).
   - *The slices as one chain* (Lemma S, an identity of iterated integrals),
     *the null lines* (Lemma N) and *their junctions with the cusps*.
   - *Orientation and the sign against example 36.* Each compact torus covers
@@ -1966,9 +1966,9 @@ rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
 time, as chains). For a fixed power the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
-theorem about chains throughout is, with spacelike diagonals, the
-cusp-cap estimate of Proposition H at $`\varepsilon=0`$, written out.
-GATE_6_PROOF condition 2 also asks for a resolved complement, for one
+theorem about chains throughout was, with spacelike diagonals, the
+cusp-cap estimate of Proposition H at $`\varepsilon=0`$; it is now written
+out (Lemmas H5″, H7). GATE_6_PROOF condition 2 also asks for a resolved complement, for one
 chain from $`\Sigma_1`$ to $`K`$, and for the capped-lift geometric
 cycle (section 7, after Proposition H at $`\varepsilon=0`$). With a
 timelike diagonal, a chain for the piece with the pinch is missing.
@@ -3227,16 +3227,13 @@ made slice by slice.
        $`\alpha=-0.5,-0.2,-0.97`$, and $`1.0\times10^{-10}\delta^3`$ at
        $`\alpha=-0.03`$.
      - The band term is then $`O(h_0\delta^{2\eta})`$.
-   - *The cusps.* At the cusps the tube has caps of radius $`\delta`$,
-     where $`|\sigma V|\le\lambda_0\delta`$ and
-     $`|h|\le h_0\delta/\delta_1`$. Where $`L_j`$ crosses a cap, the
-     rank-one term pairs with $`\sigma V`$ and contributes
-     $`O\big((h_0\lambda_0/\delta_1)\delta^{2\eta}\big)`$. This is a
-     scaling estimate. In the rescaled variable $`y=(x-x_j)/\delta`$,
-     $`h=O(h_0\delta/\delta_1)`$ and $`\sigma V=O(\lambda_0\delta)`$. The
-     rescaled integral near $`L_j\cap`$cap has logarithmic singularities,
-     from $`t\to1`$ and from the parabolic jump, which are integrable for
-     $`\eta>0`$. It is not written out in full.
+   - *The cusps.* Next to each cusp the faces (the cap of the tube, the
+     adjoining ends of the lateral tubes, and the bottom and side of the
+     line tube) are handled by Lemma H7 below. An earlier version gave
+     only a scaling estimate there. Writing it out showed two things:
+     - the bound by one majorant for all $`t`$ (Lemma H5) does not suffice
+       next to $`L_{12}`$;
+     - the bottom of the line tube needs a pairing.
    - The face is therefore $`O(\delta\int_{\partial T_\delta}G)+o(1)`$,
      which tends to 0 along the sequence.
 4. *The lines* (step 2).
@@ -3256,8 +3253,10 @@ made slice by slice.
        $`(1-t)\partial_{p_1}(\sigma V)`$, where $`1-t\le\delta`$, and
        contributes $`O(h_0\delta^{1+2\eta})`$.
      - Its bottom, the chain at $`t=1-\delta`$ over $`T_\delta`$, has
-       Jacobian at most $`C(1+\delta|\nabla h|)`$. It carries at most
-       $`C\int_{T_\delta}G+O(h_0\delta^{1+2\eta})`$.
+       Jacobian at most $`C(1+\delta|\nabla h|)`$ away from the cusps. It
+       carries at most $`C\int_{T_\delta}G+O(h_0\delta^{1+2\eta})`$ there.
+       Next to the cusps that bound fails; Lemma H7 (step 6) pairs the
+       derivatives of $`h`$ there.
    - On the lines themselves the chain stays off the cones for $`t<1`$,
      since $`V\cdot n<0`$ there: $`B\ge\nu c_j\lambda^2`$ on $`L_3`$,
      $`L_4`$, and $`\kappa|D|\Psi/2>0`$ on $`L_{12}`$ beyond the cusps.
@@ -3310,8 +3309,299 @@ corrected:
 - the size of the failure of the cutoff bound;
 - the location of the band.
 
-The cusp-cap estimate remains a scaling argument.
-Condition 2 of GATE_6_PROOF asks for more:
+**Lemma H5″ (the margin along step 2, with its time dependence).** Off the
+edges, at points where $`b_i\ge0`$, for $`0\le t\le1`$,
+
+```math
+|x_{0i}^2(x+iU_t)|\ \ge\ \frac{h_0}{w}\,\max\big(|x_{0i}^2|,\ 2(1-t)\,b_i\big).
+```
+
+*Proof.* With the notation of the proof of Lemma H5 ($`u=1-t`$,
+$`X=x_{0i}^2`$, $`I_0=2b_i`$, $`I_1=h\,a_i`$, $`\operatorname{Re}=X-uA`$,
+$`|A|\le K_i`$, $`\operatorname{Im}=-uI_0+(1-u)I_1`$):
+
+- *$`|X|>2K_i`$.* Then $`|\operatorname{Re}|\ge|X|/2`$.
+  - Right side ($`I_1\le0`$): $`|\operatorname{Im}|\ge uI_0`$, so the modulus
+    is at least $`\tfrac12\max(|X|,uI_0)`$.
+  - Wrong side: $`I_1\le(h_0/w)|X|`$ (Lemma H1). If
+    $`uI_0\ge2(h_0/w)|X|`$, then $`\operatorname{Im}\le-uI_0/2`$. Otherwise
+    $`uI_0<|X|`$. Either way the modulus is at least
+    $`\tfrac12\max(|X|,uI_0)`$.
+- *$`|X|\le2K_i`$.* By (M) with the factor 2, $`I_0\ge(4h_0/w)K_i\ge(2h_0/w)|X|`$.
+  - If $`u|A|\le|X|/2`$, as in the first case.
+  - If $`u|A|>|X|/2`$, then $`|X|<2uK_i`$, so $`uI_0>(2h_0/w)|X|`$. On the
+    right side $`|\operatorname{Im}|\ge uI_0`$. On the wrong side
+    $`\operatorname{Im}\le-uI_0+2u(h_0/w)K_i\le-uI_0/2`$. In both cases the
+    modulus is at least $`(h_0/w)\max(|X|,uI_0)`$. $`\blacksquare`$
+
+Lemma H5 used only the minimum over the two ends. The cusp caps need the
+term $`(1-t)b_i`$: next to $`L_{12}`$ at $`x_1`$ and $`x_2`$ the bound by the
+minimum alone does not make the cap faces small (below).
+
+**Lemma H7 (the faces next to the cusps).** Let $`x_j`$ be a cusp and
+$`F_\delta(x_j)=\partial T_\delta\cap B_{2\delta}(x_j)`$: the cap of the edge
+tube at $`x_j`$ and the adjoining ends of the lateral tubes.
+- The line $`L_j`$ leaves $`T_\delta`$ through $`F_\delta(x_j)`$,
+  transversally, with the Euclidean tube:
+  - $`L_3`$ through the lateral tube of $`(2,3)`$ at $`1.456\delta`$ from
+    $`x_3`$ ($`|\hat p_1\cdot\text{normal}|=0.687`$);
+  - $`L_4`$ through that of $`(4,1)`$ at $`1.040\delta`$ from $`x_4`$
+    ($`0.962`$);
+  - $`L_{12}`$ beyond $`x_2`$ well inside the cap, and beyond $`x_1`$ at
+    $`15.9^\circ`$ from the seam with the tube of $`(4,1)`$.
+- The other crossings, of $`L_3`$ at $`x_3`$ (direction $`-p_1`$) and of
+  $`L_4`$ at $`x_4`$ (direction $`+p_1`$), lie on the seam with the tube of
+  $`(3,4)`$: $`p_1`$ is Euclidean-orthogonal to $`p_3`$.
+
+Let $`f_j(\delta)`$ be the integral of the modulus of the form over three
+pieces:
+- the face of step 2 over $`F_\delta(x_j)`$, for $`t\in[0,1]`$, minus the
+  line tubes (radius $`\delta`$ for $`t>1-\delta`$, radius $`\delta'`$ for
+  $`t\le1-\delta`$);
+- the bottom of the line tube, $`t=1-\delta`$, over
+  $`T_\delta(L_j)\cap B_r(x_j)`$, with $`r`$ the radius of step 2;
+- its side for $`t>1-\delta`$ in the same ball.
+
+Then, for $`0<\eta<\tfrac12`$ and $`\delta`$ small,
+
+```math
+f_j(\delta)\ \le\ C\Big(\delta\int_{F_\delta(x_j)}G\;+\;\int_{T_\delta(L_j)\cap B_r(x_j)}G\;+\;\delta^{\eta}L_\delta^2\Big),\qquad L_\delta=1+\log\tfrac1\delta .
+```
+
+- The first term has finite $`\int d\delta/\delta`$ by coarea.
+- The second tends to 0 for every $`\delta\to0`$ by absolute continuity,
+  since the region shrinks.
+- The third tends to 0.
+
+So the faces tend to zero along the sequences of step 2 of the proof of
+Proposition H at $`\varepsilon=0`$ (with $`F_\delta\subset\partial T_\delta`$).
+
+*Proof.*
+
+1. *The determinant.* On the face the columns are
+   $`c_k+it(\partial_kh)p_1`$ with $`c_k=\tau_k+i(1-t)\partial_k(\sigma V)`$
+   ($`k=1,2,3`$, $`\tau_k`$ tangent to the face), and
+   $`i\partial_tU_t=i(hp_1-\sigma V)`$. Terms with $`p_1`$ in two columns
+   vanish. So the determinant is a main part, at most
+   $`C(|h|+|\sigma V|)\le C\delta`$, plus exactly
+
+   ```math
+   R=-t\,\det[c_1,c_2,c_3,p_1]\sum_k\partial_kh\;w_k ,
+   ```
+
+   with $`w_k`$ the coefficients of $`\sigma V`$ in the basis
+   $`(p_1,c_1,c_2,c_3)`$.
+   - To first order $`w=v-i(1-t)P\,D(\sigma V)\,P\sigma V`$, where $`v`$ is
+     the coefficient vector of $`P\sigma V`$ and $`P`$ the projection onto
+     the face along $`p_1`$; the higher orders are powers of
+     $`P\,D(\sigma V)`$.
+   - So $`R`$ is the derivative of $`h`$ along $`P\sigma V`$, up to factors
+     $`1+O(|D(\sigma V)|)`$ applied to the same components.
+   - The main part contributes at most $`C\delta\int_{F_\delta}G`$, with
+     $`G`$ the majorant of step 1.
+   - Where $`p_1`$ is tangent to the face (the lateral pieces of the tube
+     of $`(1,2)`$ at $`x_1`$, $`x_2`$, and their seam with the cap), the
+     basis $`(p_1,c_k)`$ degenerates. Use the regular form instead:
+     $`R=-t\big(\det[\tau,p_1]\,\partial_{\sigma V}h-\det[\tau,\sigma V]\,\partial_{p_1}h\big)`$
+     (to first order in $`D(\sigma V)`$; checked numerically to
+     $`8\times10^{-12}`$).
+     - On those pieces $`\det[\tau,p_1]=0`$.
+     - Inside $`B_{2\delta}(x_2)`$ at $`\alpha\le0`$, $`\partial_{p_1}V=0`$
+       exactly, and $`\partial_{p_1}h`$ is bounded ($`s_*`$ moves with $`x`$
+       along $`p_1`$).
+     - So there $`R=O(|\partial_{p_1}h||\sigma V|)=O(\delta)`$, which is part
+       of the main part.
+2. *Near the cusp only its frame is on.* The weight of frame $`k`$ is
+   $`m_k=\operatorname{smoothstep}(|x_{0,k+2}^2|/\delta_0-1)`$, and
+   $`x_{0,k+2}^2(x_j)=0`$ for every $`k\ne j`$. So in $`B_r(x_j)`$ with
+   $`r^2+2\sqrt2\,r\le\delta_0`$ ($`r\le0.0088`$ for the default contour)
+   only the frame of $`x_j`$ is on; the blend is 0 there, and $`\sigma=1`$
+   once $`|V|\le v_{\max}`$. Hence
+   $`V=\kappa'(d_0p_{j-1}+d_1p_j)+\nu\,y_\perp`$ exactly, with
+   $`d=\nabla\Psi`$ in the frame coordinates and
+   $`\kappa'=-\operatorname{sign}(D_j)\kappa`$. In particular:
+   - At $`x_2`$, next to $`L_{12}`$: $`V=\kappa\alpha^2p_2+\nu y_\perp`$,
+     plus $`-\kappa\beta^2p_1`$ for $`\beta<0`$. At $`x_1`$: the same with
+     $`p_4`$ and the roles of $`\alpha`$, $`\beta`$ exchanged. On the face,
+     $`\alpha=\delta/|p_1|_E\,(1+O(\beta_0^2))`$.
+   - $`DV`$ maps $`p_1\mapsto2\kappa\alpha p_2`$,
+     $`p_2\mapsto\kappa\phi''(-\beta)p_1`$ and $`y\mapsto\nu y`$. So the
+     correction in step 1 changes the $`p_2`$- and $`y`$-components only by
+     factors $`1+O(\nu+\kappa\delta)`$.
+   - The margins next to $`L_{12}`$ are
+     $`b_P\ge\kappa|D|\alpha^2/2`$ (the $`(1,2)`$ partner) and
+     $`b_j\ge\kappa|D|\alpha^3/2+\nu\rho`$ (the own cone).
+   - At $`x_3`$, $`x_4`$, $`p_1`$ has a part transverse to the frame, and
+     next to $`L_j`$, $`b_j\ge c_3\delta^2`$ with $`c_3>0`$ (the term
+     $`\nu\rho`$).
+3. *The gradient of $`h`$.* Off the lines
+   $`h=h_0(d/\delta_1)\tanh(s_*/w)`$, with $`s_*`$ the midpoint of the two
+   ends of the gap. Each end is a zero $`s_i=-X_i/a_i`$, and
+   $`\nabla s_i=-(\nabla X_i+s_i\nabla a_i)/a_i`$.
+   - The adjacent zeros (across closing edges) and the far zero have
+     $`|a_i|\ge c`$ and $`|s_i|\le S_1`$ (Lemma H4, part 3), so
+     $`|\nabla s_i|\le C`$.
+   - The own zero and, at $`x_1`$, $`x_2`$, the partner have $`a=a_j`$, so
+     they are in one group, and at most one of them is an end. If it is,
+     $`\operatorname{sech}^2(s_*/w)\le Ce^{-|s_J|/w}`$.
+4. *Away from the crossing of $`L_j`$.* In the rescaled variable
+   $`\hat y=(x-x_j)/\delta`$, write $`a_j=\delta\hat a`$.
+   - Where $`|\hat a|\ge\alpha_0`$: $`|\nabla h|\le Ch_0/\delta_1`$, and
+     $`R`$ is part of the main part.
+   - Where $`|\hat a|<\alpha_0`$, away from the crossing: there
+     $`|\hat X_J|\ge\xi_0`$, so $`|s_J|\ge\xi_0\delta/|\hat a|`$ and
+     $`|\nabla h|\le C\min(\delta/\hat a^2,1/\delta)`$.
+     - At $`x_3`$, $`x_4`$, with $`|\sigma V|\le\Lambda\delta`$, this
+       contributes $`O(\delta^{2\eta})`$.
+     - At $`x_1`$, $`x_2`$ the partner's invariant $`X_P=X_j+a`$ is also
+       $`O(\delta^2)`$ where $`|a|\lesssim\delta^2/w`$, so the unpaired bound
+       is too weak there. Use the pairing of step 1.
+       - If the own zero is the end:
+         $`|\partial_{P\sigma V}s_J|\operatorname{sech}^2(s_*/w)\le C(\kappa\alpha^2\rho/a^2+\nu\rho/|a|)e^{-\xi_0\delta^2/(w|a|)}\le C(\kappa w^2+\nu w)`$.
+       - If the partner is the end: then $`\rho<2|a|`$, and
+         $`|X_J|\ge\xi_0\delta^2`$ forces $`|a|\ge\xi_0\delta^2/3`$, so
+         $`|\partial_{P\sigma V}s_P|\le C(\kappa/\xi_0+\nu)`$.
+       - Either way $`|R|=O(\delta)`$, which is part of the main part.
+5. *Next to the crossing.* Take coordinates adapted to $`L_j`$:
+   $`x-x_j=\alpha p_1+\dots`$, $`a=a_j`$, the transverse $`y`$ and
+   $`\rho=|y|^2`$ (with the extra dimensions of $`D=4+2\eta`$ in $`y`$:
+   their field component is $`\nu e`$, and $`W`$ has none). Then
+   $`X_j=\alpha a-\rho`$ and $`s_j=-\alpha+\rho/a`$; at $`x_1`$, $`x_2`$,
+   $`X_P=X_j\pm a`$ and $`s_P=s_j\mp1`$. Near the crossing
+   $`\operatorname{dist}(x,L_j)<\delta`$, so only $`t\le1-\delta`$ enters.
+   - *At $`x_3`$, $`x_4`$.* One small invariant; the other three are at
+     least $`c\delta`$, $`c\delta`$, $`c`$. By Lemma H5″ and
+     $`b_j\ge c_3\delta^2`$,
+     $`\int dt\,|\omega_t|\le CL_\delta/(\delta^2\max(|X_j|,c_3\delta^2))`$,
+     and on $`\rho\le(\beta_0\delta)^2`$,
+     $`1/\max(|X_j|,c_3\delta^2)\le C/\rho`$. With $`|\sigma V|\le\Lambda\delta`$
+     and the factor $`e^{-|s_j|/w}`$, the rank-one part is at most
+     $`CL_\delta\int\!\!\int(\rho/a^2+\sqrt\rho/|a|)e^{-\rho/(w|a|)}\,da\,\rho^{\eta-1}d\rho`$.
+     Since $`\int(\rho/a^2)e^{-\rho/(w|a|)}da=w`$, this is
+     $`O(\delta^{2\eta}L_\delta)`$.
+   - *At $`x_1`$, $`x_2`$, own zero at the end* ($`a<0`$ at $`x_2`$). The
+     time integral is at most
+     $`CL_\delta/(\delta\max(|a|,\kappa\delta^2)\rho)`$. By the pairing,
+     $`|R|\le C(h_0\delta/(\delta_1w))\operatorname{sech}^2(s_*/w)(\kappa\delta^2\rho/a^2+\nu\rho/|a|)`$.
+     The $`\kappa`$-term gives
+     $`CL_\delta\int\!\!\int\kappa\delta^2e^{-\rho/(w|a|)}/(a^2\max(|a|,\kappa\delta^2))\,da\,\rho^\eta d\rho`$.
+     Its $`a`$-integral is at most $`C(w/\rho)\min(1,w\kappa\delta^2/\rho)`$,
+     which gives $`O((\kappa\delta^2)^\eta L_\delta)`$. The $`\nu`$-term gives
+     $`O(\nu\delta^{2\eta}L_\delta)`$.
+   - *At $`x_1`$, $`x_2`$, the other side* ($`a>0`$ at $`x_2`$). Here the
+     partner is the end only for $`\rho<|a|(1+|a|/|D|)`$. There
+     $`|s_*|\ge1/2-O(\delta)`$, so $`\operatorname{sech}^2\le4e^{-(1-O(\delta))/w}`$; the
+     own zero is never an end on this side. The partner's cone,
+     $`\rho=(1+\alpha)|a|`$, lies just outside that region. The own cone,
+     $`\rho=\alpha|a|`$, is cut off by $`b_j\ge\nu\rho`$, at the cost of a
+     factor $`\log(1/\nu)`$. The contribution is $`O((\kappa\delta^2)^\eta L_\delta^2)`$
+     even with $`\operatorname{sech}^2\le1`$.
+6. *The bottom of the line tube* ($`t=1-\delta`$ over
+   $`T_\delta(L_j)\cap B_r(x_j)`$). The Jacobian of
+   $`x\mapsto x+iU_{1-\delta}(x)`$ is
+   $`\det(I+i\delta D(\sigma V)+i(1-\delta)p_1\otimes\nabla h)`$.
+   - Its rank-one part is $`(1-\delta)\partial_{p_1}h`$, which is bounded.
+   - The first-order correction is $`\delta\,\nabla h\cdot\partial_{p_1}(\sigma V)`$.
+     - At $`x_1`$, $`x_2`$, $`\partial_{p_1}V=2\kappa\alpha p_2`$ has no
+       $`y`$-component, and under $`DV`$ the vector $`p_1`$ maps only into
+       $`\operatorname{span}(p_1,p_2)`$. So $`\partial_ah`$ is paired with
+       $`2\delta\kappa\alpha|D|`$, and $`\partial_yh`$ is not paired at any
+       order.
+     - At $`x_3`$, $`x_4`$ it is $`\partial_{p_1^\perp}h`$ against the constant
+       vector $`\delta\nu p_1^\perp`$; the unpaired bound is
+       $`O(\nu\delta^{1+2\eta})`$.
+   - There is no time integral at the bottom: Lemma H5″ is used pointwise
+     at $`1-t=\delta`$. That moves the partner's cutoff from
+     $`\kappa\delta^2`$ to $`\kappa\delta^3`$, and gives the own cone a factor
+     $`\log(1/(\delta\nu))\le CL_\delta`$.
+   - Inside $`B_{2\delta}(x_j)`$ this gives $`O((\kappa\delta^3)^\eta L_\delta)`$.
+   - In the zone $`2\delta<|x-x_j|<r`$ the same pairing at distance
+     $`\alpha`$ from the cusp gives
+     $`\int_{2\delta}^r(\delta\kappa)^\eta\alpha^{2\eta-1}d\alpha=O((\kappa\delta)^\eta r^{2\eta})`$.
+     - The unpaired bound "Jacobian at most $`C(1+\delta|\nabla h|)`$" of
+       step 4 of the proof does not cover that zone at $`x_1`$, $`x_2`$: an
+       internal review measured it growing as $`\delta\to0`$ (table below).
+   - The main part of the bottom (Jacobian about 1) is at most
+     $`C\int_{T_\delta(L_j)\cap B_r}G`$.
+   - *The side of the line tube for $`t>1-\delta`$ in the same ball.* The
+     column along $`p_1`$ is $`p_1+i(1-t)\partial_{p_1}(\sigma V)+it\,\partial_{p_1}h\,p_1`$.
+     So the angular derivatives of $`h`$ meet only
+     $`(1-t)\partial_{p_1}(\sigma V)`$, the same pairing as at the bottom,
+     with $`1-t\le\delta`$; over $`t\in(1-\delta,1)`$ this is at most $`\delta`$
+     times the bottom's integrand. This part is argued, not checked
+     numerically.
+7. Summing gives the inequality of the statement. At fixed $`\delta`$,
+   $`f_j`$ is finite, since $`b_j>0`$ next to the crossing for
+   $`t\le1-\delta`$. $`\blacksquare`$
+
+*With Lemma H5 alone the bound fails.* Without the term $`(1-t)b_i`$, the
+time integral next to $`L_{12}`$ is $`1/(|X_P||X_j|)`$. The
+$`a`$-integral of the $`\kappa`$-term is then $`C\kappa\delta^2(w/\rho)^2`$,
+which leaves $`\int\rho^{\eta-2}d\rho`$; that diverges at the line. This
+shows that the bound fails, not that the face diverges.
+
+*Checks* (criteria fixed before each run; failures kept; `contour_homology.time_margin_ratio`
+for Lemma H5″):
+
+- The local model of the null field next to $`L_{12}`$ at $`x_2`$ holds:
+  $`|\partial_yh|=(h_0c/w)\operatorname{sech}^2(s_*/w)|y|/|a|`$ to 4 %, with the
+  predicted growth $`|a|^{-1/2}`$ at fixed $`\rho/|a|`$ (exponents $`-0.48`$,
+  $`-0.49`$).
+- Lemma H5″ next to $`L_{12}`$ at $`x_2`$: the smallest ratio of
+  $`|x_{0J}^2(U_t)|`$ to $`\max(|X_J|,(1-t)b_J)`$ is 1, on 7 872 points.
+- A double-precision run on the slice $`\alpha=\delta`$ at $`x_2`$ (a
+  surface transverse to $`L_{12}`$ standing in for the face):
+  - its prediction (growth of the rank-one part like $`1/\delta`$, from a
+    wrong pairing) failed;
+  - it did not reach within about $`10^{-9}`$ of $`L_{12}`$, and its value
+    grew as the cutoff was lowered.
+
+  The exact local model below supersedes it.
+- The exact local model at $`x_2`$, computed from scalars down to
+  $`10^{-28}\delta`$ from $`L_{12}`$:
+  - The first prediction (growth by at most a factor 10 from
+    $`\delta=10^{-2}`$ to $`10^{-5}`$) failed: the factor was 12.6. The
+    growth is $`\log^2(1/\delta)`$ in four dimensions: $`\sqrt{R_1}`$ rises by
+    0.0178, 0.0163, 0.0163 per decade.
+  - The second run's predictions passed:
+    - the $`\log^2`$ fit predicts $`\delta=10^{-6},10^{-7},10^{-8}`$ to 5 %;
+    - with the measure $`\rho^\eta d\rho`$ at $`\eta=0.2`$ the face falls by
+      a factor 0.039 from $`\delta=10^{-4}`$ to $`10^{-8}`$;
+    - lowering the cutoffs at the line by $`10^6`$ changes the value by
+      8 %.
+- An internal review built its own local model at $`x_2`$, on the actual
+  sphere, with the angle of $`y`$ integrated and an analytic $`\nabla h`$.
+  It agrees with the code to $`10^{-7}`$ and finds the same behaviour:
+  - $`\log^2`$ growth in four dimensions; its own criterion of at most a
+    factor 10 from $`10^{-2}`$ to $`10^{-6}`$ also failed, with 18.3;
+  - a factor 0.113 at $`\eta=0.2`$, from $`\delta=10^{-2}`$ to $`10^{-6}`$.
+- For the bottom of the line tube, the review computed two regions at
+  $`\eta=0.2`$:
+  - beyond $`x_2`$, for $`\delta<|x-x_2|<10\delta`$, in the box
+    $`|a|<0.2\delta`$, $`\rho<(0.2\delta)^2`$, at one angle of $`y`$: the
+    total falls from 69.8 to 6.4 and the singular part from
+    $`3.0\times10^{-7}`$ to $`3.4\times10^{-8}`$, for $`\delta`$ from
+    $`10^{-2}`$ to $`10^{-5}`$;
+  - in the zone $`2\delta<|x-x_2|<0.0088`$, at
+    $`\delta=10^{-3},10^{-4},10^{-5},10^{-6}`$:
+
+    | | $`10^{-3}`$ | $`10^{-4}`$ | $`10^{-5}`$ | $`10^{-6}`$ |
+    | --- | --- | --- | --- | --- |
+    | singular part | $`2.8\times10^{-7}`$ | $`2.9\times10^{-7}`$ | $`2.4\times10^{-7}`$ | $`1.5\times10^{-7}`$ |
+    | unpaired bound | $`2.8\times10^3`$ | $`1.1\times10^4`$ | $`3.8\times10^4`$ | $`1.0\times10^5`$ |
+
+    The actual singular part tends to 0 (a factor 0.63 in the last
+    decade). The unpaired bound of step 4 grows, so step 6's pairing is
+    needed there.
+- At $`x_3`$ (double precision, on the slice $`\alpha=\delta`$, which
+  stands in for the lateral face crossed by $`L_3`$ at $`1.456\delta`$): the
+  face bound is $`5.99\times10^{-6}`$, $`4.79\times10^{-6}`$,
+  $`4.76\times10^{-6}`$ at $`\delta=10^{-2},10^{-3},10^{-4}`$, with 24 points
+  skipped at $`10^{-4}`$, and the rank-one part falls.
+
+The faces next to the cusps are now written out (Lemmas H5″ and H7,
+reviewed internally twice, with corrections). Condition 2 of GATE_6_PROOF
+asks for more:
 
 - *A resolved complement.* The relative faces lie in the polar divisor,
   on the edges and on $`L_{12}`$, $`L_3`$, $`L_4`$, and are not put in a
@@ -3711,7 +4001,8 @@ construction was reviewed, with the corrections above.
   the three null lines. All its lemmas are proved and reviewed, and the
   step from $`\Sigma`$ to the end chain is written at $`\varepsilon=0`$
   directly (Lemma H5 reviewed internally twice, Lemma H5′ once;
-  corrections applied; the cusp-cap estimate is a scaling argument). With a
+  corrections applied; the faces next to the cusps by Lemmas H5″ and H7,
+  reviewed twice). With a
   timelike diagonal it is not available.
 - On the whole real domain the passage to $`Q`$ is an identity of
   iterated integrals. It is a homology on slabs (Theorem A), in the
@@ -3755,7 +4046,7 @@ construction was reviewed, with the corrections above.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2, where $`b_i\ge0`$, each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour in the inner zone and beyond $`\varrho_1`$; numerically 1, also at 40 digits on the cancellation set) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Reviewed internally (H5 twice, H5′ once), corrections applied; the cusp-cap estimate is a scaling argument. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails; a continuous choice (median clamp) needs $`L`$ made continuous. The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: a continuous end field, those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2, where $`b_i\ge0`$, each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour in the inner zone and beyond $`\varrho_1`$; numerically 1, also at 40 digits on the cancellation set) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Reviewed internally (H5 twice, H5′ once), corrections applied. The faces next to the cusps: Lemma H5″ (along step 2, at least $`h_0/w`$ times $`\max(\vert x_{0i}^2\vert,2(1-t)b_i)`$) and Lemma H7 (rank-one split of the face, pairing of the derivatives of $`h`$ with the components of $`\sigma V`$, $`f_j(\delta)\le C(\delta\int_{F_\delta}G+\int_{T_\delta(L_j)\cap B_r}G+\delta^\eta L_\delta^2)`$); reviewed internally twice, with corrections; the side of the line tube next to the cusps is argued, not checked numerically. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails; a continuous choice (median clamp) needs $`L`$ made continuous. The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: a continuous end field, those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |

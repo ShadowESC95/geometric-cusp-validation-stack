@@ -1221,3 +1221,53 @@ def alpha_only_slice(f, beta: float, rho: float, kappa: float, s: float = -1.0, 
         total += quad(lambda u: g(u).real, lo, hi, limit=800, epsabs=0, epsrel=1e-11)[0]
         total += 1j * quad(lambda u: g(u).imag, lo, hi, limit=800, epsabs=0, epsrel=1e-11)[0]
     return complex(total)
+
+
+# --------------------------------------------------------------------------
+# Lemma H5'' next to L12
+# --------------------------------------------------------------------------
+def _light_cone_frame(p1):
+    """A null n with 2 p1.n = 1 and an orthonormal spacelike basis (e1, e2) of span(p1, n)^perp."""
+    n = np.array([p1[0], -p1[1], -p1[2], -p1[3]])
+    n = n / (2 * fc.mdot(p1, n))
+    basis = []
+    for v in np.eye(4):
+        w_ = v - 2 * fc.mdot(v, n) * p1 - 2 * fc.mdot(v, p1) * n
+        for b in basis:
+            w_ = w_ + fc.mdot(w_, b) * b
+        if np.sqrt(abs(fc.mdot(w_, w_))) > 1e-8:
+            basis.append(w_ / np.sqrt(-fc.mdot(w_, w_)))
+        if len(basis) == 2:
+            break
+    return n, basis[0], basis[1]
+
+
+def time_margin_ratio(contour: fc.Contour, cusp: int = 1, deltas=(1e-2, 1e-3), h0: float = 1e-6,
+                      width: float = 0.05, v_max: float = 1e-6, delta1=DELTA1) -> float:
+    """Lemma H5'' next to L12 beyond the cusp: the smallest ratio of |x0J^2(x + i U_t)| to
+    max(|X_J|, (1-t) b_J), J the cusp's own cone and its (1,2) partner, at x = x_j + delta p1 + tau n + y
+    for tau = +-delta^2 10^-k (k = 0..3), |y|^2/|tau| in {0.01, 0.1, 0.5}, two directions of y and t on
+    [0, 1 - delta]. The lemma gives at least h0/w."""
+    p1 = contour.p[0]
+    n, e1, e2 = _light_cone_frame(p1)
+    xj = contour.x[cusp]
+    partner = contour.x[1 - cusp] if cusp in (0, 1) else None
+    worst = np.inf
+    for delta in deltas:
+        ts = np.linspace(0, 1 - delta, 21)
+        for sign in (1, -1):
+            for k in range(4):
+                tau = sign * delta ** 2 * 10.0 ** (-k)
+                for ratio in (0.01, 0.1, 0.5):
+                    for e in (e1, (e1 + e2) / np.sqrt(2)):
+                        x = xj + delta * p1 + tau * n + np.sqrt(ratio * abs(tau)) * e
+                        sV = _shrink(contour, x, v_max)
+                        h = null_field(contour, x, h0, width, delta1)[0]
+                        for xJ in [xj] + ([partner] if partner is not None else []):
+                            XJ = fc.mdot(x - xJ, x - xJ)
+                            bJ = -fc.mdot(sV, x - xJ)
+                            for t in ts:
+                                z = x + 1j * ((1 - t) * sV + t * h * p1) - xJ
+                                worst = min(worst, abs(fc.mdot(z, z)) / max(abs(XJ), (1 - t) * bJ))
+    return float(worst)
+

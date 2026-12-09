@@ -30,8 +30,8 @@ section 6. The open steps, roughly in the order they depend on each other:
    space, near the edges, the cusps and the null lines.
 2. **Integrability of the keyhole chain** as a chain, or a regularisation of
    it; Lemma S gives only an identity of iterated integrals.
-3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator,
-   written out (it is a scaling argument now).
+3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
+   written out (Lemmas H5″, H7); a specialist check remains.
 4. **The twisted local system on the divisors** for $`\eta\ne0`$: the
    exponents $`\eta`$, $`2\eta`$, $`2\eta-1`$ and the branches of $`F`$; the
    torus is then not a twisted cycle and the statement needs the

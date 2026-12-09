@@ -37,7 +37,7 @@ directly: Stokes' theorem on the swept chain with tubes cut out around
 the edges and the null lines, whose face integrals tend to zero along
 sequences of radii (GATE_6_GLOBAL, Lemmas H5, H5′ and Proposition H at
 $`\varepsilon=0`$; reviewed internally twice, corrections applied; the
-cusp-cap estimate is a scaling argument).
+faces next to the cusps by Lemmas H5″ and H7, reviewed internally twice).
 
 In terms of section 6 below: condition 2 asks for a comparison chain of
 this kind, with control of the periods of its relative faces. In
@@ -577,8 +577,22 @@ internal review):
      point of an edge. This is not proved.
    - Along $`\{u=0\}`$ on the divisor of $`L_{12}`$, the null field of
      $`\Sigma_1`$ is discontinuous where the form has a log pole.
-5. **The cusp-cap estimate** of Proposition H at $`\varepsilon=0`$, which
-   is still a scaling argument.
+5. **The cusp-cap estimate** of Proposition H at $`\varepsilon=0`$.
+   *Written out* (GATE_6_GLOBAL, Lemmas H5″ and H7; reviewed internally
+   twice, with corrections).
+   - Lemma H5 alone does not suffice: next to $`L_{12}`$ the bound by one
+     majorant for all $`t`$ diverges. The cusp caps need the time-dependent
+     margin of Lemma H5″, and the pairing of the derivatives of $`h`$ with
+     the components of $`\sigma V`$.
+   - The bottom of the line tube needs that pairing out to the radius
+     where only the cusp's frame is on. There the earlier bound of step 4
+     was measured to grow.
+   - The side of the line tube next to the cusps is argued, not checked
+     numerically.
+   - Two predictions in the checks failed (growth by a factor 12.6 against
+     at most 10, and one from a wrong pairing). They are recorded; the
+     growth is $`\log^2`$ in four dimensions, and the faces decay in $`D`$
+     dimensions.
 6. **The twisted local system on the divisors.** The exponents are
    non-integer ($`\eta`$, $`2\eta`$, and $`2\eta-1`$ on the divisor of
    $`L_{12}`$), and $`F`$ branches on that divisor, where $`z`$ is a
@@ -603,8 +617,8 @@ internal review):
      bidisc's values of $`L`$ there.
 
 **So condition 2 with spacelike diagonals is not closed.** Items 1, 2 and 3
-are in place as stated (item 1 for iterated integrals only), item 7 at
-$`\eta=0`$, and items 4, 5, 6 and the rest of 7 remain,
+are in place as stated (item 1 for iterated integrals only), item 5,
+item 7 at $`\eta=0`$, and items 4, 6 and the rest of 7 remain,
 followed by a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
