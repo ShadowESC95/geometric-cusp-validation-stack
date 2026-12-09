@@ -524,7 +524,7 @@ of chains, which the gate excludes.
 | --- | --- | --- | --- |
 | $`\Sigma\to\Sigma_\sigma`$ (shrink) | position space, $`\varepsilon=0`$ | infinity, $`m=0`$ (none at the edges: the identity there); coarea sequences | Lemma H5′, Proposition H at $`\varepsilon=0`$; reviewed internally (H5′ once, the proposition twice), corrections applied |
 | $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5 (reviewed internally twice), Proposition H at $`\varepsilon=0`$; as above |
-| $`\Sigma_1\to K`$ (closing in $`\alpha`$) | each slice over the base minus three points | none within a slice; joined by Fubini (Lemma H4) | **not one chain** |
+| $`\Sigma_1\to K`$ (closing in $`\alpha`$) | one chain $`D_\delta`$ over $`B_\delta`$ for each $`\delta`$ (Lemma S) | relative faces $`(\Sigma_1-K)\vert_{B\setminus B_\delta}`$ of vanishing period, absolutely (Lemmas H4, S′) | Lemma S reviewed (arc bound corrected); Lemma S′ reviewed, with corrections |
 | $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
 | $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |
 | near end $`=`$ tube over the geometric cycle | weighted chart | exact identification of coordinates | Proposition T‴ |
@@ -538,9 +538,19 @@ internal review):
      $`D_\delta`$. Its vertical faces carry the form identically zero, and
      the arcs are controlled after an exhaustion in $`|\alpha|`$. The arc
      estimate was corrected after review.
-   - Still missing: the integral over $`K`$ is only iterated. Absolute
-     integrability of $`K`$ as a chain, or a regularisation, is needed for
-     the downstream steps as chains.
+   - Now also done: $`K`$ is absolutely integrable as a chain, for
+     keyholes whose circle is comparable to the distance to the nearest
+     other zero (Lemma S′, reviewed internally, with corrections). Slice
+     by slice, the keyhole's integral of $`|\Omega|`$ is at most a constant
+     times the integral of Lemma H4's majorant over the slice of
+     $`\Sigma_1`$.
+   - Still missing:
+     - the passage from this $`K`$ to the keyholes of A″, R and R′ as one
+       chain (Lemma S's construction again);
+     - the absolute integrability of those keyholes. It comes from their
+       own dominating functions where the circle is small relative to the
+       distance to the other zeros, inside the tubes, and for
+       $`\operatorname{Re}p`$ outside the range of Proposition H.
 2. *A resolved space containing every row.* There is now one global
    space (GATE_6_CLOSURE section 3, "One global resolved space").
    - It is the blow-up of $`G(2,4)`$ along the strata of the octahedral

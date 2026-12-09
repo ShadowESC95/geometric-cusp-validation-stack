@@ -3040,13 +3040,159 @@ relative faces; their periods tend to 0. $`\blacksquare`$
 
 *Scope.* The lemma is an identity of iterated integrals over one chain
 $`D_\delta`$. The integral over $`K`$ is the iterated one, as $`K`$ enters
-Propositions A″, R and R′. Absolute integrability of $`K`$ as a chain in
-$`\mathbb C^D`$ (or a regularisation of it) is not claimed. That is a
-real gap for the downstream steps "as chains". The strip of holomorphy of
+Propositions A″, R and R′. Lemma S′ below makes it an integral over $`K`$
+as a chain, for keyholes whose circle is comparable to the distance to
+the nearest other zero. The strip of holomorphy of
 $`f`$ over the region swept by $`D_b`$ is inherited from Proposition H,
 step 3. The lemma uses no resolution:
 the special base points are excised, and the faces there are vertical or
 have vanishing periods.
+
+**Lemma S′ (the keyhole chain is absolutely integrable).** Let both
+diagonals be spacelike, $`0<\eta<\tfrac12`$, $`h_0/w\le\tfrac12`$, and let
+$`F`$ be as in Proposition H. In the slice of $`b\in B`$, by the theorem
+"two edges" of CUSP_LOCAL_MODEL section 9, at most one zero $`\alpha_i`$
+lies apart. Let $`K_b`$ be a keyhole around it:
+- a circle $`|\alpha-\alpha_i|=r_b`$ with $`\theta_1D_b\le r_b\le(1-\theta_2)D_b`$
+  ($`D_b`$ the distance from $`\alpha_i`$ to the nearest other zero,
+  $`\theta_1,\theta_2>0`$ fixed);
+- the two lips of a ray from $`\alpha_i`$ in the closed quarter plane on its
+  half-plane side, pointing away from the other zeros. This includes the
+  vertical ray, and the real ray $`u_3>0`$ of CUSP_LOCAL_MODEL section 11.1
+  and Propositions R and R′.
+
+Let $`G_b`$ be the majorant of Lemma H4 on the slice, times
+$`|1+i\partial_\alpha h|`$: $`|z|^\sigma/\prod_k|x_{0k}^2|`$ for $`z^p`$,
+$`(1+\sum_k|\log|x_{0k}^2||)^q/\prod_k|x_{0k}^2|`$ for $`f(\log z)`$. Then, for
+almost every $`b`$,
+
+```math
+\int_{K_b}|\Omega|\ \le\ C\int_{\gamma_b}G_b\,|d\alpha| ,
+```
+
+with $`C`$ depending only on $`\theta_1`$, $`\theta_2`$, $`h_0/w`$,
+$`1/(1-2|\sigma|)`$, $`|\operatorname{Im}p|`$, $`q`$ and the constant of the
+weight. Hence $`\int_K|\Omega|\le C\int_{\Sigma_1}G<\infty`$ (proof of Lemma
+H4): $`K`$ is absolutely integrable as a chain, and the iterated integral
+of Lemma S is the integral over $`K`$. In non-integer $`D`$ "as a chain"
+means this statement for the product measure of the base, which carries
+the extra dimensions radially with $`m^{2\eta-1}`$.
+
+*Proof.*
+
+1. *One zero apart.* With $`a_1=a_2=\beta s`$, $`a_3=(\beta-1)s`$,
+   $`a_4=(\beta+T)s`$ ($`s<0<T`$), the groups (the zeros that need $`h>0`$
+   and those that need $`h<0`$) are:
+   - $`\{4\}\,|\,\{1,2,3\}`$ for $`-T<\beta<0`$;
+   - $`\{3\}\,|\,\{1,2,4\}`$ for $`0<\beta<1`$;
+   - otherwise one group is empty, and $`K_b=0`$.
+
+   The $`a_i`$ depend on $`\beta`$ only, in every dimension, so a split of
+   two against two never occurs. By the separation in the proof of Lemma
+   H4, the single zero is at one end of the ordering. So the nearest other
+   zero, at distance $`D=D_b`$, is the other end of the gap, and
+   $`s_*=\alpha_i\pm D/2`$.
+2. *Upper bound on $`K_b`$.* Put
+   $`M=\hat W/\big(|a_i|\prod_{k\ne i}|x_{0k}^2(\alpha_i)|\big)`$, with
+   $`\hat W`$ the size of the weight's bound at scale $`D`$. For $`k\ne i`$
+   and $`a_k\ne0`$, $`|x_{0k}^2(\alpha)|=|a_k||\alpha-\alpha_k|`$.
+   - On the circle this is at least $`\theta_2|x_{0k}^2(\alpha_i)|`$, and
+     $`|x_{0i}^2|=|a_i|r_b`$.
+   - On the lips, $`|x_{0k}^2|\ge|a_k|\max(|\alpha_i-\alpha_k|,\tau)`$ at
+     distance $`\tau`$ from $`\alpha_i`$. For $`\tau\ge D`$ the factors of
+     $`x_{0i}^2`$ and of the nearest other invariant give decay
+     $`(D/\tau)^2`$, while the weight grows at most like
+     $`(\tau/D)^{2|\sigma|}`$ or $`(1+\log(\tau/D))^q`$.
+   - Since $`2|\sigma|<1`$, the keyhole contributes at most
+     $`CM\big[(1+\log\theta_1^{-1})\theta_1^{-|\sigma|}+(1-2|\sigma|)^{-1}\big]`$.
+   - The jump across the cut is a factor $`e^{2\pi ip}`$ (or a bounded
+     difference of $`f`$), of bounded modulus.
+3. *Lower bound on $`\gamma_b`$ near $`\alpha_i`$.* On $`|\alpha-\alpha_i|\le D/2`$,
+   $`|h|\le h_0c\,|\tanh((s_*-\alpha)/w)|\le(h_0/w)|s_*-\alpha|\le(h_0/w)D`$.
+   This holds because $`c\le1`$, and $`s_*`$ and the groups are fixed along
+   the line.
+   - So $`|x_{0i}^2(\gamma)|\le|a_i|\big(|\alpha-\alpha_i|+(h_0/w)D\big)`$.
+   - For $`k\ne i`$, $`|x_{0k}^2(\gamma)|\le(3/2+h_0/w)|x_{0k}^2(\alpha_i)|\le2|x_{0k}^2(\alpha_i)|`$,
+     using $`h_0/w\le\tfrac12`$.
+   - The Jacobian factor is $`|1+i\partial_\alpha h|\ge1`$ (it is exactly
+     $`1+i\partial_\alpha h`$ by the matrix determinant lemma, with
+     $`\partial_\alpha h`$ real).
+   - The bound $`G_b`$ of the weight on that part of $`\gamma_b`$ is at least
+     $`c\hat W`$ times the power or logarithm of
+     $`|a_i|(|u|+(h_0/w)D)`$, and the integral of
+     $`(|u|+(h_0/w)D)^{e_i\sigma-1}D^{-e_i\sigma}`$ over $`|u|\le D/2`$ is at
+     least $`c(\sigma)`$ ($`e_3=-1`$, $`e_4=+1`$).
+   - Hence $`\int_{\gamma_b}G_b|d\alpha|\ge cM`$.
+4. *Weights.* For $`z^p`$, $`|\operatorname{Im}L|\le2\pi`$ on $`\gamma_b`$
+   and on $`K_b`$ ("two edges"), so $`|z^p|=e^{O(|\operatorname{Im}p|)}|z|^\sigma`$
+   on both. For $`f(\log z)`$ only the upper bound
+   $`|f|\le A(1+|L|)^q`$ is available, which is why the comparison is with
+   $`G_b`$ and not with $`|\Omega|`$ on $`\gamma_b`$.
+5. *Conclusion.* Steps 2 and 3 give
+   $`\int_{K_b}|\Omega|\le C\int_{\gamma_b}G_b|d\alpha|`$.
+   - On $`\Sigma_1`$, $`W=hp_1`$ is of rank one along $`p_1`$ and has no part
+     in the extra dimensions, so
+     $`\int_{\Sigma_1}G=\int_B\int_{\gamma_b}G_b\,|d\alpha|\,db`$ (Tonelli).
+   - On $`K`$, $`\Omega=FJ\,db\wedge d\alpha`$ with $`b`$ real, so
+     $`\int_K|\Omega|=\int_B\int_{K_b}|\Omega|\,db`$; $`b\mapsto K_b`$ is
+     measurable.
+   - The exceptional $`b`$ ($`\beta\in\{0,1,-T\}`$, the base points of the
+     lines, the edges) form a null set. Near the hyperplanes
+     $`a_k=0`$ the zeros run to infinity and $`D_b`$ with them; the bounds
+     are scale-free, so the constants stay uniform. $`\blacksquare`$
+
+*The radius.* With $`r_b<\theta_1D_b`$ the lips gain a factor
+$`(1+\log(D_b/r_b))(D_b/r_b)^{(-e_i\sigma)_+}`$.
+- If $`e_i\operatorname{Re}p>0`$ (the keyhole of $`x_{03}^2`$ with
+  $`-1<\operatorname{Re}p<0`$, that of $`x_{04}^2`$ with
+  $`0<\operatorname{Re}p<1`$), the circle may be shrunk to 0, with
+  $`C\propto1/|\operatorname{Re}p|`$.
+- Otherwise the base integral of that factor must be bounded separately,
+  as Proposition R does for its cap.
+- So the keyholes actually used downstream are covered only in part:
+  - R′'s circle $`|u_3|=r_0(b^2+\tilde\rho)`$ next to $`x_3`$ is covered
+    (there $`r_b/D_b\ge r_0`$).
+  - R′ part 1 with a fixed $`r_0`$, R's cap, the loops of A″ inside the
+    tubes, and R′'s range of $`\operatorname{Re}p`$ beyond Proposition H
+    need their own dominating functions. Those propositions provide them.
+  - The passage from this $`K`$ to those keyholes is again a family of
+    slice homologies, made one chain by Lemma S's construction.
+
+*Checks* (criteria fixed before each run; failures kept):
+
+- Slice model of CUSP_LOCAL_MODEL section 9, with a null field much
+  stronger than the real one ($`h_0=0.05`$, width 0.3), $`F=1`$ and
+  $`|z|^{0.2}`$: largest ratio 1.6 (criterion at most 10).
+  - Of the 1 446 ratios, 960 are trivial zeros ($`K_b=0`$), and at most 78
+    of the 486 non-trivial ones come from physical base points
+    ($`\kappa^2\le\rho`$).
+  - The family "next to same-side collisions" was vacuous, and so was
+    the negative control that rested on it, which failed as specified.
+    That is step 1: the minority group never has two zeros.
+  - The family "next to pinches" used unphysical base points: still a
+    valid test of the inequality for four lines, but not of the physical
+    slices.
+- Position space, with the actual null field ($`h_0=10^{-6}`$, $`w=0.05`$,
+  the cusp cutoff, `contour_homology.keyhole_slice_ratio`): largest ratio
+  0.27 on 620 lines (about 333 with a keyhole).
+  - An inline run on 57 further lines within $`10^{-5}`$ to $`10^{-3}`$ of
+    $`L_{12}`$, $`L_3`$, $`L_4`$ gave 0.16.
+  - Closer to the lines, double precision could not separate the groups.
+- An internal review, with its own code:
+  - *Slice model:* 155 physical base points in seven families, within
+    $`10^{-10}`$ of $`\beta\in\{0,1,-T\}`$, at the pinches down to
+    $`D\approx10^{-12}`$, next to $`x_2`$, and for $`\rho`$ up to $`10^6`$. The
+    largest ratio is 0.77 for real weights and 5.2 for $`z^{0.2+1.5i}`$
+    (the factor $`e^{O(|\operatorname{Im}p|)}`$).
+  - *Shrunk circles:* with the integrable sign, at most 0.84; with the
+    other sign the keyhole grows as predicted.
+  - *Position space:* 250 lines with the zeros at 60 digits, within
+    $`10^{-13}`$ of the lines, $`10^{-10}`$ of the cusps and $`10^{-12}`$ of
+    the edges: largest ratio 0.24.
+  - One of its runs failed numerically and is recorded: a circle below
+    float resolution gave a negative modulus integral. Its first sampler
+    for one pinch family hung before computing any ratio; it was fixed
+    with the criteria unchanged.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 

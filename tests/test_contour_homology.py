@@ -333,3 +333,17 @@ def test_time_margin_next_to_L12():
     C = fc.Contour(region="--")
     assert ch.time_margin_ratio(C, cusp=1, deltas=(1e-2,)) >= 1e-6 / 0.05
 
+
+def test_keyhole_slice_is_dominated_by_the_end_chain():
+    """Lemma S': slice by slice the keyhole's integral of |Omega| is at most C times that of the end chain's
+    majorant (here F = 1, so the two agree). The pre-registered criterion of the first run (C = 10) held on 620
+    lines (about 333 with a keyhole), largest ratio 0.27; here lines through random points and next to the edges."""
+    C = fc.Contour(region="--")
+    rng = np.random.default_rng(5)
+    pts = [rng.uniform(-3, 3, 4) for _ in range(4)]
+    for j in range(4):
+        v = rng.normal(size=4)
+        pts.append(C.x[j] + 0.5 * C.p[j] + 1e-4 * v / np.linalg.norm(v))
+    ratios = [ch.keyhole_slice_ratio(C, x) for x in pts]
+    ratios = [r for r in ratios if np.isfinite(r)]
+    assert len(ratios) >= 6 and max(ratios) <= 10

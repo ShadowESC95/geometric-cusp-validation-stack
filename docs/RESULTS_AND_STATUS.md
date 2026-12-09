@@ -39,8 +39,8 @@ by step: from the contour to the keyhole chain (Proposition H, also at zero
 Feynman regulator), the slices as one chain (Lemma S), the tubes at the
 edges and cusps, the orientation, the sign against example 36, and weights
 with branches at both ends (at $`\eta=0`$). Still missing: the lifts of the chains into
-the global resolved space, the integrability of the keyhole chain as a chain,
-and the twisted statement for $`\eta\ne0`$. The far-end tori with branches
+the global resolved space, the passage to the later keyholes as one chain (the
+keyhole chain itself is now absolutely integrable, Lemma S′), and the twisted statement for $`\eta\ne0`$. The far-end tori with branches
 (at $`\eta=0`$) and the cusp-cap estimate are now done. With a timelike diagonal, one edge piece is not treated
 as a chain. The ledger is in GATE_6_PROOF section 6.
 

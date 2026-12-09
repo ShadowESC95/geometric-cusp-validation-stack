@@ -1224,7 +1224,7 @@ def alpha_only_slice(f, beta: float, rho: float, kappa: float, s: float = -1.0, 
 
 
 # --------------------------------------------------------------------------
-# Lemma H5'' next to L12
+# Lemma H5'' next to L12, and the keyhole chain against the end chain (Lemma S')
 # --------------------------------------------------------------------------
 def _light_cone_frame(p1):
     """A null n with 2 p1.n = 1 and an orthonormal spacelike basis (e1, e2) of span(p1, n)^perp."""
@@ -1271,3 +1271,53 @@ def time_margin_ratio(contour: fc.Contour, cusp: int = 1, deltas=(1e-2, 1e-3), h
                                 worst = min(worst, abs(fc.mdot(z, z)) / max(abs(XJ), (1 - t) * bJ))
     return float(worst)
 
+
+def keyhole_slice_ratio(contour: fc.Contour, x, h0: float = 1e-6, width: float = 0.05, delta1=DELTA1) -> float:
+    """Lemma S': on the line x + alpha p1, the integral of |Omega| (F = 1) over the keyhole of the slice
+    (circle of radius 0.4 D around the zero apart, D the distance to the nearest other zero, and the two lips
+    of the vertical ray) divided by the integral over the slice of the end chain alpha + i h(alpha), with
+    the Jacobian |1 + i dh/dalpha|. 0 if all zeros lie on one side (no keyhole); nan if the groups cannot
+    be separated in double precision."""
+    from scipy.integrate import quad
+
+    p1 = contour.p[0]
+    X = np.array([fc.mdot(x - xi, x - xi) for xi in contour.x])
+    a = np.array([2 * fc.mdot(p1, x - xi) for xi in contour.x])
+    if np.any(a == 0):
+        return float("nan")
+    zr = -X / a
+    hfun = lambda al: null_field(contour, x + al * p1, h0, width, delta1)[0]
+    up, lo = [k for k in range(4) if a[k] > 0], [k for k in range(4) if a[k] < 0]
+    if not up or not lo:
+        return 0.0
+    grp = up if len(up) < len(lo) else lo
+    if len(grp) != 1:
+        return float("nan")
+    i = grp[0]
+    hi = hfun(zr[i])
+    if not np.isfinite(hi):
+        return float("nan")
+    st = -np.sign(hi) * 1j if hi != 0 else 1j
+    D = min(abs(zr[k] - zr[i]) for k in range(4) if k != i)
+    r = 0.4 * D
+    g = lambda al: 1.0 / abs(np.prod(a * (al - zr)))
+    kh = quad(lambda th: g(zr[i] + r * np.exp(1j * th)) * r, 0, 2 * np.pi, limit=200, epsabs=0, epsrel=1e-8)[0]
+    kh += 2 * quad(lambda tt: g(zr[i] + st * r * np.exp(tt)) * r * np.exp(tt), 0, 80, limit=400,
+                   epsabs=0, epsrel=1e-8)[0]
+
+    def gam(al):
+        e = max(1e-9, 1e-6 * abs(al))
+        dh = (hfun(al + e) - hfun(al - e)) / (2 * e)
+        return abs(1 + 1j * dh) / abs(np.prod(a * (al + 1j * hfun(al) - zr)))
+
+    pts = sorted(set(zr))
+    edges = [-np.inf] + pts + [np.inf]
+    gm = 0.0
+    for l0, l1 in zip(edges[:-1], edges[1:]):
+        if np.isfinite(l0) and np.isfinite(l1):
+            seg = [l0] + [l0 + (l1 - l0) * q for q in (1e-9, 1e-6, 1e-3, 0.5, 1 - 1e-3, 1 - 1e-6, 1 - 1e-9)] + [l1]
+            for u0, u1 in zip(seg[:-1], seg[1:]):
+                gm += quad(gam, u0, u1, limit=400, epsabs=0, epsrel=1e-7)[0]
+        else:
+            gm += quad(gam, l0, l1, limit=400, epsabs=0, epsrel=1e-7)[0]
+    return float(kh / gm)

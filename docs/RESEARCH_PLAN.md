@@ -28,8 +28,9 @@ section 6. The open steps, roughly in the order they depend on each other:
 1. **The lifts** of the chains (the contour, its shrink, the two
    homotopies, the end chain, the keyhole chain) into the global resolved
    space, near the edges, the cusps and the null lines.
-2. **Integrability of the keyhole chain** as a chain, or a regularisation of
-   it; Lemma S gives only an identity of iterated integrals.
+2. **The keyhole chain as a chain.** Its absolute integrability is done
+   (Lemma S′); the passage to the keyholes of the later propositions as one
+   chain is not.
 3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
    written out (Lemmas H5″, H7); a specialist check remains.
 4. **The twisted local system on the divisors** for $`\eta\ne0`$: the
