@@ -544,9 +544,18 @@ internal review):
      by slice, the keyhole's integral of $`|\Omega|`$ is at most a constant
      times the integral of Lemma H4's majorant over the slice of
      $`\Sigma_1`$.
+   - Also new: in locally finite twisted homology of the complement
+     $`X`$ ($`D=4+2\eta`$, extra dimensions radial), $`\Sigma`$,
+     $`\Sigma_\sigma`$, $`\Sigma_1`$ and $`K+F_0`$ are one class, with $`F_0`$ a
+     vertical chain over $`\beta=0`$ on which every holomorphic 5-form
+     vanishes (GATE_6_GLOBAL, Theorem L; reviewed internally, two passes,
+     with corrections). This is topological and needs none of the faces of
+     Proposition H; it uses Proposition H (a) in $`D`$ dimensions, whose
+     proof is written in four-dimensional notation.
    - Still missing:
      - the passage from this $`K`$ to the keyholes of A″, R and R′ as one
-       chain (Lemma S's construction again);
+       chain (Lemma S's construction again); inside $`X`$, with vertical
+       faces only;
      - the absolute integrability of those keyholes. It comes from their
        own dominating functions where the circle is small relative to the
        distance to the other zeros, inside the tubes, and for
@@ -580,9 +589,18 @@ internal review):
    of both edge pieces (both diagonals spacelike), for every weight
    holomorphic near the unit circle (GATE_6_GLOBAL, "Weights with
    branches").
-4. **The lifts of the chains into the resolved space**, near the edges,
-   the cusps and the lines: $`\Sigma`$, $`\Sigma_\sigma`$, the two
-   homotopies, $`\Sigma_1`$, the slice chain and $`K`$. Not checked.
+4. **The lifts of the chains into the resolved space.** By Theorem L the
+   lifts of $`\Sigma`$, $`\Sigma_\sigma`$, the two homotopies and $`\Sigma_1`$
+   are not needed for the class identity, nor for the period equalities,
+   which are identities of integrals. Still needed:
+   - the corner chains and the chains of A″, R and R′, which are proved
+     only for the reduced form, lifted into $`X`$ (better
+     $`X'=\{(x_0,m^2)\}`$, of which $`X`$ is a double cover);
+   - the 5-chains that identify the corner chains with the tubes;
+   - the tameness of $`K`$ at the divisor, which the identification of its
+     integral with the regularised pairing needs.
+
+   The older notes on this item:
    - A scaling argument suggests that $`\Sigma`$ lifts near a generic
      point of an edge. This is not proved.
    - Along $`\{u=0\}`$ on the divisor of $`L_{12}`$, the null field of
@@ -603,7 +621,13 @@ internal review):
      at most 10, and one from a wrong pairing). They are recorded; the
      growth is $`\log^2`$ in four dimensions, and the faces decay in $`D`$
      dimensions.
-6. **The twisted local system on the divisors.** The exponents are
+6. **The twisted local system on the divisors.** This now means: the
+   local system on the exceptional divisors of $`X`$ (a $`\mathbb Z/2`$
+   orbifold structure, as in Lemma N, and the twist in the extra
+   dimensions); and non-resonance on a normal-crossings compactification
+   of $`X`$, which is not constructed. The global resolved space of
+   GATE_6_CLOSURE omits the radial coordinate and the blow-ups along
+   $`L_3`$, $`L_4`$, where the exponents include $`2\eta\mp2p`$. The exponents are
    non-integer ($`\eta`$, $`2\eta`$, and $`2\eta-1`$ on the divisor of
    $`L_{12}`$), and $`F`$ branches on that divisor, where $`z`$ is a
    coordinate. So faces there need regularisation, not only "period
@@ -625,6 +649,13 @@ internal review):
      the statement needs the regularisation; and, for weights holomorphic
      only near the segment, a variant of Proposition T″ that keeps the
      bidisc's values of $`L`$ there.
+
+An attempt to assemble the argument in locally finite homology (the
+contour, the keyhole chain and the local propositions in one statement)
+failed internal review. What survived is Theorem L; the failed claims are
+recorded after it in GATE_6_GLOBAL. They were that items 4 and 6 are
+superseded, and that the corner chains continue to $`\eta\ne0`$ by a
+5-chain in $`U`$.
 
 **So condition 2 with spacelike diagonals is not closed.** Items 1, 2 and 3
 are in place as stated (item 1 for iterated integrals only), item 5,

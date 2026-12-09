@@ -39,7 +39,10 @@ settle that.** What it proves:
     tubes whose face integrals tend to zero along sequences of radii;
     reviewed internally twice, with corrections. The faces next to the
     cusps are written out (Lemmas H5″ and H7; reviewed internally twice).
-  - *The slices as one chain* (Lemma S, an identity of iterated integrals),
+  - *The slices as one chain* (Lemma S; with Lemma S′ the keyhole chain is
+    absolutely integrable), and *one class* (Theorem L: in locally finite
+    twisted homology the contour, the end chain and the keyhole chain plus
+    a vertical face are one class),
     *the null lines* (Lemma N) and *their junctions with the cusps*.
   - *Orientation and the sign against example 36.* Each compact torus covers
     the tube once; the near-end compact chain is $`+1`$ times example 36's
@@ -3193,6 +3196,127 @@ $`(1+\log(D_b/r_b))(D_b/r_b)^{(-e_i\sigma)_+}`$.
     float resolution gave a negative modulus integral. Its first sampler
     for one pinch family hung before computing any ratio; it was fixed
     with the criteria unchanged.
+
+**Theorem L (the contour and the keyhole chain are one class).** Let
+$`\Sigma`$, $`\Sigma_\sigma`$, $`\Sigma_1`$ and $`K`$ be the chains of
+Proposition H and Lemma S, under their hypotheses: spacelike diagonals,
+$`0<\eta<\tfrac12`$, and the $`D`$-dimensional contour of CUSP_LOCAL_MODEL
+Theorem 13.3.
+- Let $`m`$ be the complex radial coordinate of the extra dimensions (on
+  $`\Sigma`$ it is $`m(1+i\sigma)`$ with $`|\sigma|`$ bounded, GATE_6_CONTOUR
+  (A.2)).
+- Let $`X\subset\mathbb C^5`$ be the complement of the four cones
+  $`x_{0i}^2-m^2=0`$ ($`x_{0i}^2`$ the four-dimensional invariant) and of
+  $`m=0`$, and $`\mathcal L`$ the rank-one local system of the form ($`z^p`$
+  and the twist $`m^{2\eta-1}`$; $`z`$ is nowhere zero on $`X`$).
+
+Then $`\Sigma`$, $`\Sigma_\sigma`$, $`\Sigma_1`$ and $`K+F_0`$ are locally
+finite twisted cycles in $`X`$ and represent one class in
+$`H^{\rm lf}_5(X;\mathcal L)`$. Here $`F_0=H\times(D_{0+}-D_{0-})`$ is the
+vertical 5-chain over $`H=\{\beta=0\}`$:
+- $`H`$ is oriented by $`(y_1,y_2,m)`$ when the base is oriented by
+  $`(\beta,y_1,y_2,m)`$;
+- $`D_{0+}-D_{0-}`$ is the $`\alpha`$-plane minus the two keyhole regions:
+  the keyhole of $`x_{03}^2`$ closed upward (the limit from $`\beta>0`$) and
+  that of $`x_{04}^2`$ closed downward (the limit from $`\beta<0`$), with
+  the complex orientation.
+
+Since $`\beta=p_1\cdot(x_0-x_2)/(p_1\cdot p_2)`$ is complex-linear, $`F_0`$
+lies in a complex hyperplane, every holomorphic 5-form vanishes on it, and
+$`\int_K\Omega=\int_{K+F_0}\Omega`$ (the left side converges by Lemma S′).
+
+*Proof.*
+
+1. *Continuity of the null field for $`m>0`$.* In $`D=4+2\eta`$ the edges
+   and the null lines $`L_{12}`$, $`L_3`$, $`L_4`$ lie in $`\{m=0\}`$, outside
+   $`X`$ (Lemma S). For $`m>0`$ the zeros on the line $`x+sp_1`$ are
+   $`s_i=-(X_i-m^2)/a_i`$, with $`a_i`$ independent of $`m`$.
+   - Where $`a_i=0`$, $`x-x_i`$ is orthogonal to the null vector $`p_1`$, so
+     $`X_i\le0`$ and $`m^2-X_i\ge m^2>0`$. So $`s_i\to+\infty`$ as $`a_i\downarrow0`$
+     and $`s_i\to-\infty`$ as $`a_i\uparrow0`$: a zero changes group only
+     through $`\pm\infty`$, where it is extremal and does not move $`s_*`$.
+   - At $`\beta=0`$ the zeros of $`x_{01}^2`$ and $`x_{02}^2`$ ($`a_1=a_2`$)
+     switch together, but they are never alone in their group. One group
+     still holds the zero of $`x_{04}^2`$ for $`\beta>0`$, the other that of
+     $`x_{03}^2`$ for $`\beta<0`$.
+   - When a group empties, $`s_*\to\pm\infty`$, with the matching value
+     $`\pm h_0c`$ of $`h`$ ($`+`$ at $`\beta=1`$, $`-`$ at $`\beta=-T`$).
+   - The separation of the groups is strict for $`m>0`$, since the edges
+     lie at $`m=0`$, and $`c=\min(1,d/\delta_1)`$ is Lipschitz.
+   - So $`h=h_0c\tanh(s_*/w)`$ is continuous and piecewise smooth on
+     $`\{m>0\}`$. Its derivatives are of order $`1/(|u|^2+m^2)`$ next to the
+     lines, with $`u`$ the transverse offset; that matters only for
+     estimates at the divisor.
+   - An internal review checked this on a slice model with the extra
+     dimensions radial (the repository's `null_field` is four-dimensional).
+     Over 4 000 random points the jump of $`h`$ across a step of
+     $`2\times10^{-9}`$ in $`\beta`$ is at most $`9\times10^{-8}`$ at $`\beta=0`$, and 0
+     at $`\beta=1`$ and $`-T`$.
+2. *Shrink and null field.* The swept maps of steps 1 and 2 of
+   Proposition H are therefore continuous on $`\{m>0\}`$.
+   - By Proposition H (a) they meet no cone inside $`X`$.
+   - Since $`|\sigma|`$ is bounded on $`\Sigma`$, a compact set of $`X`$ pulls
+     back to $`m`$ bounded above and below and to bounded $`x`$. So the maps
+     are proper into $`X`$, and they are locally finite chains with
+     boundaries $`\Sigma-\Sigma_\sigma`$ and $`\Sigma_\sigma-\Sigma_1`$.
+   - Proposition H (a) is used in $`D`$ dimensions. Its proof (Lemmas H1,
+     H2, the frames) is written in four-dimensional notation. The
+     substitution $`\rho\to\rho+m^2`$ is the one GATE_6_PHASE 9.8 and
+     GATE_6_CONTOUR Appendix A make for the contour itself, but it has not
+     been written out for H1 and H2.
+3. *Closing.* On each of the ranges $`\beta<-T`$, $`-T<\beta<0`$,
+   $`0<\beta<1`$ and $`\beta>1`$ there is at most one keyhole per slice
+   (Lemma S′, step 1). The 2-chain $`D_b`$ with $`\partial D_b=\gamma_b-K_b`$ is
+   unbounded toward $`\alpha=\infty`$, so no arcs are needed in locally
+   finite chains. It contains no zero (the keyhole's radius is below the
+   distance to the nearest other zero) and needs no cut (twisted
+   coefficients). It depends continuously on $`b`$.
+   - At $`\beta=1`$ and $`\beta=-T`$ the keyhole leaves every compact set of
+     $`X`$.
+   - At $`\beta=0`$ the closing side changes, while $`\Sigma_1`$ is
+     continuous. With the orientations above, $`\partial\{\beta>0\}=-H`$ and
+     $`\partial\{\beta<0\}=+H`$. So $`\partial\big(\bigcup_b\{b\}\times D_b\big)=\Sigma_1-K-F_0`$
+     and $`\partial K=-\partial F_0`$.
+   - The other re-choices listed in Lemma S do not occur: two zeros meeting
+     on one side, re-routed cuts, a piecewise radius. $`\blacksquare`$
+
+*Scope.*
+- This is a topological statement about classes; it uses no
+  non-resonance. The faces of Proposition H (edges, lines, cusps, infinity,
+  $`m=0`$) are not needed for it. The analytic results are still needed for
+  the periods.
+- It does not identify the class of $`K`$ with the corner chains. The
+  propositions that do that (T′, T″, A′, A″, R, R′ and Lemma M) are proved
+  for the reduced form, with the transverse angle integrated, not in $`X`$.
+  A″ says so itself: at a fixed angle Lemma T2 does not apply. Lifting them
+  to $`X`$ is not formal:
+  - once a circle in $`y`$ makes $`\rho`$ complex, one turn carries
+    $`(y,m)`$ to $`(-y,-m)`$;
+  - the natural frame is $`X'=\{(x_0,\mu=m^2)\}`$, of which $`X`$ is an
+    unramified double cover (all the chains here lie in
+    $`\operatorname{Re}m>0`$ and push forward to $`X'`$).
+- The identification of $`H^{\rm lf}`$ with the regularised homology needs
+  non-resonance on a normal-crossings compactification of $`X`$, which is
+  not constructed. The global resolved space of GATE_6_CLOSURE omits $`m`$
+  and the blow-ups along $`L_3`$, $`L_4`$; on the divisors over $`L_3`$ and
+  $`L_4`$ the exponents include $`2\eta\mp2p`$.
+- That the absolutely convergent integral over $`K`$ is the regularised
+  pairing needs $`K`$ to be tame at the divisor, which is not shown.
+
+*A failed assembly, recorded.* A first draft went further. It claimed
+that in this frame the local propositions give the target formula of
+GATE_6_PROOF section 6 directly, that items 4 and 6 of the ledger were no
+longer needed, and that the corner chains continue to $`\eta\ne0`$ by a
+5-chain in $`U\subset\mathbb C^4`$. An internal review rejected those
+claims:
+- the local propositions live in the reduced space, not in $`X`$;
+- non-resonance was quoted for a space that is not a compactification of
+  $`X`$;
+- the continuation used a space with no $`\eta\ne0`$ local system;
+- the tear argument was in the four-dimensional frame;
+- the face $`F_0`$ was missing.
+
+The theorem above is what survived, after a second pass.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 
