@@ -625,7 +625,22 @@ internal review):
    local system on the exceptional divisors of $`X`$ (a $`\mathbb Z/2`$
    orbifold structure, as in Lemma N, and the twist in the extra
    dimensions); and non-resonance on a normal-crossings compactification
-   of $`X`$, which is not constructed. The global resolved space of
+   of $`X`$.
+   - *The non-resonance half is done* (GATE_6_GLOBAL, Lemma C; reviewed
+     internally, with corrections). On the quadric that compactifies the
+     $`D`$-dimensional space, the boundary has normal crossings except
+     along the four edges and at one point at infinity. Blowing up the
+     cusps and that point, then the edges with weights $`(1,1,1,2)`$,
+     gives orbifold normal crossings; the checks are in Singular, chart by
+     chart.
+   - The exponents are $`-1\mp p`$ on the cones, $`2\eta-1`$ on $`u=0`$,
+     $`-2\eta`$ at infinity, $`2\eta-1`$ over the cusps and the edges, and
+     $`3-2\eta`$ over the point at infinity. So for $`p\notin\mathbb Z`$ and
+     $`2\eta\notin\mathbb Z`$ locally finite and ordinary twisted homology
+     agree, and the class of Theorem L has a unique regularisation.
+   - Still open: the tameness of $`K`$ (for its period), and the local
+     system along the lifts of item 4.
+   - The earlier note on this item: The global resolved space of
    GATE_6_CLOSURE omits the radial coordinate and the blow-ups along
    $`L_3`$, $`L_4`$, where the exponents include $`2\eta\mp2p`$. The exponents are
    non-integer ($`\eta`$, $`2\eta`$, and $`2\eta-1`$ on the divisor of

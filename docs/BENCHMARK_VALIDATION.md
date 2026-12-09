@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **679 pytest tests and 63 example groups**. This page says how
+The suite has **681 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-676 passed, 3 skipped          (about forty minutes)
+678 passed, 3 skipped          (about forty minutes)
 PASS: all 63 example groups    (about three minutes)
 ```
 
@@ -35,6 +35,7 @@ for a stated reason (`pytest -rs` lists them):
 | 1 | an extended `long double` (x86-64 Linux has one) |
 | 1 | a display: building every page of Cusp Studio |
 | up to 4 | ParaView, Blender, SALOME or FreeCAD: each draws or exports a small scene where it is installed |
+| 2 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary (`external/singular`) |
 
 The run recorded above used Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, SymPy
 1.14.0, mpmath 1.3.0, Matplotlib 3.11.2 and pytest 9.2.0

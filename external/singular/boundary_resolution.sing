@@ -1,0 +1,115 @@
+// A normal-crossings resolution of the boundary of X, chart by chart (docs/GATE_6_GLOBAL.md, Lemma C).
+// (1) Next to a cusp, in the frame coordinates of that cusp (A = alpha, B = beta, W1, W2 with y_perp^2 = W1 W2,
+//     U for the extra dimensions; q = W1 W2 + U^2): f1 = s(A+1)B - q, f2 = sAB - q, f3 = sA(B-1) - q, Y = U.
+//     Blow up the cusp; then the strict transforms of the two edges with weights 1 on (W1, W2, U) and 2 across.
+//     Every cusp has this form, with s its own diagonal; s = -2 and -8 are checked.
+// (2) The point I at infinity: Tinf = a^2-b^2-c^2-d^2-u^2 (a cone) and Y = u; blow up the point.
+// (3) Where an edge meets infinity: T1 = -Xm/2, T2 = (-Xm + Xp Xm + c^2 + d^2 + u^2)/2, Tinf = Xp, Y = u; weighted
+//     blow-up of the edge with weights 1 on (c, d, u) and 2 on Xm.
+// For each final chart: whether the divisors have normal crossings, and the exponent of each exceptional divisor
+// (the order of the pulled-back form: beta1 = beta3 = -1-p, beta2 = -1+p on the cones, 2 eta - 1 on Y, -2 eta on
+// Tinf). Controls: the unresolved cusp model, the point blow-up alone, and an ordinary (unweighted) blow-up of the
+// edge must all fail: the first two along the edges, the third along a 3-dimensional locus.
+LIB "elim.lib";
+proc satI(ideal I, ideal J) { def r = sat(I, J); if (typeof(r) == "list") { return(r[1]); } return(r); }
+proc strict(poly f, poly v) { while (reduce(f, std(ideal(v))) == 0 && f != 0) { f = f / v; } return(f); }
+proc ordv(poly f, poly v) { int k = 0; while (reduce(f, std(ideal(v))) == 0 && f != 0) { f = f / v; k++; } return(k); }
+proc badlocus(list D)
+{
+  int n = size(D); int k, j, m; ideal G, Mn, N; ideal bad = 1;
+  for (k = 1; k < 2^n; k++) {
+    G = 0; m = 0;
+    for (j = 1; j <= n; j++) { if ((k div 2^(j-1)) mod 2 == 1) { G = G + D[j]; m++; } }
+    Mn = minor(jacob(simplify(G,2)), m); N = std(G + Mn);
+    if (dim(N) >= 0) { bad = intersect(bad, N); }
+  }
+  return(std(bad));
+}
+proc nonconst(list D) { list Dc; int i; for (i = 1; i <= size(D); i++) { if (deg(D[i]) > 0) { Dc = insert(Dc, D[i], size(Dc)); } } return(Dc); }
+proc expo(list o) { // o = (ord f1, ord f2, ord f3, ord U, ord J)
+  return(string(2*o[4]) + " eta + " + string(-o[1] + o[2] - o[3]) + " p + " + string(-o[1] - o[2] - o[3] - o[4] + o[5]));
+}
+// ---- (1) cusps
+int nsnc = 0; int nfail = 0;
+list svals = -2, -8;
+int si, cix;
+for (si = 1; si <= 2; si++) {
+  int sv = svals[si];
+  ring R = 0,(L,N,v1,v2,v3),dp;
+  list charts;
+  charts[1] = list("A/w1", ideal(L, L*N^2*v3, L*N, L*N*v1, L*N*v2), 2);
+  charts[2] = list("A/w2", ideal(L, L*N^2*v3, L*N*v1, L*N, L*N*v2), 2);
+  charts[3] = list("A/u",  ideal(L, L*N^2*v3, L*N*v1, L*N*v2, L*N), 2);
+  charts[4] = list("A/b",  ideal(L, L*N^2, L*N*v1, L*N*v2, L*N*v3), 2);
+  charts[5] = list("B/w1", ideal(L*N^2*v3, L, L*N, L*N*v1, L*N*v2), 2);
+  charts[6] = list("B/w2", ideal(L*N^2*v3, L, L*N*v1, L*N, L*N*v2), 2);
+  charts[7] = list("B/u",  ideal(L*N^2*v3, L, L*N*v1, L*N*v2, L*N), 2);
+  charts[8] = list("B/a",  ideal(L*N^2, L, L*N*v1, L*N*v2, L*N*v3), 2);
+  charts[9]  = list("W1", ideal(L*N, L*v1, L, L*v2, L*v3), 1);
+  charts[10] = list("W2", ideal(L*N, L*v1, L*v2, L, L*v3), 1);
+  charts[11] = list("U",  ideal(L*N, L*v1, L*v2, L*v3, L), 1);
+  for (cix = 1; cix <= 11; cix++) {
+    ideal mp = charts[cix][2];
+    poly A = mp[1]; poly B = mp[2]; poly W1 = mp[3]; poly W2 = mp[4]; poly U = mp[5];
+    poly q = W1*W2 + U^2;
+    poly f1 = sv*(A+1)*B - q; poly f2 = sv*A*B - q; poly f3 = sv*A*(B-1) - q;
+    poly J = det(jacob(mp));
+    list D = strict(strict(f1, L), N), strict(strict(f2, L), N), strict(strict(f3, L), N), strict(strict(U, L), N), L;
+    if (charts[cix][3] == 2) { D = insert(D, N, size(D)); }
+    ideal bad = badlocus(nonconst(D));
+    if (cix <= 4) { bad = std(satI(bad, ideal(L+1))); }
+    if (cix >= 5 && cix <= 8) { bad = std(satI(bad, ideal(L-1))); }
+    string line = "RESULT cusp s=" + string(sv) + " " + charts[cix][1] + ": " + string(dim(bad) < 0);
+    line = line + "; E(cusp) " + expo(list(ordv(f1,L), ordv(f2,L), ordv(f3,L), ordv(U,L), ordv(J,L)));
+    if (charts[cix][3] == 2) { line = line + "; E(edge) " + expo(list(ordv(f1,N), ordv(f2,N), ordv(f3,N), ordv(U,N), ordv(J,N))); }
+    print(line);
+    if (dim(bad) < 0) { nsnc++; } else { nfail++; }
+    kill mp, A, B, W1, W2, U, q, f1, f2, f3, J, D, bad, line;
+  }
+  kill R;
+}
+// ---- controls
+ring C1 = 0,(A,B,W1,W2,U),dp;
+poly q = W1*W2 + U^2;
+ideal bad = std(satI(satI(badlocus(list(-2*(A+1)*B - q, -2*A*B - q, -2*A*(B-1) - q, U)), ideal(A+1)), ideal(B-1)));
+print("RESULT control unresolved: dim of bad locus " + string(dim(bad)));
+print(bad);
+ring C2 = 0,(L,b,w1,w2,u),dp;
+poly A = L; poly B = L*b; poly q = (L*w1)*(L*w2) + (L*u)^2;
+ideal bad = std(satI(badlocus(list(strict(-2*(A+1)*B - q, L), strict(-2*A*B - q, L), strict(-2*A*(B-1) - q, L), strict(L*u, L), L)), ideal(L+1)));
+print("RESULT control point blow-up only: dim of bad locus " + string(dim(bad)));
+print(bad);
+ring C3 = 0,(L,N,v1,v2,v3),dp;
+poly A = L; poly B = L*N*v3; poly W1 = L*N; poly W2 = L*N*v1; poly U = L*N*v2;
+poly q = W1*W2 + U^2;
+ideal bad = std(badlocus(list(strict(strict(-2*(A+1)*B - q, L), N), strict(strict(-2*A*B - q, L), N), strict(strict(-2*A*(B-1) - q, L), N), strict(strict(U, L), N), L, N)));
+print("RESULT control ordinary edge blow-up: dim of bad locus " + string(dim(bad)));
+print(bad);
+// ---- (2) the point I
+ring RI = 0,(L,v1,v2,v3,v4),dp;
+list maps = ideal(L, L*v1, L*v2, L*v3, L*v4), ideal(L*v1, L, L*v2, L*v3, L*v4), ideal(L*v1, L*v2, L, L*v3, L*v4),
+            ideal(L*v1, L*v2, L*v3, L, L*v4), ideal(L*v1, L*v2, L*v3, L*v4, L);
+for (cix = 1; cix <= 5; cix++) {
+  poly a = maps[cix][1]; poly b = maps[cix][2]; poly c = maps[cix][3]; poly d = maps[cix][4]; poly u = maps[cix][5];
+  poly Tinf = a^2 - b^2 - c^2 - d^2 - u^2;
+  poly J = det(jacob(maps[cix]));
+  ideal bad = badlocus(nonconst(list(strict(Tinf, L), strict(u, L), L)));
+  print("RESULT I chart " + string(cix) + ": " + string(dim(bad) < 0) + "; E(I) " + string(-2*ordv(Tinf, L) + 2*ordv(u, L)) + " eta + " + string(-ordv(u, L) + ordv(J, L)));
+  if (dim(bad) < 0) { nsnc++; } else { nfail++; }
+  kill a, b, c, d, u, Tinf, J, bad;
+}
+// ---- (3) an edge at infinity
+ring RP = 0,(Xp,N,v1,v2,v3),dp;
+list wmaps = list("c", ideal(N^2*v1, N, N*v2, N*v3)), list("d", ideal(N^2*v1, N*v2, N, N*v3)),
+             list("u", ideal(N^2*v1, N*v2, N*v3, N)), list("Xm", ideal(N^2, N*v1, N*v2, N*v3));
+for (cix = 1; cix <= 4; cix++) {
+  poly Xm = wmaps[cix][2][1]; poly c = wmaps[cix][2][2]; poly d = wmaps[cix][2][3]; poly u = wmaps[cix][2][4];
+  poly T1 = -Xm/2; poly T2 = (-Xm + Xp*Xm + c^2 + d^2 + u^2)/2;
+  poly J = det(jacob(ideal(Xp, Xm, c, d, u)));
+  ideal bad = badlocus(nonconst(list(strict(T1, N), strict(T2, N), Xp, strict(u, N), N)));
+  print("RESULT edge at infinity chart " + wmaps[cix][1] + ": " + string(dim(bad) < 0) + "; E(edge) " + string(2*ordv(u, N)) + " eta + " + string(-ordv(T1, N) + ordv(T2, N)) + " p + " + string(-ordv(T1, N) - ordv(T2, N) - ordv(u, N) + ordv(J, N)));
+  if (dim(bad) < 0) { nsnc++; } else { nfail++; }
+  kill Xm, c, d, u, T1, T2, J, bad;
+}
+print("RESULT total: " + string(nsnc) + " charts with normal crossings, " + string(nfail) + " without");
+quit;

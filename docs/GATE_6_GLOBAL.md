@@ -3296,12 +3296,175 @@ $`\int_K\Omega=\int_{K+F_0}\Omega`$ (the left side converges by Lemma S′).
     unramified double cover (all the chains here lie in
     $`\operatorname{Re}m>0`$ and push forward to $`X'`$).
 - The identification of $`H^{\rm lf}`$ with the regularised homology needs
-  non-resonance on a normal-crossings compactification of $`X`$, which is
-  not constructed. The global resolved space of GATE_6_CLOSURE omits $`m`$
-  and the blow-ups along $`L_3`$, $`L_4`$; on the divisors over $`L_3`$ and
-  $`L_4`$ the exponents include $`2\eta\mp2p`$.
+  non-resonance on a normal-crossings compactification of $`X`$. Lemma C
+  below constructs one and gives it for $`p\notin\mathbb Z`$,
+  $`2\eta\notin\mathbb Z`$. (The global resolved space of GATE_6_CLOSURE omits
+  $`m`$, so it is not that compactification.)
 - That the absolutely convergent integral over $`K`$ is the regularised
   pairing needs $`K`$ to be tame at the divisor, which is not shown.
+
+**Lemma C (a normal-crossings compactification of $`X`$).**
+
+*Setting.* Let $`\mathbf X=(1,\,x_0^2-u^2,\,x_0,\,u)`$ be the embedding
+vector of $`(x_0,u)`$, with $`u`$ the radial coordinate $`m`$ of Theorem L.
+It lies on the smooth quadric $`Q=\{-\mathbf X^+\mathbf X^-+x^2-u^2=0\}\subset\mathbb P^6`$.
+With $`\mathbf X_i=(1,x_i^2,x_i,0)`$ for the cusps,
+$`\mathbf X\cdot\mathbf X_i=-\tfrac12\big((x_0-x_i)^2-u^2\big)`$. So the
+complement of Theorem L is $`X=Q\setminus(T_1\cup\dots\cup T_4\cup T_\infty\cup Y)`$,
+with:
+- $`T_i=\{\mathbf X\cdot\mathbf X_i=0\}`$, the cones of the cusps;
+- $`T_\infty=\{\mathbf X^+=0\}`$, a cone with vertex
+  $`I=(0:1:0:\dots:0)`$;
+- $`Y=\{u=0\}`$.
+
+At infinity only $`I`$ and the four points $`[\mathbf X_{j+1}-\mathbf X_j]`$,
+where the edges meet $`T_\infty`$, are special. In $`\mathbb P^5`$, by
+contrast, all four cones share their leading quadric at infinity.
+Hypotheses: both diagonals spacelike (so $`s,t\ne0`$ and $`s+t\ne0`$), and
+the weight $`F=z^p`$.
+
+1. *Where normal crossings fail.* The boundary has normal crossings except
+   along the four edge lines $`\mathbf X_j\mathbf X_{j+1}`$ (the whole
+   projective lines; $`L_{12}`$ is the edge $`(1,2)`$ continued) and at
+   $`I`$. The cusps lie on the edges.
+2. *A resolution.* Blow up $`I`$ and the four cusps. Then blow up the
+   strict transforms of the four edges with weights $`(1,1,1,2)`$: 1 on the
+   two transverse directions and on $`u`$, 2 across the edge.
+   - The result $`\bar X`$ is smooth except along one curve in each edge
+     divisor (the singular point of each fibre $`\mathbb P(1,1,1,2)`$), where
+     it has the quotient singularity $`\tfrac12(1,1,1,1)`$.
+   - Its boundary has normal crossings in the orbifold sense.
+   - An ordinary (unweighted) blow-up of the edges does not give normal
+     crossings, so the weights are needed.
+3. *Exponents* (the order of the pulled-back form along each boundary
+   divisor, with $`z=x_{02}^2x_{04}^2x_{13}^2/(x_{01}^2x_{03}^2x_{24}^2)`$):
+
+   | Divisor | Exponent |
+   | --- | --- |
+   | $`T_1`$, $`T_3`$ / $`T_2`$, $`T_4`$ | $`-1-p`$ / $`-1+p`$ |
+   | $`Y`$ | $`2\eta-1`$ |
+   | $`T_\infty`$ | $`-2\eta`$ |
+   | over each cusp | $`2\eta-1`$ |
+   | over each edge | $`2\eta-1`$ |
+   | over $`I`$ | $`3-2\eta`$ |
+
+4. *Non-resonance.* The local system is non-trivial around every boundary
+   divisor exactly when $`p\notin\mathbb Z`$ and $`2\eta\notin\mathbb Z`$ (the latter is
+   automatic for $`0<\eta<\tfrac12`$).
+   - Then the natural map $`H_5(X;\mathcal L)\to H^{\rm lf}_5(X;\mathcal L)`$
+     is an isomorphism, by Aomoto–Kita's regularisation theorem (the
+     stalks of $`Rj_*\mathcal L`$ vanish at the boundary).
+   - On the orbifold charts the local cohomology is the $`\mathbb Z/2`$-invariant
+     part of that of the smooth cover, on which $`\mathbb Z/2`$ acts freely off
+     the boundary, so it vanishes too.
+   - So the class of Theorem L has a unique regularisation. That its
+     period equals $`\int_K\Omega`$ needs $`K`$ to be tame at the divisor,
+     which is not shown.
+   - On $`\bar X'=\bar X/\iota`$, $`\iota:u\mapsto-u`$ ($`\iota`$ lifts because
+     every centre lies in $`\{u=0\}`$ and the cones are even in $`u`$), only
+     $`Y'`$ is fixed pointwise. It gets the exponent $`\eta-1`$; the others
+     keep theirs. The same condition suffices.
+   - For single-valued weights ($`p\in\mathbb Z`$, e.g. $`F=1`$) the cones have
+     trivial monodromy and the lemma gives nothing.
+
+*Proof.*
+
+1. *The locus.* Write the sections as $`\{\mathbf X\cdot V=0\}`$ with
+   $`V\in\{\mathbf X_1,\dots,\mathbf X_4,I,U\}`$, $`U`$ the unit vector of
+   $`u`$. A set $`S`$ of them fails to cross normally at $`P\in Q`$ exactly
+   when $`P\in\operatorname{span}(V_S)`$ and $`P\perp V_S`$, that is, on
+   $`\mathbb P(\operatorname{rad}\operatorname{span}V_S)`$.
+   - The Gram matrix has $`\mathbf X_i\cdot\mathbf X_{i\pm1}=0`$,
+     $`\mathbf X_1\cdot\mathbf X_3=-s/2`$, $`\mathbf X_2\cdot\mathbf X_4=-t/2`$,
+     $`\mathbf X_i\cdot I=-\tfrac12`$ and $`U\cdot U=-1`$, with $`U`$
+     orthogonal to the rest. Its determinant is proportional to
+     $`st(s+t)`$.
+   - So for $`s,t\ne0`$ and $`s+t\ne0`$ the radicals are:
+     - $`\mathbf X_i`$ and $`I`$, the vertices;
+     - $`\operatorname{span}(\mathbf X_i,\mathbf X_{i+1})`$, the edge, for
+       adjacent pairs;
+     - $`\mathbf X_{i+1}-\mathbf X_i`$ for $`\{\mathbf X_i,\mathbf X_{i+1},I\}`$,
+       which lies on the edge.
+   - Every other subset has radical 0, and adding $`U`$ changes nothing.
+   - Adjacent cones are tangent along their whole edge, with or without
+     $`Y`$.
+   - With $`s+t=0`$ (possible only for a planar square, never with both
+     diagonals spacelike) $`T_\infty`$ is a combination of the cones, and a
+     conic at infinity is added.
+   - Singular confirms the locus for two squares with rational vertices
+     ($`t/s=1`$ and $`4`$).
+2. *Local forms.* All hold on all of $`\mathbb C^5`$, up to a common factor
+   $`-\tfrac12`$.
+   - *Next to a cusp $`x_j`$*, in the frame coordinates
+     $`(\alpha,\beta,y_\perp)`$ of $`x_j`$ and $`u`$, with
+     $`q=|y_\perp|^2+u^2`$, the divisors are $`T_j=D_j\alpha\beta-q`$,
+     $`T_{j-1}=D_j(\alpha+1)\beta-q`$, $`T_{j+1}=D_j\alpha(\beta-1)-q`$ and
+     $`Y=u`$.
+     - $`D_j=(x_{j+1}-x_{j-1})^2`$ is the diagonal joining $`x_j`$'s two
+       neighbours: $`t`$ at $`x_1`$ and $`x_3`$, $`s`$ at $`x_2`$ and $`x_4`$.
+     - Rescaling $`(y_\perp,u)`$ by $`\sqrt{D_j}`$ makes the model the one
+       with $`D_j=1`$, so it holds for every square. It was checked exactly
+       at all four cusps of the square with $`t/s=4`$.
+   - The opposite cone equals $`D'(\beta-1)`$ on the edge $`(j,j+1)`$ and
+     $`-D'(\alpha+1)`$ on $`(j-1,j)`$. It meets each open edge only at the
+     far cusp, so the open edges are covered.
+   - *At $`I`$*, in the chart $`\mathbf X^-=1`$:
+     $`T_\infty=a^2-b^2-c^2-d^2-u^2`$ and $`Y=u`$.
+   - *Where an edge meets infinity*, with $`x_j`$ at the origin and
+     $`x=p_j+Bf+ce_3+de_4`$ ($`f`$ null, $`p_j\cdot f=\tfrac12`$):
+     - $`T_j=-\mathbf X^-/2`$ and
+       $`T_{j+1}=(-\mathbf X^-+\mathbf X^+\mathbf X^-+c^2+d^2+u^2)/2`$;
+     - $`T_\infty=\mathbf X^+`$ and $`Y=u`$;
+     - the other two cones do not vanish there.
+
+     $`T_\infty`$ is a coordinate along the edge. This was checked for all
+     four edges.
+3. *The resolution.*
+   - The five points are disjoint. After their blow-up the four strict
+     transforms of the edges are disjoint.
+   - The weighted centre is intrinsic: $`I_1=I_E`$, $`I_2=I_E^2+(T_j')`$,
+     with $`I_E`$ the ideal of the edge. $`T_{j+1}'`$ gives the same
+     filtration, so the local blow-ups glue.
+   - Singular checks normal crossings in all 31 final charts: 22 next to a
+     cusp, 5 at $`I`$, 4 where an edge meets infinity. It computes the
+     exponents from the orders of the pulled-back factors and of the
+     Jacobian (on the cover, in the orbifold charts).
+   - Next to the cusps no saturation is needed: the bad loci are empty
+     in all edge charts.
+   - The three controls fail as they must:
+     - the unresolved model, along the edges;
+     - the cusps blown up without the edges, along the edges;
+     - an ordinary blow-up of the edges, along a 3-dimensional locus.
+4. Non-resonance follows from the table. $`\blacksquare`$
+
+*Scope.*
+- $`H_5=H^{\rm lf}_5`$ is intrinsic to $`X`$, so the null lines $`L_3`$, $`L_4`$
+  (not in the locus) need not be blown up for it.
+  - If a regularisation is computed on a space where they are blown up, as
+    in Lemma N, their divisors' exponents enter: $`2\eta+1\mp2p`$ with
+    weights $`(1,1,1,2)`$ (that is, $`2\eta\mp2p`$ modulo the integers), and
+    $`2\eta+1\mp p`$ for an ordinary blow-up.
+  - Lemma C's $`\mathbb Z/2`$ points (on the edges) are separate from Lemma N's
+    (on the null lines).
+- Still open outside Lemma C:
+  - the tameness of $`K`$;
+  - the lifts of the reduced-space propositions (item 4);
+  - weights other than $`z^p`$.
+
+*Record* (criteria fixed before each run):
+- The first prediction for step 1 counted nine components; there are five,
+  because the cusps lie on the edges.
+- Two runs stopped on Singular syntax before computing anything.
+- In the first controls, a saturation that returns an ideal was indexed as
+  a list. That can only produce a false failure; the passes were rerun
+  after the fix.
+- Reviewed internally, with corrections:
+  - the general argument of step 1;
+  - the hypothesis $`s+t\ne0`$;
+  - the normalisations of the local forms;
+  - the comparison theorem as used;
+  - the scope of the $`L_3`$, $`L_4`$ remark;
+  - the ordinary-blow-up control.
 
 *A failed assembly, recorded.* A first draft went further. It claimed
 that in this frame the local propositions give the target formula of
