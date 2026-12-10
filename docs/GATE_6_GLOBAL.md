@@ -42,7 +42,11 @@ settle that.** What it proves:
   - *The slices as one chain* (Lemma S; with Lemma S′ the keyhole chain is
     absolutely integrable), and *one class* (Theorem L: in locally finite
     twisted homology the contour, the end chain and the keyhole chain plus
-    a vertical face are one class),
+    a vertical face are one class). A normal-crossings compactification of
+    the complement makes the regularisation unique for non-integer
+    exponents (Lemma C), and the reduced-space chains lift to the
+    complement (Lemma P). With them the decomposition into corner chains
+    follows under two stated hypotheses.
     *the null lines* (Lemma N) and *their junctions with the cusps*.
   - *Orientation and the sign against example 36.* Each compact torus covers
     the tube once; the near-end compact chain is $`+1`$ times example 36's
@@ -50,11 +54,15 @@ settle that.** What it proves:
     cones, at $`\eta=0`$; and, for weights with branches, as classes on the
     cover where $`\log z`$ is single-valued, at both ends of an edge piece
     (both diagonals spacelike).
-- **Open** (the ledger of GATE_6_PROOF section 6): the lifts of the chains
-  into the global resolved space of [GATE_6_CLOSURE.md](GATE_6_CLOSURE.md)
-  section 3; the integrability of the keyhole chain as a chain; the cusp
-  caps; the twisted local system on the divisors for $`\eta\ne0`$ (where
-  the tori are not twisted cycles). With a timelike diagonal, a candidate chain
+- **Open** (the ledger of GATE_6_PROOF section 6):
+  - Lemma P's two hypotheses: the passage to the later keyholes as one
+    chain, and chain-level versions of the steps proved as identities of
+    integrals;
+  - the tameness of the remainder at the keyhole chain's ends;
+  - the identification at $`\eta\ne0`$, where the tori are not twisted
+    cycles.
+
+  With a timelike diagonal, a candidate chain
   over a rotated transverse base resolves the pinch but is not proved: an
   internal review found that its end field must first be made continuous
   (end of section 7).
@@ -3447,8 +3455,10 @@ the weight $`F=z^p`$.
   - Lemma C's $`\mathbb Z/2`$ points (on the edges) are separate from Lemma N's
     (on the null lines).
 - Still open outside Lemma C:
-  - the tameness of $`K`$;
-  - the lifts of the reduced-space propositions (item 4);
+  - the tameness of $`K`$ (reduced by Lemma P to that of $`\tilde R`$ at
+    $`K`$'s ends);
+  - the chain-level completion of the reduced-space propositions (Lemma P,
+    hypotheses (i) and (ii));
   - weights other than $`z^p`$.
 
 *Record* (criteria fixed before each run):
@@ -3465,6 +3475,188 @@ the weight $`F=z^p`$.
   - the comparison theorem as used;
   - the scope of the $`L_3`$, $`L_4`$ remark;
   - the ordinary-blow-up control.
+
+**Lemma P (the reduced chains lift to $`X'`$).** Let $`X'`$ be the quotient
+of $`X`$ by $`m\to-m`$, with coordinates $`(x_0,\mu)`$, $`\mu=m^2`$. Let
+$`E`$ be the complexified 3-space spanned by the square and $`n`$ its unit
+normal in four dimensions. Write $`x_0=x_\parallel+\nu n`$ with
+$`x_\parallel\in E`$, and put $`\sigma=\nu^2+\mu`$, so that
+$`x_{0i}^2-\mu=(x_\parallel-x_i)^2-\sigma`$. The orthogonal group of $`n`$ and
+the extra dimensions fixes the square. Its quotient of $`X'`$ is the
+reduced space $`Z=\{(x_\parallel,\sigma)\}`$, of complex dimension 4. Use
+the $`D`$-dimensional measure $`(\pi^\eta/\Gamma(\eta))\,\mu^{\eta-1}d\mu`$
+(the same as $`(2\pi^\eta/\Gamma(\eta))\,m^{2\eta-1}dm`$).
+
+1. *The fibre.* Over $`\sigma\ne0`$ the fibre that the reduced chains need
+   is the segment
+   $`s_\sigma:\ \nu=\sqrt\sigma\,t,\ \mu=\sigma(1-t^2),\ -1\le t\le1`$.
+   - It does not depend on the sign of $`\sqrt\sigma`$ ($`t\to-t`$).
+   - Its ends lie in $`\{\mu=0\}`$.
+   - It collapses into $`\{\mu=0\}`$ as $`\sigma\to0`$.
+2. *Its weight.* $`d\nu\wedge d\mu=d\nu\wedge d\sigma`$, and the segment
+   carries
+   $`c_\eta\,\sigma^{\eta-1/2}d\sigma`$, $`c_\eta=\pi^{\eta+1/2}/\Gamma(\eta+\tfrac12)`$,
+   which is 1 at $`\eta=0`$. The invariants $`x_{0i}^2-\mu`$ are functions
+   on $`Z`$.
+3. *Reduced coordinates.* In the frame of a cusp, let $`\kappa`$ be the
+   component of $`x_\parallel`$ along the transverse direction in $`E`$.
+   - For any centre $`\kappa_c`$, put $`\kappa-\kappa_c=\sqrt\rho\cos\vartheta`$
+     and $`\sigma=\rho\sin^2\vartheta`$. Then
+     $`\sigma^{\eta-1/2}d\kappa\,d\sigma=\rho^\eta\sin^{2\eta}\vartheta\,d\rho\,d\vartheta`$,
+     up to the branches of the powers.
+   - So the reduced forms are $`c_\eta`$ times the push-forward of the form
+     of $`X'`$ along the segments, before the angle is integrated. This
+     covers Proposition T′ (centre 0, $`\rho=|y_\perp|^2+\mu`$) and corner 2
+     of Proposition T″ (centre $`b\sqrt{T/(T+1)}`$).
+   - For centre 0 the segments at fixed $`\rho`$, over
+     $`0\le\vartheta\le\pi`$, make up the disc
+     $`y_\perp=\sqrt\rho\,v`$, $`\mu=\rho(1-|v|^2)`$, $`|v|\le1`$.
+4. *Monodromy.* One turn of $`\sigma`$ around 0 reverses $`s_\sigma`$, and
+   $`\mu^{\eta-1}`$ gains $`e^{2\pi i\eta}`$. The product,
+   $`-e^{2\pi i\eta}=e^{2\pi i(\eta-1/2)}`$, is the monodromy of
+   $`\sigma^{\eta-1/2}`$. One turn of $`\rho`$ maps the disc to itself
+   ($`v\to-v`$), with the factor $`e^{2\pi i\eta}`$ of $`\rho^\eta`$.
+5. *The lift.* Let $`C`$ be a chain in $`Z`$, with the angle as one of its
+   coordinates, whose interior avoids $`\sigma=0`$ and the reduced divisors.
+   Its lift $`\tilde C`$ (the segments over its points) is a locally finite
+   chain in $`X'`$, with
+   - $`\int_{\tilde C}\Omega=c_\eta\int_C\Omega_Z`$;
+   - $`\partial\tilde C=\widetilde{\partial C}`$ plus chains in $`\{\mu=0\}`$.
+     That set is not in $`X'`$, so in locally finite homology those
+     chains are at infinity.
+
+   The lift does not depend on the frame. Pieces written in different
+   frames glue when their faces agree in $`Z`$, angle included, not only
+   after the average.
+
+*Proof.*
+1. Algebra.
+2. $`d\mu=d\sigma-2\nu\,d\nu`$. The integral of $`\mu^{\eta-1}`$ along
+   $`s_\sigma`$ is $`\sigma^{\eta-1/2}B(\tfrac12,\eta)`$, and
+   $`\pi^\eta B(\tfrac12,\eta)/\Gamma(\eta)=c_\eta`$.
+3. The Jacobian of $`(\rho,\vartheta)\mapsto(\kappa,\sigma)`$ is
+   $`\sqrt\rho\sin\vartheta`$, and
+   $`\sigma^{\eta-1/2}=\rho^{\eta-1/2}\sin^{2\eta-1}\vartheta`$.
+4. $`\sqrt\sigma\to-\sqrt\sigma`$, and $`\log\mu`$ gains $`2\pi i`$.
+5. Fubini, and the boundary of a family of segments. $`\blacksquare`$
+
+*Which steps lift.*
+- *Chain identities that lift as they stand:*
+  - Proposition T′ (Theorem T's $`Q=A\times A\times\ell+\partial K`$);
+  - corner 1 of T″;
+  - parts 1 and 2 of A″;
+  - part 1 of R and of R′ (the keyhole is $`(1-e^{2\pi ip})`$ times the
+    lips minus the circle);
+  - the Lemma T2 steps in the table after A″.
+- *Chain identities that need a centre other than 0* (the reason the lemma
+  is stated over $`Z`$): corner 2 of T″, part 3 of A″, and part 2 of R
+  (the $`b`$-, $`\lambda`$-, $`\alpha`$- and $`c`$-charts). On a corner-2 disc
+  $`\alpha`$, $`x_{01}^2-\mu`$ and $`x_{02}^2-\mu`$ vary with the angle, so
+  those points are not on the disc centred at 0 over their own base point.
+- *Statements about integrals only, not yet chain identities:*
+  - Proposition A′;
+  - Lemma M (Morera and Fubini);
+  - part 3 of R (domination);
+  - the Cauchy steps at the chart interfaces;
+  - "the two differ by a chain on which the form is holomorphic in
+    $`\beta`$".
+- *Faces inside $`X'`$ that the reduced identities leave out*, and that a
+  chain identity must include:
+  - the side faces of Lemma M's sweeps;
+  - the vertical sweeps at the chart interfaces;
+  - the faces of the edge pieces at $`\beta=0`$;
+  - $`F_0`$.
+
+  Every holomorphic 5-form vanishes on them, but they are chains.
+
+*Theorem L in $`X'`$.* $`\pi:X\to X'`$ is an unramified double cover, so
+$`\pi_*`$ is a chain map. The form is a pull-back: on principal branches,
+with $`\operatorname{Re}m>0`$,
+$`m^{2\eta-1}dm=\tfrac12\mu^{\eta-1}d\mu`$. $`\pi_*K`$ is the lift of the
+reduced keyhole chain built with Lemma S′'s keyholes, with the keyhole
+radius taken as a function of $`(\beta,\rho,\kappa)`$.
+
+*Consequence (conditional).* Assume:
+- (i) the passage from Lemma S′'s keyholes to those of A″, R and R′ is
+  written as a locally finite chain in $`X'`$ (ledger item 1);
+- (ii) the integral-only steps above are completed to chain identities in
+  $`Z`$, with the faces they leave out.
+
+Then, as locally finite chains in $`X'`$,
+
+```math
+\pi_*(K+F_0)=\sum_{c}\tilde A_c+\tilde R+\partial W .
+```
+
+- $`\tilde A_c`$ is the lift of the regularised local chain at the corner
+  $`c`$ (that of Theorem T at a near end, of Proposition T″ at a far end).
+  It is closed. Its period is
+  - $`P_c/(e^{2\pi i\eta}-1)^2`$ at a near end;
+  - $`(P^{(1)}_c+P^{(2)}_c)/((e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1))`$ at a
+    far end;
+
+  each plus terms with fewer factors, where the $`P`$ are the periods of
+  the lifted tori. The tori themselves are not twisted cycles for
+  $`\eta\ne0`$: their circles carry $`e^{2\pi i\eta}`$ in $`X'`$ too.
+- $`\tilde R`$ consists of chains with at most one circle, and of chains on
+  which every holomorphic 5-form vanishes.
+- By Lemma C, for $`p\notin\mathbb Z`$ and $`2\eta\notin\mathbb Z`$, the class
+  is the same in $`H_5`$ and $`H^{\rm lf}_5`$.
+
+*Periods.* The integrals of the pieces add up to the integral over the
+reduced keyhole chain, by the reduced identities and Fubini on the lift.
+Two things remain:
+- Equating that with $`\int_K`$ needs the absolute integrability of the
+  reduced keyholes (item 1).
+- Lemma P does not remove the tameness question. It reduces the tameness
+  of $`K`$ to that of $`\tilde R`$ at $`K`$'s ends outside the tubes: at
+  infinity, along the cone of $`x_3`$, and at $`\rho\to0`$. The lifted
+  corner chains meet only $`\{\mu=0\}`$.
+
+*What this settles.* The local system along the lifts (ledger item 6):
+items 1 to 4.
+
+*What it does not settle.*
+- Hypotheses (i) and (ii).
+- $`F_0`$ and the faces at $`\beta=0`$ inside the identity.
+- The tameness of $`\tilde R`$ at $`K`$'s ends.
+- Proposition H (a) in $`D`$ dimensions.
+- Item 7 at $`\eta\ne0`$, now to be stated for the $`\tilde A_c`$.
+- Weights other than $`z^p`$.
+
+*Checks* (`twisted_cycle.transverse_segment_checks`; criteria fixed before
+the run, in the test):
+- The constant $`c_\eta`$ agrees to $`10^{-22}`$ at three $`\eta`$ and three
+  $`\sigma`$, two of them complex. This is a consistency check: it is a Beta
+  integral.
+- The Jacobian of item 3 agrees to $`10^{-40}`$ at complex points.
+- The monodromy of item 4 agrees to $`10^{-39}`$.
+- At complex $`b`$, $`Y`$ the points of the corner-2 chain lie on the
+  segments over $`Z`$, and its two invariants are exact, to $`3\times10^{-38}`$.
+- Over one corner-2 disc $`\alpha`$ varies by a relative 1.14. This is the
+  check that shows the disc centred at 0 does not carry the chain.
+
+*Record.*
+- A first draft stated the lift only for the disc centred at 0, and drew
+  more from it. An internal review found:
+  - that the disc does not carry corner 2 of T″, part 3 of A″ or part 2 of R;
+  - that it listed A′ among the chain identities;
+  - that it left out the faces inside $`X'`$ and $`F_0`$;
+  - that it wrote the class identity unconditionally, with the tori as if
+    they were classes;
+  - that it claimed the tameness of $`K`$ no longer arises.
+
+  The statement above is the corrected one.
+- That draft's own check tested only the push-forward of the measure along
+  the disc. Its first run failed at $`\eta=0.1`$, by $`2.5\times10^{-4}`$, the
+  same in all nine cases. The cause was the quadrature at the rim, not the
+  identity. The second run, with the rim singularity removed, agreed to
+  $`10^{-31}`$.
+- The review also checked:
+  - the moments symbolically;
+  - the monodromy of the disc to $`10^{-39}`$;
+  - the far-invariant bound of Proposition T′ on the whole lifted disc
+    (largest $`|r-1|/\delta(R)`$ sampled: 0.86 at $`R=0.05`$).
 
 *A failed assembly, recorded.* A first draft went further. It claimed
 that in this frame the local propositions give the target formula of
@@ -4482,6 +4674,10 @@ construction was reviewed, with the corrections above.
 | Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2, where $`b_i\ge0`$, each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour in the inner zone and beyond $`\varrho_1`$; numerically 1, also at 40 digits on the cancellation set) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Reviewed internally (H5 twice, H5′ once), corrections applied. The faces next to the cusps: Lemma H5″ (along step 2, at least $`h_0/w`$ times $`\max(\vert x_{0i}^2\vert,2(1-t)b_i)`$) and Lemma H7 (rank-one split of the face, pairing of the derivatives of $`h`$ with the components of $`\sigma V`$, $`f_j(\delta)\le C(\delta\int_{F_\delta}G+\int_{T_\delta(L_j)\cap B_r}G+\delta^\eta L_\delta^2)`$); reviewed internally twice, with corrections; the side of the line tube next to the cusps is argued, not checked numerically. Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails; a continuous choice (median clamp) needs $`L`$ made continuous. The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: a continuous end field, those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
+| The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
+| One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
+| Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps). Tameness is reduced to that of the remainder, not removed; reviewed internally, with corrections | Lemma P |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
@@ -4608,6 +4804,12 @@ PYTHONPATH=src pytest -q tests/test_single_pole.py                           # a
 PYTHONPATH=src pytest -q tests/test_contour_homology.py                      # Proposition H, a few seconds
 PYTHONPATH=src python scripts/make_gate6_figures.py single_pole               # the figure of section 7
 PYTHONPATH=src pytest -q tests/test_twisted_cycle.py
+PYTHONPATH=src python -m geocusp.solver branches --end far --corner 1  # weights with branches at the far end
+PYTHONPATH=src python -m geocusp.solver margins                        # Lemmas H5'' and S'
+PYTHONPATH=src python -m geocusp.solver lift                           # Lemma P
+PYTHONPATH=src python -m geocusp.solver boundary                       # Lemma C (needs Singular)
+PYTHONPATH=src python -m geocusp.solver basis                          # the twisted cohomology in Baikov variables
+PYTHONPATH=src python scripts/make_gate6_figures.py --html             # the figures, with interactive versions
 ```
 
 The first commands give the geometric period on the capped cycle, the same

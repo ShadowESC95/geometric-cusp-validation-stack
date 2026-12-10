@@ -10,7 +10,7 @@ what is present, and the tests that need a missing piece are skipped.
 | --- | --- | --- |
 | rigorous | `pip install -e '.[rigorous]'` | python-flint: Arb enclosures of the Mellin–Barnes values (two tests) |
 | accel | `pip install -e '.[accel]'` | JAX: the automatic-differentiation check of the contour's Jacobian (one test) |
-| render | `pip install -e '.[render]'` | VTK and Pillow: in-process renders and sharper image previews in the window |
+| render | `pip install -e '.[render]'` | VTK, Pillow and Plotly: in-process renders, sharper image previews in the window, and interactive HTML figures |
 | everything | `pip install -r requirements-optional.txt` | all of the above and the notebook and plotting packages of the wider campaign |
 
 The desktop window needs Python's Tk, which comes from the operating system
@@ -40,6 +40,22 @@ export GEOCUSP_GMSH=/path/to/gmsh
 
 `geocusp-render tools` (or `make tools`) reports what was found. See
 [STUDIO](STUDIO.md).
+
+## Singular (Lemma C)
+
+Two tests and `python -m geocusp.solver boundary` (`make boundary`) run the
+Singular scripts of `external/singular`. Any Singular 4 works:
+`sudo apt install singular` on Debian and Ubuntu, or, without root access,
+the binary in the passagemath wheel:
+
+```bash
+uv venv --python 3.12 venv_sage
+uv pip install --python venv_sage/bin/python passagemath-singular
+export GEOCUSP_SINGULAR=$PWD/venv_sage/lib/python3.12/site-packages/sage_wheels/bin/Singular
+```
+
+The library folder next to that binary is found automatically. Without
+Singular the two tests are skipped.
 
 ## The wider campaign
 

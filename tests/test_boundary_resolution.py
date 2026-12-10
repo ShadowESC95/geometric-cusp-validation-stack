@@ -6,36 +6,14 @@ prediction counted the cusps as separate components; they lie on the edges, so t
 2 eta - 1 on the divisors over the cusps and the edges and 3 - 2 eta over I. Controls: the unresolved model and the
 point blow-up alone fail along the edges; an ordinary (unweighted) blow-up of the edge fails along a 3-dimensional
 locus, so the weights are needed (a control added by the internal review).
-Skipped without a Singular binary (PATH, or GEOCUSP_SINGULAR)."""
-import os
-import pathlib
-import shutil
-import subprocess
-
+Skipped without a Singular binary (GEOCUSP_SINGULAR, a path saved in Cusp Studio, or the PATH)."""
 import pytest
 
-ROOT = pathlib.Path(__file__).resolve().parents[1]
+from geocusp import singular_checks as sc
 
+_run = sc.run
 
-def _singular():
-    exe = os.environ.get("GEOCUSP_SINGULAR") or shutil.which("Singular")
-    if not exe:
-        return None, None
-    env = dict(os.environ)
-    lib = pathlib.Path(exe).resolve().parents[1] / "share" / "singular" / "LIB"
-    if lib.is_dir():
-        env["SINGULARPATH"] = str(lib)
-    return exe, env
-
-
-def _run(script):
-    exe, env = _singular()
-    out = subprocess.run([exe, "-q", str(ROOT / "external" / "singular" / script)], capture_output=True, text=True,
-                         timeout=900, env=env).stdout
-    return [line[len("RESULT "):] for line in out.splitlines() if line.startswith("RESULT ")]
-
-
-pytestmark = pytest.mark.skipif(_singular()[0] is None, reason="needs Singular (PATH or GEOCUSP_SINGULAR)")
+pytestmark = pytest.mark.skipif(sc.find_singular() is None, reason="needs Singular (PATH or GEOCUSP_SINGULAR)")
 
 
 def test_non_normal_crossing_locus_is_the_edges_and_one_point():

@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **681 pytest tests and 63 example groups**. This page says how
+The suite has **684 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-678 passed, 3 skipped          (about forty minutes)
+681 passed, 3 skipped          (about forty-five minutes)
 PASS: all 63 example groups    (about three minutes)
 ```
 
@@ -34,6 +34,7 @@ for a stated reason (`pytest -rs` lists them):
 | 1 | JAX (`pip install -e '.[accel]'`): the Jacobian of the contour map against automatic differentiation |
 | 1 | an extended `long double` (x86-64 Linux has one) |
 | 1 | a display: building every page of Cusp Studio |
+| 1 | Plotly (`pip install -e '.[render]'`): the interactive HTML version of every scene |
 | up to 4 | ParaView, Blender, SALOME or FreeCAD: each draws or exports a small scene where it is installed |
 | 2 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary (`external/singular`) |
 

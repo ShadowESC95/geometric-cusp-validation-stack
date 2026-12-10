@@ -484,7 +484,9 @@ class CyclesPage(Page):
     intro = ("The compact tori of the Lorentzian chain against the tube over example 36's capped cycle. 'Degrees': "
              "the degree of each torus onto the tube. 'Sign': the class in H_4 of the complement of the four cones. "
              "'Weights with branches': the periods of z^p and log weights over the lifted chain and the lifted tube "
-             "(eta = 0, near end). The picture is the capped cycle, coloured by Im z^p.")
+             "(eta = 0; near end, or a far-end corner). 'Segment lift': the checks of Lemma P. 'Boundary': the "
+             "normal-crossings checks of Lemma C (needs Singular). 'Baikov basis': the dimension 3 and the double "
+             "pole. The picture is the capped cycle, coloured by Im z^p.")
 
     def build(self):
         L = self.left
@@ -498,6 +500,8 @@ class CyclesPage(Page):
         self.corner = choice(L, 7, "far-end corner", ("1", "2"), "1")
         buttons(L, 8, [("Degrees", self.degrees), ("Sign vs example 36 (Ctrl+R)", self.run),
                        ("Weights with branches", self.lifted), ("Far-end charts", self.far)])
+        buttons(L, 9, [("Far-end lifted periods", self.far_lifted), ("Segment lift (Lemma P)", self.segment),
+                       ("Boundary (Lemma C)", self.boundary), ("Baikov basis", self.basis)])
         self.fig = self.panel(0, (6.4, 3.8), weight=2)
         self.out = self.table(1, height=10)
         self.draw_cycle()
@@ -551,6 +555,24 @@ class CyclesPage(Page):
         self.submit("far-end chart dictionary", "geocusp.studio.tasks:far_end",
                     {"corner": int(self.corner.get()), "points": 20},
                     lambda r: (setattr(self, "results", {"far_end": r}), self.out.fill(flatten(r))))
+
+    def far_lifted(self):
+        ps = [complex(t.strip().replace("i", "j")) for t in self.ps.get().split(",") if t.strip()]
+        self.submit("far-end lifted periods", "geocusp.studio.tasks:far_lifted_periods",
+                    {"corner": int(self.corner.get()), "ps": [[p.real, p.imag] for p in ps], "n": int(self.n.get())},
+                    lambda r: (setattr(self, "results", {"far_lifted": r}), self.out.fill(flatten(r))))
+
+    def segment(self):
+        self.submit("segment lift (Lemma P)", "geocusp.studio.tasks:segment_lift", {"eta": 0.3, "T": 1.7},
+                    lambda r: (setattr(self, "results", {"segment": r}), self.out.fill(flatten(r))))
+
+    def boundary(self):
+        self.submit("boundary (Lemma C)", "geocusp.studio.tasks:boundary", {},
+                    lambda r: (setattr(self, "results", {"boundary": r}), self.out.fill(flatten(r))))
+
+    def basis(self):
+        self.submit("Baikov basis", "geocusp.studio.tasks:twisted_basis", {"q": self.first_p().real},
+                    lambda r: (setattr(self, "results", {"basis": r}), self.out.fill(flatten(r))))
 
 
 # --------------------------------------------------------------------------- rendering
@@ -631,7 +653,7 @@ class RenderPage(Page):
                 self.params[p.name] = entry(self.form, row, p.label, default if not isinstance(default, complex)
                                             else f"{default.real:g}{default.imag:+g}j")
         for key, (button, why) in self.backend_buttons.items():
-            usable = (key == "matplotlib") if spec.two_d else str(button.cget("state")) != "disabled"
+            usable = str(button.cget("state")) != "disabled" and (not spec.two_d or key in ("matplotlib", "plotly"))
             button.configure(state="normal" if usable else "disabled")
         if spec.two_d:
             self.backend.set("matplotlib")
@@ -673,7 +695,7 @@ class RenderPage(Page):
     def run_all(self):
         spec = SCENES[self.key()]
         for key, (button, _) in self.backend_buttons.items():
-            if str(button.cget("state")) != "disabled" and (not spec.two_d or key == "matplotlib"):
+            if str(button.cget("state")) != "disabled" and (not spec.two_d or key in ("matplotlib", "plotly")):
                 self.run(key)
 
     def cancel(self):
@@ -823,6 +845,8 @@ class LedgerPage(Page):
             start = body.find("*What is missing for condition 2")
             end = body.find("**So condition 2 with spacelike diagonals is not closed.**")
             end = body.find("\n\n", end) if end >= 0 else -1
+            while end >= 0 and body[end + 2:].startswith(("Remaining", "In place", "- ")):
+                end = body.find("\n\n", end + 2)          # the status paragraph and its two lists
             self.text.insert("end", body[start:end] if start >= 0 else body[:6000])
             self.results = {"ledger": body[start:end] if start >= 0 else ""}
         self.text.configure(state="disabled")

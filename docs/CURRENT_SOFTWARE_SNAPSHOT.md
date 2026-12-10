@@ -16,6 +16,7 @@ suite was run (December 2026). Nothing is pinned to these versions;
 | JAX | 0.12.0.1 |
 | VTK | 9.7.2 |
 | Pillow | 13.0.0 |
+| Plotly | 7.1.0 |
 | pandas | 3.1.1 |
 | pytest | 9.2.0 |
 
@@ -23,6 +24,7 @@ suite was run (December 2026). Nothing is pinned to these versions;
 | --- | --- | --- |
 | pySecDec | 1.6.6 | `external/pysecdec` (its own environment) |
 | passagemath (Sage) | 10.8.14 | `external/sage/twisted_cohomology.py` (its own environment) |
+| Singular | 4.4.1 | `external/singular` (Lemma C), from the passagemath-singular wheel |
 | ParaView | 6.0.1 | renders; needs `--no-mpi` with pvbatch |
 | Blender | 5.3.0 | renders |
 | SALOME | 9.16.0 | CAD export |

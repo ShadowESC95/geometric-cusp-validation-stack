@@ -5,7 +5,7 @@ abstract: "Symbolic and numerical study of the four-point light-like Wilson loop
 type: software
 authors:
   - name: "ShadowESC95"
-version: 3.2.0
+version: 3.3.0
 license: MIT
 repository-code: "https://github.com/ShadowESC95/geometric-cusp-validation-stack"
 keywords:

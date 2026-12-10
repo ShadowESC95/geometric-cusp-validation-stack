@@ -14,8 +14,10 @@ and proves nothing.
 | JAX | check | automatic differentiation of the contour's Jacobian, against finite differences |
 | pySecDec | check | the regulated box by sector decomposition, compared with the proved expansion (`external/pysecdec`) |
 | Sage (passagemath) | check | the twisted cohomology of the resolved cusp-local model (`external/sage`) |
+| Singular | check | the normal-crossings resolution of the boundary of the complement, Lemma C (`external/singular`; two tests) |
 | Matplotlib | figures | every figure in `docs/figures`, the window's plots, the default renderer |
 | VTK (Python) | figures | renders inside the Python process; reading back the VTK files in the tests |
+| Plotly | figures | interactive HTML versions of the scenes and of the figures in `docs/figures` (rotate, zoom, values on hover) |
 | ParaView | figures | scientific renders, ParaView states, contours of the explorer's slices |
 | Blender | figures | photorealistic renders and `.blend` files |
 | SALOME, FreeCAD | export | the scenes as exact solids: STEP, BREP, STL, a study or document |
@@ -31,4 +33,5 @@ written before it is run, and failures are recorded in the documents.
 The older sandboxes (see ARCHITECTURE) come with templates for FEniCSx,
 Firedrake, deal.II, FiPy, COMSOL, Meep, Kwant, QuTiP, OpenFOAM, VASP, Geant4,
 FORM, Cadabra, xAct, Macaulay2 and Singular in `external/`. They are not used
-for the cusp calculation, and none is exercised by the tests.
+for the cusp calculation, and none is exercised by the tests, except the two
+Singular scripts of Lemma C (`external/singular/boundary_*.sing`), listed above.

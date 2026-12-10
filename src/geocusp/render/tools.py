@@ -77,6 +77,9 @@ TOOLS = {
     "freecad-gui": ("FreeCAD (window)", "cad", "opens the saved .FCStd document",
                     ["freecad", "FreeCAD"], ["{home}/Applications/FreeCAD*.AppImage", "/opt/FreeCAD*/bin/freecad"]),
     "gmsh": ("Gmsh", "cad", "surface mesh of an exported STEP file", ["gmsh"], ["{home}/opt/gmsh*/bin/gmsh"]),
+    "singular": ("Singular", "algebra", "normal crossings of the boundary of the complement (Lemma C, external/singular)",
+                 ["Singular"], ["{home}/opt/Singular*/bin/Singular", "/opt/Singular*/bin/Singular",
+                                "/usr/local/bin/Singular"]),
     "openfoam": ("OpenFOAM", "not used", "detected only: computational fluid dynamics", [],
                  ["/opt/openfoam*/etc/bashrc", "{home}/OpenFOAM/OpenFOAM-*/etc/bashrc", "/usr/lib/openfoam/openfoam*/etc/bashrc"]),
     "elmer": ("Elmer FEM", "not used", "detected only: finite elements, multiphysics",
@@ -93,6 +96,7 @@ PYTHON_PACKAGES = {
     "numpy": "arrays", "scipy": "quadrature and special functions", "sympy": "exact algebra (fans, resolutions)",
     "mpmath": "high-precision checks", "python-flint": "Arb ball arithmetic (rigorous enclosures)",
     "matplotlib": "figures and the desktop window", "vtk": "in-process VTK renders", "Pillow": "image previews",
+    "plotly": "interactive HTML figures and scene pages",
     "jax": "automatic differentiation of the contour", "pySecDec": "sector decomposition (outside check)",
 }
 
@@ -172,6 +176,8 @@ def version(key: str, path: str) -> str | None:
         m = re.search(r"FreeCAD\s+([\d.]+)", _probe(command("freecad", path) + ["--version"], 60.0))
     elif key == "gmsh":
         m = re.search(r"([\d]+\.[\d]+\.[\d]+)", _probe([path, "--version"]))
+    elif key == "singular":
+        m = re.search(r"version\s+([\d.]+)", _probe([path, "--version"]))
     elif key == "code_saturne":
         m = re.search(r"([\d]+\.[\d]+(?:\.[\d]+)?)", _probe([path, "info", "--version"]))
     else:

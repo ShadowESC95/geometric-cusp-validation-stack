@@ -19,7 +19,8 @@ render studio. Every number it shows is computed on your machine by the
 
 It needs Python's Tk (`python3-tk` on Debian and Ubuntu) and Matplotlib.
 Pillow gives sharper image previews; the `vtk` package adds an in-process
-VTK renderer. Both are in the `render` extra: `pip install -e '.[render]'`.
+VTK renderer, and Plotly interactive HTML pages. All three are in the `render`
+extra: `pip install -e '.[render]'`.
 The original solver window is still available as `geocusp-solver gui`.
 
 ## The window
@@ -55,7 +56,7 @@ last page, text size, theme, output folder, program paths) are saved in
 | Spaces, 1D to nD | n-dimensional explorer | See below |
 | | Integration contour, Position space | The contour survey, certificate and position-space checks (original pages) |
 | Geometry and cycles | Fans and the global space | The edge fans, the earlier cusp fans, the global octahedral space and its failed first attempt; exact reports (smoothness, normal crossings, log poles, symmetry), the ray table, Lemma N and the line junctions |
-| | Cycles and orientation | Torus degrees, the sign against example 36, the lifted periods for weights with branches, the far-end chart dictionary |
+| | Cycles and orientation | Torus degrees, the sign against example 36, the lifted periods for weights with branches (near end and far-end corners), the far-end chart dictionary, the transverse segment of Lemma P, the Singular checks of Lemma C, the twisted cohomology in Baikov variables |
 | Earlier programme | CD weight, Rim collision explorer | The regulated-cap programme of GATE_6_PROOF sections 2 to 5 (original pages) |
 | Figures and programs | Render studio | See below |
 | | Programs and packages | Which programs and Python packages this machine has, their versions, what each is used for here; set or clear a program's path; test a program on a small scene |
@@ -121,12 +122,13 @@ Pick a scene, set its parameters, pick a program, render.
 | Octahedron of strata | The six fixed points, twelve null lines and eight planes of G(2,4) that the global resolved space blows up; the real structure is the reflection through the equator |
 | Fan at a cusp | The cones of the resolution cut by a simplex: 28 tetrahedra for the global space, coloured by the side of the tie hyperplane (the first attempt shows its 4 crossing cones) |
 | Capped cycle | The (z, θ) part of example 36's cycle: a pinched torus whose circle collapses at z = −1, coloured by Im z^p, which jumps exactly there |
-| Quarter-strip rule (2D) | The L-plane figure of the quarter-strip page (matplotlib only) |
+| Quarter-strip rule (2D) | The L-plane figure of the quarter-strip page (matplotlib or Plotly) |
 
 | Program | Gives | Notes |
 | --- | --- | --- |
 | Matplotlib | PNG, SVG or PDF | always available; quick |
 | VTK in this process | PNG | needs the `vtk` package and an OpenGL context |
+| Plotly | an interactive HTML page | rotate, zoom and hover in a browser; legend entries switch groups on and off; the camera button saves a PNG. The page embeds plotly.js, so it opens without a network connection |
 | ParaView | PNG and a `.pvsm` state | runs `pvbatch --no-mpi --force-offscreen-rendering` (without `--no-mpi` an MPI build can hang at start) |
 | Blender | PNG (Cycles, CPU) and a `.blend` file | samples set the quality; colours are converted to Blender's linear space; image metadata (file names, host) is switched off |
 | SALOME | STEP, BREP, STL and a study (`.hdf`) | runs `salome -t`; exact solids from GEOM |
@@ -139,8 +141,8 @@ The capped cycle is a triangle mesh, exported by FreeCAD only. After a CAD
 export the STL is read back and drawn as a preview; *Also mesh the STEP with
 Gmsh* adds a surface mesh.
 
-*Open in the program* opens the `.pvsm` in ParaView, the `.blend` in Blender or
-the `.FCStd` in FreeCAD. Output goes to `~/geocusp-renders` unless you choose
+*Open in the program* opens the `.pvsm` in ParaView, the `.blend` in Blender,
+the `.FCStd` in FreeCAD or the Plotly page in the browser. Output goes to `~/geocusp-renders` unless you choose
 another folder. Every render writes the scene as `<scene>-scene.json`; the
 ParaView, Blender, SALOME and FreeCAD renders also keep the files they read,
 the script they ran and its log in a `<scene>-<program>-data` folder beside
@@ -155,6 +157,7 @@ geocusp-render octahedron --backend blender --samples 96
 geocusp-render fan --set kind=first-attempt --backend paraview --backend matplotlib
 geocusp-render square --set region=-+ --set angle=2.3 --backend freecad --gmsh
 geocusp-render all --backend matplotlib --out figures/renders
+geocusp-render all --backend plotly                   # interactive HTML pages
 ```
 
 From the repository use `PYTHONPATH=src python -m geocusp.render ...`;

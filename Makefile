@@ -1,4 +1,4 @@
-.PHONY: install fast full test examples amp gallery manifest backends studio renders tools desktop-entry clean
+.PHONY: install fast full test examples amp gallery manifest backends studio renders figures boundary tools desktop-entry clean
 install:
 	python -m pip install -e '.[all,test]'
 fast:
@@ -17,7 +17,11 @@ backends:
 studio:
 	PYTHONPATH=src python -m geocusp.studio
 renders:
-	PYTHONPATH=src python -m geocusp.render all --backend matplotlib --backend paraview --backend blender
+	PYTHONPATH=src python -m geocusp.render all --backend matplotlib --backend plotly --backend paraview --backend blender
+figures:
+	PYTHONPATH=src python scripts/make_gate6_figures.py --html
+boundary:
+	PYTHONPATH=src python -m geocusp.solver boundary
 tools:
 	PYTHONPATH=src python -m geocusp.render tools
 desktop-entry:

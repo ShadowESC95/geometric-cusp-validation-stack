@@ -385,3 +385,22 @@ def test_holomorphy_command_on_the_two_loop_weight():
         assert out["F2"][lip]["value_numeric"] == pytest.approx(11 * np.pi**4 / 2880)
     with pytest.raises(ValueError):
         solver.exact_expansion_at_minus_one("/nonexistent-directory")
+
+
+def test_command_line_for_the_chain_results(capsys):
+    """The commands for the newer chain-level results print their checks: Lemma P (lift), weights with branches,
+    the Baikov basis (dimension 3 and the double pole), and the margins of Lemmas H5'' and S'."""
+    solver.main(["lift"])
+    lift = json.loads(capsys.readouterr().out)
+    assert lift["jacobian"] < 1e-20 and lift["corner2_on_segments"] < 1e-25 and lift["corner2_alpha_spread"] > 1e-6
+    solver.main(["branches", "--points", "6", "--exponents", "0.3", "0.25+0.3j"])
+    branches = json.loads(capsys.readouterr().out)
+    ratios = [complex(v) for v in branches["lorentzian"].values()]
+    assert ratios and all(abs(r - 1) < 1e-9 for r in ratios)
+    solver.main(["basis", "--fast"])
+    basis = json.loads(capsys.readouterr().out)
+    assert basis["dimension (critical points, generic exponents)"] == 3
+    assert abs(complex(basis["double pole / (4 pi^2 M[z^q] / (S T)), extrapolated"]) - 1) < 1e-6
+    solver.main(["margins", "--lines", "4"])
+    margins = json.loads(capsys.readouterr().out)
+    assert margins["Lemma S': largest finite ratio (pre-registered bound 10)"] <= 10

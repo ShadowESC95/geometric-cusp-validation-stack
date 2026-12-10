@@ -5,12 +5,14 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from . import blender, cad, mpl, paraview, tools, vtk_backend
+from . import blender, cad, mpl, paraview, plotly_backend, tools, vtk_backend
 from .scene import Scene, read_stl
 from .scenes import SCENES, build, parse_param
 
 BACKENDS = {
     "matplotlib": ("Matplotlib", "image", "always available; quick previews and the 2D figures"),
+    "plotly": ("Plotly (interactive HTML)", "interactive", "rotate, zoom, hover and switch groups in a browser; "
+                                                           "also the 2D figure"),
     "vtk": ("VTK, in this process", "image", "needs the vtk package and an OpenGL context"),
     "paraview": ("ParaView (pvbatch)", "image", "scientific render, and a .pvsm state to open in ParaView"),
     "blender": ("Blender (Cycles)", "image", "photorealistic render, and a .blend file"),
@@ -46,6 +48,8 @@ def default_output_dir() -> Path:
 def available_backends(settings: dict | None = None) -> dict:
     """For each backend: (available, reason)."""
     out = {"matplotlib": (True, "")}
+    out["plotly"] = (plotly_backend.available(), "" if plotly_backend.available() else "the plotly package is not "
+                                                                                        "installed")
     out["vtk"] = (vtk_backend.available(), "" if vtk_backend.available() else "the vtk package is not installed")
     for key, tool in (("paraview", "pvbatch"), ("blender", "blender"), ("salome", "salome"), ("freecad", "freecad")):
         found = tools.find(tool, settings) is not None
@@ -73,10 +77,14 @@ def render(target, backend: str, outdir=None, options: RenderOptions | None = No
     if backend not in BACKENDS:
         raise ValueError("backend must be one of " + ", ".join(BACKENDS))
     if key == "lplane":
-        if backend != "matplotlib":
+        if backend not in ("matplotlib", "plotly"):
             return {"ok": False, "backend": backend, "image": None, "files": [], "seconds": 0.0, "log": "",
-                    "message": "the L-plane figure is two-dimensional: use matplotlib"}
+                    "message": "the L-plane figure is two-dimensional: use matplotlib or plotly"}
         p = scene_params(key, params)
+        if backend == "plotly":
+            result = plotly_backend.render(None, outdir, options.width, options.height, lplane=p)
+            result.update(backend=backend, scene=key, seconds=time.time() - start)
+            return result
         image = mpl.render(None, outdir / "lplane-matplotlib.png", options.width, options.height, options.dpi,
                            lplane=p)
         return {"ok": True, "backend": backend, "image": str(image), "files": [str(image)],
@@ -90,6 +98,9 @@ def render(target, backend: str, outdir=None, options: RenderOptions | None = No
                            options.labels, options.azimuth, options.elevation, options.zoom, options.transparent,
                            options.title, options.caption)
         result = {"ok": True, "image": str(image), "files": [str(image)], "log": "", "message": "rendered"}
+    elif backend == "plotly":
+        result = plotly_backend.render(scene, outdir, options.width, options.height, options.labels, options.azimuth,
+                                       options.elevation, options.zoom, options.title, options.caption)
     elif backend == "vtk":
         if not vtk_backend.available():
             result = {"ok": False, "image": None, "files": [], "log": "", "message": "the vtk package is not installed"}

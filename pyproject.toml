@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "geometric-cusp-validation-stack"
-version = "3.2.0"
+version = "3.3.0"
 description = "The four-point light-like Wilson loop with a Lagrangian insertion in planar N=4 SYM: where the unit-circle rule for the cusp anomalous dimension comes from, with proofs, checks, a desktop studio and renders."
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -23,7 +23,7 @@ plotting = ["plotly>=6.0", "pyvista>=0.44", "meshio>=5.3"]
 notebook = ["jupyterlab>=4", "ipykernel>=6", "nbformat>=5.10"]
 science = ["scikit-learn>=1.4"]
 rigorous = ["python-flint>=0.8"]
-render = ["vtk>=9.3", "Pillow>=10"]
+render = ["vtk>=9.3", "Pillow>=10", "plotly>=6.0"]
 test = ["pytest>=8"]
 all = ["jax>=0.4", "jaxlib>=0.4", "plotly>=6.0", "pyvista>=0.44", "meshio>=5.3", "jupyterlab>=4", "ipykernel>=6", "nbformat>=5.10", "scikit-learn>=1.4", "python-flint>=0.8"]
 

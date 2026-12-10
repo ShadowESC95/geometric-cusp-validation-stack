@@ -28,8 +28,8 @@ separate processes and never imported.
                      |
                      v
   the two integration cycles                         contour_homology.py, twisted_cycle.py,
-  (contour -> keyhole chain -> tubes over the         twisted_basis.py, pinch_regions.py
-  geometric cycle; resolutions; the global space)
+  (contour -> keyhole chain -> tubes over the         twisted_basis.py, pinch_regions.py,
+  geometric cycle; resolutions; the global space)     singular_checks.py
 ```
 
 Every arrow is an import: a module of the core uses only modules above it (checked with a script over
@@ -43,10 +43,10 @@ the cycles.
 
 | Module | What it is |
 | --- | --- |
-| `solver.py` | The command line (`geocusp-solver`): the functionals of a weight, the edge chain, the contour, the certificate, the box, and the position-space checks |
+| `solver.py` | The command line (`geocusp-solver`): the functionals of a weight, the edge chain, the contour, the certificate, the box, the position-space checks, and the checks of the chain-level steps (`branches`, `basis`, `margins`, `lift`, `boundary`) |
 | `solver_gui.py` | The original desktop window (`geocusp-solver gui`) |
 | `studio/` | Cusp Studio (`geocusp-studio`): the original pages, pages for the newer results, the n-dimensional explorer (`fields.py`, `explorer.py`), the render studio. Computations run in `python -m geocusp.studio.worker`, renders in threads; `jobs.py` runs both |
-| `render/` | Scenes built from the repository's objects (`scenes.py`), drawn by matplotlib, VTK, ParaView or Blender, or exported as exact solids by SALOME or FreeCAD (`api.py` dispatches; `tools.py` finds the programs). `geocusp-render` is its command line |
+| `render/` | Scenes built from the repository's objects (`scenes.py`), drawn by matplotlib, VTK, ParaView or Blender, written as interactive HTML by Plotly, or exported as exact solids by SALOME or FreeCAD (`api.py` dispatches; `tools.py` finds the programs). `geocusp-render` is its command line |
 
 The window and the render command call the core; the core does not import
 them. One exception goes the other way: `twisted_cycle.py` takes two

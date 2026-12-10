@@ -496,3 +496,23 @@ def test_far_end_tori_are_the_lifted_tube_for_weights_with_branches():
         rep = tc.far_end_lifted_periods(corner, n=8, nxi=16)
         assert all(abs(v - 1) < 1e-6 for v in rep["ratios"].values()), rep["ratios"]
         assert rep["max_abs_re_L"] < 0.3 and rep["max_im_L_minus_pi"] < 0.05
+
+
+def test_transverse_segment_lift():
+    """Lemma P (GATE_6_GLOBAL section 7): the transverse fibre of X' over the reduced space Z is a segment.
+    Criteria fixed before the run:
+    - its weight is pi^(eta+1/2)/Gamma(eta+1/2) sigma^(eta-1/2), to 1e-12 (a consistency check of the constant);
+    - sigma^(eta-1/2) d kappa d sigma = rho^eta sin^(2 eta) theta d rho d theta at complex points, to 1e-20, up to
+      the branches of the powers (a factor e^(i pi k eta));
+    - one turn of sigma reverses the segment and multiplies mu^(eta-1) by e^(2 pi i eta), so the factor with the
+      orientation is -e^(2 pi i eta), the monodromy of sigma^(eta-1/2), to 1e-25;
+    - the points of the corner-2 chain of Proposition T'' lie on segments over Z (t real, |t| <= 1,
+      mu = sigma (1 - t^2)) with its two invariants exact, to 1e-25;
+    - and alpha varies over a corner-2 disc (relative spread above 1e-6): the disc centred at kappa = 0 does not
+      carry that chain, which is why the lift is stated over Z."""
+    out = tc.transverse_segment_checks()
+    assert out["constant"] < 1e-12
+    assert out["jacobian"] < 1e-20
+    assert out["monodromy_point"] < 1e-25 and out["monodromy_factor"] < 1e-25
+    assert out["corner2_on_segments"] < 1e-25 and out["corner2_invariants"] < 1e-25
+    assert out["corner2_alpha_spread"] > 1e-6

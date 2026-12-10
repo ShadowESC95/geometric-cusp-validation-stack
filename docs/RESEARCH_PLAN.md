@@ -25,20 +25,23 @@ and four copies of the geometric cycle (Gate 6, condition 2). What is in
 place and what is open is the ledger of [GATE_6_PROOF](GATE_6_PROOF.md)
 section 6. The open steps, roughly in the order they depend on each other:
 
-1. **The lifts** of the chains (the contour, its shrink, the two
-   homotopies, the end chain, the keyhole chain) into the global resolved
-   space, near the edges, the cusps and the null lines.
+1. **The lifts.** Done for what is needed: Theorem L makes the lifts of the
+   contour and its homotopies unnecessary, and Lemma P lifts the reduced
+   chains to $`X'=\{(x_0,m^2)\}`$. What remains is to complete the steps
+   proved only as identities of integrals (Proposition A′, Lemma M, part 3
+   of R, the Cauchy steps) to chain identities, with the faces they leave
+   out.
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′); the passage to the keyholes of the later propositions as one
    chain is not.
 3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
    written out (Lemmas H5″, H7); a specialist check remains.
-4. **The twisted local system on the divisors** for $`\eta\ne0`$: the
-   exponents $`\eta`$, $`2\eta`$, $`2\eta-1`$ and the branches of $`F`$; the
-   torus is then not a twisted cycle and the statement needs the
-   regularisation.
-5. **Weights with branches at $`\eta\ne0`$** (at $`\eta=0`$ both ends are
-   done, for both diagonals spacelike).
+4. **The tameness of the remainder** at the keyhole chain's ends (at
+   infinity, along the cone of $`x_3`$, at $`\rho\to0`$). The twisted local
+   system and non-resonance are done (Lemmas C and P).
+5. **The identification at $`\eta\ne0`$**, for the lifted regularised
+   local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
+   diagonals spacelike, also for weights with branches).
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.

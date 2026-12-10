@@ -51,6 +51,102 @@ from math import pi
 import numpy as np
 
 
+def transverse_segment_weight(eta: float):
+    """The weight of the transverse segment of Lemma P: with the D-dimensional measure
+    (pi^eta/Gamma(eta)) mu^(eta-1) d mu, the segment n = sqrt(sigma) t, mu = sigma (1 - t^2), |t| <= 1, carries
+    pi^(eta+1/2)/Gamma(eta+1/2) sigma^(eta-1/2) d sigma. The constant is 1 at eta = 0."""
+    import mpmath as mp
+
+    return mp.pi ** (eta + mp.mpf(1) / 2) / mp.gamma(eta + mp.mpf(1) / 2)
+
+
+def transverse_segment_checks(T: float = 1.7, eta: float = 0.3, R_b: float = 0.05, R_Y: float = 0.02,
+                              points: int = 40, trials: int = 12, seed: int = 3, dps: int = 40) -> dict:
+    """The checks of Lemma P (GATE_6_GLOBAL section 7), as the largest deviations found.
+
+    constant           the segment integral against transverse_segment_weight, three eta and three sigma
+    jacobian           sigma^(eta-1/2) d kappa d sigma against rho^eta sin^(2 eta) theta d rho d theta, with
+                       kappa - kappa_c = sqrt(rho) cos theta, sigma = rho sin^2 theta, at complex points
+    monodromy_point    one turn of sigma: the point of parameter t ends at the start of parameter -t
+    monodromy_factor   the factor of mu^(eta-1), times -1 for the reversed segment, against e^(2 pi i (eta-1/2))
+    corner2_on_segments, corner2_invariants
+                       the corner-2 chain of Proposition T'' (x2 frame, s = -1, t = -T, centre
+                       kappa_* = b sqrt(T/(T+1)), alpha = alpha_4 + b Y): its points lie on the segments over Z,
+                       and x03^2 - mu = b^2 x Y, x04^2 - mu = -(T+1-b) b Y on it
+    corner2_alpha_spread
+                       the relative spread of alpha over one corner-2 disc (it is not a disc centred at 0)"""
+    import mpmath as mp
+
+    rng = np.random.default_rng(seed)
+    with mp.workdps(dps):
+        T, eta0 = mp.mpf(T), mp.mpf(eta)
+        out = {}
+        worst = mp.mpf(0)
+        for e in (mp.mpf("0.3"), mp.mpf("0.1"), mp.mpf("0.45")):
+            # int_{-1}^{1} (1 - t^2)^(e-1) dt, with 1 - t^2 = u^(1/e) on each half
+            beta_int = mp.quad(lambda u: 1 / mp.sqrt(1 - u ** (1 / e)), [0, 1]) / e
+            for sigma in (mp.mpf("0.7"), mp.mpc("0.4", "0.3"), mp.mpc("-0.5", "0.2")):
+                value = mp.pi ** e / mp.gamma(e) * sigma ** (e - 1) * mp.sqrt(sigma) * beta_int
+                worst = max(worst, abs(value / (transverse_segment_weight(e) * sigma ** (e - mp.mpf(1) / 2)) - 1))
+        out["constant"] = float(worst)
+
+        worst = mp.mpf(0)
+        for rho, theta in ((mp.mpc("0.3", "0.2"), mp.mpc("0.7", "0.1")), (mp.mpc("-0.2", "0.5"), mp.mpc("2.1", "-0.2")),
+                           (mp.mpf("0.45"), mp.mpf("1.3"))):
+            kap = lambda r, th: mp.sqrt(r) * mp.cos(th)
+            sig = lambda r, th: r * mp.sin(th) ** 2
+            J = (mp.diff(kap, (rho, theta), (1, 0)) * mp.diff(sig, (rho, theta), (0, 1))
+                 - mp.diff(kap, (rho, theta), (0, 1)) * mp.diff(sig, (rho, theta), (1, 0)))
+            s = sig(rho, theta)
+            lhs = mp.exp((eta0 - mp.mpf(1) / 2) * mp.log(s)) * J
+            rhs = mp.exp(eta0 * mp.log(rho)) * mp.exp(2 * eta0 * mp.log(mp.sin(theta)))
+            # the two sides use different branches of the powers; compare up to a constant phase e^(i pi k eta)
+            ratio = lhs / rhs
+            k = mp.nint(mp.im(mp.log(ratio)) / (mp.pi * eta0)) if abs(mp.im(mp.log(ratio))) > 1e-30 else 0
+            worst = max(worst, abs(ratio / mp.expj(mp.pi * eta0 * k) - 1))
+        out["jacobian"] = float(worst)
+
+        sigma0, t0, steps = mp.mpc("0.3", "0.2"), mp.mpf("0.37"), 400
+        root, logmu = mp.sqrt(sigma0), mp.log(sigma0 * (1 - t0 ** 2))
+        for k in range(1, steps + 1):
+            sk = sigma0 * mp.expj(2 * mp.pi * k / steps)
+            r = mp.sqrt(sk)
+            root = r if abs(r - root) < abs(r + root) else -r
+            logmu += mp.log(sk / (sigma0 * mp.expj(2 * mp.pi * (k - 1) / steps)))
+        out["monodromy_point"] = float(abs(root * t0 - mp.sqrt(sigma0) * (-t0)))
+        gain = logmu - mp.log(sigma0 * (1 - t0 ** 2))
+        factor = -mp.exp((eta0 - 1) * gain)
+        out["monodromy_factor"] = float(abs(factor - mp.expj(2 * mp.pi * (eta0 - mp.mpf(1) / 2))))
+
+        c = 2 * mp.sqrt(T * (1 + T))
+        on, inv, spread = mp.mpf(0), mp.mpf(0), mp.mpf(0)
+        for _ in range(trials):
+            b = mp.mpf(R_b) * mp.expj(2 * mp.pi * rng.random())
+            Y = mp.mpf(R_Y) * mp.expj(2 * mp.pi * rng.random())
+            x = mp.expj(2 * mp.pi * rng.random())
+            beta = 1 - b
+            rho2 = b ** 2 * (T + 1 - b) * (1 - x) * Y / (T + 1)
+            s2, centre = mp.sqrt(rho2), b * mp.sqrt(T / (T + 1))
+            alphas = []
+            for _ in range(points):
+                rr, ph = mp.sqrt(rng.random()), 2 * mp.pi * rng.random()
+                w1, w2 = rr * mp.cos(ph), rr * mp.sin(ph)
+                y1, y2, mu = centre + s2 * w1, s2 * w2, rho2 * (1 - w1 ** 2 - w2 ** 2)
+                rho = y1 * y1 + y2 * y2 + mu
+                alpha = (-T * b - rho + c * y1) / (T + beta) + b * Y
+                alphas.append(alpha)
+                w = -alpha * beta - rho
+                u3 = w + alpha
+                x4 = -T * (1 - beta) - alpha * (T + beta) - rho + c * y1
+                inv = max(inv, abs(u3 - b ** 2 * x * Y) / abs(b ** 2 * Y), abs(x4 + (T + 1 - b) * b * Y) / abs(b * Y))
+                sigma = rho - y1 ** 2
+                t = y2 / mp.sqrt(sigma)
+                on = max(on, abs(mp.im(t)), max(abs(mp.re(t)) - 1, 0), abs(mu - sigma * (1 - t ** 2)) / abs(sigma))
+            spread = max(spread, max(abs(a - alphas[0]) for a in alphas) / abs(alphas[0]))
+        out.update(corner2_on_segments=float(on), corner2_invariants=float(inv), corner2_alpha_spread=float(spread))
+    return out
+
+
 def resolution_identities() -> dict:
     """The identities of step 1, checked in exact arithmetic with sympy. All values True."""
     import sympy as sp

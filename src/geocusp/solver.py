@@ -1096,6 +1096,27 @@ def main(argv=None) -> None:
     hol = sub.add_parser("holomorphy", help="exact expansion of the published weights at z = -1")
     hol.add_argument("--anc", default=None, help="ancillary directory of arXiv:1911.10174 (three-loop files)")
 
+    brn = sub.add_parser("branches", help="weights with branches (eta = 0): lifted chain against the lifted tube")
+    brn.add_argument("--end", choices=("near", "far"), default="near")
+    brn.add_argument("--corner", type=int, choices=(1, 2), default=1, help="far end: 1 next to (2,3), 2 next to (3,4)")
+    brn.add_argument("--exponents", type=complex, nargs="+", default=[.3, -.4, .25 + .3j, .7, -.85])
+    brn.add_argument("--points", type=int, default=8, help="points per angle")
+
+    bas = sub.add_parser("basis", help="twisted cohomology in Baikov variables: dimension, double pole, independence")
+    bas.add_argument("--exponent", type=float, default=.13, help="q of the period of z^q")
+    bas.add_argument("--fast", action="store_true", help="only the dimension and the double pole")
+
+    lft = sub.add_parser("lift", help="Lemma P: the transverse segment that lifts the reduced chains")
+    lft.add_argument("--eta", type=float, default=.3)
+    lft.add_argument("--T", type=float, default=1.7, help="t/s, both diagonals spacelike")
+
+    bnd = sub.add_parser("boundary", help="Lemma C: normal crossings of the boundary, with Singular")
+
+    mrg = sub.add_parser("margins", help="the cusp-cap margin (Lemma H5'') and the keyhole slices (Lemma S')")
+    mrg.add_argument("--cusp", type=int, choices=(0, 1, 2, 3), default=1)
+    mrg.add_argument("--lines", type=int, default=12, help="slices for Lemma S'")
+    mrg.add_argument("--seed", type=int, default=5)
+
     cd = sub.add_parser("cd", help="integrate the CD weight at a complex z")
     cd.add_argument("z", type=complex, help="for example 0.35+0.8j")
 
@@ -1179,6 +1200,59 @@ def main(argv=None) -> None:
             result = convergence_condition(args.powers, args.eta, args.region)
         elif args.command == "holomorphy":
             result = exact_expansion_at_minus_one(args.anc)
+        elif args.command == "branches":
+            from . import twisted_cycle
+
+            if not 4 <= args.points <= 24:
+                raise ValueError("points must be between 4 and 24")
+            if args.end == "near":
+                out = twisted_cycle.near_end_lifted_periods(tuple(args.exponents), n=args.points, nxi=2 * args.points)
+            else:
+                out = twisted_cycle.far_end_lifted_periods(args.corner, tuple(args.exponents), n=args.points,
+                                                           nxi=2 * args.points)
+            result = _plain(out)
+        elif args.command == "basis":
+            import sympy as sp
+
+            from . import twisted_basis
+
+            q = args.exponent
+            beta = [sp.Rational(-83, 89), sp.Rational(29, 89), sp.Rational(-27, 89), sp.Rational(76, 89)]
+            result = {"dimension (critical points, generic exponents)": twisted_basis.critical_point_count(
+                          sp.Rational(-49, 100), beta),
+                      "double pole / (4 pi^2 M[z^q] / (S T)), extrapolated": _plain(
+                          twisted_basis.double_pole_ratio(q, etas=("4e-3", "2e-3", "1e-3")))}
+            if not args.fast:
+                result["independence of z^(q-1), z^q, z^(q+1)"] = _plain(twisted_basis.power_basis_determinant())
+        elif args.command == "lift":
+            from . import twisted_cycle
+
+            if not 0 < args.eta < .5 or args.T <= 0:
+                raise ValueError("need 0 < eta < 1/2 and T > 0")
+            result = twisted_cycle.transverse_segment_checks(T=args.T, eta=args.eta)
+        elif args.command == "boundary":
+            from . import singular_checks
+
+            try:
+                result = singular_checks.boundary_report()
+            except FileNotFoundError as error:
+                raise ValueError(str(error))
+        elif args.command == "margins":
+            from . import contour_homology, feynman_contour
+
+            C = feynman_contour.Contour(region="--")
+            rng = np.random.default_rng(args.seed)
+            pts = []
+            for k in range(max(1, args.lines)):
+                j = k % 4
+                v = rng.normal(size=4)
+                pts.append(C.x[j] + 0.5 * C.p[j] + 1e-4 * v / np.linalg.norm(v))
+            ratios = [float(contour_homology.keyhole_slice_ratio(C, x)) for x in pts]
+            finite = [r for r in ratios if np.isfinite(r)]
+            result = {"Lemma H5'': smallest margin ratio next to L12 (lemma: at least h0/w = 2e-5)":
+                          float(contour_homology.time_margin_ratio(C, cusp=args.cusp, deltas=(1e-2,))),
+                      "Lemma S': keyhole / end-chain ratios on lines next to the edges": ratios,
+                      "Lemma S': largest finite ratio (pre-registered bound 10)": max(finite) if finite else None}
         elif args.command == "cd":
             result = solve_cd(args.z)
         else:

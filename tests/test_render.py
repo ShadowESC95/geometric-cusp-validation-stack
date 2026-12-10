@@ -137,3 +137,17 @@ def test_external_programs(tmp_path, backend):
         assert any(f.endswith(".step") for f in r["files"])
     else:
         assert Path(r["image"]).stat().st_size > 1000
+
+
+def test_plotly_writes_interactive_figures(tmp_path):
+    """The Plotly backend: every 3D scene and the 2D L-plane figure as self-contained HTML."""
+    pytest.importorskip("plotly")
+    from geocusp.render import api
+
+    for key in api.SCENES:
+        out = api.render(key, "plotly", tmp_path, api.RenderOptions(width=600, height=450))
+        assert out["ok"], (key, out["message"])
+        html = Path(out["files"][0])
+        assert html.suffix == ".html" and html.stat().st_size > 10_000
+        text = html.read_text()
+        assert "plotly" in text.lower()

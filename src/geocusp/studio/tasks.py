@@ -157,6 +157,38 @@ def far_end(corner: int, points: int) -> dict:
     return plain(tc.far_end_chart_dictionary(corner, sizes=(1e-4, 1e-6), points=points))
 
 
+def far_lifted_periods(corner: int, ps, n: int) -> dict:
+    from .. import twisted_cycle as tc
+
+    ps = [complex(*p) if isinstance(p, (list, tuple)) else complex(p) for p in ps]
+    return plain(tc.far_end_lifted_periods(corner, tuple(ps), n=n, nxi=2 * n))
+
+
+def segment_lift(eta: float, T: float) -> dict:
+    from .. import twisted_cycle as tc
+
+    return plain(tc.transverse_segment_checks(T=T, eta=eta))
+
+
+def boundary() -> dict:
+    from .. import singular_checks
+
+    try:
+        return plain(singular_checks.boundary_report())
+    except FileNotFoundError as error:
+        return {"error": str(error)}
+
+
+def twisted_basis(q: float) -> dict:
+    import sympy as sp
+
+    from .. import twisted_basis as tb
+
+    beta = [sp.Rational(-83, 89), sp.Rational(29, 89), sp.Rational(-27, 89), sp.Rational(76, 89)]
+    return plain({"dimension (critical points)": tb.critical_point_count(sp.Rational(-49, 100), beta),
+                  "double pole ratio (1 = 4 M[z^q])": tb.double_pole_ratio(q, etas=("4e-3", "2e-3", "1e-3"))})
+
+
 def tool_status() -> dict:
     from ..render import tools
 

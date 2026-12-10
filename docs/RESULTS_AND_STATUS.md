@@ -38,11 +38,20 @@ The Lorentzian cycle is compared with four copies of the geometric cycle step
 by step: from the contour to the keyhole chain (Proposition H, also at zero
 Feynman regulator), the slices as one chain (Lemma S), the tubes at the
 edges and cusps, the orientation, the sign against example 36, and weights
-with branches at both ends (at $`\eta=0`$). Still missing: the lifts of the chains into
-the global resolved space, the passage to the later keyholes as one chain (the
-keyhole chain itself is now absolutely integrable, Lemma S′), and the twisted statement for $`\eta\ne0`$. The far-end tori with branches
-(at $`\eta=0`$) and the cusp-cap estimate are now done. With a timelike diagonal, one edge piece is not treated
-as a chain. The ledger is in GATE_6_PROOF section 6.
+with branches at both ends (at $`\eta=0`$). The cusp caps are written out
+(Lemmas H5″, H7), and the keyhole chain is absolutely integrable (Lemma S′).
+In locally finite twisted homology of the complement the contour and the
+keyhole chain are one class (Theorem L). A normal-crossings compactification
+makes that class's regularisation unique for non-integer exponents
+(Lemma C), and the reduced-space chains lift to the complement (Lemma P).
+Still missing:
+- the passage to the later keyholes as one chain;
+- chain-level versions of the steps proved as identities of integrals;
+- the tameness of the remainder at the keyhole chain's ends;
+- the statement for $`\eta\ne0`$.
+
+With a timelike diagonal, one edge piece is not treated as a chain. The
+ledger is in GATE_6_PROOF section 6.
 
 ## Checks that do not go through the argument
 

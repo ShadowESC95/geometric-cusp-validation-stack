@@ -72,7 +72,7 @@ def main(argv=None) -> int:
     results, failed = [], 0
     for key in targets:
         for backend in args.backend or ["matplotlib"]:
-            if SCENES[key].two_d and backend != "matplotlib":
+            if SCENES[key].two_d and backend not in ("matplotlib", "plotly"):
                 continue
             result = render(key, backend, outdir, options, {k: v for k, v in params.items()
                                                             if k in {p.name for p in SCENES[key].params}})

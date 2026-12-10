@@ -53,10 +53,15 @@ constructed:
 
 What is still missing is listed, item by item, in the ledger at the end
 of section 6 ("What is missing for condition 2 with spacelike
-diagonals"). In short: the slice homologies are one chain for iterated
-integrals only (Lemma S); one global resolved space now exists
-(GATE_6_CLOSURE section 3), but the chains are not yet lifted into it;
-and the faces on the divisors need the twisted local system.
+diagonals"). In short:
+- the keyhole chain is absolutely integrable (Lemma S′), but the passage to
+  the later keyholes is not yet one chain;
+- the contour and the keyhole chain are one class (Theorem L), whose
+  regularisation is unique (Lemma C);
+- the reduced chains lift to the complement (Lemma P), but the steps proved
+  as identities of integrals still need chain-level versions;
+- the tameness of the remainder and the statement for $`\eta\ne0`$ are
+  open.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -525,8 +530,8 @@ of chains, which the gate excludes.
 | $`\Sigma\to\Sigma_\sigma`$ (shrink) | position space, $`\varepsilon=0`$ | infinity, $`m=0`$ (none at the edges: the identity there); coarea sequences | Lemma H5′, Proposition H at $`\varepsilon=0`$; reviewed internally (H5′ once, the proposition twice), corrections applied |
 | $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5 (reviewed internally twice), Proposition H at $`\varepsilon=0`$; as above |
 | $`\Sigma_1\to K`$ (closing in $`\alpha`$) | one chain $`D_\delta`$ over $`B_\delta`$ for each $`\delta`$ (Lemma S) | relative faces $`(\Sigma_1-K)\vert_{B\setminus B_\delta}`$ of vanishing period, absolutely (Lemmas H4, S′) | Lemma S reviewed (arc bound corrected); Lemma S′ reviewed, with corrections |
-| $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections |
-| $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections |
+| $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections. Proved for the reduced form; lifted to $`X'`$ by Lemma P, where A′ is an identity of integrals only |
+| $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections. Lifted by Lemma P; Lemma M and part 3 of R are identities of integrals only |
 | near end $`=`$ tube over the geometric cycle | weighted chart | exact identification of coordinates | Proposition T‴ |
 | far end: two corner tori | weighted charts at the next cusp | coordinates identified to leading order: $`a\propto b`$, $`d\propto bY`$, $`z=-x`$; with the orientation of the Lorentzian chain, degree $`-1`$ and residue sign $`-1`$, as at the near end | Proposition T⁗ and the check after it: $`\lvert\text{degree}\rvert=1`$ and the same sign of period at all four cusps |
 
@@ -592,13 +597,31 @@ internal review):
 4. **The lifts of the chains into the resolved space.** By Theorem L the
    lifts of $`\Sigma`$, $`\Sigma_\sigma`$, the two homotopies and $`\Sigma_1`$
    are not needed for the class identity, nor for the period equalities,
-   which are identities of integrals. Still needed:
-   - the corner chains and the chains of A″, R and R′, which are proved
-     only for the reduced form, lifted into $`X`$ (better
-     $`X'=\{(x_0,m^2)\}`$, of which $`X`$ is a double cover);
-   - the 5-chains that identify the corner chains with the tubes;
-   - the tameness of $`K`$ at the divisor, which the identification of its
-     integral with the regularised pairing needs.
+   which are identities of integrals.
+   - *The lift is constructed* (GATE_6_GLOBAL, Lemma P; reviewed
+     internally, with corrections). In $`X'=\{(x_0,m^2)\}`$ the transverse
+     fibre over a frame-free reduced space $`Z`$ is a segment with weight
+     $`c_\eta\sigma^{\eta-1/2}`$. The reduced forms are push-forwards along
+     it, in every frame, and chains in $`Z`$ lift to locally finite chains
+     in $`X'`$. Theorem L pushes down to $`X'`$, and $`\pi_*K`$ is the lift of
+     the reduced keyhole chain.
+   - *Conditional.* The target decomposition
+     $`\pi_*(K+F_0)=\sum_c\tilde A_c+\tilde R+\partial W`$ follows if (i) the
+     passage between the keyholes is a chain (item 1), and (ii) the steps
+     proved only as integral identities are completed to chain identities.
+     Those steps are A′, Lemma M, part 3 of R, the Cauchy steps at chart
+     interfaces, and the faces they leave out (Lemma M's sweeps, the
+     interface sweeps, the faces at $`\beta=0`$, $`F_0`$).
+   - *Still needed:*
+     - (ii);
+     - the tameness of $`\tilde R`$ at $`K`$'s ends (at infinity, along the
+       cone of $`x_3`$, at $`\rho\to0`$), to which Lemma P reduces the
+       tameness of $`K`$;
+     - the 5-chains that identify the corner chains with the tubes (item 7).
+   - *A first draft was corrected.* It stated the lift only for the disc
+     centred at 0, which does not carry three of the chains. It also
+     claimed the class identity unconditionally, and that the tameness of
+     $`K`$ no longer arises. Both are recorded in GATE_6_GLOBAL.
 
    The older notes on this item:
    - A scaling argument suggests that $`\Sigma`$ lifts near a generic
@@ -638,8 +661,11 @@ internal review):
      $`3-2\eta`$ over the point at infinity. So for $`p\notin\mathbb Z`$ and
      $`2\eta\notin\mathbb Z`$ locally finite and ordinary twisted homology
      agree, and the class of Theorem L has a unique regularisation.
-   - Still open: the tameness of $`K`$ (for its period), and the local
-     system along the lifts of item 4.
+   - *The local system along the lifts is done* (Lemma P, items 1 to 4):
+     the transverse segment and the disc carry the monodromy of the
+     reduced forms.
+   - Still open: the tameness of $`K`$ (for its period), now reduced to
+     that of $`\tilde R`$ (item 4).
    - The earlier note on this item: The global resolved space of
    GATE_6_CLOSURE omits the radial coordinate and the blow-ups along
    $`L_3`$, $`L_4`$, where the exponents include $`2\eta\mp2p`$. The exponents are
@@ -660,8 +686,9 @@ internal review):
      - The second edge piece is congruent to the first, by a proper
        rotation.
      - All of this is for both diagonals spacelike.
-   - Still open: $`\eta\ne0`$, where the torus is not a twisted cycle and
-     the statement needs the regularisation; and, for weights holomorphic
+   - Still open: $`\eta\ne0`$, where the torus is not a twisted cycle. The
+     statement is to be made for the lifted regularised local chains
+     $`\tilde A_c`$ of Lemma P, which are closed. And, for weights holomorphic
      only near the segment, a variant of Proposition T″ that keeps the
      bidisc's values of $`L`$ there.
 
@@ -672,10 +699,18 @@ recorded after it in GATE_6_GLOBAL. They were that items 4 and 6 are
 superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 5-chain in $`U`$.
 
-**So condition 2 with spacelike diagonals is not closed.** Items 1, 2 and 3
-are in place as stated (item 1 for iterated integrals only), item 5,
-item 7 at $`\eta=0`$, and items 4, 6 and the rest of 7 remain,
-followed by a review of the whole assembled argument.
+**So condition 2 with spacelike diagonals is not closed.** In place:
+- items 1, 2 and 3 as stated (item 1 for iterated integrals only);
+- item 5;
+- item 6 (Lemmas C and P);
+- item 7 at $`\eta=0`$;
+- item 4's lift (Lemma P).
+
+Remaining:
+- item 4's chain-level completion of the integral-only steps;
+- the tameness of $`\tilde R`$;
+- the rest of item 7;
+- then a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
@@ -755,7 +790,8 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above, of which items 4 to 7 remain and item 1
+- (b) is the ledger above, of which item 4 (its chain-level completion),
+  the tameness of $`\tilde R`$ and item 7 at $`\eta\ne0`$ remain, and item 1
   holds only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
