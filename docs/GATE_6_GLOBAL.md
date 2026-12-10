@@ -994,7 +994,7 @@ $`x_{0i}^2=0`$ in the chart.
     at $`\eta=0`$ only. For $`\eta\ne0`$, $`\rho^\eta`$ has monodromy
     around the $`\beta`$ and $`y`$ circles. The torus is then not a
     twisted cycle, and it carries $`(e^{2\pi i\eta}-1)^{-2}`$; the
-    regularised statement is open.
+    regularised statement is Lemma T3 below.
   - It covers both ends of both edge pieces, with both diagonals
     spacelike.
   - Proposition T″ assumes $`F`$ holomorphic on a strip. For weights
@@ -1003,6 +1003,194 @@ $`x_{0i}^2=0`$ in the chart.
     $`N`$. At small radii that variant holds, but it is not written.
   - It covers the compact chain only. The step from the real chain to it
     is still Lemma S.
+
+**Lemma T3 (the corner chains for $`\eta\ne0`$; GATE_6_PROOF, item 7).**
+Both diagonals spacelike, $`0<\eta<\tfrac12`$, $`T=t/s>0`$, weights
+holomorphic on a strip (as in Propositions T′ and T″). Take the near end
+at $`x_2`$ and the two far corners at $`x_3`$ (corner 1 next to the edge
+$`(2,3)`$, corner 2 next to $`(3,4)`$), with the weighted charts of
+Propositions T‴ and T⁗. Write $`c_\lambda=(e^{2\pi i\lambda}-1)^{-1}`$,
+$`(\lambda_1,\lambda_2)=(\eta,\eta)`$ at the near end and $`(2\eta,\eta)`$
+at the far corners (the exponents of the cusp divisor and of the edge
+divisor), and $`c_c=c_{\lambda_1}c_{\lambda_2}`$.
+
+1. *The chart is exact on the edge divisor.* On the divisor $`E`$ of the
+   edge ($`y=0`$ at the near end, $`Y=0`$ at the far corners), for all
+   $`\beta`$ (or $`b`$) and $`x`$:
+
+   | | $`a`$ | chart $`z`$ |
+   | --- | --- | --- |
+   | near end, chart $`(Z_1,Z_2,Z_3,Z_4)`$ | $`\beta/\big((1-\beta)\sqrt T\big)`$ | $`-1/x`$ |
+   | corner 1, chart $`(Z_3,Z_2,Z_1,Z_4)`$ | $`\pm\sqrt T\,b/(1-b)`$ | $`-x`$ |
+   | corner 2, chart $`(Z_2,Z_3,Z_4,Z_1)`$ | $`\pm\sqrt T\,b/(T+1-b)`$ | $`-x`$ |
+
+   - The corrections in Proposition T⁗ are $`O(\sqrt Y)`$, through $`W`$
+     and $`N`$. Its $`O(b)`$ corrections to $`a`$ are the Möbius factors
+     above; $`z`$ has none; $`d/(bY)`$ is constant on $`E`$.
+   - The global cross-ratio is the inverse of the chart's $`z`$ at
+     $`x_3`$, so $`z=-1/x`$ on $`E`$ at every corner. This is the lift of
+     "Weights with branches".
+   - The reflection $`\nu\to-\nu`$ acts on the chart as
+     $`(b,c)\to(-c,-b)`$ at $`x_2`$ and $`(b,c)\to(c,b)`$ at $`x_3`$. So on
+     $`E`$ the balanced condition $`|u|=|v|`$ of the chart is a real
+     transverse angle $`\vartheta`$.
+
+   *Proof.* The bracket identities of the proof of T⁗, with the exact
+   invariants of T″ at $`Y=0`$. Corner 1: $`N=1`$ there, so
+   $`x_{04}^2/x_{01}^2=bTN/\big((1-b)(1+bY)\big)\to bT/(1-b)`$ and
+   $`z\propto x_{03}^2x_{01}^2/(x_{02}^2x_{04}^2)=-x(1+bY)/(TN)\to-x/T`$.
+   Corner 2: $`W=T/(T+1)`$ and $`x_{01}^2=-(1-b/(T+1))`$ there, so
+   $`x_{02}^2/x_{01}^2\to bT/(T+1-b)`$ and
+   $`z\propto x\,x_{01}^2/\big(W(T+1-b)\big)\to-x/T`$. The near end is the
+   same computation with the invariants of T′. $`\blacksquare`$
+
+2. *Each corner chain is a tube over the geometric cycle.* By 1, on $`E`$
+   the cycle
+   $`C=\{|a|=R_a\}\times\{z\text{ on the unit-circle loop}\}\times(\text{transverse angle})`$
+   is a product in $`(\beta\text{ or }b,\ x,\ \vartheta)`$. Its first factor
+   is an Apollonius circle: $`|\beta/(1-\beta)|=k`$ with $`k=R_a\sqrt T`$ at
+   the near end; $`|b/(1-b)|=k`$ and $`|b/(T+1-b)|=k`$ with
+   $`k=R_a/\sqrt T`$ at corners 1 and 2. It is a simple closed curve that
+   winds once around the puncture and meets the segment once.
+   - Lemma T2 holds for such a curve if it bounds a region inside the disc
+     of holomorphy for every $`|Y|\le R_Y`$ ($`|y|\le R`$). That is
+     $`k/(1-k)\le R`$ at the near end, $`k/(1-k)\le R_b`$ at corner 1 and
+     $`(T+1)k/(1-k)\le R_b`$ at corner 2; it makes $`R_a`$ small, as the
+     radii of T″ are.
+   - So the curve may replace $`|b|=R_b`$ in Propositions T′ and T″. The
+     compact chain of each corner is then the set $`|Y|=R_Y`$ ($`|y|=R`$)
+     over $`C`$, for the tubular structure that fixes $`b`$, $`x`$ and the
+     angle.
+   - One turn of $`Y`$ (of $`y`$ at the near end) sends $`\vartheta`$ to
+     $`\pi-\vartheta`$. So this is a tube in the orbifold sense, with fibre
+     one turn of $`\sqrt Y`$. At a fixed angle the slit-disc argument of T2
+     goes through with the lips identified by $`\vartheta\to\pi-\vartheta`$
+     (Lemma P, item 4).
+   - Its cap $`x=1`$ is $`\rho=0`$ for every $`Y`$ and every real
+     $`\vartheta`$: $`\rho=b^2(1-b)(1-x)Y`$ at corner 1,
+     $`|v-v_*|^2\propto b^2(1-x)Y`$ at corner 2,
+     $`\rho\propto\beta(1-\beta)(1-x)y`$ at the near end. So it closes in
+     $`\sigma=0`$, which Lemma P puts at infinity in $`X'`$.
+
+3. *Consequence for $`\eta\ne0`$.* With that curve $`\gamma`$, Theorem T
+   and Proposition T″ read, as locally finite chains in $`Z`$ (with the
+   angle) and by Lemma P in $`X'`$:
+
+   ```math
+   \text{corner piece}=c_c\,T_C+\sum(\text{one factor }c_\lambda,\ \text{one circle})+\sum(\text{one factor }c_\lambda,\ \text{no circle})+(\text{no factor})+\partial(\dots).
+   ```
+
+   - $`T_C`$ is the tube of part 2.
+   - The chains with one factor and no circle include the faces
+     $`[b_0]\times D_Y`$ and $`D_\gamma\times[R_Y]`$. Their periods are
+     zero, but they are chains and are listed.
+   - The change of curve is a boundary:
+     $`\tilde A_c(\gamma)-\tilde A_c(S_R)=\partial\big(c_{\lambda_1}(D_\gamma-D_R)\times\dots\big)`$.
+   - So the regularised local chain $`\tilde A_c`$ of Lemma P is
+     $`c_c\,T_C`$ plus chains whose periods have at most a simple pole at
+     $`\eta=0`$. The chain identity holds for each $`\eta`$ in
+     $`(0,\tfrac12)`$. The pole orders are a statement about $`\eta\to0`$,
+     with periods analytic in $`\eta`$ under the hypotheses of T′ and T″.
+   - The double-pole part of the period of $`\tilde A_c`$ is that of
+     $`c_c\int_CF\omega`$, with the sign of "The sign relative to example
+     36". This is for $`T_C`$; example 36's own tube is part 5.
+
+4. *The choice of tube does not matter, given a homotopy.* Let $`T`$ and
+   $`T'`$ be 4-chains of the shape of part 2: two circles with monodromies
+   $`e^{2\pi i\lambda_1}`$ and $`e^{2\pi i\lambda_2}`$, times the loop closed
+   in $`\sigma=0`$, times the angle with its end faces in $`\sigma=0`$. Let
+   $`H`$ be a homotopy from $`T`$ to $`T'`$ such that:
+   - every intermediate chain has that shape, with its loop ends and angle
+     ends in $`\sigma=0`$;
+   - $`H`$ lies in $`Z`$ minus the reduced divisors, with $`L`$ in $`N`$,
+     and its interior avoids $`\sigma=0`$ (the lift of Lemma P needs this);
+   - $`H`$ commutes with the flip $`\vartheta\to\pi-\vartheta`$.
+
+   Cut $`T`$, $`T'`$ and $`H`$ along the base points of the two circles. As
+   twisted chains
+   $`\partial H=T'-T+(1-e^{2\pi i\lambda_1})H_1+(1-e^{2\pi i\lambda_2})H_2`$,
+   with $`H_j`$ the sweep of the cut of circle $`j`$. Hence
+
+   ```math
+   c_c\,(T-T')=-\partial(c_cH)-c_{\lambda_2}H_1-c_{\lambda_1}H_2 .
+   ```
+
+   - Where the monodromy along a face is $`e^{2\pi i(m\lambda_1+n\lambda_2)}`$,
+     $`c_c(e^{2\pi i(m\lambda_1+n\lambda_2)}-1)`$ is a combination of
+     $`c_{\lambda_1}`$, $`c_{\lambda_2}`$ and 1 with coefficients analytic
+     in $`\eta`$. The monodromies must be exactly these, which Lemma P,
+     item 4, gives: an extra sign would leave $`2c_c`$, a double pole.
+   - So $`c_c`$ times a tube over $`C`$ is defined modulo boundaries and
+     chains whose periods have at most a simple pole, for tubes joined by
+     such a homotopy. At $`\eta=0`$ the identity gives only $`T\sim T'`$,
+     which is weaker than the statement in $`H_4(U)`$.
+
+5. *The tube of the chart* (checked away from the caps; open at the caps).
+   Example 36's own tube is the tube for the chart's tubular structure:
+   $`|r|=R_r`$ with $`(a,z,\theta)`$ fixed, $`b=ru`$, $`c=ra(z+1)/u`$,
+   $`d=r^2`$. It is invariant under $`\nu\to-\nu`$, so an equivariant
+   homotopy is well posed.
+   - Away from the caps it is close to the tube of part 2. Its deviations
+     in $`(\beta\text{ or }b,\ x,\ \vartheta)`$ are $`O(R_r)=O(\sqrt{|y|})`$.
+     At the near end the distance to the Apollonius circle is
+     $`2.5\times10^{-2}`$, $`2.8\times10^{-4}`$, $`3.0\times10^{-6}`$,
+     $`2.7\times10^{-8}`$ at $`R_r=10^{-2},10^{-4},10^{-6},10^{-8}`$, and
+     $`|\operatorname{Im}\cos^2\vartheta|`$ is $`2.3\times10^{-2}`$,
+     $`7.9\times10^{-5}`$, $`1.0\times10^{-6}`$, $`9.4\times10^{-9}`$. One
+     turn of $`r`$ is two turns of $`y`$ (or $`Y`$) at all three ends.
+   - At the far corners the normal radius differs by a fixed factor:
+     $`|Y|/R_r^2`$ is 25.0 to 28.2 at corner 1 and 1.86 to 2.10 at corner
+     2, for every $`R_r`$ ($`|d|`$ fixes $`|bY|`$). A radial rescaling, a
+     homotopy of the kind in part 4, removes it.
+   - One turn of $`r`$ with $`\theta\in[0,\pi)`$ is one turn of $`Y`$ with
+     the full circle of $`\vartheta`$. In $`Z`$ this is a 2:1 fold onto
+     $`T_C`$, and the two sheets give one copy.
+   - *The caps are open.* Example 36's tube closes at $`b=c=0`$, where
+     $`\nu=0`$ (so $`\sigma=0`$) but $`\kappa\ne0`$: in $`\sigma=0`$, not at
+     $`\rho=0`$ ($`|x_{\text{cap}}-1|=1.1\times10^{-4}`$,
+     $`1.1\times10^{-8}`$, $`1.1\times10^{-12}`$ at
+     $`R_r=10^{-2},10^{-4},10^{-6}`$). Within $`|1-x|=O(R_r^2)`$ of a cap the
+     fibre circle shrinks onto an offset point $`\kappa\sim R_r^2`$, so the
+     graph description and the straight homotopy in
+     $`(b,Y,x,\vartheta)`$ are not defined there. A separate argument is
+     needed, for example an equivariant homotopy in Cartesian coordinates
+     that begins with a translation in $`\kappa`$ alone (it leaves
+     $`\sigma=\nu^2`$ unchanged), with $`\nu\ne0`$ checked in the interior.
+
+*What it settles.* For weights holomorphic on a strip, both diagonals
+spacelike and $`0<\eta<\tfrac12`$: each $`\tilde A_c`$ is $`c_c`$ times the
+tube over $`C`$ in the resolved coordinates (exact on $`E`$), modulo
+boundaries and chains whose periods have at most a simple pole, at the
+near end and at both far corners. Any tube joined to it by a homotopy of
+the kind in part 4 gives the same. Example 36's own tube is such a tube
+away from the caps (numerically).
+
+*What it does not settle.* The caps of part 5. Weights holomorphic only
+near the segment (the variant of T″ that keeps the bidisc's values of
+$`L`$ in $`N`$, as at $`\eta=0`$). The hypotheses of Lemma P's
+consequence.
+
+*Checks* (criteria fixed before each run):
+- `twisted_cycle.edge_divisor_chart_check`, from the twistor chart (not
+  from the invariants), at the far corners: at $`|Y|=10^{-10}`$,
+  $`|b|\in\{0.1,0.25\}`$, 30 random points per case, the spread of
+  $`a\cdot(\text{Möbius})/b`$ is at most $`4.2\times10^{-5}`$, its square
+  matches $`T`$ to $`1.2\times10^{-5}`$, and $`|z/x+1|\le6.0\times10^{-5}`$.
+  The linear form of T⁗ misses by up to 0.36 (the control). The spreads
+  fall by 9.6 to 10.3 between $`|Y|=10^{-8}`$ and $`10^{-10}`$ (the
+  $`\sqrt Y`$ law).
+- An internal review rebuilt the square, the twistors and the chart at
+  50 to 80 digits, independently of the double-precision code, at all three
+  ends ($`|b|`$, $`|\beta|`$ up to 0.4). The deviations fall like
+  $`\sqrt{|Y|}`$: $`1.5`$–$`5.6\times10^{-10}`$ at $`|Y|=10^{-20}`$,
+  $`1.8`$–$`4.9\times10^{-20}`$ at $`10^{-40}`$. The limits are $`1/\sqrt T`$
+  at the near end and $`\sqrt T`$ at both corners. The global $`z`$ times
+  the chart $`z`$ at $`x_3`$ is 1 to $`10^{-50}`$, and the reflection acts
+  as stated to $`10^{-51}`$. In exact arithmetic (sympy, $`T=4`$, corner 2,
+  $`Y=0`$): $`x_{01}^2/|s|=-(1-b/5)`$, $`x_{02}^2/|s|=-4b/5`$, chart
+  $`z=-x`$.
+- The same review found the draft's "item 7 settled" too strong (the caps,
+  and weights with branches); the statement above is the corrected one.
 
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the
@@ -3212,7 +3400,8 @@ $`0<\eta<\tfrac12`$, and the $`D`$-dimensional contour of CUSP_LOCAL_MODEL
 Theorem 13.3.
 - Let $`m`$ be the complex radial coordinate of the extra dimensions (on
   $`\Sigma`$ it is $`m(1+i\sigma)`$ with $`|\sigma|`$ bounded, GATE_6_CONTOUR
-  (A.2)).
+  (A.2)). In this theorem $`\sigma`$ is that radial factor, not the
+  parameter of the shrink $`\Sigma_\sigma`$ of Proposition H.
 - Let $`X\subset\mathbb C^5`$ be the complement of the four cones
   $`x_{0i}^2-m^2=0`$ ($`x_{0i}^2`$ the four-dimensional invariant) and of
   $`m=0`$, and $`\mathcal L`$ the rank-one local system of the form ($`z^p`$
@@ -3249,8 +3438,13 @@ $`\int_K\Omega=\int_{K+F_0}\Omega`$ (the left side converges by Lemma S′).
      $`x_{03}^2`$ for $`\beta<0`$.
    - When a group empties, $`s_*\to\pm\infty`$, with the matching value
      $`\pm h_0c`$ of $`h`$ ($`+`$ at $`\beta=1`$, $`-`$ at $`\beta=-T`$).
-   - The separation of the groups is strict for $`m>0`$, since the edges
-     lie at $`m=0`$, and $`c=\min(1,d/\delta_1)`$ is Lipschitz.
+   - The separation of the groups is strict for $`m>0`$. The edges lie at
+     $`m=0`$, and by Lemma H4's causal argument in $`\mathbb R^{1,3+k}`$ (two
+     null steps whose sum is null or zero are collinear) a coincidence of
+     the groups forces the extra coordinates to vanish.
+   - The amplitude $`c=\min(1,\hat d/\delta_1)`$, with $`\hat d`$ the
+     distance to the cusps in $`\mathbb R^{4+k}`$, is 1-Lipschitz. This
+     choice defines $`\Sigma_1`$ in $`D`$ dimensions.
    - So $`h=h_0c\tanh(s_*/w)`$ is continuous and piecewise smooth on
      $`\{m>0\}`$. Its derivatives are of order $`1/(|u|^2+m^2)`$ next to the
      lines, with $`u`$ the transverse offset; that matters only for
@@ -3267,11 +3461,10 @@ $`\int_K\Omega=\int_{K+F_0}\Omega`$ (the left side converges by Lemma S′).
      back to $`m`$ bounded above and below and to bounded $`x`$. So the maps
      are proper into $`X`$, and they are locally finite chains with
      boundaries $`\Sigma-\Sigma_\sigma`$ and $`\Sigma_\sigma-\Sigma_1`$.
-   - Proposition H (a) is used in $`D`$ dimensions. Its proof (Lemmas H1,
-     H2, the frames) is written in four-dimensional notation. The
-     substitution $`\rho\to\rho+m^2`$ is the one GATE_6_PHASE 9.8 and
-     GATE_6_CONTOUR Appendix A make for the contour itself, but it has not
-     been written out for H1 and H2.
+   - Proposition H (a) is used in $`D`$ dimensions. It is written out
+     after the proof ("Proposition H (a) in $`D`$ dimensions"): the
+     substitution $`\rho\to\rho+m^2`$ of GATE_6_PHASE 9.8 and
+     GATE_6_CONTOUR Appendix A, carried through Lemmas H1 and H2.
 3. *Closing.* On each of the ranges $`\beta<-T`$, $`-T<\beta<0`$,
    $`0<\beta<1`$ and $`\beta>1`$ there is at most one keyhole per slice
    (Lemma S′, step 1). The 2-chain $`D_b`$ with $`\partial D_b=\gamma_b-K_b`$ is
@@ -3287,6 +3480,166 @@ $`\int_K\Omega=\int_{K+F_0}\Omega`$ (the left side converges by Lemma S′).
      and $`\partial K=-\partial F_0`$.
    - The other re-choices listed in Lemma S do not occur: two zeros meeting
      on one side, re-routed cuts, a piecewise radius. $`\blacksquare`$
+
+**Proposition H (a) in $`D`$ dimensions** (used in step 2). Write
+$`\hat x=(x,\chi)\in\mathbb R^{1,3+k}`$ with $`m=|\chi|`$,
+$`\hat n_i=\hat x-x_i`$, $`\hat X_i=\hat n_i^2=X_i-m^2`$ and
+$`\hat\rho=\rho+m^2`$. Take for $`\hat V`$ the $`D`$-dimensional field of
+GATE_6_CONTOUR Appendix A (`feynman_contour.field_extended`); its extra
+component is a real multiple of $`\chi`$. Everything depends on $`\chi`$
+only through $`m`$, so $`k=1`$ covers every $`k`$.
+
+1. *What does not change.* $`p_1`$ has no extra component. So
+   $`a_i=2p_1\cdot\hat n_i=2p_1\cdot(x-x_i)`$, and the line zeros are
+   $`s_i=-\hat X_i/a_i`$. Lemma H1, the null field $`h`$, the identity
+   $`\hat U_t^2=(1-t)\big[(1-t)\tilde V^2+2th\,\tilde V\cdot p_1\big]`$ and
+
+   ```math
+   \hat x_{0i}^2(\hat x+i\hat U_t)=\hat X_i-\hat U_t^2+i\big[-2(1-t)\hat b_i+t\,h\,a_i\big],\qquad \hat b_i=-\tilde V\cdot\hat n_i ,
+   ```
+
+   hold as written, with $`D`$-dimensional products. The extra component
+   of $`\tilde V`$ enters only $`\tilde V^2`$ and $`\tilde V\cdot\hat n_i`$.
+   - The amplitude $`c=\min(1,\hat d/\delta_1)`$ uses the distance
+     $`\hat d`$ to the cusps in $`\mathbb R^{4+k}`$. It is 1-Lipschitz, as
+     step 1 needs, and $`c>0`$ on all of $`\{m>0\}`$. This choice defines
+     $`\Sigma_1`$ in $`D`$ dimensions.
+   - The shrink uses $`|\hat V|`$ in $`\mathbb R^{4+k}`$.
+2. *Lemmas H1 and H2 for every $`k`$.* Their inputs hold for every $`k`$
+   with $`\rho\to\hat\rho`$ and the four-dimensional constants:
+   - Lemma 5, $`-2V_j\cdot n_i\ge\kappa|D_j|\Psi_j+2\nu\hat\rho_j`$, and
+     (H1) (GATE_6_PHASE 9.8);
+   - Lemma 6, $`|V|^2\le\theta\hat B`$ (GATE_6_CONTOUR A.3);
+   - the strips and Lemma 7 (A.5).
+
+   The points that need checking:
+   - *The frame weights* use $`\hat r=X-m^2`$. In the cusp case the ball
+     is the ball of radius $`\delta_1`$ in $`\mathbb R^{4+k}`$. There
+     $`|\hat r_j|\le\delta_1^2=4\times10^{-4}<\delta_0=0.025`$, so frame
+     $`j+2`$ is off. A four-dimensional ball (a cylinder in $`m`$) would
+     not give this.
+   - *Next to $`L_i`$.* $`\{a_i=0,\ \hat X_i=0\}=L_i\times\{0\}`$, since a
+     null vector orthogonal to $`p_1`$ is a multiple of $`p_1`$. So small
+     $`a_i`$ and $`\hat X_i`$ force $`m`$ to be small too, and the case
+     analysis next to the lines is the four-dimensional one.
+   - *(M″).* In $`V_j\cdot p_1`$ the transverse term is
+     $`\nu\hat y_\perp\cdot p_1=\nu y_\perp\cdot p_1`$. It is at most
+     $`B_{1,j}\sqrt\rho\le B_{1,j}\sqrt{\hat\rho}`$, and zero in the frames
+     of $`x_1`$ and $`x_2`$. So (M″) holds with $`\hat B`$ in place of
+     $`B`$, and that implies (M′), hence (M).
+   - *Along a closing edge* $`\hat X_k-\hat X_i=X_k-X_i`$ (the $`m^2`$
+     cancels), and $`\hat\rho\ge|\xi\zeta D|-2\hat K_i`$.
+   - *Near $`L_3`$, $`L_4`$,* $`\hat\rho_j\ge\rho_j=c_j\lambda^2`$. Next to
+     $`L_{12}`$ the frames that are on contain $`p_1`$, as before.
+   - *Outside the strips and balls,* step 3 reads
+     $`\hat x_{0i}^2=q_i-\hat\rho_j`$. The change of frame in step 5 is
+     $`\hat\rho_{j+1}=\alpha^2D_ju/D_{j+1}+2\alpha D_jy_\perp\cdot p_{j+1}/D_{j+1}+\hat\rho_j`$,
+     with $`|y_\perp\cdot p_{j+1}|\le|p_{j+1}|B_j\sqrt{\hat\rho_j}`$. An
+     internal review checked it at $`k=2`$ to $`2\times10^{-59}`$, and
+     $`\hat X_{j+1}-\hat X_j=-\alpha D`$ to $`10^{-59}`$. The numbers of the
+     proof are unchanged.
+   - *The blend and outer zones* use (C1), and the inner field's share
+     uses Lemmas 5 and 6 with $`\hat\rho`$. The constant $`c_{\rm out}`$
+     remains a numerical estimate, as in four dimensions: 2.705 in $`D`$
+     against 2.7 (an internal review, 18 602 cone points, $`r`$ from 7 to
+     400).
+3. *Three strict signs for $`m>0`$.*
+   - *$`\hat b_i>0`$ next to the cone.* Where $`|\hat r_i|\le\delta_0`$ and
+     $`r\le R`$, one of the frames $`i-1,i,i+1`$ has weight 1 (H1). Lemma 5
+     then gives $`-2\hat V\cdot\hat n_i\ge2\nu\hat\rho_j\ge2\nu m^2>0`$. For
+     $`r>R`$ use (A) and the consequence of (C1) and (C2) in Appendix A.
+   - *$`a_i\ne0`$ on the cone $`\hat X_i=0`$.* Where $`a_i=0`$, $`n_i`$ is
+     orthogonal to $`p_1`$, so $`X_i\le0`$ and $`\hat X_i\le-m^2<0`$.
+   - *$`h\,a_i<0`$ on the cone of $`x_i`$.* There $`s_i=0`$.
+     - For $`m>0`$ the groups of zeros are strictly separated. This is
+       Lemma H4's causal argument in $`\mathbb R^{1,3+k}`$: two null steps
+       whose sum is null or zero are collinear, which forces $`\chi=0`$.
+     - So $`s_*\ne0`$. With $`c>0`$ (item 1), $`h`$ has the sign that
+       $`i`$'s group needs.
+     - When the other group is empty, $`h=\pm h_0c`$, with that sign.
+4. *The proof of (a)* then reads as in four dimensions, with these strict
+   signs.
+   - *The shrink.* Proposition 6 (3) for $`\lambda\hat V`$ is
+     GATE_6_CONTOUR A.9 ("The family $`\lambda V`$"). Proposition 6 (1) is
+     not stated for $`k\ge1`$; it follows from (A) and the consequence of
+     (C1). Every condition it uses is monotone in $`\lambda`$.
+   - *$`0\le t<1`$.* At a zero of the real part,
+     $`|\hat X_i|\le(1-t)\hat K_i`$.
+     - If $`h\,a_i\le0`$, the imaginary part is at most
+       $`-2(1-t)\hat b_i<0`$.
+     - If $`h\,a_i>0`$, the point is in $`\hat N_i`$, and Lemmas H1 and H2
+       give at most $`-(1-t)\hat b_i<0`$.
+   - *$`t=1`$.* A zero would lie on the cone with $`h\,a_i=0`$, which item 3
+     excludes.
+
+   So for $`m>0`$ the shrink and the straight homotopy meet no cone, for
+   any $`t`$ in $`[0,1]`$. In four dimensions the zeros were on the edges
+   and, at $`t=1`$, on $`L_{12}`$, $`L_3`$, $`L_4`$. In $`D`$ dimensions all
+   of these lie in $`\{m=0\}`$, outside $`X`$.
+
+   Properness is not part of (a). It comes from step 2 (the radial factor
+   and $`U`$ bounded, $`m`$ bounded below on compact sets of $`X`$), with
+   the continuity of step 1.
+
+*Checks* (at $`k=1`$, which covers every $`k`$; criteria fixed before each
+run):
+- *On the cones.* 4 800 points of the $`D`$-dimensional cones, with $`m`$
+  from $`10^{-6}`$ to $`10^{-1}`$ of the scale of the point:
+  - $`\hat b_i>0`$ in the inner zone next to the cone (smallest
+    $`1.9\times10^{-10}`$);
+  - along $`\hat U_t`$, at the zero of the real part on the null line,
+    $`-\operatorname{Im}/\text{scale}\ge4.3\times10^{-5}`$ for $`t\in[0,1]`$;
+  - $`h\,a_i<0`$ at every cone point.
+- *The margin (M) on $`\hat N_i`$*, next to $`L_{12}`$, $`L_3`$, $`L_4`$
+  (transverse offsets $`10^{-14}`$ to $`10^{-6}`$; $`m`$ from $`10^{-3}`$ to 1
+  times the offset): 626 points of $`\hat N_i`$, largest ratio
+  $`2.6\times10^{-9}`$ (bound 1). At $`m=0`$: 189 points, $`2.3\times10^{-9}`$.
+  - In double precision some of these points are not resolved. In exact
+    arithmetic on the same inputs, 30 to 43 points per value of
+    $`m/\text{offset}`$ have $`\hat X_i`$ off by more than 10 %, and 26 to
+    30 have $`a_i`$ off by more than 10 %.
+  - The signs of the $`a_j`$ are right everywhere, and about 420 resolved
+    points remain.
+  - The points spread along the lines ($`|s|`$ up to 45). 212 lie within
+    $`\delta_1`$ of a cusp (the nearest at $`7.4\times10^{-5}`$), and 75 at
+    $`r\ge2R`$.
+- *An internal review* wrote its own $`D`$-dimensional field at 60 digits;
+  it agrees with `field_extended` to $`2.2\times10^{-14}`$. Its criteria
+  were fixed before it ran.
+  - Next to $`L_{12}`$, $`L_3`$, $`L_4`$, with $`\lambda`$ down to
+    $`10^{-12}`$ and offsets $`10^{-14}`$ to $`10^{-6}`$: see the table
+    below. The worst point is on $`L_{12}`$, $`3.8\times10^{-4}`$ beyond
+    $`x_2`$.
+
+    | $`m/\text{offset}`$ | 0 | $`10^{-6}`$ | $`10^{-3}`$ | 1 | $`10^3`$ |
+    | --- | --- | --- | --- | --- | --- |
+    | points of $`\hat N_i`$ | 440 | 440 | 440 | 421 | 183 |
+    | largest ratio | $`2.8\times10^{-9}`$ | $`2.8\times10^{-9}`$ | $`2.8\times10^{-9}`$ | $`2.8\times10^{-9}`$ | $`8.0\times10^{-10}`$ |
+
+  - Next to the cusps (bases $`10^{-14}`$ to $`10^{-6}`$ from them): 161
+    and 156 points, ratio at most $`7.1\times10^{-10}`$.
+  - Next to the edges: 93 and 89 points, ratio at most $`1.3\times10^{-9}`$.
+  - In all: 1 983 points of $`\hat N_i`$ at $`m>0`$, and 5 643 zeros of the
+    real part for $`t`$ from 0 to 1. $`\operatorname{Im}<0`$ at every zero,
+    and $`h\,a_i<0`$ at every base point.
+  - No point of $`\hat N_i`$ in any of these tests lies closer than
+    $`1.4\times10^{-4}`$ to a cusp. So the delicate regime at the cusps of
+    the four-dimensional proof is covered by the argument only.
+- *Record.* The first runs did not test the margin.
+  - The survey of cone points (two runs) found no point of $`\hat N_i`$,
+    and printed a pass with (M) untested.
+  - The families of `margin_survey`, moved to $`D`$ dimensions, found 3
+    points of $`\hat N_i`$, and 1 at $`m=0`$. Both runs failed the
+    requirement of at least 100 points, which was set before them.
+  - The run aimed at the null lines met that requirement.
+  - An internal review found the description of these runs in the first
+    draft inaccurate; the account above is the corrected one.
+
+*Status.* Written out, and reviewed internally once, with corrections
+applied. Lemmas H1 and H2 hold with $`\rho\to\hat\rho`$, the frame weights
+in $`\hat r=X-m^2`$, the cusp balls in $`\mathbb R^{4+k}`$, and the
+four-dimensional constants. $`c_{\rm out}`$ remains a numerical estimate,
+as in four dimensions.
 
 *Scope.*
 - This is a topological statement about classes; it uses no
@@ -3458,7 +3811,8 @@ the weight $`F=z^p`$.
   - the tameness of $`K`$ (reduced by Lemma P to that of $`\tilde R`$ at
     $`K`$'s ends);
   - the chain-level completion of the reduced-space propositions (Lemma P,
-    hypotheses (i) and (ii));
+    hypotheses (i) and (ii), which Proposition P′ reduces to one chain on
+    the tube boundaries);
   - weights other than $`z^p`$.
 
 *Record* (criteria fixed before each run):
@@ -3561,7 +3915,8 @@ the $`D`$-dimensional measure $`(\pi^\eta/\Gamma(\eta))\,\mu^{\eta-1}d\mu`$
   - "the two differ by a chain on which the form is holomorphic in
     $`\beta`$".
 - *Faces inside $`X'`$ that the reduced identities leave out*, and that a
-  chain identity must include:
+  chain identity must account for (Proposition P′: as separate chains of
+  $`\tilde R`$):
   - the side faces of Lemma M's sweeps;
   - the vertical sweeps at the chart interfaces;
   - the faces of the edge pieces at $`\beta=0`$;
@@ -3617,11 +3972,13 @@ Two things remain:
 items 1 to 4.
 
 *What it does not settle.*
-- Hypotheses (i) and (ii).
+- Hypotheses (i) and (ii). Proposition P′ below reduces them to one
+  chain, $`C_{\rm tube}`$, on the tube boundaries.
 - $`F_0`$ and the faces at $`\beta=0`$ inside the identity.
 - The tameness of $`\tilde R`$ at $`K`$'s ends.
-- Proposition H (a) in $`D`$ dimensions.
-- Item 7 at $`\eta\ne0`$, now to be stated for the $`\tilde A_c`$.
+- Proposition H (a) in $`D`$ dimensions: now written out, after Theorem L.
+- Item 7 at $`\eta\ne0`$: stated for the $`\tilde A_c`$ in Lemma T3,
+  except the caps of its part 5 and weights with branches.
 - Weights other than $`z^p`$.
 
 *Checks* (`twisted_cycle.transverse_segment_checks`; criteria fixed before
@@ -3672,6 +4029,173 @@ claims:
 - the face $`F_0`$ was missing.
 
 The theorem above is what survived, after a second pass.
+
+**Lemma J (chains on which every holomorphic top form vanishes).** Let
+$`Y`$ be a complex manifold of dimension $`n`$, and $`c`$ a real
+$`n`$-chain given by a piecewise smooth map $`\psi`$. Suppose that at almost
+every point the image of the tangent space spans a complex subspace of
+dimension less than $`n`$. Then $`\psi^*\Omega=0`$ for every holomorphic
+$`n`$-form $`\Omega`$, with coefficients in any rank-one local system.
+
+*Proof.* $`\Omega`$ is complex $`n`$-linear and alternating.
+$`\blacksquare`$
+
+Two cases are used.
+- *(J1) Faces over a lower-dimensional base set.* Take a holomorphic map
+  with one-dimensional fibres onto a $`k`$-dimensional base, and a chain made
+  of fibre pieces over a real set $`S`$ of dimension $`k-1`$. Its complex
+  span is at most $`(k-1)+1<k+1`$. Neither linearity nor a real base is
+  needed.
+  - In $`Z`$ ($`n=4`$) the base is $`(\beta,\kappa,\sigma)`$.
+  - In $`X'`$ ($`n=5`$) the lift adds only the kernel of $`X'\to Z`$, so the
+    span is at most $`3+1<5`$.
+  - This is Lemma S, item 1, in general form.
+- *(J2) Side faces of a sweep holomorphic in the radial coordinate.* Let a
+  step be $`\Phi(D_R\times C_0)`$ with $`\Phi`$ holomorphic in the radial
+  coordinate $`a`$. On $`\Phi(D_R\times\Gamma)`$, with $`\Gamma`$ a face of
+  $`C_0`$ of real dimension $`n-2`$, the span is at most $`1+(n-2)`$.
+  - This holds for Lemma M's $`\phi_a`$, and for the charts of part 2 of R in
+    which the fibre is fixed ($`b`$, $`\lambda`$, $`\alpha`$ and $`c`$).
+  - In the charts of part 1 of R (radial $`\beta`$) the map at a fixed angle
+    is holomorphic only in $`\sqrt\beta`$. There J2 holds on the slit disc,
+    and the chain closes across the slit only with the whole range of the
+    angle (Lemma P, item 4).
+
+**Proposition P′ (Lemma P's hypotheses, reduced to one chain).** Assume
+the hypotheses of Lemma P, of Propositions A″, R, R′, T′ and T″, and of
+Lemma M, with $`A_1`$ satisfying Lemma M's third condition. Then:
+
+1. *The passage.* At every real base point, the keyhole of Lemma S′ is
+   homotopic, in the $`\alpha`$-line minus the zeros, to the fibre used
+   downstream. That fibre is the keyhole of R or R′ outside the tubes and
+   A″'s loop $`H`$ inside them, joined along the tube boundaries. So
+   $`K=K'+\partial\big(\bigcup_bE_b\big)+V`$, with $`E_b`$ the 2-chain swept by
+   the homotopy and $`V`$ vertical (J1).
+   - *Why a homotopy is needed.* With twisted coefficients, winding numbers
+     alone do not give a twisted 2-chain; Pochhammer loops are a
+     counterexample. The homotopy stays in a region free of zeros. The joined
+     fibre bounds $`(D^R\setminus T)\cup(D^H\cap T)`$, with $`T`$ the tubes in
+     the $`\alpha`$-line and $`D^R`$, $`D^H`$ the regions bounded by R's
+     keyhole and by $`H`$. The centres of the tubes are $`\alpha_2`$ and
+     $`\alpha_4`$, and $`H`$'s disc excludes the other zeros.
+   - *The join is not across one base hypersurface.* In the $`\alpha`$-line,
+     $`H`$ is the vertical line
+     $`\operatorname{Re}\alpha=\alpha_2+0.7143(\alpha_3-\alpha_2)`$. It meets
+     the tube around $`(2,3)`$ exactly when $`\rho<1.4\beta(1-\beta)R_y`$,
+     and then it also leaves it. The joining arcs of
+     $`|\alpha-\alpha_2|=R_y`$ subtend $`13.7^\circ`$, $`88.8^\circ`$,
+     $`138.2^\circ`$, $`171.8^\circ`$ at
+     $`\rho/(\beta(1-\beta)R_y)=1.39,\ 1.0,\ 0.5,\ 0.1`$.
+2. *The integral-only steps are chain identities in $`Z`$,* apart from the
+   passage across the tube boundaries.
+   - Each is $`\Phi(D_R\times C_0)`$ with $`\Phi`$ holomorphic in the radial
+     coordinate: Lemma M's $`\phi_a`$, the interface map, or the radius
+     $`\tilde R/(1-\beta)`$ of part 1 of R. Its boundary is the circle term,
+     the segment term and the side faces $`\Phi(D_R\times\partial C_0)`$,
+     which are J2 faces.
+   - *The Cauchy steps at the chart interfaces* need no chain at complex
+     radial values. Each region is regularised separately, and the two side
+     faces over an interface are kept in $`\tilde R`$ without cancelling.
+     - $`\tilde R`$ is then closed as a sum ($`\partial\partial=0`$); its
+       pieces are not closed one by one.
+     - So in the list "faces that a chain identity must include" above,
+       *include* means *account for*, as separate chains of $`\tilde R`$.
+     - Each region's disc must avoid the divisors up to its own interface
+       face. The hypotheses of each region give this.
+   - *Part 3 of R and Proposition A′ need no completion.* Part 3 concerns a
+     piece of $`K'`$ with no circle; its domination is a statement about its
+     period, that is, the tameness of $`\tilde R`$. A′ checks the leading
+     coefficient of the whole edge piece.
+   - *The faces.*
+     - Lemma M's side faces (J2).
+     - The interface sweeps: J1 at real radial values, J2 otherwise.
+     - The faces at $`\beta=0`$, and $`F_0`$.
+     - Real-base faces (J1) over:
+       - the boundary between parts 1 and 3, where the fixed $`r_0`$ of part
+         1 of R′ meets the capped radius;
+       - the changes of tube radius at $`\beta=R`$ and $`\beta=1-R_b`$;
+       - the outer boundaries, where the radial coordinate is $`R_x`$.
+     - The fixed circle of part 1 of R′ belongs to the fibres. The other
+       edge piece ($`-T<\beta<0`$) is the same by relabelling.
+   - *Local finiteness.* The sweeps lie in the complement, by the
+     hypotheses above. Their ends lie in the divisors, in $`\{\mu=0\}`$, or
+     at infinity ($`\alpha\to\infty`$, $`\rho\to\infty`$).
+
+*Not yet written: the chain $`C_{\rm tube}`$.* It lies on the boundaries
+of the tubes around $`(2,3)`$ and $`(3,4)`$, and joins $`H`$ to R's lips
+and circles. Part 2 of R refers to it ("the two differ by a chain on the
+tube boundary") but does not write it.
+- *Where it occurs.* With the present $`H`$ it occurs wherever
+  $`\rho<1.4\beta(1-\beta)R_y`$. The same holds for the tube around
+  $`(3,4)`$ for $`b\ge R_x`$; for $`b<R_x`$ the $`c`$-chart writes the join
+  out.
+- *Why it matters.* It is not vertical, and the form does not vanish on
+  it.
+- *Expected regularisation.* Its points are fixed in the coordinates
+  $`(y,x)`$, $`(Y,x)`$ and $`(U,P)`$. So next to the corners it should be
+  regularised by Lemma T2 with one circle and J2 side faces.
+- *A simpler route.* Take $`H`$ as the keyhole in $`x`$: the lips along
+  $`(0,1)`$ and a fixed small circle round 0, as part 2 of R′ already
+  does. Then the fibres inside and outside the tubes share their lips, and
+  $`C_{\rm tube}`$ is confined to thin zones where a circle straddles a tube
+  boundary.
+
+*Consequence.* Granted $`C_{\rm tube}`$, Lemma P's decomposition holds as
+locally finite chains in $`X'`$:
+
+```math
+\pi_*(K+F_0)=\sum_c\tilde A_c+\tilde R+\partial W .
+```
+
+Here $`\tilde R`$ is closed as a sum of chains with at most one circle and
+chains on which every holomorphic 5-form vanishes. Still open: the
+tameness of $`\tilde R`$, and the absolute integrability of the downstream
+keyholes.
+
+*Checks* (criteria fixed before each run):
+- *The quarter claim of part 2 of R, first run.* R's circle was tested
+  against the other zeros at 48 000 real base points:
+  $`0.001\le\beta<1`$, $`\rho`$ from $`10^{-9}`$ to $`10^2`$, outside the
+  regions of part 1.
+  - Parameters: $`T=1.7`$, $`R_Y=0.02`$, $`r_0=0.002`$, $`R_x=0.1`$, the cap
+    $`R_x^2R_Y/5`$, and small tubes.
+  - Wherever a point of the circle lies outside both tubes, its radius is
+    at most 0.157 of the distance to the nearest other zero (claim:
+    1/4). No violation.
+  - Control: without the cap there are 1951 violations, up to 171 times.
+  - Inside the tubes the circle would enclose other zeros (ratio up to
+    $`3\times10^4`$). That is why A″'s $`H`$ is used there.
+- *That run took $`A_1=1`$, which Lemma M's third condition excludes.* The
+  condition needs $`A_1>1.09`$ at $`T=1.7`$; an internal review found the
+  error.
+  - With $`A_1=1`$ the claim fails at $`T=4`$, 10 and 30. The largest ratios
+    are 0.271, 0.292 and 0.301, at $`\alpha_4`$ in the $`\lambda`$-chart,
+    with the circle straddling the tube around $`(3,4)`$. The ratio never
+    reaches 1, so no other zero is enclosed.
+  - With $`A_1`$ at Lemma M's minimum the review found no violation for
+    $`T`$ from 0.6 to 30 (largest ratio 0.20). That run went down to
+    $`\beta`$ and $`b`$ of $`10^{-6}`$, with samples next to the edge
+    $`(3,4)`$ and next to the tube boundary of $`(2,3)`$, and 512 points per
+    circle.
+  - Wherever R's circle enters the tube around $`(2,3)`$ (about 5 600 base
+    points per parameter set), A″ was available:
+    $`\rho<2\beta(1-\beta)R_y`$, and the tube bound is below 1.
+- *A proof of the quarter claim, not written.* The review outlines one:
+  - for the tube around $`(2,3)`$, from $`r\le r_0(b^2+\tilde\rho)`$ with
+    $`r_0\le R_Y/10`$ and $`|u_3+\tilde\rho|\ge bR_y`$ outside the tube;
+  - for the tube around $`(3,4)`$, from R's own bound when $`P\le A_1`$,
+    and from Lemma M's third condition when $`P>A_1`$.
+
+*Record.* A first draft of this proposition concluded that Lemma P holds
+without hypotheses (i) and (ii). An internal review found four problems:
+- the join between $`H`$ and R's keyhole is not across a base hypersurface
+  (the tube boundary cuts the fibres), so $`C_{\rm tube}`$ is missing;
+- $`E_b`$ was argued from winding numbers, which is not enough with twisted
+  coefficients;
+- the check's $`A_1`$ was not admissible;
+- the list of faces was incomplete.
+
+The statement above is the corrected one.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 
@@ -4153,8 +4677,7 @@ Proposition H at $`\varepsilon=0`$ (with $`F_\delta\subset\partial T_\delta`$).
      So the angular derivatives of $`h`$ meet only
      $`(1-t)\partial_{p_1}(\sigma V)`$, the same pairing as at the bottom,
      with $`1-t\le\delta`$; over $`t\in(1-\delta,1)`$ this is at most $`\delta`$
-     times the bottom's integrand. This part is argued, not checked
-     numerically.
+     times the bottom's integrand. Checked numerically at $`x_2`$ (below).
 7. Summing gives the inequality of the statement. At fixed $`\delta`$,
    $`f_j`$ is finite, since $`b_j>0`$ next to the crossing for
    $`t\le1-\delta`$. $`\blacksquare`$
@@ -4218,6 +4741,29 @@ for Lemma H5″):
     The actual singular part tends to 0 (a factor 0.63 in the last
     decade). The unpaired bound of step 4 grows, so step 6's pairing is
     needed there.
+- The side of the line tube around $`L_{12}`$ beyond $`x_2`$, for
+  $`t\in(1-\delta,1)`$, on the review's exact local model (only the frame
+  of $`x_2`$ on, analytic $`\nabla h`$; not in the package): Euclidean radius
+  $`\delta`$, $`\delta\le\alpha'\le10\delta`$ along $`p_1`$, the whole
+  transverse sphere. The singular part is the part of the determinant that
+  contains the derivatives of $`h`$ other than $`\partial_{p_1}h`$. Criteria
+  fixed before the run:
+  - it vanishes linearly in $`1-t`$. That is the structure of step 6, so
+    this is a consistency check: 85 096 of 85 096 points;
+  - $`S(\delta)`$, its integral over the side and $`t\in(1-\delta,1)`$ with
+    $`\rho^\eta`$ at $`\eta=0.2`$, falls by at least half from
+    $`\delta=10^{-2}`$ to $`10^{-4}`$: it is $`9.8\times10^{-25}`$,
+    $`4.7\times10^{-26}`$, $`4.4\times10^{-29}`$ at
+    $`\delta=10^{-2},10^{-3},10^{-4}`$;
+  - $`S(\delta)\le\delta I(\delta)`$, with $`I`$ the integral of the side's
+    integrand at $`1-t=\delta`$: $`\delta I=4.1\times10^{-8}`$,
+    $`1.8\times10^{-9}`$, $`8.0\times10^{-11}`$.
+
+  The first run failed the first criterion (0 of 13 643 points). It
+  computed the singular part as the difference of two determinants, about
+  $`10^{-19}`$ of each, below double precision. The second run, with the
+  criteria unchanged, expands that difference by multilinearity (only terms
+  with one extra $`p_1`$-column survive), so nothing cancels.
 - At $`x_3`$ (double precision, on the slice $`\alpha=\delta`$, which
   stands in for the lateral face crossed by $`L_3`$ at $`1.456\delta`$): the
   face bound is $`5.99\times10^{-6}`$, $`4.79\times10^{-6}`$,

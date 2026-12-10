@@ -447,6 +447,20 @@ def test_far_end_corner_tori_are_tubes_over_the_geometric_cycle():
         assert dev[1e-6]["a"] < 0.3 * dev[1e-4]["a"] and dev[1e-6]["z"] < 0.3 * dev[1e-4]["z"], (corner, dev)
 
 
+def test_far_corner_chart_is_exact_on_the_edge_divisor():
+    """Lemma T3, part 1: on Y = 0 the chart at x3 is exact, with a Moebius factor in b (corner 1: b/(1-b), corner 2:
+    b/(T+1-b)) and z = -x; the leading-order linear form of Proposition T-quadruple-prime misses by order |b|. Criteria
+    fixed before the first run: at |Y| = 1e-10 spread, square and z within 1e-3; the linear form off by at least 0.05
+    at |b| = 0.25; the spreads fall by a factor 3 to 30 from |Y| = 1e-8 to 1e-10 (the sqrt law)."""
+    res = tc.edge_divisor_chart_check()
+    for corner, rows in res["corners"].items():
+        for b in (0.1, 0.25):
+            r = rows[(1e-10, b)]
+            assert r["spread"] <= 1e-3 and r["square"] <= 1e-3 and r["z"] <= 1e-3, (corner, b, r)
+            assert 3 <= rows[(1e-8, b)]["spread"] / r["spread"] <= 30, (corner, b)
+        assert rows[(1e-10, 0.25)]["linear_spread"] >= 0.05, corner
+
+
 def test_compact_tori_have_degree_one_onto_the_tube():
     """Each compact torus covers the (a, z, d) torus once: degree -1 at the near end and +1 at both far-end corners in
     each chart's own convention (b, beta, y, Y counterclockwise, x clockwise). With the orientation of the Lorentzian

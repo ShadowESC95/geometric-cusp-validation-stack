@@ -724,15 +724,9 @@ def chart_dictionary(region: str = "--", angle: float = 1.1, points: int = 120, 
             "cross_ratio_identity": float(np.abs(rows[:, 3]).max()), "on_divisor": on_divisor}
 
 
-def far_end_chart_dictionary(corner: int, sizes=(1e-4, 1e-6), points: int = 40, seed: int = 0,
-                             region: str = "--", angle: float = 1.1) -> dict:
-    """The far-end corner tori of Proposition T-double-prime (GATE_6_GLOBAL section 7) in the weighted chart at the next
-    cusp x_3 (Proposition T-quadruple-prime). Corner 2 (the edge (3,4)) in the chart of the twistors (Z2, Z3, Z4, Z1),
-    corner 1 (the edge (2,3)) in that of (Z3, Z2, Z1, Z4). To leading order in b and Y:
-        corner 2: a = sqrt(s/t) T/(T+1) b,  d = sqrt(t/s) (T+1)/T b Y,  z = -x;
-        corner 1: a = sqrt(t/s) b,          d = sqrt(s/t) b Y,          z = -x,
-    with T = t/s. Returns, per size of |b| = |Y|, the largest relative deviations from these on random points of the
-    torus; they decrease like the square root of the size (float64 limits sizes below about 1e-7)."""
+def _far_corner_geometry(corner: int, region: str, angle: float):
+    """The square, T = t/s, the twistor order of the weighted chart at x_3, and the point of the corner chain of
+    Proposition T-double-prime at (b, Y, x, q), for corner 1 (the edge (2,3)) or corner 2 (the edge (3,4))."""
     from . import lorentzian_cusp as lc
     from . import lorentzian_edges as le
 
@@ -763,6 +757,21 @@ def far_end_chart_dictionary(corner: int, sizes=(1e-4, 1e-6), points: int = 40, 
         return root(b * A, 1 - b, r * np.cos(q), r * np.sin(q))
 
     order = [1, 2, 3, 0] if corner == 2 else [2, 1, 0, 3]
+    return Z[order], s, t, T, point
+
+
+def far_end_chart_dictionary(corner: int, sizes=(1e-4, 1e-6), points: int = 40, seed: int = 0,
+                             region: str = "--", angle: float = 1.1) -> dict:
+    """The far-end corner tori of Proposition T-double-prime (GATE_6_GLOBAL section 7) in the weighted chart at the next
+    cusp x_3 (Proposition T-quadruple-prime). Corner 2 (the edge (3,4)) in the chart of the twistors (Z2, Z3, Z4, Z1),
+    corner 1 (the edge (2,3)) in that of (Z3, Z2, Z1, Z4). To leading order in b and Y:
+        corner 2: a = sqrt(s/t) T/(T+1) b,  d = sqrt(t/s) (T+1)/T b Y,  z = -x;
+        corner 1: a = sqrt(t/s) b,          d = sqrt(s/t) b Y,          z = -x,
+    with T = t/s. Returns, per size of |b| = |Y|, the largest relative deviations from these on random points of the
+    torus; they decrease like the square root of the size (float64 limits sizes below about 1e-7)."""
+    from . import lorentzian_cusp as lc
+
+    Zc, s, t, T, point = _far_corner_geometry(corner, region, angle)
     ka, kd = ((np.sqrt(s / t) * T / (T + 1), np.sqrt(t / s) * (T + 1) / T) if corner == 2
               else (np.sqrt(t / s), np.sqrt(s / t)))
     rng = np.random.default_rng(seed)
@@ -773,12 +782,49 @@ def far_end_chart_dictionary(corner: int, sizes=(1e-4, 1e-6), points: int = 40, 
             b = size * np.exp(2j * pi * rng.uniform())
             Y = size * np.exp(2j * pi * rng.uniform())
             x = -np.exp(-1j * rng.uniform(-3, 3))
-            a, bb, cc, d = lc.chart_of_real_point(point(b, Y, x, rng.uniform(0, 2 * pi)), Z[order])
+            a, bb, cc, d = lc.chart_of_real_point(point(b, Y, x, rng.uniform(0, 2 * pi)), Zc)
             z = bb * cc / (a * d) - 1
             dev = [max(dev[0], abs(a / (b * ka) - 1)), max(dev[1], abs(d / (b * Y * kd) - 1)),
                    max(dev[2], abs(z / x + 1))]
         out[size] = {"a": dev[0], "d": dev[1], "z": dev[2]}
     return {"T": float(T), "deviations": out}
+
+
+def edge_divisor_chart_check(Y_sizes=(1e-8, 1e-10), b_sizes=(0.1, 0.25), points: int = 30, seed: int = 7,
+                             region: str = "--", angle: float = 1.1) -> dict:
+    """Lemma T3, part 1 (GATE_6_GLOBAL section 7): on the edge divisor Y = 0 the weighted chart at x_3 is exact, not
+    only to leading order. Corner 1: a (1-b)/b -> +-sqrt(T); corner 2: a (T+1-b)/b -> +-sqrt(T); both: chart z = -x,
+    with T = t/s. (The near end is `chart_dictionary`, on_divisor.) From the twistor chart, on random points of the
+    corner chain with |Y| and |b| as given. Returns per corner and per (|Y|, |b|): the relative spread of a times the
+    Moebius factor over b, |mean^2/T - 1|, the largest |z/x + 1|, and the spread of the linear form of
+    Proposition T-quadruple-prime (the control, which should be of order |b|). The first three fall like sqrt|Y|."""
+    from . import lorentzian_cusp as lc
+
+    rng = np.random.default_rng(seed)
+    out = {}
+    for corner in (1, 2):
+        Zc, s, t, T, point = _far_corner_geometry(corner, region, angle)
+        mob = (lambda b: b / (1 - b)) if corner == 1 else (lambda b: b / (T + 1 - b))
+        lin = (lambda b: b) if corner == 1 else (lambda b: b / (T + 1))
+        rows = {}
+        for Ysize in Y_sizes:
+            for bsize in b_sizes:
+                ks, kl, dz = [], [], []
+                for _ in range(points):
+                    b = bsize * np.exp(2j * pi * rng.uniform())
+                    Y = Ysize * np.exp(2j * pi * rng.uniform())
+                    x = -np.exp(-1j * rng.uniform(-3, 3))
+                    a, bb, cc, d = lc.chart_of_real_point(point(b, Y, x, rng.uniform(0, 2 * pi)), Zc)
+                    ks.append(a / mob(b))
+                    kl.append(a / lin(b))
+                    dz.append(abs((bb * cc / (a * d) - 1) / x + 1))
+                ks, kl = np.array(ks), np.array(kl)
+                m = ks.mean()
+                rows[(Ysize, bsize)] = {"spread": float(np.max(np.abs(ks / m - 1))),
+                                        "square": float(abs(m ** 2 / T - 1)), "z": float(max(dz)),
+                                        "linear_spread": float(np.max(np.abs(kl / kl.mean() - 1)))}
+        out[corner] = rows
+    return {"T": float(T), "corners": out}
 
 
 def torus_degrees(n: int = 16, R: float = 0.02, region: str = "--", angle: float = 1.1) -> dict:

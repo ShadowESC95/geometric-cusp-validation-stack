@@ -555,12 +555,22 @@ internal review):
      vertical chain over $`\beta=0`$ on which every holomorphic 5-form
      vanishes (GATE_6_GLOBAL, Theorem L; reviewed internally, two passes,
      with corrections). This is topological and needs none of the faces of
-     Proposition H; it uses Proposition H (a) in $`D`$ dimensions, whose
-     proof is written in four-dimensional notation.
+     Proposition H; it uses Proposition H (a) in $`D`$ dimensions. That is
+     now written out: Lemmas H1 and H2 hold with $`\rho\to\rho+m^2`$, the
+     frame weights in $`X-m^2`$ and the cusp balls in $`\mathbb R^{4+k}`$,
+     with the four-dimensional constants. For $`m>0`$ the swept chains
+     meet no cone for any $`t`$ (GATE_6_GLOBAL, after Theorem L; reviewed
+     internally, with corrections; checked at 1 983 wrong-side points at
+     60 digits, largest ratio $`2.8\times10^{-9}`$ against the bound 1).
    - Still missing:
      - the passage from this $`K`$ to the keyholes of A″, R and R′ as one
-       chain (Lemma S's construction again); inside $`X`$, with vertical
-       faces only;
+       chain. At each real base point Lemma S′'s keyhole is homotopic to
+       the fibre used downstream, away from the zeros (GATE_6_GLOBAL,
+       Proposition P′; reviewed internally, with corrections). That fibre
+       is R's keyhole outside the tubes and A″'s $`H`$ inside them, joined
+       on the tube boundaries. The chain $`C_{\rm tube}`$ swept by those
+       joins is not written. It is not vertical, and the form does not
+       vanish on it;
      - the absolute integrability of those keyholes. It comes from their
        own dominating functions where the circle is small relative to the
        distance to the other zeros, inside the tubes, and for
@@ -612,12 +622,21 @@ internal review):
      Those steps are A′, Lemma M, part 3 of R, the Cauchy steps at chart
      interfaces, and the faces they leave out (Lemma M's sweeps, the
      interface sweeps, the faces at $`\beta=0`$, $`F_0`$).
+   - *Hypothesis (ii) holds apart from the tube boundaries*
+     (GATE_6_GLOBAL, Lemma J and Proposition P′; reviewed internally, with
+     corrections). Each integral-only step is a sweep holomorphic in its
+     radial coordinate. Its side faces carry no holomorphic top form (Lemma
+     J) and are kept in $`\tilde R`$ without cancelling, so $`\tilde R`$ is
+     closed as a sum. Part 3 of R and A′ need no completion. A first draft
+     concluded that Lemma P holds without (i) and (ii); the review rejected
+     that, and the failure is recorded.
    - *Still needed:*
-     - (ii);
+     - the chain $`C_{\rm tube}`$ on the tube boundaries (item 1), to which
+       Proposition P′ reduces (i) and (ii);
      - the tameness of $`\tilde R`$ at $`K`$'s ends (at infinity, along the
        cone of $`x_3`$, at $`\rho\to0`$), to which Lemma P reduces the
        tameness of $`K`$;
-     - the 5-chains that identify the corner chains with the tubes (item 7).
+     - the caps of item 7 at $`\eta\ne0`$ (Lemma T3).
    - *A first draft was corrected.* It stated the lift only for the disc
      centred at 0, which does not carry three of the chains. It also
      claimed the class identity unconditionally, and that the tameness of
@@ -638,8 +657,11 @@ internal review):
    - The bottom of the line tube needs that pairing out to the radius
      where only the cusp's frame is on. There the earlier bound of step 4
      was measured to grow.
-   - The side of the line tube next to the cusps is argued, not checked
-     numerically.
+   - The side of the line tube next to the cusps was argued only. It is
+     now checked at $`x_2`$, on the review's exact local model: the
+     singular part over $`t\in(1-\delta,1)`$ is far below $`\delta`$ times
+     the integrand at the bottom time, and falls with $`\delta`$. A first
+     run failed on round-off; that is recorded.
    - Two predictions in the checks failed (growth by a factor 12.6 against
      at most 10, and one from a wrong pairing). They are recorded; the
      growth is $`\log^2`$ in four dimensions, and the faces decay in $`D`$
@@ -686,11 +708,23 @@ internal review):
      - The second edge piece is congruent to the first, by a proper
        rotation.
      - All of this is for both diagonals spacelike.
-   - Still open: $`\eta\ne0`$, where the torus is not a twisted cycle. The
-     statement is to be made for the lifted regularised local chains
-     $`\tilde A_c`$ of Lemma P, which are closed. And, for weights holomorphic
-     only near the segment, a variant of Proposition T″ that keeps the
-     bidisc's values of $`L`$ there.
+   - *At $`\eta\ne0`$* (GATE_6_GLOBAL, Lemma T3; reviewed internally, with
+     corrections). On the divisor of the edge the weighted chart is exact:
+     $`a`$ is a Möbius function of $`b`$ (or $`\beta`$) and $`z=-x`$ (or
+     $`-1/x`$), not only to leading order. So, with an Apollonius circle in
+     place of $`|b|=R_b`$, each corner chain is a tube over the geometric
+     cycle in the resolved coordinates, closed in $`\sigma=0`$. Hence each
+     $`\tilde A_c`$ is $`c_c`$ times that tube, modulo boundaries and chains
+     whose periods have at most a simple pole, for weights holomorphic on a
+     strip. Tubes joined by an equivariant homotopy that keeps its ends in
+     $`\sigma=0`$ give the same.
+   - Still open:
+     - the caps of example 36's own tube. Away from the caps it is such a
+       tube (numerically). It closes in $`\sigma=0`$ but not at $`\rho=0`$,
+       and within $`|1-x|=O(R_r^2)`$ of the caps the straight homotopy is
+       not defined;
+     - for weights holomorphic only near the segment, a variant of
+       Proposition T″ that keeps the bidisc's values of $`L`$ there.
 
 An attempt to assemble the argument in locally finite homology (the
 contour, the keyhole chain and the local propositions in one statement)
@@ -703,13 +737,16 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 - items 1, 2 and 3 as stated (item 1 for iterated integrals only);
 - item 5;
 - item 6 (Lemmas C and P);
-- item 7 at $`\eta=0`$;
+- item 7 at $`\eta=0`$, and at $`\eta\ne0`$ for the tubes of the resolved
+  coordinates (Lemma T3);
 - item 4's lift (Lemma P).
 
 Remaining:
-- item 4's chain-level completion of the integral-only steps;
+- the chain $`C_{\rm tube}`$ on the tube boundaries, to which Proposition
+  P′ reduces item 1's passage and item 4's chain-level completion;
 - the tameness of $`\tilde R`$;
-- the rest of item 7;
+- item 7: the caps of example 36's own tube at $`\eta\ne0`$, and weights
+  with branches at $`\eta\ne0`$;
 - then a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
@@ -790,8 +827,9 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above, of which item 4 (its chain-level completion),
-  the tameness of $`\tilde R`$ and item 7 at $`\eta\ne0`$ remain, and item 1
+- (b) is the ledger above, of which the chain $`C_{\rm tube}`$ (items 1
+  and 4), the tameness of $`\tilde R`$ and the caps of item 7 at
+  $`\eta\ne0`$ remain, and item 1
   holds only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at

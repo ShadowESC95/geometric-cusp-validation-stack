@@ -27,21 +27,26 @@ section 6. The open steps, roughly in the order they depend on each other:
 
 1. **The lifts.** Done for what is needed: Theorem L makes the lifts of the
    contour and its homotopies unnecessary, and Lemma P lifts the reduced
-   chains to $`X'=\{(x_0,m^2)\}`$. What remains is to complete the steps
-   proved only as identities of integrals (Proposition A′, Lemma M, part 3
-   of R, the Cauchy steps) to chain identities, with the faces they leave
-   out.
+   chains to $`X'=\{(x_0,m^2)\}`$. The steps proved only as identities of
+   integrals are chain identities apart from the tube boundaries (Lemma J,
+   Proposition P′). What remains is the chain $`C_{\rm tube}`$ on the tube
+   boundaries, which joins A″'s loop to R's keyhole.
 2. **The keyhole chain as a chain.** Its absolute integrability is done
-   (Lemma S′); the passage to the keyholes of the later propositions as one
-   chain is not.
+   (Lemma S′). The passage to the keyholes of the later propositions is a
+   homotopy at each base point (Proposition P′); as one chain it still
+   needs $`C_{\rm tube}`$ (item 1).
 3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
-   written out (Lemmas H5″, H7); a specialist check remains.
+   written out (Lemmas H5″, H7), with the side of the line tube now checked
+   numerically; a specialist check remains.
 4. **The tameness of the remainder** at the keyhole chain's ends (at
    infinity, along the cone of $`x_3`$, at $`\rho\to0`$). The twisted local
    system and non-resonance are done (Lemmas C and P).
 5. **The identification at $`\eta\ne0`$**, for the lifted regularised
    local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
-   diagonals spacelike, also for weights with branches).
+   diagonals spacelike, also for weights with branches). Lemma T3: each is
+   $`c_c`$ times the tube over the geometric cycle in the resolved
+   coordinates, modulo chains with at most simple poles. Open: the caps of
+   example 36's own tube, and weights with branches.
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.
