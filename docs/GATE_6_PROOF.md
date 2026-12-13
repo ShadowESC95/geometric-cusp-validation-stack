@@ -572,9 +572,15 @@ internal review):
        joins is now written for the edge piece $`0<\beta<1`$ (GATE_6_GLOBAL,
        Lemma A‴; reviewed internally, with corrections). Its joins are
        fixed in the fibre coordinates of the corner charts, so Lemma T2
-       regularises it with one circle at each corner. This is granted the
-       quarter claim of part 2 of R, whose proof is not written. The edge
-       piece $`-T<\beta<0`$ is asserted by relabelling and is not written;
+       regularises it with one circle at each corner. The quarter claim of
+       part 2 of R that it uses is proved at real base points (GATE_6_GLOBAL,
+       Proposition P′'s checks; reviewed internally, with corrections). It
+       needs $`R_y\ge R_xR_Y`$. The edge piece $`-T<\beta<0`$ is the first
+       piece of the relabelled square, times $`T^\eta`$ (GATE_6_GLOBAL,
+       Lemma O). It is checked slice by slice and for the joins around
+       $`(4,1)`$; the other chain-level statements are inherited at
+       $`T'=1/T`$, not checked there. Reviewed internally, with
+       corrections;
      - the absolute integrability of those keyholes. It comes from their
        own dominating functions where the circle is small relative to the
        distance to the other zeros, inside the tubes, and for
@@ -634,16 +640,17 @@ internal review):
      closed as a sum. Part 3 of R and A′ need no completion. A first draft
      concluded that Lemma P holds without (i) and (ii); the review rejected
      that, and the failure is recorded.
-   - *Hypotheses (i) and (ii) for the edge piece $`0<\beta<1`$*
-     (GATE_6_GLOBAL, Lemma A‴), granted the quarter claim of part 2 of R.
+   - *Hypotheses (i) and (ii) for both edge pieces* (GATE_6_GLOBAL,
+     Lemma A‴ and Lemma O), with the quarter claim of part 2 of R proved at
+     real base points. An earlier version placed the far corners of the
+     piece $`-T<\beta<0`$ at $`x_1`$; they are at $`x_4`$, and its near end
+     is at $`x_1`$.
    - *Still needed:*
-     - a written proof of the quarter claim, and the edge piece
-       $`-T<\beta<0`$ (its far corners at $`x_1`$ and the edge $`(3,4)`$
-       next to $`x_4`$);
      - the tameness of $`\tilde R`$ at $`K`$'s ends (at infinity, along the
        cone of $`x_3`$, at $`\rho\to0`$), to which Lemma P reduces the
        tameness of $`K`$;
-     - the caps of item 7 at $`\eta\ne0`$ (Lemma T3).
+     - a proof of the avoidance conditions for the homotopy at the caps of
+       item 7 (Lemma T3, part 5; checked numerically).
    - *A first draft was corrected.* It stated the lift only for the disc
      centred at 0, which does not carry three of the chains. It also
      claimed the class identity unconditionally, and that the tameness of
@@ -725,11 +732,18 @@ internal review):
      whose periods have at most a simple pole, for weights holomorphic on a
      strip. Tubes joined by an equivariant homotopy that keeps its ends in
      $`\sigma=0`$ give the same.
+   - Example 36's own tube is joined to such a tube at all three ends, the
+     caps included (GATE_6_GLOBAL, Lemma T3, part 5; reviewed internally,
+     with corrections).
+     - It closes in $`\sigma=0`$ but not at $`\rho=0`$. At the caps a
+       translation by $`\delta(a,d)=O(R_r^2)`$ comes first; it is exact
+       and has no component normal to the reflection.
+     - Then comes a straight homotopy in the resolved coordinates, landing
+       on the tube with degree 2 (the fold).
+     - The avoidance of the divisors and of $`\sigma=0`$, and $`L`$ in
+       $`N`$, are checked at samples, not proved.
    - Still open:
-     - the caps of example 36's own tube. Away from the caps it is such a
-       tube (numerically). It closes in $`\sigma=0`$ but not at $`\rho=0`$,
-       and within $`|1-x|=O(R_r^2)`$ of the caps the straight homotopy is
-       not defined;
+     - a proof of those avoidance conditions;
      - for weights holomorphic only near the segment, a variant of
        Proposition T″ that keeps the bidisc's values of $`L`$ there.
 
@@ -749,12 +763,13 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 - item 4's lift (Lemma P).
 
 Remaining:
-- for item 1's passage and item 4's chain-level completion: a written
-  proof of the quarter claim of part 2 of R, and the edge piece
-  $`-T<\beta<0`$ (the edge piece $`0<\beta<1`$ is Lemma A‴);
+- for item 1's passage and item 4's chain-level completion: the quarter
+  claim of part 2 of R at complex base points. It is proved at real base
+  points. The two edge pieces are Lemma A‴ and Lemma O;
 - the tameness of $`\tilde R`$;
-- item 7: the caps of example 36's own tube at $`\eta\ne0`$, and weights
-  with branches at $`\eta\ne0`$;
+- item 7: a proof of the avoidance conditions at the caps of example 36's
+  own tube (checked numerically), and weights with branches at
+  $`\eta\ne0`$;
 - then a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
@@ -835,10 +850,11 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above, of which the quarter claim and the second edge
-  piece (items 1 and 4), the tameness of $`\tilde R`$ and the caps of item
-  7 at $`\eta\ne0`$ remain, and item 1
-  holds only for iterated integrals;
+- (b) is the ledger above. Of it remain the tameness of $`\tilde R`$,
+  proofs of the conditions that are checked numerically (the quarter claim
+  at complex base points, the avoidance at the caps of item 7), and
+  weights with branches at $`\eta\ne0`$. Item 1 holds only for iterated
+  integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

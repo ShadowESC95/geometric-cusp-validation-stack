@@ -630,6 +630,50 @@ def tube_join_survey(Ts=(1.7, 4.0), betas=(0.1, 0.5, 0.9), s_values=(0.3, 1.0, 1
     return {"rows": rows, "largest_error": max(r["error"] for r in rows), "cases": sorted({r["case"] for r in rows})}
 
 
+def other_piece_slice(f, T: float, beta: float, rho: float, theta: float, n: int = 16) -> dict:
+    """Lemma O (GATE_6_GLOBAL section 7): a slice of the edge piece -T < beta < 0, computed directly, against the slice
+    of the edge piece 0 < beta' < 1 of the relabelled square (x1, x2, x3, x4) -> (x2, x1, x4, x3), where T' = 1/T,
+    beta' = -beta/T, L' = -L, alpha' = gamma - alpha, and t f(L)/prod x0i^2 = T^-2 t' f(-L')/prod y0i^2 (s = -1, t = -T;
+    lengths in units s' = -1). The factor T^-2 is for alpha-line integrals at corresponding base points; with the
+    measures of each labelling the piece itself carries T^eta.
+
+    The direct side uses the invariants x0i^2 = a_i (alpha - alpha_i), a_1 = a_2 = -beta, a_3 = 1 - beta,
+    a_4 = -(T + beta), each with -i0: the zeros of x01^2, x02^2, x03^2 lie above the real line, that of x04^2 below and
+    to the left of them. The line is turned by 45 degrees about the middle of the gap, passing above alpha_4 and below
+    the rest, and each logarithm is written with its cut pointing away from it. Returns both values, the relabelled
+    base point and slice_integrals' loop H there (A''s loop, which represents the slice only where A'' applies)."""
+    if not -T < beta < 0 or not rho > 0 or not T > 0:
+        raise ValueError("need -T < beta < 0, rho > 0 and T > 0")
+    c = 2 * np.sqrt(T * (1 + T))
+    kappa = np.sqrt(rho) * np.cos(theta)
+    a = np.array([-beta, -beta, 1 - beta, -(T + beta)])
+    zeros = np.array([-1 - rho / beta, -rho / beta, rho / (1 - beta), (-T * (1 - beta) - rho + c * kappa) / (T + beta)])
+    if not zeros[3] < zeros[:3].min():
+        raise ValueError("the zero of x04^2 is not the leftmost")
+    middle, h = 0.5 * (zeros[3] + zeros[:3].min()), 0.5 * (zeros[:3].min() - zeros[3])
+
+    def integrand(alpha):
+        logs = [np.log(a[i]) + np.log(zeros[i] - alpha) - 1j * pi for i in range(3)]
+        logs.append(np.log(-a[3]) + np.log(alpha - zeros[3]) - 1j * pi)
+        L = logs[1] + logs[3] - logs[0] - logs[2] - np.log(T)
+        product = np.prod([a[i] * (alpha - zeros[i]) for i in range(4)], axis=0)
+        return -T * f(L) / product
+
+    v, wv = _panels(n, np.linspace(0.0, np.log(1e13 / h), 40))
+    reach, jac = h * np.expm1(v), h * np.exp(v) * wv
+    tilt = np.exp(-0.25j * pi)                    # above alpha_4 on the left, below the rest on the right
+    direct = complex(tilt * (np.sum(jac * integrand(middle - reach * tilt)) + np.sum(jac * integrand(middle + reach * tilt))))
+
+    T_r, beta_r = 1 / T, -beta / T
+    gamma = beta - 1 + beta / T + c * kappa / T
+    rho_r = (rho + beta + beta * gamma) / T
+    kappa_r = (-rho / T + (1 - beta) * gamma / T + (T + beta) / T ** 2 + rho_r) / (2 * np.sqrt(T_r * (1 + T_r)))
+    theta_r = float(np.arccos(np.clip(kappa_r / np.sqrt(rho_r), -1.0, 1.0)))
+    out = slice_integrals(lambda L: f(-L), T_r, beta_r, rho_r, theta_r, n=n)
+    return {"direct": direct, "relabelled": out["real_line"] / T ** 2, "loop": out["loop"] / T ** 2,
+            "point": (T_r, beta_r, float(rho_r), theta_r), "transverse": float(rho_r - kappa_r ** 2)}
+
+
 def remaining_charts() -> dict:
     """Exact local forms in two charts of the keyhole chain outside the tube (sympy). All values True.
 

@@ -46,16 +46,22 @@ makes that class's regularisation unique for non-integer exponents
 (Lemma C), and the reduced-space chains lift to the complement (Lemma P).
 Still missing:
 - for the passage to the later keyholes and the chain-level versions of
-  the steps proved as identities of integrals: the edge piece
-  $`-T<\beta<0`$, and a written proof of the quarter claim of Proposition
-  R. The chain on the tube boundaries is written for the edge piece
-  $`0<\beta<1`$ (Lemma A‴);
+  the steps proved as identities of integrals: the quarter claim of
+  Proposition R at complex base points. It is proved at real base points,
+  and needs $`R_y\ge R_xR_Y`$. The chain on the tube boundaries is written
+  for the edge piece $`0<\beta<1`$ (Lemma A‴). The piece $`-T<\beta<0`$
+  is $`T^\eta`$ times the first piece of the relabelled square, with
+  $`T'=1/T`$ and $`L\to-L`$ (Lemma O). It is checked slice by slice and
+  for the joins around $`(4,1)`$; the rest is inherited from the first
+  piece at $`T'`$. Reviewed internally, with corrections;
 - the tameness of the remainder at the keyhole chain's ends;
-- at $`\eta\ne0`$, the caps of example 36's own tube. Each regularised
-  corner chain is $`c_c`$ times a tube over the geometric cycle in the
-  resolved coordinates (Lemma T3); joining that tube to example 36's is
-  done away from the caps only. Weights with branches at $`\eta\ne0`$ are
-  also open.
+- at $`\eta\ne0`$, a proof that the homotopy to example 36's own tube
+  avoids the divisors. Each regularised corner chain is $`c_c`$ times a
+  tube over the geometric cycle in the resolved coordinates (Lemma T3).
+  That tube is joined to example 36's at all three ends, the caps
+  included: a translation, then a straight homotopy of degree 2 (the
+  fold). The avoidance is checked at samples. Weights with branches at
+  $`\eta\ne0`$ are also open.
 
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.

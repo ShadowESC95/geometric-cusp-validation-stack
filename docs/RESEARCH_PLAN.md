@@ -31,13 +31,14 @@ section 6. The open steps, roughly in the order they depend on each other:
    integrals are chain identities apart from the tube boundaries (Lemma J,
    Proposition P′), and the chain $`C_{\rm tube}`$ on the tube boundaries,
    which joins A″'s loop to R's keyhole, is written for the edge piece
-   $`0<\beta<1`$ (Lemma A‴). What remains is that edge piece's reliance on
-   the quarter claim of Proposition R (its proof is not written) and the
-   edge piece $`-T<\beta<0`$.
+   $`0<\beta<1`$ (Lemma A‴). The piece $`-T<\beta<0`$ is the first piece
+   of the relabelled square (Lemma O). The quarter claim of Proposition R
+   is proved at real base points (it needs $`R_y\ge R_xR_Y`$). What remains
+   is that claim at complex base points.
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a
-   homotopy at each base point (Proposition P′), and one chain for the edge
-   piece $`0<\beta<1`$ (Lemma A‴); the rest is item 1.
+   homotopy at each base point (Proposition P′), and one chain for each
+   edge piece (Lemma A‴, Lemma O); the rest is item 1.
 3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
    written out (Lemmas H5″, H7), with the side of the line tube now checked
    numerically; a specialist check remains.
@@ -48,8 +49,10 @@ section 6. The open steps, roughly in the order they depend on each other:
    local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
    diagonals spacelike, also for weights with branches). Lemma T3: each is
    $`c_c`$ times the tube over the geometric cycle in the resolved
-   coordinates, modulo chains with at most simple poles. Open: the caps of
-   example 36's own tube, and weights with branches.
+   coordinates, modulo chains with at most simple poles. Example 36's own
+   tube is joined to it at all three ends, the caps included (checked
+   numerically). Open: a proof of the avoidance conditions of that
+   homotopy, and weights with branches.
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.

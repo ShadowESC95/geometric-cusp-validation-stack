@@ -544,3 +544,22 @@ def test_tube_joins_reproduce_the_real_line():
         if row["case"] != "no chord":
             assert row["without_arcs"] > 1e-4
         assert row["lips_exchanged"] > 1e-4
+
+
+def test_other_edge_piece_is_the_relabelled_first_piece():
+    """Lemma O: a slice of the edge piece -T < beta < 0, computed directly with the -i0 of each invariant, equals
+    T^-2 times the slice of the edge piece 0 < beta' < 1 of the relabelled square (T' = 1/T) with the weight f(-L);
+    with f(L) in place of f(-L) it does not."""
+    worst, control = 0.0, np.inf
+    for T in (0.5, 1.7, 4.0):
+        for bt in (-0.1, -0.5, -0.9):
+            for rho, theta in ((1e-3, 0.3), (0.05, 2.0)):
+                for p in (0.2, -0.35, 0.25 + 0.3j):
+                    out = tc.other_piece_slice(lambda L: np.exp(p * L), T, bt * T, rho, theta)
+                    assert 0 < out["point"][1] < 1 and out["transverse"] >= -1e-12
+                    worst = max(worst, abs(out["direct"] - out["relabelled"]) / abs(out["direct"]))
+                out = tc.other_piece_slice(lambda L: np.exp(0.2 * L), T, bt * T, rho, theta)
+                wrong = tc.slice_integrals(lambda L: np.exp(0.2 * L), *out["point"])["real_line"] / T ** 2
+                control = min(control, abs(wrong - out["direct"]) / abs(out["direct"]))
+    assert worst <= 1e-9
+    assert control > 1e-3
