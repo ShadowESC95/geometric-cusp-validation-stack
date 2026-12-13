@@ -29,12 +29,15 @@ section 6. The open steps, roughly in the order they depend on each other:
    contour and its homotopies unnecessary, and Lemma P lifts the reduced
    chains to $`X'=\{(x_0,m^2)\}`$. The steps proved only as identities of
    integrals are chain identities apart from the tube boundaries (Lemma J,
-   Proposition P′). What remains is the chain $`C_{\rm tube}`$ on the tube
-   boundaries, which joins A″'s loop to R's keyhole.
+   Proposition P′), and the chain $`C_{\rm tube}`$ on the tube boundaries,
+   which joins A″'s loop to R's keyhole, is written for the edge piece
+   $`0<\beta<1`$ (Lemma A‴). What remains is that edge piece's reliance on
+   the quarter claim of Proposition R (its proof is not written) and the
+   edge piece $`-T<\beta<0`$.
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a
-   homotopy at each base point (Proposition P′); as one chain it still
-   needs $`C_{\rm tube}`$ (item 1).
+   homotopy at each base point (Proposition P′), and one chain for the edge
+   piece $`0<\beta<1`$ (Lemma A‴); the rest is item 1.
 3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
    written out (Lemmas H5″, H7), with the side of the line tube now checked
    numerically; a specialist check remains.

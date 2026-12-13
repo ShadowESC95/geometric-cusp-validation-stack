@@ -1937,7 +1937,9 @@ bounded below in the scale of the chart. In the charts of part 1 this
 happens only for $`\nu\ge\tilde R`$: the zero of $`x_{02}^2`$ is at
 $`u_3=-\nu`$, that of $`x_{01}^2`$ at $`u_3=-\nu-(1-\beta)`$ and that of
 $`x_{04}^2`$ at a distance $`1-O(R+\sqrt{R\nu_1})`$, so one fixed
-$`r_0\le\tilde R/4`$ joins the lips. Near $`x_3`$ (part 2) the circle is
+$`r_0\le\tilde R/4`$ joins the lips. (With the joins of Lemma A‴ on the
+tube boundary, the circle is needed from $`\nu\ge\tilde R-r_0`$ on, where
+it first meets the outside of the tube.) Near $`x_3`$ (part 2) the circle is
 $`|u_3|=r_0(b^2+\tilde\rho)`$, fixed in the fibre of the $`b`$- and
 $`\lambda`$-charts, and the $`\alpha`$-chart has lips only. Then:
 
@@ -3811,8 +3813,9 @@ the weight $`F=z^p`$.
   - the tameness of $`K`$ (reduced by Lemma P to that of $`\tilde R`$ at
     $`K`$'s ends);
   - the chain-level completion of the reduced-space propositions (Lemma P,
-    hypotheses (i) and (ii), which Proposition P′ reduces to one chain on
-    the tube boundaries);
+    hypotheses (i) and (ii): given by Proposition P′ and Lemma A‴ for the
+    edge piece $`0<\beta<1`$, granted the quarter claim of part 2 of R; the
+    other edge piece is not written);
   - weights other than $`z^p`$.
 
 *Record* (criteria fixed before each run):
@@ -3972,8 +3975,10 @@ Two things remain:
 items 1 to 4.
 
 *What it does not settle.*
-- Hypotheses (i) and (ii). Proposition P′ below reduces them to one
-  chain, $`C_{\rm tube}`$, on the tube boundaries.
+- Hypotheses (i) and (ii). Proposition P′ and Lemma A‴ below give them
+  for the edge piece $`0<\beta<1`$, granted the quarter claim of part 2 of
+  R, whose proof is not written. The edge piece $`-T<\beta<0`$ is not
+  written.
 - $`F_0`$ and the faces at $`\beta=0`$ inside the identity.
 - The tameness of $`\tilde R`$ at $`K`$'s ends.
 - Proposition H (a) in $`D`$ dimensions: now written out, after Theorem L.
@@ -4121,27 +4126,31 @@ Lemma M, with $`A_1`$ satisfying Lemma M's third condition. Then:
      hypotheses above. Their ends lie in the divisors, in $`\{\mu=0\}`$, or
      at infinity ($`\alpha\to\infty`$, $`\rho\to\infty`$).
 
-*Not yet written: the chain $`C_{\rm tube}`$.* It lies on the boundaries
-of the tubes around $`(2,3)`$ and $`(3,4)`$, and joins $`H`$ to R's lips
-and circles. Part 2 of R refers to it ("the two differ by a chain on the
-tube boundary") but does not write it.
+*The chain $`C_{\rm tube}`$* (written in Lemma A‴ below, for the edge
+piece $`0<\beta<1`$). It lies on the boundaries of the tubes around
+$`(2,3)`$ and $`(3,4)`$, and joins $`H`$ to R's lips and circles. Part 2 of
+R refers to it ("the two differ by a chain on the tube boundary") but did
+not write it.
 - *Where it occurs.* With the present $`H`$ it occurs wherever
   $`\rho<1.4\beta(1-\beta)R_y`$. The same holds for the tube around
   $`(3,4)`$ for $`b\ge R_x`$; for $`b<R_x`$ the $`c`$-chart writes the join
   out.
 - *Why it matters.* It is not vertical, and the form does not vanish on
   it.
-- *Expected regularisation.* Its points are fixed in the coordinates
-  $`(y,x)`$, $`(Y,x)`$ and $`(U,P)`$. So next to the corners it should be
-  regularised by Lemma T2 with one circle and J2 side faces.
-- *A simpler route.* Take $`H`$ as the keyhole in $`x`$: the lips along
+- *Its regularisation.* Next to the corners its points are fixed in the
+  fibre coordinates of R′ (part 1) and of R's $`b`$-chart (part 2). So it
+  is regularised by Lemma T2, with one circle and J2 side faces; next to
+  the near corner only after the transverse average (Lemma A‴, item 4).
+- *A simpler route, not taken.* Take $`H`$ as the keyhole in $`x`$: the lips along
   $`(0,1)`$ and a fixed small circle round 0, as part 2 of R′ already
   does. Then the fibres inside and outside the tubes share their lips, and
   $`C_{\rm tube}`$ is confined to thin zones where a circle straddles a tube
   boundary.
 
-*Consequence.* Granted $`C_{\rm tube}`$, Lemma P's decomposition holds as
-locally finite chains in $`X'`$:
+*Consequence.* With $`C_{\rm tube}`$ (Lemma A‴), Lemma P's decomposition
+holds as locally finite chains in $`X'`$ for the edge piece
+$`0<\beta<1`$, granted the quarter claim of part 2 of R (below); the edge
+piece $`-T<\beta<0`$ is not written:
 
 ```math
 \pi_*(K+F_0)=\sum_c\tilde A_c+\tilde R+\partial W .
@@ -4196,6 +4205,240 @@ without hypotheses (i) and (ii). An internal review found four problems:
 - the list of faces was incomplete.
 
 The statement above is the corrected one.
+
+**Lemma A‴ (the joins on the tube boundaries: the chain $`C_{\rm tube}`$
+of Proposition P′).** Assume the hypotheses of Proposition P′, and take
+the edge piece $`0<\beta<1`$. At a real base point, write $`\alpha_c`$ and
+$`r_t`$ for the centre and the radius of a tube in the $`\alpha`$-line:
+- *The tube around $`(2,3)`$.* $`\alpha_c=\alpha_2`$, and $`r_t`$ is:
+  - $`\tilde R/(1-\beta)`$ next to the near corner ($`\beta<R`$), on R′'s
+    tube boundary $`|u_3+\nu|=\tilde R`$;
+  - $`R_y`$ in the middle;
+  - $`bR_Y`$ next to $`x_3`$, with $`b=1-\beta<R_b`$. Take $`R_b\ge R_x`$,
+    so that A″'s tube is $`bR_Y`$ on all of $`b<R_x`$.
+- *The tube around $`(3,4)`$.* $`\alpha_c=\alpha_4`$ and $`r_t=bR_Y`$, for
+  $`b\ge R_x`$. For $`b<R_x`$ the $`c`$-chart of Proposition R writes the
+  joins out.
+
+Let $`s=(\alpha_3-\alpha_c)/r_t`$, and let $`r_\alpha`$ be the radius in
+the $`\alpha`$-line of the circle of R or R′. With
+$`x=(\alpha-\alpha_3)/(\alpha-\alpha_c)`$, A″'s loop $`H`$ (the circle
+$`|x-0.3|=0.7`$) is the vertical line
+$`\operatorname{Re}\alpha=\alpha_c+(\alpha_3-\alpha_c)/1.4`$. It meets
+the tube exactly when $`s<1.4`$.
+
+Assume $`r_\alpha/r_t<1/3`$. This holds with room:
+- $`r_0/\tilde R\le1/4`$ next to the near corner (R′);
+- $`r_0(1+P)/R_Y\le1/5`$ in the $`b`$-chart, from $`r_0(1+A_1)\le R_Y/5`$;
+- at most 0.2 along the edge $`(3,4)`$ for $`b\ge R_x`$;
+- far less in the middle, where R's circle is capped.
+
+1. *The joined fibre.* For $`s<1.4`$, let $`F_b`$ be the following fibre,
+   oriented like the real $`\alpha`$-line:
+   - inside the tube, the chord of $`H`$, run downward (this is $`H`$
+     counterclockwise in $`x`$, as in A″);
+   - outside the tube, R's keyhole (the lips along $`(\alpha_3,\infty)`$
+     and the circle $`|\alpha-\alpha_3|=r_\alpha`$), as far as it lies
+     outside;
+   - the arcs $`J_b`$ of the tube boundary, run counterclockwise about
+     $`\alpha_c`$: from the keyhole's last point outside the tube (upper
+     side) to the upper end of the chord, and from the lower end of the
+     chord to the keyhole's first point outside (lower side).
+
+   There are three cases:
+   - $`s<1-r_\alpha/r_t`$: the lips cross the boundary on the real axis;
+   - $`|s-1|\le r_\alpha/r_t`$: R's circle crosses it. Here
+     $`r_\alpha/r_t<1/3`$ keeps the ends of the chord outside R's disc;
+   - $`s>1+r_\alpha/r_t`$: the keyhole stays outside. The arc runs from one
+     end of the chord to the other and closes it into a loop round the cap
+     of the tube to the right of $`H`$, which contains no zero.
+
+   For $`s\ge1.4`$, $`F_b`$ is R's keyhole. Within each region of the radii,
+   $`F_b`$ depends continuously on the base point, across the cases too.
+   Where the radii change ($`\beta=R`$, $`b=R_x`$), the jumps are J1 faces
+   over real base hypersurfaces; Proposition P′ lists them. Set
+   $`C_{\rm tube}=\bigcup_bJ_b`$, over the base points with $`s<1.4`$, for
+   both tubes.
+2. *$`F_b`$ is homotopic to Lemma S′'s keyhole $`K_b`$* in the
+   $`\alpha`$-line minus the zeros, with the branch continued along the
+   path.
+   - Both lie in the union of two sets, minus $`\alpha_3`$: the disc
+     $`|\alpha-\alpha_3|<D_b`$, with $`D_b`$ the distance to the nearest
+     other zero; and a neighbourhood of the closed half-plane to the right
+     of $`H`$.
+   - That union has $`\pi_1=\mathbb Z`$ and contains no other zero (A″, at
+     real base points). The two paths have the same ends and the same
+     winding about $`\alpha_3`$. In the second and third cases R's circle
+     stays in the half-plane, because $`r_\alpha/r_t<1/3`$.
+   - So $`\int_{F_b}=\int_{K_b}`$, and the 2-chains $`E_b`$ of Proposition
+     P′ exist with the joins included.
+   - Where $`s\ge1.4`$ the step rests on the quarter claim of part 2 of R,
+     whose proof is not written.
+   - The two keyholes do not, in general, differ by an annulus. Inside the
+     tube, R's circle encloses $`\alpha_c`$ when $`s<r_\alpha/r_t`$. It
+     crosses $`H`$ when $`r_\alpha>(2/7)s\,r_t`$. $`F_b`$ is unaffected,
+     since in the first case it does not use the circle.
+3. *$`C_{\rm tube}`$ lies in the complement, where A″'s bounds hold.*
+   - *The tube around $`(2,3)`$.* On the joins $`y=r_te^{i\varphi}`$ and
+     $`x=1-se^{-i\varphi}`$, with $`\cos\varphi\ge s/1.4`$ (they lie in
+     $`H`$'s disc). So $`|x|^2\le1-\tfrac37s^2<1`$.
+   - *The tube around $`(3,4)`$.* The same, with $`(Y,x)`$.
+   - *Distances.* In all three cases the joins keep a distance of at least
+     $`r_\alpha`$ from $`\alpha_3`$ and $`r_t`$ from $`\alpha_c`$. The other
+     zeros lie outside the closed unit disc of $`x`$.
+   - *Next to the near corner* $`|y|=\tilde R/(1-\beta)`$. So the bounds of
+     A″ and T′ are needed on $`|y|\le\tilde R/(1-R)`$. There is room: the
+     tube bound is 0.145 at $`\beta=0.05`$ ($`\tilde R=0.02`$, $`T=1.7`$).
+   - As $`s\to0`$ the joins tend to $`x=1`$, $`\rho=0`$. That is an end in
+     $`\sigma=0`$.
+4. *Regularisation.* In the chart of each corner the joins are fixed in
+   the fibre coordinates. So $`C_{\rm tube}`$ is $`(0,R)\times C_0`$ in the
+   radial coordinate, with $`C_0`$ independent of it.
+   - *Near corner* ($`\beta<R`$). In the chart of part 1 of R′, with fibre
+     $`(\nu,u_3,\vartheta)`$ and $`\nu=\rho/\beta`$, the following are
+     fixed: the boundary $`|u_3+\nu|=\tilde R`$, R′'s circle $`|u_3|=r_0`$,
+     the lips, and $`H`$ ($`x=u_3/(u_3+\nu)`$). Here $`s=\nu/\tilde R`$ and
+     $`r_\alpha/r_t=r_0/\tilde R`$.
+   - *First far corner* ($`b<R_x`$). In the $`b`$-chart of part 2 of R, with
+     fibre $`(P,U,\vartheta)`$, the following are fixed: $`|U+P|=R_Y`$,
+     R's circle $`|U|=r_0(1+P)`$, the lips, and $`H`$ ($`x=U/(U+P)`$).
+     - Here $`s=P/R_Y`$.
+     - The $`\lambda`$-chart has no joins: there $`P>A_1`$, so
+       $`s>1.4`$.
+     - The $`\alpha`$-chart's cut $`\alpha/b\le A_3`$ holds on the joins,
+       where $`|\alpha/b|\lesssim R_Y`$.
+   - *The tube around $`(3,4)`$, $`b<R_x`$.* The $`c`$-chart writes the
+     joins out, the same for every $`b`$. Their face at $`\beta=0`$ is a J1
+     face.
+   - *The form on $`(0,R)\times C_0`$* is $`(\text{radial})^{\lambda-1}`$
+     times a function holomorphic in the radial coordinate on the disc:
+     - $`x_{02}^2\propto u_3+\nu`$ (resp. $`U+P`$) has modulus
+       $`\tilde R`$ (resp. $`R_Y`$);
+     - $`x_{03}^2\propto u_3`$ (resp. $`U`$) is kept from 0 by the circle;
+     - $`x_{01}^2`$ and $`x_{04}^2`$ by the bounds of part 1 of R′ and
+       part 2 of R.
+
+     So Lemma T2 applies, as for the arcs $`B`$ of Proposition A″: one
+     circle at each corner, with J2 side faces. In the middle of the edge
+     $`(2,3)`$, and along the edge $`(3,4)`$ for $`b\ge R_x`$, there is no
+     circle and no pole.
+   - *Next to the near corner* the integrand is holomorphic in $`\beta`$
+     only after the transverse average; at a fixed angle it is holomorphic
+     in $`\sqrt\beta`$ (Lemma P, item 4). So the chain closes across the
+     slit only over the whole range of the angle (Lemma J, the J2 remark).
+     In the $`b`$-chart T2 holds at a fixed angle.
+   - *For $`-1<p<0`$* (Proposition R, with the lips into the zero) the joins
+     are the same without the circle. At $`(s,\varphi)=(1,0)`$ they meet
+     $`x_{03}^2=0`$, where the form is $`O(|U|^{-1-\operatorname{Re}p})`$.
+     That is integrable on $`C_0`$ in two dimensions, uniformly on the disc,
+     so Lemma T2 holds by domination.
+   - *The band next to the near corner* lies between A″'s boundary
+     $`|y|=R_y`$ and $`|y|=\tilde R/(1-\beta)`$.
+     - It is a holomorphic sweep (Proposition P′, item 2) when parametrised
+       by $`x\in H`$ with $`|y|`$ rescaled.
+     - Taken slice by slice, its end on $`|y|=R_y`$ is not analytic where
+       $`H`$ is tangent to that circle.
+   - *Weights that are not entire.* Inside the tube, part 3 of A″ must use
+     the $`c`$-chart's $`H`$ (the keyhole in $`x`$), which its "lips
+     allowed" permits.
+   - *An amendment to part 1 of R′.* With the joins on its boundary, R′'s
+     circle is needed from $`\nu\ge\tilde R-r_0`$ on, where it first meets
+     the outside of the tube, not only from $`\nu\ge\tilde R`$.
+5. *Consequence, for the edge piece $`0<\beta<1`$.* $`C_{\rm tube}`$ is the
+   chain that Proposition P′ left unwritten.
+   - With it, hypotheses (i) and (ii) of Lemma P hold for this edge piece,
+     with $`A_1`$ satisfying Lemma M's third condition, granted:
+     - the quarter claim of part 2 of R (its proof is not written);
+     - the faces at $`\beta=0`$, kept in $`\tilde R`$ as Proposition P′
+       lists them.
+   - The edge piece $`-T<\beta<0`$ is asserted by relabelling and is not
+     written. That includes its far corners at $`x_1`$ and the edge
+     $`(3,4)`$ next to $`x_4`$.
+   - Still open: the tameness of $`\tilde R`$, and the absolute
+     integrability of the downstream keyholes.
+
+*Checks* (criteria fixed before each run). At each base point the joined
+fibre is integrated in the $`\alpha`$-line: the lips with the branch of
+each side, R's circle, the arcs graded towards $`\alpha_3`$, and the
+chord. It is compared with the integral over the real $`\alpha`$-line
+with $`-i0`$ (`twisted_cycle.slice_integrals`, which uses neither the
+tube nor $`H`$). Weights: $`1`$, $`L^2+\pi^2`$, $`z^{0.2}`$. $`T=1.7`$ and
+4.
+- *The tube around $`(2,3)`$.* $`\beta\in\{0.02,0.1,0.5,0.9,0.98\}`$; $`s`$
+  from 0.02 to 1.6, including the zone where R's circle straddles the
+  boundary; four angles.
+  - 1020 points, covering all three cases (432, 228, 240, and 120 with no
+    chord).
+  - Largest relative difference $`1.9\times10^{-9}`$ (bound $`10^{-7}`$).
+  - On the joins the distance to $`\alpha_3`$ is never below R's circle,
+    and the other zeros are at least $`12r_t`$ away.
+- *The tube around $`(3,4)`$.* $`\beta\in\{0.5,0.8,0.9\}`$, with base points
+  next to the edge (at fixed $`\beta`$ the edge is the single point
+  $`\rho_*=b^2T/(T+1)`$, $`\vartheta=0`$ of the slice).
+  - 1080 points, largest difference $`8.2\times10^{-10}`$.
+  - The other zeros are at least $`34r_t`$ away.
+  - Here the loop of `slice_integrals` (A″'s $`H`$ for the tube around
+    $`(2,3)`$) differs from the real line by up to 1.05, as it should: it
+    encloses $`\alpha_4`$, where part 1 of A″ does not apply.
+- *Controls, which must fail.*
+  - Leaving out the arcs fails at 0.986 and 0.988 of the points with arcs.
+  - Exchanging the branches of the two lips must fail too (see the record).
+- *In the repository* (`twisted_cycle.tube_join` and `tube_join_survey`,
+  with a test; criteria fixed in the test). 96 rows: $`T=1.7`$ and 4,
+  $`\beta\in\{0.1,0.5,0.9\}`$, $`s\in\{0.3,1,1.2,1.6\}`$, two angles, the
+  weights $`z^{0.2}`$ and $`L^2+\pi^2`$. All four cases occur; the largest
+  difference is $`1.7\times10^{-10}`$ (bound $`10^{-7}`$); both controls
+  change the value by at least 0.011 at every row.
+- *Scope of these runs.* They test items 1 to 3 at A″'s radius $`R_y`$,
+  with R's circle capped ($`r_\alpha/r_t\approx0.002`$ next to the near
+  corner). They do not test the radii of item 4. The bound
+  $`|x|\le0.999911`$ they report is the analytic bound at $`s=0.02`$.
+- *Internal review, at the radii of item 4* (its own implementation, 35
+  digits). Base points: the near corner at $`\beta=0.005`$, on
+  $`|u_3+\nu|=\tilde R`$ with $`r_0/\tilde R=1/4`$ (the largest R′ allows);
+  and the first far corner at $`b=0.005`$, in the $`b`$-chart. Weights
+  $`z^{0.3+0.4i}`$ and $`L^2+\pi^2`$; 32 base points.
+  - $`F_b`$ against Lemma S′'s keyhole: $`6.7\times10^{-36}`$. That keyhole
+    against a turned real line: $`2.6\times10^{-36}`$.
+  - On every arc sample, $`|x|^2\le1-\tfrac37s^2`$ and the distance to
+    $`\alpha_3`$ is at least $`r_\alpha`$.
+  - The joins are fixed in $`(\nu,u_3)`$ and in $`(P,U)`$ to
+    $`3\times10^{-35}`$ across three radial values. With the circle fixed in
+    $`\alpha`$ instead, the junction moves by $`2\times10^{-4}`$.
+  - Running the arcs clockwise fails at all 64 points (the control).
+  - At 4 of the 32 points R's circle encloses $`\alpha_2`$, and at 8 it
+    crosses $`H`$. These are the cases that defeat an annulus argument.
+- *Lemma T2 on $`C_0`$* (the same review; $`\eta=0.3`$, $`T=1.7`$,
+  $`z^{0.3+0.4i}`$).
+  - Near corner, with the angle averaged: the segment equals the circle
+    over $`e^{2\pi i\eta}-1`$ to $`4\times10^{-16}`$.
+  - At a fixed angle it misses by $`1.4\times10^{-2}`$. This is the
+    control: there the integrand is holomorphic in $`\sqrt\beta`$ only.
+  - $`b`$-chart, at a fixed angle: $`6\times10^{-12}`$, with
+    $`e^{4\pi i\eta}`$.
+
+*Record.*
+- *The first run failed its control.* Exchanging the branches of the lips
+  changed the result at only 0.663 of the points, against 0.9 required. The
+  weight 1 is single-valued, so the exchange cannot change it, and it is a
+  third of the points. The rerun restricted the control to the branched
+  weights, with the criterion fixed before it, and gave 0.994 and 1.000.
+  Everything else passed in both runs.
+- *What the internal review found in the draft:*
+  - item 2 argued from an annulus between the two keyholes, which is false
+    inside the tube;
+  - the constant of the bound on $`|x|`$ was 0.43, not $`3/7`$;
+  - the condition on $`r_\alpha/r_t`$ was missing;
+  - continuity was claimed across the changes of radius;
+  - item 4 applied Lemma T2 at a fixed angle next to the near corner;
+  - the consequence was stated for both edge pieces and without the
+    quarter claim.
+
+  Its first version of item 4 also put the joins next to the near corner on
+  A″'s $`R_y`$, with R's circle fixed in $`\alpha`$. That is not fixed in
+  the fibre coordinates.
+
+  The statement above is the corrected one.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 
@@ -5223,7 +5466,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps). Tameness is reduced to that of the remainder, not removed; reviewed internally, with corrections | Lemma P |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′ and Lemma A‴ give for the edge piece $`0<\beta<1`$, granted the quarter claim of part 2 of R; the other edge piece is not written. Tameness is reduced to that of the remainder, not removed; reviewed internally, with corrections | Lemma P, Proposition P′, Lemma A‴ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the

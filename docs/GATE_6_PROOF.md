@@ -569,8 +569,12 @@ internal review):
        Proposition P′; reviewed internally, with corrections). That fibre
        is R's keyhole outside the tubes and A″'s $`H`$ inside them, joined
        on the tube boundaries. The chain $`C_{\rm tube}`$ swept by those
-       joins is not written. It is not vertical, and the form does not
-       vanish on it;
+       joins is now written for the edge piece $`0<\beta<1`$ (GATE_6_GLOBAL,
+       Lemma A‴; reviewed internally, with corrections). Its joins are
+       fixed in the fibre coordinates of the corner charts, so Lemma T2
+       regularises it with one circle at each corner. This is granted the
+       quarter claim of part 2 of R, whose proof is not written. The edge
+       piece $`-T<\beta<0`$ is asserted by relabelling and is not written;
      - the absolute integrability of those keyholes. It comes from their
        own dominating functions where the circle is small relative to the
        distance to the other zeros, inside the tubes, and for
@@ -630,9 +634,12 @@ internal review):
      closed as a sum. Part 3 of R and A′ need no completion. A first draft
      concluded that Lemma P holds without (i) and (ii); the review rejected
      that, and the failure is recorded.
+   - *Hypotheses (i) and (ii) for the edge piece $`0<\beta<1`$*
+     (GATE_6_GLOBAL, Lemma A‴), granted the quarter claim of part 2 of R.
    - *Still needed:*
-     - the chain $`C_{\rm tube}`$ on the tube boundaries (item 1), to which
-       Proposition P′ reduces (i) and (ii);
+     - a written proof of the quarter claim, and the edge piece
+       $`-T<\beta<0`$ (its far corners at $`x_1`$ and the edge $`(3,4)`$
+       next to $`x_4`$);
      - the tameness of $`\tilde R`$ at $`K`$'s ends (at infinity, along the
        cone of $`x_3`$, at $`\rho\to0`$), to which Lemma P reduces the
        tameness of $`K`$;
@@ -742,8 +749,9 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 - item 4's lift (Lemma P).
 
 Remaining:
-- the chain $`C_{\rm tube}`$ on the tube boundaries, to which Proposition
-  P′ reduces item 1's passage and item 4's chain-level completion;
+- for item 1's passage and item 4's chain-level completion: a written
+  proof of the quarter claim of part 2 of R, and the edge piece
+  $`-T<\beta<0`$ (the edge piece $`0<\beta<1`$ is Lemma A‴);
 - the tameness of $`\tilde R`$;
 - item 7: the caps of example 36's own tube at $`\eta\ne0`$, and weights
   with branches at $`\eta\ne0`$;
@@ -827,9 +835,9 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above, of which the chain $`C_{\rm tube}`$ (items 1
-  and 4), the tameness of $`\tilde R`$ and the caps of item 7 at
-  $`\eta\ne0`$ remain, and item 1
+- (b) is the ledger above, of which the quarter claim and the second edge
+  piece (items 1 and 4), the tameness of $`\tilde R`$ and the caps of item
+  7 at $`\eta\ne0`$ remain, and item 1
   holds only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at

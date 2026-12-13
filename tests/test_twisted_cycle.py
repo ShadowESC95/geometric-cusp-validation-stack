@@ -530,3 +530,17 @@ def test_transverse_segment_lift():
     assert out["monodromy_point"] < 1e-25 and out["monodromy_factor"] < 1e-25
     assert out["corner2_on_segments"] < 1e-25 and out["corner2_invariants"] < 1e-25
     assert out["corner2_alpha_spread"] > 1e-6
+
+
+def test_tube_joins_reproduce_the_real_line():
+    """Lemma A‴ (GATE_6_GLOBAL section 7): A″'s loop inside the tube around (2,3), R's keyhole outside it and the
+    arcs of the tube boundary between them give the integral over the real alpha line, in all four cases (lips
+    across the boundary, R's circle across it, the keyhole outside, no chord), for z^0.2 and log^2 z + pi^2. Leaving
+    out the arcs, or exchanging the branches of the two lips, must change the value."""
+    out = tc.tube_join_survey()
+    assert out["cases"] == ["circle straddles", "keyhole outside", "lips cross", "no chord"]
+    assert out["largest_error"] <= 1e-7
+    for row in out["rows"]:
+        if row["case"] != "no chord":
+            assert row["without_arcs"] > 1e-4
+        assert row["lips_exchanged"] > 1e-4

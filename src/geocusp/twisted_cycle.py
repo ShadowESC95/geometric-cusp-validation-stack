@@ -521,6 +521,115 @@ def slice_integrals(f, T: float, beta: float, rho: float, theta: float, centre: 
             "zeros": [float(a_1), float(a_w), float(a_4), float(a_3)]}
 
 
+def _graded(a: float, b: float, h: float, n: int = 30):
+    """Nodes on [a, b], graded geometrically towards a on the scale h."""
+    v, wv = _panels(24, np.linspace(0.0, np.log1p((b - a) / h), n + 1))
+    return a + h * np.expm1(v), h * np.exp(v) * wv
+
+
+def tube_join(f, T: float, beta: float, rho: float, theta: float, tube: str = "23", radius: float = 0.02,
+              circle: float | None = None, control: str | None = None, centre: float = 0.3) -> dict:
+    """Lemma A‴ (GATE_6_GLOBAL section 7) at one real base point of the edge piece 0 < beta < 1: the integral over
+    the joined fibre F_b, oriented like the real alpha line, of t f(L)/(x01^2 x02^2 x03^2 x04^2) (s = -1, t = -T).
+
+    F_b is A″'s loop H (the vertical line Re alpha = alpha_c + (alpha_3 - alpha_c)/(2 (1 - centre))) inside the tube
+    |alpha - alpha_c| < radius, run downward; R's keyhole (the lips along (alpha_3, oo) with the branch of each side,
+    and the circle |u3| = circle, that is |alpha - alpha_3| = circle/(1 - beta)) outside it; and the arcs of the
+    tube boundary, run counterclockwise about alpha_c, between them. The tube is around (2,3) (alpha_c = alpha_2)
+    or around (3,4) (alpha_c = alpha_4). The default circle is R's, min(0.002 (b^2 + rho/beta), 0.1^2 0.02/5).
+    control "arcs" leaves the arcs out and "lips" exchanges the branches of the two lips; both must change the
+    value. Returns the value, slice_integrals' integral over the real line (which uses neither the tube nor H),
+    the case, and s = (alpha_3 - alpha_c)/radius."""
+    if tube not in ("23", "34"):
+        raise ValueError("tube is '23' or '34'")
+    c = 2 * np.sqrt(T * (1 + T))
+    a_w, a_1, a_3 = -rho / beta, -1 - rho / beta, rho / (1 - beta)
+    a_4 = (-T * (1 - beta) - rho + c * np.sqrt(rho) * np.cos(theta)) / (T + beta)
+    if not max(a_w, a_4) < a_3:
+        raise ValueError("the zeros of x03^2 and x04^2 coincide or are in the wrong order")
+    cen = a_w if tube == "23" else a_4
+    if circle is None:
+        circle = min(0.002 * ((1 - beta) ** 2 + rho / beta), 0.1 ** 2 * 0.02 / 5)
+    r_al = circle / (1 - beta)
+    sign = -1 if control == "lips" else 1
+
+    def g(alpha, side=0):
+        l3 = np.log(a_3 - alpha) if side == 0 else np.log(np.abs(alpha - a_3)) - 1j * pi * side * sign
+        log = (np.log(alpha - a_w) + np.log(alpha - a_4) + np.log(T + beta) - np.log(alpha - a_1) - l3
+               - np.log(1 - beta) - np.log(T))
+        product = beta * (alpha - a_w) * beta * (alpha - a_1) * (1 - beta) * (alpha - a_3) * (-(T + beta)) * (alpha - a_4)
+        return -T * f(log) / product
+
+    def lip(A, side):                                  # from A to +oo along the cut, rightward
+        u, w = _graded(0.0, 1e13 * max(1.0, abs(A)), max(min(abs(A - a_3), r_al), 1e-14), 60)
+        return np.sum(w * g(A + u, side))
+
+    def circ(psi0, psi1):                              # about alpha_3, counterclockwise
+        q, w = _panels(24, np.linspace(psi0, psi1, 13))
+        return np.sum(w * 1j * r_al * np.exp(1j * q) * g(a_3 + r_al * np.exp(1j * q)))
+
+    def arc(phi0, phi1, near_end):                     # tube boundary, counterclockwise, graded towards alpha_3
+        if control == "arcs":
+            return 0.0
+        if near_end is None:
+            q, w = _panels(24, np.linspace(phi0, phi1, 13))
+        else:
+            near, far = (phi0, phi1) if near_end == 0 else (phi1, phi0)
+            d_near = max(min(abs(cen + radius * np.exp(1j * near) - a_3), radius), 1e-15)
+            u, w = _graded(0.0, abs(far - near), d_near / radius, 40)
+            q = near + np.sign(far - near) * u
+        return np.sum(w * 1j * radius * np.exp(1j * q) * g(cen + radius * np.exp(1j * q)))
+
+    d = a_3 - cen
+    chord = cen + d / (2 * (1 - centre))
+    total = 0.0 + 0.0j
+    if chord - cen < radius:
+        phi_c = np.arccos((chord - cen) / radius)
+        v, w = _panels(24, np.linspace(-radius * np.sin(phi_c), radius * np.sin(phi_c), 13))
+        total -= np.sum(w * 1j * g(chord + 1j * v))
+        if d + r_al <= radius:
+            case = "lips cross"
+            total += arc(0.0, phi_c, 0) + arc(-phi_c, 0.0, 1) - lip(cen + radius, 1) + lip(cen + radius, -1)
+        elif d - r_al < radius:
+            case = "circle straddles"
+            psi = np.arccos(np.clip((radius ** 2 - d ** 2 - r_al ** 2) / (2 * d * r_al), -1, 1))
+            phi_q = np.angle(a_3 + r_al * np.exp(1j * psi) - cen)
+            total += (-lip(a_3 + r_al, 1) + circ(0.0, psi) + arc(phi_q, phi_c, 0) + arc(-phi_c, -phi_q, 1)
+                      + circ(2 * pi - psi, 2 * pi) + lip(a_3 + r_al, -1))
+        else:
+            case = "keyhole outside"
+            total += -lip(a_3 + r_al, 1) + circ(0.0, 2 * pi) + lip(a_3 + r_al, -1) + arc(-phi_c, phi_c, None)
+    else:
+        case = "no chord"
+        total += -lip(a_3 + r_al, 1) + circ(0.0, 2 * pi) + lip(a_3 + r_al, -1)
+    ref = slice_integrals(f, T, beta, rho, theta, centre=centre, n=16)["real_line"]
+    return {"joined": complex(total), "real_line": ref, "case": case, "s": d / radius}
+
+
+def tube_join_survey(Ts=(1.7, 4.0), betas=(0.1, 0.5, 0.9), s_values=(0.3, 1.0, 1.2, 1.6), thetas=(0.3, 2.0),
+                     exponent: float = 0.2) -> dict:
+    """Lemma A‴: the joined fibre against the real line over a grid of base points next to the tube around (2,3)
+    (radius 0.02, or (1 - beta) 0.02 for beta > 1/2), for the weights z^exponent and L^2 + pi^2, with the two
+    controls. s = 1 puts R's circle across the tube boundary; s = 1.6 leaves H outside the tube."""
+    weights = {"z^p": lambda L: np.exp(exponent * L), "L^2+pi^2": lambda L: L ** 2 + pi ** 2}
+    rows = []
+    for T in Ts:
+        for beta in betas:
+            radius = 0.02 if beta <= 0.5 else (1 - beta) * 0.02
+            for s_target in s_values:
+                rho = s_target * radius * beta * (1 - beta)
+                for theta in thetas:
+                    for name, f in weights.items():
+                        out = tube_join(f, T, beta, rho, theta, "23", radius)
+                        scale = max(1.0, abs(out["real_line"]))
+                        miss = {k: abs(tube_join(f, T, beta, rho, theta, "23", radius, control=k)["joined"]
+                                       - out["real_line"]) / scale for k in ("arcs", "lips")}
+                        rows.append({"T": T, "beta": beta, "s": out["s"], "theta": theta, "weight": name,
+                                     "case": out["case"], "error": abs(out["joined"] - out["real_line"]) / scale,
+                                     "without_arcs": miss["arcs"], "lips_exchanged": miss["lips"]})
+    return {"rows": rows, "largest_error": max(r["error"] for r in rows), "cases": sorted({r["case"] for r in rows})}
+
+
 def remaining_charts() -> dict:
     """Exact local forms in two charts of the keyhole chain outside the tube (sympy). All values True.
 

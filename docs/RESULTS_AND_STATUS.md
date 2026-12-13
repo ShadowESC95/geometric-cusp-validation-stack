@@ -45,9 +45,11 @@ keyhole chain are one class (Theorem L). A normal-crossings compactification
 makes that class's regularisation unique for non-integer exponents
 (Lemma C), and the reduced-space chains lift to the complement (Lemma P).
 Still missing:
-- one chain on the tube boundaries. Proposition P′ reduces to it the
-  passage to the later keyholes and the chain-level versions of the steps
-  proved as identities of integrals;
+- for the passage to the later keyholes and the chain-level versions of
+  the steps proved as identities of integrals: the edge piece
+  $`-T<\beta<0`$, and a written proof of the quarter claim of Proposition
+  R. The chain on the tube boundaries is written for the edge piece
+  $`0<\beta<1`$ (Lemma A‴);
 - the tameness of the remainder at the keyhole chain's ends;
 - at $`\eta\ne0`$, the caps of example 36's own tube. Each regularised
   corner chain is $`c_c`$ times a tube over the geometric cycle in the
