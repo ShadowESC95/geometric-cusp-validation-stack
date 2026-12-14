@@ -62,13 +62,13 @@ Each was reviewed internally, with corrections. Still missing:
   boundaries (argued, not checked). For the remainder's solid chains it is
   Lemma W and Proposition W, for $`-1<p<0`$, continued in $`p`$ (reviewed
   internally, with corrections);
-- at $`\eta\ne0`$, a proof that the homotopy to example 36's own tube
-  avoids the divisors. Each regularised corner chain is $`c_c`$ times a
-  tube over the geometric cycle in the resolved coordinates (Lemma T3).
-  That tube is joined to example 36's at all three ends, the caps
-  included: a translation, then a straight homotopy of degree 2 (the
-  fold). The avoidance is checked at samples. Weights with branches at
-  $`\eta\ne0`$ are also open.
+- at $`\eta\ne0`$, weights with branches. Each regularised corner chain
+  is $`c_c`$ times a tube over the geometric cycle in the resolved
+  coordinates (Lemma T3). That tube is joined to example 36's at all three
+  ends, the caps included: a translation, then a straight homotopy of
+  degree 2 (the fold). That the homotopy avoids the divisors is now
+  proved for small $`R_r`$ (Lemma T3, part 6; reviewed internally, with
+  corrections), with no explicit bound on $`R_r`$.
 
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.

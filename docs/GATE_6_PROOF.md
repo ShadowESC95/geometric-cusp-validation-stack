@@ -652,9 +652,10 @@ internal review):
        not checked). For $`\tilde R`$'s solid chains at $`K`$'s ends it is
        Lemma W and Proposition W, for $`-1<p<0`$, continued in $`p`$ as
        $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
-       (reviewed internally, with corrections);
-     - a proof of the avoidance conditions for the homotopy at the caps of
-       item 7 (Lemma T3, part 5; checked numerically).
+       (reviewed internally, with corrections).
+   - The avoidance conditions for the homotopy at the caps of item 7 are
+     proved for small $`R_r`$ (Lemma T3, part 6; reviewed internally, with
+     corrections).
    - *A first draft was corrected.* It stated the lift only for the disc
      centred at 0, which does not carry three of the chains. It also
      claimed the class identity unconditionally, and that the tameness of
@@ -746,9 +747,10 @@ internal review):
      - Then comes a straight homotopy in the resolved coordinates, landing
        on the tube with degree 2 (the fold).
      - The avoidance of the divisors and of $`\sigma=0`$, and $`L`$ in
-       $`N`$, are checked at samples, not proved.
+       $`N`$, are proved for $`R_r`$ below some $`R_0`$ (GATE_6_GLOBAL,
+       Lemma T3, part 6, with part 4 read in $`(\kappa,\sigma)`$ along the
+       translation), and checked at samples. No explicit $`R_0`$ is given.
    - Still open:
-     - a proof of those avoidance conditions;
      - for weights holomorphic only near the segment, a variant of
        Proposition T″ that keeps the bidisc's values of $`L`$ there.
 
@@ -773,9 +775,8 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 Remaining:
 - the tameness of $`\tilde R`$'s faces and of $`C_{\rm tube}`$ (argued, not
   checked; the solid chains are Proposition W);
-- item 7: a proof of the avoidance conditions at the caps of example 36's
-  own tube (checked numerically), and weights with branches at
-  $`\eta\ne0`$;
+- item 7: weights with branches at $`\eta\ne0`$ (the avoidance at the caps
+  of example 36's own tube is proved for small $`R_r`$, Lemma T3, part 6);
 - then a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
@@ -856,12 +857,9 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above. Of it remain the tameness of $`\tilde R`$'s faces (its solid chains are
-  Proposition W),
-  a proof of the condition that is checked numerically (the avoidance at
-  the caps of item 7; the quarter claim at complex base points is now
-  Lemma Q), and
-  weights with branches at $`\eta\ne0`$. Item 1 holds only for iterated
+- (b) is the ledger above. Of it remain the tameness of $`\tilde R`$'s
+  faces (its solid chains are Proposition W) and weights with branches at
+  $`\eta\ne0`$. Item 1 holds only for iterated
   integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at

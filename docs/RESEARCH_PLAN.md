@@ -56,9 +56,10 @@ section 6. The open steps, roughly in the order they depend on each other:
    diagonals spacelike, also for weights with branches). Lemma T3: each is
    $`c_c`$ times the tube over the geometric cycle in the resolved
    coordinates, modulo chains with at most simple poles. Example 36's own
-   tube is joined to it at all three ends, the caps included (checked
-   numerically). Open: a proof of the avoidance conditions of that
-   homotopy, and weights with branches.
+   tube is joined to it at all three ends, the caps included; the
+   avoidance conditions of that homotopy are proved for small $`R_r`$
+   (Lemma T3, part 6; reviewed internally, with corrections). Open:
+   weights with branches, and an explicit bound on $`R_r`$.
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.

@@ -1134,7 +1134,7 @@ divisor), and $`c_c=c_{\lambda_1}c_{\lambda_2}`$.
      such a homotopy. At $`\eta=0`$ the identity gives only $`T\sim T'`$,
      which is weaker than the statement in $`H_4(U)`$.
 
-5. *The tube of the chart* (checked numerically, the caps included).
+5. *The tube of the chart* (the caps included; the avoidance is part 6).
    Example 36's own tube is the tube for the chart's tubular structure:
    $`|r|=R_r`$ with $`(a,z,\theta)`$ fixed, $`b=ru`$, $`c=ra(z+1)/u`$,
    $`d=r^2`$. It is invariant under $`\nu\to-\nu`$, so an equivariant
@@ -1180,7 +1180,8 @@ divisor), and $`c_c=c_{\lambda_1}c_{\lambda_2}`$.
      - It leaves $`\nu`$, and so $`\sigma=\nu^2+\mu`$, unchanged, so the
        loop ends and the angle ends stay in $`\sigma=0`$.
      - The interior stays off $`\sigma=0`$ and the monodromies are kept as
-       long as the divisors are avoided. That is checked, not proved.
+       long as the divisors are avoided. Part 6 proves this for small
+       $`R_r`$, with part 4 read in $`(\kappa,\sigma)`$.
      - After it the cap lies at $`x=1`$, $`\rho=0`$, and the transverse curve
        at fixed $`(a,z,r)`$ winds once round $`\rho=0`$ down to the cap.
    - *H2, a straight homotopy in the resolved coordinates* to the tube of
@@ -1220,13 +1221,173 @@ divisor), and $`c_c=c_{\lambda_1}c_{\lambda_2}`$.
        period is not zero.
    - *Proved:* the ends stay in $`\sigma=0`$; the compatibility with the
      flip; the caps; the landing on $`T_C`$.
-   - *Checked rather than proved:*
+   - *Proved in part 6, for small $`R_r`$:*
      - that H1 and H2 avoid the divisors and keep $`L`$ in $`N`$;
      - that $`x_t\ne1`$ and $`\operatorname{Re}\vartheta_t\in(0,\pi)`$ in
        the interior;
-     - that $`P_t/P_0`$ stays off the cut of the root:
-       $`|\arg|\le0.0023`$ at $`R_r=10^{-4}`$, 0.037 at $`10^{-3}`$;
+     - that $`P_t/P_0`$ stays off the cut of the root
+       ($`|\arg|\le0.0023`$ at $`R_r=10^{-4}`$, 0.037 at $`10^{-3}`$);
      - the covering.
+
+6. *The conditions of part 4 for H1 and H2* (proved for small $`R_r`$;
+   reviewed internally, with corrections). Fix $`T`$, $`\eta`$, the strip
+   margin $`\delta_0`$ and radii $`R_a`$, $`R_b`$, $`R_Y`$ admissible for
+   part 2. There is $`R_0>0`$, depending on these, such that for
+   $`0<R_r<R_0`$ H1 and H2 satisfy the conditions of part 4, read as below,
+   and the end map of H2 is a local diffeomorphism of degree 2.
+   - *How the conditions are read for H1.* H1 moves $`x_\parallel`$
+     ($`\kappa`$, and $`\alpha`$ at corner 2) at fixed $`\nu`$.
+     - Next to a cap it passes through $`\rho=0`$ with $`\sigma\ne0`$: there
+       the centred transverse coordinate $`\zeta`$ or $`\zeta'`$ vanishes,
+       $`x=1`$, and $`\vartheta`$ is infinite.
+     - This happens at every end, on a three-dimensional set next to the
+       cap. At $`T=5.59`$ it reaches $`|z+1|`$ of about $`0.09`$, $`65`$ and
+       $`8\,R_r^2`$ at the near end and corners 1 and 2.
+     - It is not a divisor. On the reduced space $`Z`$, in coordinates
+       $`(\alpha,\beta,\kappa,\sigma)`$, the form is
+       $`c_\eta\sigma^{\eta-1/2}f(L)`$ over the invariants, and $`\rho`$
+       enters only through them. In $`(\rho,\vartheta)`$ the factor
+       $`\rho^\eta\sin^{2\eta}\vartheta`$ is $`\sigma^\eta`$, and a loop
+       round $`\rho=0`$ at fixed $`\sigma\ne0`$ has no monodromy.
+
+     So part 4 is read with $`(\kappa,\sigma)`$ in place of
+     $`(\rho,\vartheta)`$, with the same blow-ups in $`b`$ and $`Y`$, which
+     is the space Lemma P lifts from. Monodromies are homotopy invariant on
+     $`Z`$ minus $`\sigma=0`$ and the divisors, so the cutting along the
+     circles goes through. The conditions are: no zero of an invariant,
+     $`L`$ in $`N`$, and $`\sigma\ne0`$ in the interior.
+
+     The condition $`x\ne1`$ matters where the chain is written in
+     $`(\rho,\vartheta)`$, that is along H2, where $`x_t=1`$ would give
+     $`P_t=0`$ and so $`\sigma=0`$.
+   - *One chart for the whole tube.* Put $`(b,c,d)=(ru,rv,r^2)`$ in the
+     chart: the chart of the weighted blow-up at the orbifold point of its
+     fibre.
+     - Example 36's tube is $`|a|=R_a`$, $`|r|=R_r`$, $`uv=a(z+1)`$ with
+       $`z`$ on the loop, and $`|u|=|v|`$. Its cap is $`u=v=0`$, and it
+       lies in
+       $`K=\{|a|=R_a,\ |u|,|v|\le\sqrt{2R_a},\ |a-uv|\ge R_a/2,\ 0\le t\le1\}`$,
+       since $`a-uv=-az`$ there.
+     - At the near end $`ad-bc=r^2(a-uv)`$ is proportional to
+       $`x_{02}^2`$, so $`uv=a`$ is excluded. At the corners $`Y/r^2`$ is a
+       unit on all of $`K`$.
+     - The chart point, the shift $`t\,\delta(a,r^2)`$ and the normalised
+       resolved coordinates $`m`$, $`Y/r^2`$, $`x`$, $`\zeta/r`$,
+       $`\zeta'/r`$ are holomorphic in $`(a,r,u,v,t)`$ near $`r=0`$ on
+       $`K`$. The transverse coordinates vanish on the edge line
+       $`b=c=d=0`$.
+     - So on the tube and along H1 each of them is within $`C|r|`$ of its
+       value at $`r=0`$, with $`C`$ independent of $`R_r`$, the cap
+       included.
+   - *The values at $`r=0`$.*
+     - By part 1, $`|m|=k`$ and $`x=\hat x(z)`$.
+     - A change of $`b`$ (of $`c`$) on the edge moves the point in the
+       $`\alpha`$-plane ($`\beta`$-plane) through it, whose transverse
+       direction is $`e\pm in`$. So $`\zeta/r=g(a)u+O(r)`$ and
+       $`\zeta'/r=g'(a)v+O(r)`$.
+     - With part 1's reflection, $`e^{2i\vartheta}=e^{2i(\theta-\theta_0)}`$
+       where $`|u|=|v|`$.
+     - These values do not depend on $`t`$. The shift is one vector for
+       the whole fibre, of size $`O(r^2)`$, and it gives the cap point the
+       same $`(b,Y)`$ at $`t=0`$ and $`t=1`$.
+     - $`b`$ is linear in the point, so it does not move. $`Y`$ is
+       quadratic, so along the segment it moves by $`O(r^4)`$ at the cap,
+       and by $`O(r^3)`$ at the other points of the fibre, which lie within
+       $`O(r)`$ of it.
+     - $`\zeta`$ and $`\zeta'`$ move by $`O(r^2)`$.
+   - *The cap.* After H1, $`\zeta=\zeta'=0`$ at $`u=v=0`$ (the vertex).
+     - So $`1-x`$, a unit times $`\zeta\zeta'/r^2`$, vanishes to second
+       order in $`(u,v)`$. So does $`1-\hat x`$, which is $`uv/(uv-a)`$ at
+       the near end and $`uv/a`$ at the corners.
+     - Since $`x-\hat x`$ also vanishes at $`r=0`$, $`x-\hat x=r\,N`$ with
+       $`N`$ holomorphic and of second order in $`(u,v)`$.
+     - On the tube $`|u|^2=|v|^2=|uv|`$ and $`|1-\hat x|\ge|uv|/(3R_a)`$, so
+
+       ```math
+       |x-\hat x|\le C\,R_r\,|1-\hat x| .
+       ```
+   - *$`x_t\ne1`$.* With $`\log\hat x`$ on the loop's branch:
+     - $`\operatorname{dist}(\log\hat x,2\pi i\mathbb Z)\ge c\,|1-\hat x|`$;
+     - $`|\log(x/\hat x)|\le C'R_r|1-\hat x|`$.
+
+     For $`C'R_r<c`$ the segment from $`\log x`$ to $`\log\hat x`$, on which
+     $`\log x_t`$ runs, avoids $`2\pi i\mathbb Z`$.
+   - *$`\operatorname{Re}\vartheta_t\in(0,\pi)`$.*
+     - At the angle ends $`\nu=0`$, so $`\vartheta`$ is 0 or $`\pi`$
+       exactly.
+     - In Plücker form, after H1,
+       $`e^{2i\vartheta}e^{-2i(\theta-\theta_0)}-1`$ is $`r`$ times a
+       combination of $`u`$ and $`v`$ with coefficients holomorphic in
+       $`a`$, plus $`O(r^2)`$. It is smooth in $`(a,r,u,v)`$ and in the
+       phase $`u/v`$.
+     - With $`u=|u|e^{i\theta}`$ and $`v=|v|e^{i(\varphi-\theta)}`$,
+       $`\partial_\theta=i(u\partial_u-v\partial_v)`$ on holomorphic
+       functions, bounded also as $`|u|\to0`$. So the $`\theta`$-derivative
+       of $`\vartheta-(\theta-\theta_0)`$ is $`O(R_r)`$.
+     - The linear coefficients are the centred transverse coordinates of
+       the cusp $`x_4`$ (near end) or $`x_1`$ (corners). At corner 1,
+       $`x_1=x_2-p_1`$ lies on the frame's axis, so the deviation there is
+       $`O(R_r^2)`$.
+     - Hence
+       $`|\vartheta-(\theta-\theta_0)|\le CR_r\min(\theta-\theta_0,\pi-\theta+\theta_0)`$,
+       and $`\operatorname{Re}\vartheta_t=\operatorname{Re}\vartheta\in(0,\pi)`$
+       inside. Then $`|\sin\vartheta_t|\ge|\sin\operatorname{Re}\vartheta|>0`$.
+   - *$`\sigma\ne0`$ in the interior.*
+     - Along H1, $`\sigma=\nu^2`$ does not depend on $`t`$. So it is
+       nonzero in the interior because it is nonzero at $`t=1`$, the case
+       $`t=0`$ of H2.
+     - Along H2, $`\sigma_t`$ is a unit times $`P_t\sin^2\vartheta_t`$, and
+       $`P_t`$ is a unit times $`(1-x_t)Y_t`$. Both factors are nonzero by
+       the two items above.
+   - *$`P_t/P_0`$ off the cut.* $`P_t/P_0`$ is the product of three
+     factors:
+     - a Möbius factor, positive up to $`1+O(R_r)`$;
+     - $`Y_t/Y=(R/|Y|)^t>0`$;
+     - $`(1-x_t)/(1-x)`$, which is $`1+O(R_r)`$ by the cap estimate.
+
+     So $`\arg(P_t/P_0)=O(R_r)`$.
+   - *The invariants.* By Propositions T′ and T″ each invariant is a
+     monomial in $`\beta`$ or $`b`$, $`y`$ or $`Y`$, and $`x`$, times a unit.
+     - The units are:
+       - $`1+y`$, $`1-\beta`$ and $`x_{04}^2/t`$ at the near end;
+       - $`1-b`$, $`1+bY`$ and $`N`$ at corner 1;
+       - $`T+1-b`$, $`W`$ and $`x_{01}^2`$ at corner 2.
+     - On $`E`$ they are $`(1,1-\beta,1-\beta)`$, $`(1-b,1,1)`$ and
+       $`(T+1-b,\,T/(T+1),\,-(T+1-b)/(T+1))`$.
+     - Along both homotopies $`|Y|=O(R_r^2)`$ and $`\sqrt P=O(R_r)`$, so
+       each unit stays within $`O(R_r)`$ of its value on $`E`$, and is
+       nonzero. (T′'s assumption $`|x|=1`$ is not needed.)
+     - The monomial coordinates are nonzero along H2: moduli are
+       interpolated geometrically at fixed argument, and $`x_t`$ runs on
+       the logarithmic segment.
+     - Along H1 each invariant is $`r^k`$ times a function that at $`r=0`$
+       does not vanish and does not depend on $`t`$. So
+       $`I_t/I_0=1+O(R_r)`$.
+   - *$`L`$ in $`N`$.* At every end $`L=\log(-1/x)+\log(\text{units})`$
+     (T′, T″), and the units' combination equals 1 on $`E`$. So
+     $`L=\log(-1/x)+O(R_r)`$ on both tubes and along both homotopies.
+     There $`\operatorname{Re}\log(-1/x)=O(R_r)`$, and
+     $`|\operatorname{Im}\log(-1/x)|\le\pi+O(R_r)`$ on the loop's branch,
+     so $`L`$ is in $`N`$ for small $`R_r`$.
+   - *The covering.* Take the parameter domain: the torus of
+     $`(\arg a,\arg r)`$ at fixed $`\theta`$, times
+     $`[\theta_0,\theta_0+\pi]`$.
+     - At $`r=0`$ the end map
+       $`(\arg a,\theta,\arg r)\mapsto(\arg m,\operatorname{Re}\vartheta,\arg Y)`$
+       is $`(\arg m_0(a),\ \theta-\theta_0,\ 2\arg r+\arg\hat Y)`$.
+     - It is triangular with diagonal $`(1,1,2)`$. So it has degree 2,
+       relative to the angle ends, and is a local diffeomorphism.
+     - The end map is $`C^1`$-close to it, uniformly, and takes angle ends
+       to angle ends. So for small $`R_r`$ it has the same degree and is a
+       local diffeomorphism.
+
+   No explicit $`R_0`$ is given. The checks below pass, but they do not
+   bound $`R_0`$. They pass:
+   - at $`R_r=10^{-3}`$ to $`10^{-5}`$ at $`T=2.66`$, with one scaling
+     criterion failed (corner 1's angle deviation is $`O(R_r^2)`$);
+   - at $`10^{-3}`$ at $`T=0.41`$;
+   - from $`2\times10^{-3}`$ to $`3\times10^{-6}`$ at $`T=5.59`$ (internal
+     review).
 
 *Checks of the caps* (criteria fixed before the run; the '--' square at
 angle 1.1, $`T=2.66`$; 50 digits).
@@ -1298,6 +1459,61 @@ angle 1.1, $`T=2.66`$; 50 digits).
     counted the sine criterion as evidence, and did not state the degree
     or the scope.
 
+*Checks of part 6* (criteria fixed before each run).
+- *Scaling.*
+  - Setting: the '--' square at angle 1.1 ($`T=2.66`$), 40 digits,
+    $`R_r=10^{-3},10^{-4},10^{-5}`$. Samples: 6 points $`(a,r)`$; 18 values
+    of $`z`$, with $`|z+1|`$ from 1 down to $`R_r^4`$; 9 angles.
+  - Every bound holds. At $`R_r=10^{-3}`$ the largest values are:
+    - $`|\log(x/\hat x)|`$ over the distance to $`2\pi i\mathbb Z`$: 0.016;
+    - $`|\arg(P_t/P_0)|`$: 0.015;
+    - the invariants along H1: within $`e^{\pm0.018}`$.
+  - The cap ratio, $`x/\hat x`$, the invariants along H1 and $`L`$ along
+    both homotopies scale with slope 1.00 in $`R_r`$, at every end.
+    $`|\partial_c\zeta|/|\partial_b\zeta|`$ at the cap scales with slope
+    2.0.
+  - *Failed:* at corner 1 the angle deviation has slope 2.0, against the
+    pre-set interval $`[0.8,1.2]`$. The criterion fixed the order instead
+    of testing a bound. The review traced this to the linear term that
+    vanishes at corner 1.
+  - Control: without H1 the cap ratio at $`|z+1|\le R_r^3`$ is between 57
+    and $`5\times10^6`$, so it fails, as required.
+- *Internal review*, with its own code ('--' square at angle 0.8,
+  $`T=5.59`$).
+  - *Laurent test in $`r`$* of the normalised coordinates on $`K`$: the
+    negative coefficients are at most $`10^{-35}`$ relative. It found the
+    counterexample $`uv=a`$ at the near end ($`x_{02}^2=0`$, $`Y\equiv0`$),
+    which gave the corrected $`K`$.
+  - *Scaling*, constant from $`R_r=2\times10^{-3}`$ to $`3\times10^{-6}`$,
+    at the near end, corner 1 and corner 2:
+    - $`|x-\hat x|/|1-\hat x|`$: 0.92, 24.0 and 9.37 times $`R_r`$;
+    - $`|L-\log(-1/x)|`$: at most 0.89, 23.8 and 9.4 times $`R_r`$;
+    - the end map's Jacobian: within 0.88, 22.6 and 9.0 times $`R_r`$ of
+      the one at $`r=0`$, with $`\det`$ in $`[1.995,2.005]`$ and the stated
+      windings.
+  - *Crossings* of $`\rho=0`$ along H1, at all three ends (48, 108 and 100
+    samples): $`x=1`$ there, $`\nu\ne0`$, and the invariants move by at most
+    $`1.2\times10^{-5}`$.
+  - *Controls*, which fail as required: without H1 the cap ratio is at
+    least 296, and $`\vartheta(\pi)\ne\pi`$ at every deep sample.
+  - *Its own failed criteria*, kept:
+    - a Laurent criterion with no floor, which failed on two components of
+      the shift that are identically zero;
+    - a relative error at a point where $`\hat x\approx10^{-51}`$ (the
+      absolute error is $`3.7\times10^{-43}`$);
+    - two precision thresholds, $`10^{-35}`$ and $`10^{-30}`$, missed by
+      rounding (at 90 digits the same quantities are $`9\times10^{-75}`$ and
+      $`2\times10^{-66}`$).
+- *Record.*
+  - The earlier checks of the caps did not test $`x\ne1`$ along H1. The
+    crossing of $`\rho=0`$ was found while preparing this part.
+  - The draft of part 6:
+    - included $`uv=a`$ in $`K`$;
+    - derived the angle at $`r=0`$ from part 1, which gives only that
+      $`\vartheta`$ is real where $`|u|=|v|`$;
+    - placed the crossing set at the near end only;
+    - read the checks as a bound on $`R_0`$.
+
 *What it settles.* For weights holomorphic on a strip, both diagonals
 spacelike and $`0<\eta<\tfrac12`$: each $`\tilde A_c`$ is $`c_c`$ times the
 tube over $`C`$ in the resolved coordinates (exact on $`E`$), modulo
@@ -1311,12 +1527,12 @@ against $`R_a`$.
 - The straight homotopy lands on $`T_C`$ exactly, with degree 2 (the
   fold).
 - That the homotopy avoids the divisors and $`\sigma=0`$ and keeps $`L`$
-  in $`N`$ is checked at samples, not proved: at $`T=2.66`$, and
-  $`T=0.41`$ in the internal review, with $`R_r`$ from $`10^{-3}`$ to
-  $`10^{-5}`$.
+  in $`N`$ is proved for $`R_r`$ below some $`R_0`$ (part 6, with part 4
+  read in $`(\kappa,\sigma)`$ along H1). It is also checked at samples, at
+  $`T=2.66`$, $`0.41`$ and $`5.59`$ (the radii are listed at the end of
+  part 6).
 
-*What it does not settle.* A proof of part 4's avoidance conditions for
-the homotopy of part 5. Weights holomorphic only
+*What it does not settle.* An explicit $`R_0`$. Weights holomorphic only
 near the segment (the variant of T″ that keeps the bidisc's values of
 $`L`$ in $`N`$, as at $`\eta=0`$). The hypotheses of Lemma P's
 consequence.
@@ -4159,8 +4375,8 @@ items 1 to 4.
   the solid chains; the faces and $`C_{\rm tube}`$ are argued, not checked.
 - Proposition H (a) in $`D`$ dimensions: now written out, after Theorem L.
 - Item 7 at $`\eta\ne0`$: stated for the $`\tilde A_c`$ in Lemma T3,
-  except weights with branches. Its part 5, the caps included, is checked
-  numerically, not proved.
+  except weights with branches. Its part 5, the caps included, is proved
+  for small $`R_r`$ (part 6; reviewed internally, with corrections).
 - Weights other than $`z^p`$.
 
 *Checks* (`twisted_cycle.transverse_segment_checks`; criteria fixed before
