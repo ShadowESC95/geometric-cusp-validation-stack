@@ -44,17 +44,24 @@ In locally finite twisted homology of the complement the contour and the
 keyhole chain are one class (Theorem L). A normal-crossings compactification
 makes that class's regularisation unique for non-integer exponents
 (Lemma C), and the reduced-space chains lift to the complement (Lemma P).
-Still missing:
-- for the passage to the later keyholes and the chain-level versions of
-  the steps proved as identities of integrals: the quarter claim of
-  Proposition R at complex base points. It is proved at real base points,
-  and needs $`R_y\ge R_xR_Y`$. The chain on the tube boundaries is written
-  for the edge piece $`0<\beta<1`$ (Lemma A‴). The piece $`-T<\beta<0`$
-  is $`T^\eta`$ times the first piece of the relabelled square, with
-  $`T'=1/T`$ and $`L\to-L`$ (Lemma O). It is checked slice by slice and
-  for the joins around $`(4,1)`$; the rest is inherited from the first
-  piece at $`T'`$. Reviewed internally, with corrections;
-- the tameness of the remainder at the keyhole chain's ends;
+The passage to the later keyholes and the chain-level versions of the
+steps proved as identities of integrals rest on one chain on the tube
+boundaries:
+- it is written for the edge piece $`0<\beta<1`$ (Lemma A‴);
+- the piece $`-T<\beta<0`$ is $`T^\eta`$ times the first piece of the
+  relabelled square, with $`T'=1/T`$ and $`L\to-L`$ (Lemma O). It is
+  checked slice by slice and for the joins around $`(4,1)`$; the rest is
+  inherited from the first piece at $`T'`$;
+- the quarter claim of Proposition R that it uses is proved at real base
+  points (it needs $`R_y\ge R_xR_Y`$) and at complex ones, with
+  $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$ (Lemma Q).
+
+Each was reviewed internally, with corrections. Still missing:
+- $`F_0`$ and the faces at $`\beta=0`$ inside that identity;
+- the tameness of the remainder's faces and of the chain on the tube
+  boundaries (argued, not checked). For the remainder's solid chains it is
+  Lemma W and Proposition W, for $`-1<p<0`$, continued in $`p`$ (reviewed
+  internally, with corrections);
 - at $`\eta\ne0`$, a proof that the homotopy to example 36's own tube
   avoids the divisors. Each regularised corner chain is $`c_c`$ times a
   tube over the geometric cycle in the resolved coordinates (Lemma T3).

@@ -674,6 +674,77 @@ def other_piece_slice(f, T: float, beta: float, rho: float, theta: float, n: int
             "point": (T_r, beta_r, float(rho_r), theta_r), "transverse": float(rho_r - kappa_r ** 2)}
 
 
+def _square_vectors(T, dps: int = 80):
+    """Explicit Minkowski vectors of the square (x2 = 0, 2 p1.p2 = s = -1, x24^2 = t = -T) at dps digits."""
+    import mpmath as mp
+    mp.mp.dps = dps
+    T = mp.mpf(T)
+    e = [mp.matrix([1 if i == j else 0 for i in range(4)]) for j in range(4)]
+    p1, p2 = (e[0] + e[3]) / 2, -(e[0] - e[3]) / 2
+    xs = [-p1, 0 * e[0], p2, T * p1 - T * p2 + mp.sqrt(T * (T + 1)) * e[1]]
+    return mp, p1, p2, e[1], e[2], xs
+
+
+def chain_point_boundary(alpha, beta, rho, T: float = 1.7, theta=0.7, t=0.3, at_infinity: bool = False,
+                         dps: int = 80) -> dict:
+    """Boundary functions of Lemma C at a point of the lifted keyhole chain (Proposition W).
+
+    x0 = alpha p1 + beta p2 + kappa e + nu n, kappa = sqrt(rho) cos theta, sigma = rho sin^2 theta, nu = sqrt(sigma) t,
+    mu = sigma (1 - t^2), m = sqrt(mu) (Lemma P's segment). Returns the cones X.X_i, X^+ (T_inf) and m (Y), divided by
+    alpha at infinity, and the local coordinates of P0: B = -(x0^2 - mu)/alpha and the transverse c, d, u = (kappa, nu,
+    m)/alpha. Complex alpha, beta, rho are allowed."""
+    mp, p1, p2, e1, e2, xs = _square_vectors(T, dps)
+    md = lambda a, b: a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+    alpha, beta, rho = mp.mpmathify(alpha), mp.mpmathify(beta), mp.mpmathify(rho)
+    kappa = mp.sqrt(rho) * mp.cos(theta)
+    sigma = rho * mp.sin(theta) ** 2
+    nu, mu = mp.sqrt(sigma) * t, sigma * (1 - t * t)
+    x0 = alpha * p1 + beta * p2 + kappa * e1 + nu * e2
+    norm = alpha if at_infinity else 1
+    cones = [-(md(x0 - xi, x0 - xi) - mu) / 2 / norm for xi in xs]
+    out = {"T1": cones[0], "T2": cones[1], "T3": cones[2], "T4": cones[3], "Tinf": 1 / norm, "Y": mp.sqrt(mu) / norm}
+    out["B"] = -(md(x0, x0) - mu) / alpha
+    out["transverse"] = [kappa / alpha, nu / alpha, mp.sqrt(mu) / alpha]
+    return out
+
+
+def boundary_orders(family, T: float = 1.7, at_infinity: bool = False, taus=(1e-6, 1e-8)) -> dict:
+    """Orders of vanishing of the boundary functions along a family tau -> (alpha, beta, rho): slopes of log|f|
+    between the two values of tau (Proposition W's inventory)."""
+    import mpmath as mp
+    vals = [chain_point_boundary(*family(mp.mpf(tau)), T=T, at_infinity=at_infinity) for tau in taus]
+    d = mp.log(mp.mpf(taus[1])) - mp.log(mp.mpf(taus[0]))
+    return {k: float((mp.log(abs(vals[1][k])) - mp.log(abs(vals[0][k]))) / d)
+            for k in ("T1", "T2", "T3", "T4", "Tinf", "Y")}
+
+
+def quarter_complex_c(b, P, theta, T: float):
+    """Lemma M's base coordinate c continued to complex b (Lemma Q): the zero of x04^2 in U = u3/b^2 is -c(b),
+    c(b) = (T+1)((w - k cos theta)^2 + k^2 sin^2 theta)/(T+1-b), w = sqrt((1-b)P), k = sqrt(T/(T+1))."""
+    k = np.sqrt(T / (T + 1))
+    w = np.sqrt((1 - np.asarray(b, dtype=complex)) * P)
+    return (T + 1) * ((w - k * np.cos(theta)) ** 2 + k ** 2 * np.sin(theta) ** 2) / (T + 1 - b)
+
+
+def quarter_complex_c_from_vectors(b: complex, P: float, theta: float, T: float, dps: int = 30) -> complex:
+    """The same zero computed from explicit Minkowski vectors: x0 = alpha p1 + beta p2 + kappa e, beta = 1 - b,
+    rho = beta P b^2, kappa = b sqrt(beta P) cos theta, alpha = b U + rho/b; (x0 - x4)^2 - mu is linear in U."""
+    mp, p1, p2, e1, _, xs = _square_vectors(T, dps)
+    md = lambda a, c: a[0] * c[0] - a[1] * c[1] - a[2] * c[2] - a[3] * c[3]
+    b = mp.mpc(b)
+    beta = 1 - b
+    rho = beta * P * b ** 2
+    kappa = b * mp.sqrt(beta * P) * mp.cos(theta)
+    sigma = rho - kappa ** 2
+
+    def f(U):
+        x0 = (b * U + rho / b) * p1 + beta * p2 + kappa * e1
+        d = x0 - xs[3]
+        return md(d, d) - sigma
+    f0, f1 = f(0), f(1)
+    return complex(f0 / (f1 - f0))
+
+
 def remaining_charts() -> dict:
     """Exact local forms in two charts of the keyhole chain outside the tube (sympy). All values True.
 

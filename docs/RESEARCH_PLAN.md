@@ -33,8 +33,9 @@ section 6. The open steps, roughly in the order they depend on each other:
    which joins A″'s loop to R's keyhole, is written for the edge piece
    $`0<\beta<1`$ (Lemma A‴). The piece $`-T<\beta<0`$ is the first piece
    of the relabelled square (Lemma O). The quarter claim of Proposition R
-   is proved at real base points (it needs $`R_y\ge R_xR_Y`$). What remains
-   is that claim at complex base points.
+   is proved at real base points (it needs $`R_y\ge R_xR_Y`$) and, with
+   $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$, at complex
+   ones (Lemma Q; reviewed internally, with corrections).
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a
    homotopy at each base point (Proposition P′), and one chain for each
@@ -44,7 +45,12 @@ section 6. The open steps, roughly in the order they depend on each other:
    numerically; a specialist check remains.
 4. **The tameness of the remainder** at the keyhole chain's ends (at
    infinity, along the cone of $`x_3`$, at $`\rho\to0`$). The twisted local
-   system and non-resonance are done (Lemmas C and P).
+   system and non-resonance are done (Lemmas C and P). Lemma W and
+   Proposition W give it for the solid chains, for $`-1<p<0`$, continued
+   in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
+   (reviewed internally, with corrections). What remains is the faces of
+   the remainder and $`C_{\rm tube}`$ (argued, not checked), $`F_0`$ and the
+   faces at $`\beta=0`$.
 5. **The identification at $`\eta\ne0`$**, for the lifted regularised
    local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
    diagonals spacelike, also for weights with branches). Lemma T3: each is

@@ -563,3 +563,115 @@ def test_other_edge_piece_is_the_relabelled_first_piece():
                 control = min(control, abs(wrong - out["direct"]) / abs(out["direct"]))
     assert worst <= 1e-9
     assert control > 1e-3
+
+
+def test_keyhole_chain_ends_meet_only_positive_divisors():
+    """Proposition W: orders of the boundary functions at the ends of the lifted keyhole chain (T = 1.7), the chart
+    at P0, and controls that must fail."""
+    import mpmath as mp
+    order = lambda fam, inf: tc.boundary_orders(fam, at_infinity=inf)
+    names = ("T1", "T2", "T3", "T4", "Tinf", "Y")
+    cases = {
+        "lips at infinity": (lambda t: (1 / t, mp.mpf("0.3"), mp.mpf("0.4")), True, (0, 0, 0, 0, 1, 1)),
+        "P0": (lambda t: (1 / t ** 2, t, mp.mpf("0.4")), True, (1, 1, 0, 0, 2, 2)),
+        "P1": (lambda t: (1 / t, 1 - t, mp.mpf("0.4")), True, (0, 0, 1, 0, 1, 1)),
+        "L3": (lambda t: (mp.mpf("0.4"), 1 - t, mp.mpf("0.4") * t * t), False, (0, 0, 1, 0, 0, 1)),
+        "rho to 0": (lambda t: (mp.mpf("0.3"), mp.mpf("0.5"), t), False, (0, 0, 0, 0, 0, 0.5)),
+    }
+    for name, (fam, inf, pred) in cases.items():
+        got = order(fam, inf)
+        assert all(abs(got[k] - v) < 0.05 for k, v in zip(names, pred)), (name, got)
+    # the chart at P0: T2's strict transform is avoided (transverse^2 / |B| -> 0, 2 T1 / B -> 1)
+    pt = tc.chain_point_boundary(mp.mpf(10) ** 16, mp.mpf("1e-8"), mp.mpf("0.4"), at_infinity=True)
+    ratio = sum(abs(v) ** 2 for v in pt["transverse"]) / abs(pt["B"])
+    assert ratio < 1e-20 and abs(2 * pt["T1"] / pt["B"] - 1) < 1e-10
+    # control: points with beta < 0 running into T2's strict transform
+    a = mp.mpf(10) ** 8
+    ctl = tc.chain_point_boundary(a, -mp.mpf("0.4") / a + a ** -3, mp.mpf("0.4"), at_infinity=True)
+    assert sum(abs(v) ** 2 for v in ctl["transverse"]) / abs(ctl["B"]) > 1e3
+    # I is not reached on the lips: |B| <= 1; control rho = alpha^2 runs to I
+    for beta in (0.05, 0.5, 0.95):
+        al = mp.mpf(10) ** 6
+        assert abs(tc.chain_point_boundary(al, beta, (1 - beta) * al * 0.999, at_infinity=True)["B"]) <= 1
+    assert abs(tc.chain_point_boundary(mp.mpf(10) ** 6, 0.5, mp.mpf(10) ** 12, at_infinity=True)["B"]) > 1e5
+
+
+def test_quarter_claim_at_complex_base_points():
+    """Lemma Q: the closed form of c(b) against explicit vectors, the lower bound, and the quarter claim on the disc
+    |b| <= R_x for an admissible parameter set; A1 = 1 at T = 10 must fail."""
+    rng = np.random.default_rng(5)
+    for _ in range(40):
+        T = float(rng.choice([0.3, 1.7, 10.0]))
+        b = 0.1 * np.sqrt(rng.uniform()) * np.exp(2j * np.pi * rng.uniform())
+        P, th = 10 ** rng.uniform(0, 3), rng.uniform(0, np.pi)
+        a, v = complex(tc.quarter_complex_c(b, P, th, T)), tc.quarter_complex_c_from_vectors(b, P, th, T)
+        assert abs(a - v) <= 1e-10 * abs(v)
+    T, RY = 1.7, 0.02
+    k = np.sqrt(T / (T + 1))
+    c1 = 0.041
+    assert (k - np.sqrt(c1)) ** 2 > c1 / 2 + RY and c1 > 2 * RY
+    Rx = 0.1
+    A1 = 1.01 * (k + np.sqrt(c1)) ** 2 / (1 - Rx)
+    assert Rx ** 2 * A1 <= RY
+    r0 = RY / (5 * (1 + A1))
+    bs = np.concatenate([[0j]] + [f * Rx * np.exp(1j * np.linspace(0, 2 * np.pi, 48, endpoint=False)) for f in (.5, 1)])
+    B, PP, TH = np.meshgrid(bs, np.geomspace(A1, 1e6, 200), np.linspace(0, np.pi, 91), indexing="ij")
+    c = tc.quarter_complex_c(B, PP, TH, T)
+    lower = (T + 1) / (T + 1 + Rx) * ((np.sqrt((1 - Rx) * PP) - k) ** 2 - 0.289 * Rx ** 2 * PP)
+    assert np.all(lower <= np.abs(c) * (1 + 1e-12))
+    assert np.max(4 * r0 * (1 + PP) / np.abs(c)) <= 1
+    assert np.min(np.real(c) / np.abs(c)) > 0.68
+    Tc = 10.0
+    kc = np.sqrt(Tc / (Tc + 1))
+    Bc, Pc, THc = np.meshgrid(bs, np.geomspace(1.0, 1e3, 100), np.linspace(0, np.pi, 91), indexing="ij")
+    assert np.max(4 * RY / (5 * 2) * (1 + Pc) / np.abs(tc.quarter_complex_c(Bc, Pc, THc, Tc))) > 1
+
+
+def test_quarter_claim_b_chart_with_the_sweep():
+    """Lemma Q, b-chart (P0 <= A1, c0 >= c1): along Lemma M's sweep v = v0 + chi (phi_b(v0) - v0) the zero of x04^2
+    obeys |c| >= theta_T ((1 - |s-1|) sqrt(c0) - |delta| sqrt(P0))^2, equals c0 on the affine part, keeps R's circle
+    within a quarter and cos arg c >= 0.6. In the lambda-chart the sharper bound theta_T (sqrt((1-R_x)P) - k)^2 holds.
+    Control: R_x^2 A1 > R_Y (R_Y = 1e-4, R_x = 0.1) must break the quarter claim beyond the sweep."""
+    def sweep(T, RY, c1, Rx, A1, chis):
+        k = np.sqrt(T / (T + 1))
+        r0 = RY / (5 * (1 + A1))
+        P0, th = np.meshgrid(np.geomspace(1e-3, A1, 300), np.linspace(0, np.pi, 181), indexing="ij")
+        c0 = P0 - 2 * k * np.sqrt(P0) * np.cos(th) + k * k
+        keep = c0 >= c1
+        P0, th, c0 = P0[keep], th[keep], c0[keep]
+        v0 = np.stack([np.sqrt(P0) * np.cos(th), np.sqrt(P0) * np.sin(th)])
+        ke = np.array([[k], [0.0]])
+        out = []
+        for b in np.concatenate([[0j]] + [f * Rx * np.exp(1j * np.linspace(0, 2 * np.pi, 48, endpoint=False))
+                                          for f in (.5, 1)]):
+            s, sq = np.sqrt((T + 1 - b) / (T + 1)), np.sqrt(1 - b)
+            for chi in chis:
+                v = v0 + chi * ((ke + s * (v0 - ke)) / sq - v0)
+                Z = sq * v - ke
+                c = (T + 1) * (Z[0] ** 2 + Z[1] ** 2) / (T + 1 - b)
+                lower = (T + 1) / (T + 1 + Rx) * np.maximum((1 - abs(s - 1)) * np.sqrt(c0) - abs(sq - 1) * np.sqrt(P0), 0) ** 2
+                out.append((chi, c, c0, lower, 4 * r0 * (1 + P0)))
+        return out
+    T, RY, c1, Rx, A1 = 1.7, 0.02, 0.05, 0.1, 1.2
+    k = np.sqrt(T / (T + 1))
+    assert (k + np.sqrt(c1)) ** 2 < (1 - Rx) * A1 and (k - np.sqrt(c1)) ** 2 > c1 / 2 + RY
+    assert c1 >= 2.4 * RY and Rx ** 2 * A1 <= RY
+    for chi, c, c0, lower, four_r in sweep(T, RY, c1, Rx, A1, (0.0, 0.5, 1.0)):
+        assert np.all(lower <= np.abs(c) * (1 + 1e-12))
+        if chi == 1.0:
+            assert np.max(np.abs(c - c0) / c0) < 1e-12
+        assert np.max(four_r / np.abs(c)) <= 1
+        assert np.min(np.real(c) / np.abs(c)) >= 0.6
+    # lambda-chart: b = q lam, P = 1/q >= A1
+    q = np.geomspace(1e-8, 1 / A1, 300)
+    for lam in 0.1 * np.exp(1j * np.linspace(0, 2 * np.pi, 48, endpoint=False)):
+        Q, TH = np.meshgrid(q, np.linspace(0, np.pi, 181), indexing="ij")
+        c = tc.quarter_complex_c(Q * lam, 1 / Q, TH, T)
+        sharp = (T + 1) / (T + 1 + Rx) * (np.sqrt((1 - Rx) / Q) - k) ** 2
+        assert np.all(sharp <= np.abs(c) * (1 + 1e-12))
+    # control
+    RYc, c1c, A1c = 1e-4, 2.5e-4, 1.0
+    kc = np.sqrt(T / (T + 1))
+    assert (kc + np.sqrt(c1c)) ** 2 < (1 - Rx) * A1c and Rx ** 2 * A1c > RYc
+    worst = max(np.max(four_r / np.abs(c)) for chi, c, c0, lower, four_r in sweep(T, RYc, c1c, Rx, A1c, (0.0,)))
+    assert worst > 1

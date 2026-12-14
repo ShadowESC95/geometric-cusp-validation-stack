@@ -60,8 +60,9 @@ diagonals"). In short:
   regularisation is unique (Lemma C);
 - the reduced chains lift to the complement (Lemma P), but the steps proved
   as identities of integrals still need chain-level versions;
-- the tameness of the remainder and the statement for $`\eta\ne0`$ are
-  open.
+- the tameness of the remainder is given for its solid chains by Lemma W
+  and Proposition W (its faces are argued, not checked); the statement for
+  $`\eta\ne0`$ is open.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -574,8 +575,9 @@ internal review):
        fixed in the fibre coordinates of the corner charts, so Lemma T2
        regularises it with one circle at each corner. The quarter claim of
        part 2 of R that it uses is proved at real base points (GATE_6_GLOBAL,
-       Proposition P′'s checks; reviewed internally, with corrections). It
-       needs $`R_y\ge R_xR_Y`$. The edge piece $`-T<\beta<0`$ is the first
+       Proposition P′'s checks; reviewed internally, with corrections), and
+       at complex ones under three added conditions (Lemma Q; reviewed
+       internally, with corrections). It needs $`R_y\ge R_xR_Y`$. The edge piece $`-T<\beta<0`$ is the first
        piece of the relabelled square, times $`T^\eta`$ (GATE_6_GLOBAL,
        Lemma O). It is checked slice by slice and for the joins around
        $`(4,1)`$; the other chain-level statements are inherited at
@@ -642,13 +644,15 @@ internal review):
      that, and the failure is recorded.
    - *Hypotheses (i) and (ii) for both edge pieces* (GATE_6_GLOBAL,
      Lemma A‴ and Lemma O), with the quarter claim of part 2 of R proved at
-     real base points. An earlier version placed the far corners of the
+     real base points and at complex ones (Lemma Q). An earlier version placed the far corners of the
      piece $`-T<\beta<0`$ at $`x_1`$; they are at $`x_4`$, and its near end
      is at $`x_1`$.
    - *Still needed:*
-     - the tameness of $`\tilde R`$ at $`K`$'s ends (at infinity, along the
-       cone of $`x_3`$, at $`\rho\to0`$), to which Lemma P reduces the
-       tameness of $`K`$;
+     - the tameness of $`\tilde R`$'s faces and of $`C_{\rm tube}`$ (argued,
+       not checked). For $`\tilde R`$'s solid chains at $`K`$'s ends it is
+       Lemma W and Proposition W, for $`-1<p<0`$, continued in $`p`$ as
+       $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
+       (reviewed internally, with corrections);
      - a proof of the avoidance conditions for the homotopy at the caps of
        item 7 (Lemma T3, part 5; checked numerically).
    - *A first draft was corrected.* It stated the lift only for the disc
@@ -700,8 +704,9 @@ internal review):
    - *The local system along the lifts is done* (Lemma P, items 1 to 4):
      the transverse segment and the disc carry the monodromy of the
      reduced forms.
-   - Still open: the tameness of $`K`$ (for its period), now reduced to
-     that of $`\tilde R`$ (item 4).
+   - The tameness of $`K`$ (for its period), reduced to that of
+     $`\tilde R`$ (item 4), is Proposition W for $`\tilde R`$'s solid
+     chains; its faces are argued, not checked.
    - The earlier note on this item: The global resolved space of
    GATE_6_CLOSURE omits the radial coordinate and the blow-ups along
    $`L_3`$, $`L_4`$, where the exponents include $`2\eta\mp2p`$. The exponents are
@@ -760,13 +765,14 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 - item 6 (Lemmas C and P);
 - item 7 at $`\eta=0`$, and at $`\eta\ne0`$ for the tubes of the resolved
   coordinates (Lemma T3);
-- item 4's lift (Lemma P).
+- item 4's lift (Lemma P);
+- the quarter claim of part 2 of R at real and complex base points
+  (Proposition P′'s checks, Lemma Q), which item 1's passage and item
+  4's chain-level completion use (Lemma A‴, Lemma O).
 
 Remaining:
-- for item 1's passage and item 4's chain-level completion: the quarter
-  claim of part 2 of R at complex base points. It is proved at real base
-  points. The two edge pieces are Lemma A‴ and Lemma O;
-- the tameness of $`\tilde R`$;
+- the tameness of $`\tilde R`$'s faces and of $`C_{\rm tube}`$ (argued, not
+  checked; the solid chains are Proposition W);
 - item 7: a proof of the avoidance conditions at the caps of example 36's
   own tube (checked numerically), and weights with branches at
   $`\eta\ne0`$;
@@ -850,9 +856,11 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above. Of it remain the tameness of $`\tilde R`$,
-  proofs of the conditions that are checked numerically (the quarter claim
-  at complex base points, the avoidance at the caps of item 7), and
+- (b) is the ledger above. Of it remain the tameness of $`\tilde R`$'s faces (its solid chains are
+  Proposition W),
+  a proof of the condition that is checked numerically (the avoidance at
+  the caps of item 7; the quarter claim at complex base points is now
+  Lemma Q), and
   weights with branches at $`\eta\ne0`$. Item 1 holds only for iterated
   integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
