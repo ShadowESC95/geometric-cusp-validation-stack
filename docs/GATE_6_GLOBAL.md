@@ -58,9 +58,10 @@ settle that.** What it proves:
   - Lemma P's two hypotheses: the passage to the later keyholes as one
     chain, and chain-level versions of the steps proved as identities of
     integrals;
-  - the tameness of the remainder, now reduced by Lemma W and Proposition
-    W to its faces, Lemma A‴'s $`C_{\rm tube}`$ (argued, not checked),
-    $`F_0`$ and the faces at $`\beta=0`$;
+  - the tameness of the remainder: Lemma W and Propositions W and W′ give
+    every torus term as 0 or a positive power of $`\varepsilon`$. Rows of W′
+    are argued rather than checked, and two of $`F_0`$'s corner terms at
+    $`I`$ are not counted;
   - the identification at $`\eta\ne0`$, where the tori are not twisted
     cycles.
 
@@ -4196,8 +4197,9 @@ the weight $`F=z^p`$.
   - the tameness of $`K`$, reduced by Lemma P to that of $`\tilde R`$.
     Proposition W gives it for the solid chains of $`\tilde R`$ for
     $`-1<p<0`$, continued in $`p`$ as
-    $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$. The faces,
-    $`C_{\rm tube}`$ and $`F_0`$ remain;
+    $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$. Proposition
+    W′ gives the faces, $`C_{\rm tube}`$ and $`F_0`$, with some rows argued
+    and two corner terms of $`F_0`$ at $`I`$ not counted;
   - the chain-level completion of the reduced-space propositions. Lemma
     P's hypotheses (i) and (ii) are now given by Proposition P′, Lemma A‴
     and Lemma O for both edge pieces, with the quarter claim of part 2 of
@@ -4370,9 +4372,10 @@ items 1 to 4.
     Proposition P′'s checks, and at complex ones by Lemma Q.
   - It needs $`R_y\ge R_xR_Y`$, and at complex base points
     $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$.
-- $`F_0`$ and the faces at $`\beta=0`$ inside the identity.
-- The tameness of $`\tilde R`$ at $`K`$'s ends: given by Proposition W for
-  the solid chains; the faces and $`C_{\rm tube}`$ are argued, not checked.
+- The tameness of $`\tilde R`$ at $`K`$'s ends, and the part played by
+  $`F_0`$ and the faces at $`\beta=0`$: Propositions W (solid chains) and W′
+  (faces, $`C_{\rm tube}`$, $`F_0`$). Rows of W′ are argued rather than
+  checked, and two of $`F_0`$'s corner terms at $`I`$ are not counted.
 - Proposition H (a) in $`D`$ dimensions: now written out, after Theorem L.
 - Item 7 at $`\eta\ne0`$: stated for the $`\tilde A_c`$ in Lemma T3,
   except weights with branches. Its part 5, the caps included, is proved
@@ -4551,8 +4554,9 @@ proved below at real base points, and at complex ones by Lemma Q:
 
 Here $`\tilde R`$ is closed as a sum of chains with at most one circle and
 chains on which every holomorphic 5-form vanishes. The tameness of
-$`\tilde R`$ is Proposition W for its solid chains; its faces and the
-absolute integrability of the downstream keyholes remain.
+$`\tilde R`$ is Proposition W for its solid chains and Proposition W′ for
+its faces, with some rows argued. The absolute integrability of the
+downstream keyholes remains.
 
 *Checks* (criteria fixed before each run):
 - *The quarter claim of part 2 of R, first run.* R's circle was tested
@@ -5070,9 +5074,9 @@ Assume $`r_\alpha/r_t<1/3`$. This holds with room:
      - its near end is at $`x_1`$ and its far end at $`x_4`$;
      - its tubes are around $`(4,1)`$ and $`(3,4)`$;
      - an earlier version of this item put its far corners at $`x_1`$.
-   - The tameness of $`\tilde R`$: Proposition W, for the solid chains.
-     Still open: its faces, and the absolute integrability of the
-     downstream keyholes.
+   - The tameness of $`\tilde R`$: Proposition W for the solid chains,
+     Proposition W′ for its faces, with some rows argued. Still open: the
+     absolute integrability of the downstream keyholes.
 
 *Checks* (criteria fixed before each run). At each base point the joined
 fibre is integrated in the $`\alpha`$-line: the lips with the branch of
@@ -5467,6 +5471,10 @@ and $`B=-(x_0^2-\mu)/\alpha=\beta+\rho/\alpha=1-u_3/\alpha`$.
    - $`b`$: $`m\mapsto e^{i\theta}m`$.
    - $`c`$: $`u_3\mapsto e^{i\theta}u_3`$ at fixed $`(\alpha,\kappa,\nu,m)`$.
    - $`d`$: $`f_3=1-B\mapsto e^{i\theta}f_3`$ at fixed $`(w,c,d,u)`$.
+   - $`b`$ does not preserve $`|u_3|`$ along $`L_3`$ or $`|B|`$ at $`P_0`$,
+     and does not commute with $`c`$ or $`a`$. "Proposition W's actions,
+     corrected" (after this proposition's record) replaces it with
+     $`\tilde b`$, which fixes $`B`$. The orders below are unchanged.
 
    | End | $`J`$ | Action | Torus term |
    | --- | --- | --- | --- |
@@ -5512,12 +5520,16 @@ and $`B=-(x_0^2-\mu)/\alpha=\beta+\rho/\alpha=1-u_3/\alpha`$.
 **Corollary (tameness of $`K`$, first edge piece).** Assume:
 - Lemma P's hypotheses (i) and (ii), given by Proposition P′, Lemma A‴ and
   Lemma O;
-- $`F_0`$ and the faces at $`\beta=0`$, accounted for;
-- that the faces of $`\tilde R`$ and Lemma A‴'s $`C_{\rm tube}`$ are tame
-  (argued, not checked; see below).
+- that the torus terms of $`\tilde R`$'s faces, of Lemma A‴'s
+  $`C_{\rm tube}`$ and of $`F_0`$ (with the faces at $`\beta=0`$) tend to 0.
+  Proposition W′ (after this corollary's record) gives this, with some
+  rows argued rather than checked, and two of $`F_0`$'s corner terms at
+  $`I`$ not counted.
 
 Then, for $`-1<p<0`$,
 $`\langle\operatorname{reg}K,\Omega\rangle=\sum_cP(\tilde A_c)+\int_{\tilde R}\Omega=\int_{K'}\Omega`$.
+Here $`\operatorname{reg}K`$ stands for $`\operatorname{reg}(K+F_0)`$, since
+$`\partial K=-\partial F_0`$; $`F_0`$ adds nothing (Proposition W′, part 3).
 - $`K'`$ is the keyhole chain built with R's and R′'s keyholes, whose
   integral the reduced identities give.
 - The $`\tilde A_c`$ meet the boundary only in $`\{\mu=0\}`$, and are tame
@@ -5549,11 +5561,10 @@ tame by Lemma W, which is proved here up to Aomoto and Kita's construction
 of the regularising cycle.
 
 *What it does not settle.*
-- The faces of $`\tilde R`$: Lemma M's side faces, the interface sweeps,
-  and P′'s faces. Also Lemma A‴'s $`C_{\rm tube}`$. Each is a family, over
-  a compact interval or circle, of slices of the solid chains, so the same
-  counting should apply. That is argued, not checked.
-- $`F_0`$ and the faces at $`\beta=0`$.
+- The faces of $`\tilde R`$, Lemma A‴'s $`C_{\rm tube}`$, $`F_0`$ and the
+  faces at $`\beta=0`$ are treated in Proposition W′. Rows of it are argued
+  rather than checked, and two of $`F_0`$'s corner terms at $`I`$ are not
+  counted.
 - Lemma P's hypotheses at complex base points beyond Lemma Q.
 - The identity with $`\int_K\Omega`$ beyond Lemma S′'s range. On
   $`-1<\operatorname{Re}p<1-\eta`$, what continues is
@@ -5645,6 +5656,432 @@ between $`\tau=10^{-6}`$ and $`10^{-8}`$, tolerance 0.05).
   - the empty slices;
   - "the slowest rate", now "the weakest bound";
   - and the statement and proof of Lemma W.
+
+**Lemma V (torus terms of chains on which the form vanishes).** Keep the
+setting of Lemma W. Near a boundary point let the actions of $`J`$ be
+coordinate rotations: in a holomorphic chart $`(f_J,g)`$,
+$`f_j\mapsto e^{i\theta_j}f_j`$ for $`j\in J`$, with
+$`g=(g_1,\dots,g_{5-|J|})`$ fixed. Lemma W's bound assumes this too. Let
+$`F`$ be one piece of $`C`$, and $`\Gamma=\Gamma^J_\varepsilon(F)`$.
+
+1. *The torus term is an integral of $`dg`$ over $`\Gamma`$.* With
+   $`\Omega=\prod_{j\in J}f_j^{\lambda_j-1}H\,df_J\wedge dg`$,
+
+   ```math
+   \int_{T^J\ltimes\Gamma}\Omega=\pm\, i^{|J|}\int_{[0,2\pi]^J}\int_\Gamma\prod_{j\in J}\big(e^{i\theta_j}f_j\big)^{\lambda_j}\,(H\circ\mathrm{rot}_\theta)\;d\theta_J\wedge dg|_\Gamma .
+   ```
+
+   Lemma W's bound follows from it. For complex $`\lambda_j`$ it gains a
+   factor $`e^{O(|\operatorname{Im}\lambda|)}`$.
+2. *Conditions for 0.* The term is 0 if $`dg|_\Gamma=0`$, that is, if
+   $`dg(T_x\Gamma)`$ spans a complex space of dimension below $`5-|J|`$ at
+   almost every $`x\in\Gamma`$. Condition (i) or (iii) gives that, and
+   (ii) gives 0 directly.
+   - (i) *Orbits.* $`\Gamma`$ is a union of orbits of the action of some
+     $`j\in J`$. Then $`dg`$ kills a tangent vector of $`\Gamma`$.
+   - (ii) *An invariant hypersurface.* $`F`$ lies in a complex hypersurface
+     that the actions of $`J`$ preserve. Then the sweep lies in it (at its
+     smooth points), and Lemma J makes the swept integral 0. This needs no
+     chart and no holomorphy of the actions.
+   - (iii) *Real functions.*
+     - The complex span of $`T_xF`$ has dimension at most 4 (Lemma J).
+     - Every $`f_j`$ with $`j\in J`$ is real on $`F`$.
+     - $`(f_j)_{j\in J}:F\to\mathbb R^{|J|}`$ has rank $`|J|`$ along
+       $`\Gamma`$.
+
+     For $`|J|=1`$, Sard gives the rank for almost every $`\varepsilon`$,
+     at both values $`\pm\varepsilon`$. That is enough, since the period
+     of $`\operatorname{reg}_\varepsilon C`$ does not depend on
+     $`\varepsilon`$. For $`|J|\ge2`$ the rank must be checked, because
+     the diagonal $`(\varepsilon,\dots,\varepsilon)`$ is a null set.
+
+*Proof.*
+1. Put $`\Psi(\theta,x)=\mathrm{rot}_\theta(x)`$. Then
+   $`\Psi^*f_j=e^{i\theta_j}f_j`$,
+   $`\Psi^*df_j=e^{i\theta_j}(if_j\,d\theta_j+df_j|_\Gamma)`$ and
+   $`\Psi^*dg=dg|_\Gamma`$. A term with fewer than $`|J|`$ factors
+   $`d\theta`$ has degree above $`\dim\Gamma=5-|J|`$ on $`\Gamma`$, so it
+   vanishes.
+2. (i) and (ii) are as stated. For (iii), let
+   $`W=\operatorname{span}_{\mathbb C}T_x\Gamma`$.
+   - The $`df_j`$ are complex-linear and vanish on $`T_x\Gamma`$, so they
+     vanish on $`W`$.
+   - Choose $`N_k\in T_xF`$ with $`df_j(N_k)=\delta_{jk}`$. Then
+     $`\operatorname{span}_{\mathbb C}T_xF=W+\mathbb C\{N_k\}`$, and the sum
+     is direct, because $`df_J`$ is injective on $`\mathbb C\{N_k\}`$ and zero
+     on $`W`$.
+   - So $`\dim W\le4-|J|`$, and $`dg(W)`$ has dimension below $`5-|J|`$.
+   - Lemma J's bound holds at almost every point of $`F`$. By the coarea
+     formula it then holds at almost every point of $`\Gamma`$, for almost
+     every $`\varepsilon`$.
+   - On a piecewise smooth chain the argument runs on each smooth
+     stratum. At the orbifold points it runs on the double cover, where
+     $`f_j`$ must be real on the lift. $`\blacksquare`$
+
+**Proposition W's actions, corrected.** Proposition W's action $`b`$
+($`m`$ rotated at fixed $`(\alpha,\beta,\kappa,\nu)`$) breaks Lemma W's
+conditions where it acts together with another action:
+- Along $`L_3`$ it changes $`u_3=b\alpha-\rho`$, because $`\rho`$ contains
+  $`m^2`$. So it does not preserve $`|f_3|`$, and it does not commute with
+  $`c`$.
+- At $`T_\infty`$ it does not commute with $`a`$. The two act together at
+  $`\{T_\infty,Y\}`$.
+- Near $`P_0`$ it changes $`B=\beta+\rho/\alpha`$, so it does not preserve
+  $`|N|=|B|^{1/2}`$, the function of $`E_{12}`$ there.
+
+The orders in Proposition W's table do not depend on the choice of
+actions.
+
+*The fix.* Use one chart, $`(\alpha,B_\chi,\kappa,\nu,m)`$, with
+$`B_\chi=\beta+\chi\rho/\alpha`$. Here $`\chi=\chi(|\alpha|/\varepsilon^{3/2})`$
+is a cut-off with $`\chi=1`$ for $`|\alpha|\ge\varepsilon^{3/2}`$ and
+$`\chi=0`$ for $`|\alpha|\le\varepsilon^{3/2}/2`$. The actions are:
+
+| Divisor | Action | Diagonal in |
+| --- | --- | --- |
+| $`Y`$ | $`\tilde b`$: $`m\mapsto e^{i\theta}m`$ | $`(\alpha,B_\chi,\kappa,\nu,m)`$ |
+| $`T_\infty`$ ($`a`$) | $`(\alpha,\kappa,\nu,m)\mapsto e^{-i\theta}(\alpha,\kappa,\nu,m)`$, $`B_\chi`$ fixed | the same |
+| $`E_{12}`$, along $`L_{12}`$ and at $`P_0`$ | $`(B_\chi,\kappa,\nu,m)`$ with weights $`(2,1,1,1)`$, $`\alpha`$ fixed | the same |
+| $`I`$ | all five scaled by $`e^{i\theta}`$ | the same |
+| $`T_3`$ (where $`\chi=1`$ this is both $`c`$ and $`d`$) | $`1-B_\chi=u_3/\alpha\mapsto e^{i\theta}(1-B_\chi)`$ | $`(\alpha,1-B_\chi,\kappa,\nu,m)`$ |
+| the corner divisor over $`x_3`$ | all five of $`(\alpha,1-B_\chi,\kappa,\nu,m)`$ scaled by $`e^{i\theta}`$ | the same |
+
+- *What the actions preserve.*
+  - Each action fixes $`|\alpha|`$, so $`\chi`$ is invariant.
+  - Actions that act together commute: $`T_3`$'s rotation is about
+    $`B_\chi=1`$ and $`E_{12}`$'s about $`B_\chi=0`$, and $`P_1`$, $`P_0`$
+    are different points.
+  - The tube functions are the moduli of monomials in these coordinates,
+    each used only near its divisor:
+    - for $`Y`$: $`|m|`$, $`|m/\alpha|`$ near $`T_\infty`$, and $`|m/\kappa|`$
+      (and so on) on $`E_{12}`$'s charts;
+    - for $`T_\infty`$: $`|1/\alpha|`$;
+    - for $`E_{12}`$: the weighted norm of $`(B_\chi,\kappa,\nu,m)`$;
+    - for $`T_3`$: $`|1-B_\chi|`$, localised near $`T_3`$;
+    - for the corner over $`x_3`$: $`|\alpha|`$.
+
+    So every action preserves every other tube function.
+- *Only $`Y`$ near $`\alpha=0`$.*
+  - At $`\alpha=0`$, $`X_2=X_3=-\rho`$ and $`X_1=-(\beta+\rho)`$. The
+    chains meet $`\alpha=0`$ only where $`|\rho|`$ is bounded below:
+    - $`\rho\ge r_{\rm cap}`$ on the annuli between circles;
+    - $`|\rho|\ge r_0`$ on the $`\beta=0`$ face;
+    - $`\rho\ge r_\alpha`$ on $`H\times E_{0\pm}`$;
+    - Lemma S′'s discs on $`F_0`$;
+    - $`\alpha`$ bounded below at $`\rho\to0`$ on the solid chains
+      (Proposition W).
+
+    So only $`Y`$ vanishes there.
+  - Next to the corner over $`x_3`$, outside the tube around $`(2,3)`$,
+    $`|\alpha/b|=|U+\beta P|`$ is bounded below. So on the corner's
+    $`\varepsilon`$-slices $`|\alpha|\asymp\varepsilon\gg\varepsilon^{3/2}`$,
+    where $`\chi=1`$.
+- *The orbits stay in the complement.*
+  - Where $`\chi>0`$, $`\tilde b`$ moves $`\beta`$ by
+    $`|(1-e^{2i\theta})\chi m^2/\alpha|\le4\varepsilon^{1/2}`$ on the
+    $`Y`$ slice.
+  - So $`X_1`$ and $`X_4`$ move by $`O(\varepsilon^{1/2})`$, and $`X_2`$ and
+    $`X_3`$ by $`O(\varepsilon^2)`$. Near $`\alpha=0`$, $`|\beta+\rho|`$
+    and $`|X_4|`$ are bounded below on the chains.
+  - So for $`\varepsilon`$ below an explicit threshold the orbits stay in
+    $`X`$.
+- *Where $`\chi=1`$ or $`\chi=0`$* the chart is holomorphic: $`\tilde b`$
+  fixes $`(\alpha,B,\kappa,\nu)`$, respectively $`(\alpha,\beta,\kappa,\nu)`$,
+  and Lemma V applies.
+- *In the zone between, the term is estimated directly,* because there
+  the chart is not holomorphic in $`\alpha`$, and Lemma W's bound
+  presupposes that it is.
+  - The pull-back is
+    $`\Psi^*\Omega=(e^{i\theta}m)^{2\eta-1}G\,ie^{i\theta}m\,d\theta\wedge d\alpha\wedge d\beta_\theta\wedge d\kappa\wedge d\nu`$,
+    with
+    $`d\beta_\theta|_\Gamma=d\beta|_\Gamma+(1-e^{2i\theta})\,d(\chi m^2/\alpha)|_\Gamma`$.
+  - The first part is as where $`\chi\in\{0,1\}`$.
+  - The second part lives in the zone, whose $`\alpha`$-area is
+    $`O(\varepsilon^3)`$, with $`|d(\chi/\alpha)|=O(\varepsilon^{-3})`$. So
+    it is $`O(\varepsilon^{2+2\eta})`$, for real and for complex $`m`$.
+
+**Proposition W′ (the faces of $`\tilde R`$, $`C_{\rm tube}`$ and $`F_0`$).**
+Keep the hypotheses of Proposition W: edge piece $`0<\beta<1`$ (the other
+by Lemma O), $`0<\eta<\tfrac12`$, $`-1<p<0`$, and the corrected actions.
+Take the following chains:
+- the J1 faces of Proposition P′. These are the annuli between two circles
+  about one zero (the change from $`r_0`$ to the cap, the changes of tube
+  radius at $`\beta=R`$ and $`b=R_x`$), the jumps over the outer
+  boundaries, and the interface sweeps at real radial values;
+- the J2 faces:
+  - Lemma M's side faces;
+  - the interface sweeps at complex radial values (the cut $`\nu=\nu_1`$ in
+    part 1, $`P=A_1`$ in part 2, the $`(3,4)`$-region's $`c=c_1`$);
+  - the moving lip ends $`\alpha/b=A_3`$ and $`\alpha/\lambda=A_3`$;
+  - $`C_{\rm tube}`$'s side faces;
+- the faces at $`\beta=0`$:
+  - $`D_{R\nu_1}(\rho)\times\{n=0\}`$, the side face of part 1's
+    $`\rho`$-chart;
+  - $`H\times E_{0+}`$, the region between Lemma S′'s keyhole and R′'s at
+    $`\beta=0^+`$. This is Proposition P′'s vertical part $`V`$, since the
+    base of the edge piece has a boundary only at $`\beta=0`$; at
+    $`\beta=1`$ the keyholes leave every compact set;
+- $`F_0`$;
+- $`C_{\rm tube}`$.
+
+Their torus terms are as in the table of part 2. Each is identically 0 or
+a positive power of $`\varepsilon`$, apart from two corner terms of
+$`F_0`$ whose densities are not counted.
+
+1. *The ends.* Beyond those of the solid chains, the new ends are:
+   - the corner divisor over $`x_3`$, at the centres of part 2's discs,
+     with $`\lambda=2\eta`$;
+   - $`E_{12}`$ along $`L_{12}`$ at finite $`\alpha`$. This is reached at
+     the centres of part 1's discs, and by $`F_0`$ and $`H\times E_{0+}`$ at
+     $`\rho\to0`$. They keep away from the cusps: Lemma S′'s discs have
+     radius about $`\theta_1`$ there, while $`\alpha_3\to0`$ and
+     $`\alpha_4\to-1`$;
+   - $`I`$, reached by $`F_0`$ alone ($`\rho\gg|\alpha|`$), with
+     $`\lambda=4-2\eta`$.
+
+   No face meets the strict transforms of $`T_1`$, $`T_2`$ or $`T_4`$.
+
+   *Which J1 faces reach infinity.* Only $`H\times E_{0+}`$. The others are
+   annuli about one zero with bounded radii, or lie in part 2, where
+   $`\alpha/b\le A_3`$ bounds $`\alpha`$.
+
+   *$`F_0`$ at infinity avoids $`T_3`$ and $`T_4`$.*
+   - If $`\rho`$ stays bounded, $`B=\rho/\alpha\to0`$: that is $`P_0`$.
+   - Outside Lemma S′'s disc around $`\alpha_3=\rho`$,
+     $`|1-B|=|\alpha-\alpha_3|/|\alpha|\ge\theta_1D/(\rho+\theta_1D)`$.
+     Here $`D=\rho(1+1/T)-2\kappa C/T+1\ge\rho`$ for
+     $`\rho\ge(C+T)^2\approx14.8`$, so $`|1-B|\ge\theta_1/(1+\theta_1)=0.2`$.
+   - With $`\delta=|\alpha_4+\rho/T|=|1-2\kappa C/T|`$, outside the disc
+     around $`\alpha_4`$,
+     $`|B+T|\ge T(\theta_1D-\delta)/(\theta_1D+|\alpha_4|)`$. This tends to
+     $`\theta_1(T+1)/(1/T+\theta_1(1+1/T))\approx0.685`$.
+2. *The torus terms.* Rows marked "zone" have the extra
+   $`O(\varepsilon^{2+2\eta})`$ where $`0<\chi<1`$.
+
+   | Chain | End, $`J`$ | Term | Status |
+   | --- | --- | --- | --- |
+   | J1 annuli | $`Y`$ | 0 by (iii): $`m`$ is real at real base points; zone | proved; zone checked |
+   | J1 annuli | infinity | not met | argued |
+   | J2 faces | corner over $`x_3`$, $`\{E\}`$ | $`O(\varepsilon^{1+2\eta})`$: the corner's scaling differs from each chart's radial rotation by $`O(\varepsilon)`$, and under the rotation the slice is a union of orbits, (i). $`Y`$ or $`T_3`$ in $`J`$ adds $`2\eta`$ or $`-p`$ to the exponent | argued |
+   | J2 faces | $`Y`$ | $`O(\varepsilon^{2+2\eta})`$: $`\Gamma`$ contains the complex radial line up to $`O(\varepsilon^2)`$, and a holomorphic form vanishes on $`(X,iX,\dots)`$ | checked |
+   | Lip ends near $`L_3`$ | $`T_3`$ | $`O(\varepsilon^{1+\eta-p})`$ | checked |
+   | Part 1's faces $`\nu=\nu_1`$ and $`n=0`$ | $`E_{12}`$, along $`L_{12}`$ and at $`P_0`$ | 0: in each chart of $`E_{12}`$ the coordinates other than $`\alpha`$ are, on these faces, functions of $`\alpha`$ and of two real fibre parameters, so $`dg\vert_\Gamma=0`$ | proved; checked |
+   | Other J2 faces at $`E_{12}`$ ($`C_{\rm tube}`$'s, next to the near corner) | $`E_{12}`$ | $`O(\varepsilon^{2\eta})`$ | argued |
+   | Part 1's J2 faces, lips | $`T_\infty`$ near $`P_0`$ | $`O(\varepsilon^3)`$ | argued |
+   | $`D_{R\nu_1}(\rho)\times\{n=0\}`$ | $`E_{12}`$ | 0 by (ii): $`E_{12}`$'s action preserves $`\beta=0`$ | proved; checked |
+   | the same | $`Y`$; $`\{E,Y\}`$ | $`O(\varepsilon^{2+2\eta})`$: $`\tilde b`$ leaves $`\beta=0`$ by $`O(\varepsilon^2/\vert\alpha\vert)`$ | checked (on the half $`\operatorname{Re}\rho\ge0`$) |
+   | the same | $`T_\infty`$ at $`P_0`$; $`\{\infty,E\}`$ | $`O(\varepsilon^3)`$; $`O(\varepsilon^{4+\eta})`$ | argued |
+   | $`H\times E_{0+}`$ | $`T_3`$ at $`P_1`$ | $`O(r_{\rm cap}^{\eta-2}\varepsilon^{3-\eta-p})`$ | checked |
+   | the same | $`\{\infty,3\}`$ at $`P_1`$ | $`O(\varepsilon^{3-\eta-p})`$ | argued |
+   | the same | $`T_\infty`$, generic $`B`$ | $`O(\varepsilon^{2-\eta})`$, as $`F_0`$ | argued |
+   | the same | $`E_{12}`$; $`\{E,Y\}`$ | 0 by (ii); as $`F_0`$ | proved; as $`F_0`$ |
+   | the same | $`Y`$ | 0 by (iii); zone | proved; zone argued |
+   | $`H\times E_{0-}`$ (the piece $`-T<\beta<0`$) | $`T_4`$ at infinity | the mirror of the $`T_3`$ row, with $`\lambda_4=p`$, for $`0<p<1`$ (Lemma O) | argued |
+   | $`F_0`$ | $`Y`$ | 0 by (iii) where $`\chi=1`$ ($`m`$ is real) and by (ii) where $`\chi=0`$ ($`b`$ preserves $`\beta=0`$); zone | proved; checked; zone checked |
+   | $`F_0`$ | $`E_{12}`$ along $`L_{12}`$ | 0 by (ii) | proved; checked |
+   | $`F_0`$ | $`\{E,Y\}`$ | 0 by (iii) in the $`\kappa`$- and $`\nu`$-charts, where $`(\kappa,m/\kappa)`$ has rank 2; $`O(\varepsilon^{4\eta})`$ in the $`B`$-chart ($`\vert\alpha\vert\lesssim3`$) | proved; argued |
+   | $`F_0`$ | $`I`$ | 0 by (ii): the scaling preserves $`\beta=0`$ | proved; checked |
+   | $`F_0`$ | $`\{I,Y\}`$ | 0 by (iii) in the $`\kappa`$-, $`\nu`$- and $`m`$-charts of $`I`$; in the $`\hat\alpha`$-chart the exponents add to 4, density not counted | proved; open |
+   | $`F_0`$ | $`T_\infty`$, generic $`B`$ | $`O(\varepsilon^{2-\eta})`$ | checked |
+   | $`F_0`$ | $`T_\infty`$ near $`P_0`$ | $`O(\varepsilon^{2-\eta})`$ | checked |
+   | $`F_0`$ | $`\{\infty,Y\}`$ | $`O(\varepsilon^2)`$ | argued |
+   | $`F_0`$ | $`\{\infty,E\}`$ at $`P_0`$ | $`O(\varepsilon^{2+\eta})`$ | argued |
+   | $`F_0`$ | $`\{I,\infty\}`$ | the exponents add to $`5-4\eta`$, and $`B\to\infty`$ keeps $`T_3`$, $`T_4`$ away; density not counted | open |
+   | $`C_{\rm tube}`$ | $`Y`$ only | $`O(\varepsilon^{2\eta})`$ | checked |
+
+   The derivations:
+   - *$`F_0`$ at $`T_\infty`$.* No action at $`T_\infty`$ preserves
+     $`\{\beta=0\}`$, because that hyperplane is tangent to $`T_\infty`$: at
+     $`P_0`$ its strict transform is $`w=v\cdot v`$, and at a generic
+     $`P_B`$ it is $`Bw=c^2+d^2+u^2`$.
+     - At a generic $`B`$, on $`|w|=\varepsilon`$,
+       $`|dg|_\Gamma|=\varepsilon^4\rho\,|d\varphi\,d\kappa\,d\nu\,dm|`$. So
+       $`V=O(\varepsilon^{1+\eta})`$, and the term is
+       $`O(\varepsilon^{2-\eta})`$.
+     - Near $`P_0`$, $`v=\hat e\sqrt w`$ and $`N=\sqrt{\rho w}`$, with
+       $`\hat e`$ a real unit vector. This gives
+       $`|dg|_\Gamma|\asymp\varepsilon^2\rho^{-1/2}`$ and
+       $`|H|\asymp|N|^{2\eta-1}|v_u|^{2\eta-1}`$, so
+       $`V\asymp\varepsilon^{1+2\eta}\int_\varepsilon^{\delta/\varepsilon}\rho^{\eta-1}d\rho=O(\varepsilon^{1+\eta})`$.
+     - At $`\{\infty,Y\}`$, $`m=1`$ on the slice. There
+       $`|dg|_\Gamma|\asymp\varepsilon^3\rho`$ over $`\rho\asymp1/\varepsilon`$,
+       so $`V=O(\varepsilon)`$.
+   - *The $`\beta=0`$ face at $`P_0`$.* The same chart, with $`\rho`$ in the
+     disc and $`w`$ nearly real. The term comes only from the tilt of
+     $`w`$.
+   - *$`H\times E_{0+}`$ at $`P_1`$.* On $`|1-B|=\varepsilon`$ the region
+     needs $`\rho\ge r_{\rm cap}/\varepsilon`$. There:
+     - $`|z^p|\asymp\varepsilon^{-p}`$;
+     - $`\prod|X_i|\asymp\rho^4\varepsilon`$;
+     - the swept volume is $`\asymp\varepsilon^2\rho`$.
+
+     The density $`\varepsilon^{1-p}\rho^{\eta-3}`$, integrated from
+     $`r_{\rm cap}/\varepsilon`$, gives
+     $`r_{\rm cap}^{\eta-2}\varepsilon^{3-\eta-p}`$. This also confirms
+     Proposition W's argued row for the capped circles.
+   - The smallest exponents are $`2\eta`$ (at $`Y`$, on $`C_{\rm tube}`$ and
+     in Proposition W's $`Y`$ row) and $`-p`$ (Proposition W, at $`P_1`$).
+3. *$`F_0`$ contributes nothing.*
+   - $`F_0`$ is not a cycle: $`\partial K=-\partial F_0`$ (Theorem L). So
+     $`\langle\operatorname{reg}K,\Omega\rangle`$ in the corollary means
+     $`\langle\operatorname{reg}(K+F_0),\Omega\rangle`$.
+   - $`\int_{F_0}\Omega=0`$, since $`F_0`$ lies in $`\{\beta=0\}`$, and its
+     torus terms tend to 0, apart from the two open rows. So in Lemma W's
+     formula for that period, $`F_0`$ adds nothing in the limit.
+   - Theorem L puts $`F_0`$ beside $`K`$, and Proposition P′ lists it among
+     the chains to be accounted for. Either way it adds nothing.
+   - $`F_0`$ spans both edge pieces: $`D_{0+}`$ comes from $`\beta>0`$,
+     $`D_{0-}`$ from $`\beta<0`$. It meets neither $`T_3`$ nor $`T_4`$, so its
+     rows do not depend on the sign of $`p`$.
+
+*Proof of the rows marked "proved".*
+- Part 1 is the radii of Lemma S′, R and R′, and the inequalities written
+  out.
+- The proved rows are Lemma V, or the span count stated in the row. Each
+  is used with the corrected actions, in a region where $`\chi=1`$ or
+  $`\chi=0`$.
+- The zone is the estimate given with the correction. $`\blacksquare`$
+
+The rows marked "argued" are power counts, as in Proposition W; the rows
+marked "checked" were also checked numerically. Neither kind is part of
+the proof.
+
+*What it settles.* With Proposition W, every torus term of $`\tilde R`$
+outside the tubes, of $`C_{\rm tube}`$ and of $`F_0`$ is identically 0, or
+a positive power of $`\varepsilon`$ by the counts given. The exceptions are
+$`F_0`$'s two terms at $`I`$ in the $`\hat\alpha`$-chart. The corollary's
+assumptions on the faces, on $`C_{\rm tube}`$ and on $`F_0`$ are discharged
+up to the rows marked "argued" and those two terms.
+
+*What it does not settle.*
+- The rows marked "argued" are not checked numerically.
+- $`F_0`$'s terms at $`\{I,Y\}`$ in the $`\hat\alpha`$-chart and at
+  $`\{I,\infty\}`$: their exponents add to 4 and $`5-4\eta`$, but the
+  density over the slice is not counted.
+- The faces are covered family by family, not modelled one by one. Lemma
+  M's side faces, the $`c=c_1`$ interface and $`C_{\rm tube}`$'s side faces
+  rest on the J2 rows.
+- The $`O(\varepsilon)`$ difference between the corner's scaling and each
+  chart's radial rotation is not estimated in closed form.
+- Weights other than $`z^p`$.
+
+*Checks* (criteria fixed before each run; the square at $`T=1.7`$ in
+Proposition W's run-4 conventions; $`\eta=0.2`$, $`p=-0.3`$ unless stated;
+tangent vectors by automatic differentiation).
+- *Run 1.* It used Proposition W's $`b`$ at $`Y`$, with no cut-off.
+  - *Lemma V pointwise.* For each family, 400 random points at
+    $`\varepsilon=10^{-3}`$; the measure is the normalised determinant of
+    the five swept tangent vectors.
+    - It was at most $`10^{-16}`$ on eight families predicted to give 0:
+      - the J1 face over $`\beta=R`$ at $`Y`$;
+      - the $`b`$-chart's J2 face at the corner under its own radial
+        rotation (a check of (i) only);
+      - $`F_0`$ at $`Y`$, at $`E_{12}`$ along $`L_{12}`$, at $`I`$, and at
+        $`E_{12}`$ near $`P_0`$;
+      - the $`\beta=0`$ face at $`Y`$ and at $`E_{12}`$.
+    - The three controls failed as required, with medians
+      $`4.8\times10^{-2}`$, $`4.5\times10^{-4}`$ and $`2.4\times10^{-3}`$:
+      - a solid lip at $`Y`$;
+      - $`F_0`$ at $`T_\infty`$ under $`a`$;
+      - the J1 face under $`c`$.
+  - *Ends.* Eight families matched every predicted order (tolerance 0.05).
+    Among them:
+    - $`F_0`$ at $`C_\infty`$;
+    - $`F_0`$ at $`P_0`$, where $`T_1`$ and $`T_2`$ have order 1;
+    - $`F_0`$ along $`L_{12}`$, where they have order 2.
+
+    On 20 000 random points of $`F_0`$ at infinity,
+    $`\min|1-B|=0.289`$ and $`\min|B+T|=0.703`$.
+  - *Decay* of the absolute torus integral $`W`$; slopes of $`\log W`$
+    against $`\log\varepsilon`$, all passing:
+
+    | Check | Slope | Predicted |
+    | --- | --- | --- |
+    | S1: $`b`$-chart J2 face at $`Y`$ | 2.402 | $`2+2\eta=2.4`$ |
+    | S2: $`F_0`$ at $`T_\infty`$ | 1.772 | $`2-\eta=1.8`$ |
+    | S4: lip end at $`T_3`$ | 1.496 | $`1+\eta-p=1.5`$ |
+    | S4: the same at $`p=-0.7`$ | 1.901 | 1.9 |
+
+    The S4 slopes differ by 0.405, against 0.40 predicted.
+- *Run 2.*
+  - *The action defect* (200 points near $`L_3`$ and 200 near $`P_0`$):
+    - $`b`$ changed $`|u_3|`$ by a median of 7%;
+    - $`b`$ and $`c`$ failed to commute by $`1.8\times10^{-4}`$ relative;
+    - near $`P_0`$, $`b`$ changed $`|B|`$ by 4%;
+    - $`\tilde b`$ kept $`|u_3|`$ and $`|B|`$ to $`3\times10^{-13}`$, and
+      commuted with $`c`$, $`a`$ and $`E_{12}`$'s rotation to
+      $`3\times10^{-16}`$.
+  - *Lemma V with $`\tilde b`$*, with no cut-off: $`F_0`$ and the J1 face
+    gave 0, at most $`10^{-12}`$.
+  - *Decay.*
+    - S3, $`F_0`$ at $`T_\infty`$ near $`P_0`$: slope 1.783, against 1.8.
+    - S6, $`H\times E_{0+}`$ at $`P_1`$, with $`\varepsilon`$ from
+      $`10^{-8}`$ to $`10^{-10}`$: slope 3.100, against $`3-\eta-p=3.1`$.
+- *Run 3* (after the internal review), with the cut-off action:
+  - S5c, $`C_{\rm tube}`$ on the tube around $`(2,3)`$, with Lemma A‴'s
+    geometry ($`R_y=0.001`$, arcs $`|\varphi|\le\arccos(s/1.4)`$ about
+    $`\alpha_2`$): slope 0.400, against $`2\eta`$;
+  - S1 again: 2.399, against 2.4.
+- *Internal review, with its own code.*
+  - It recomputed S2, S3 and S6: slopes 1.772, 1.783 and 3.100, with $`W`$
+    agreeing to 3 or 4 digits.
+  - The zone, with the cut-off action:
+    - on $`F_0`$: slope 2.400;
+    - on the J1 face: 2.416;
+    - against $`2+2\eta`$.
+  - The $`\beta=0`$ face at $`Y`$ under $`\tilde b`$ (the half
+    $`\operatorname{Re}\rho\ge0`$): slope 2.400.
+  - Part 1's face $`\nu=\nu_1`$ at $`E_{12}`$ gave 0, at most
+    $`2.4\times10^{-18}`$.
+  - The action defect: confirmed, including $`[b,a]\ne0`$, median
+    $`5.4\times10^{-5}`$.
+  - The inequalities of part 1:
+    - $`\min D/\rho=1.060`$;
+    - $`\min|1-B|=0.213`$.
+  - Two of its own criteria failed as written, and are kept. They asked
+    for $`10^{-12}`$ in double precision and got $`1.1\times10^{-11}`$ and
+    $`1.3\times10^{-11}`$; at 60 digits the same quantities are below
+    $`10^{-56}`$.
+- *In the repository*, `test_face_torus_terms_lemma_v_and_corrected_actions`
+  (`twisted_cycle.boundary_action`, `sweep_normalised_determinant`, at 40
+  digits) repeats:
+  - the action defect and the fix;
+  - four of the zero rows for $`F_0`$;
+  - two controls.
+
+*Record.*
+- *Two controls failed to fail.*
+  - Run 1's control for $`F_0`$'s avoidance of $`T_3`$ at infinity (the
+    same sampling without Lemma S′'s discs) was required to come within
+    0.01 of $`B=1`$. It came only to 0.074, because random points rarely
+    land near $`B=1`$. The question is now settled by the inequality in
+    part 1.
+  - Run 2's control for the $`\beta=0`$ face under $`\tilde b`$ was
+    required to give a median of at least $`10^{-4}`$. It gave
+    $`6.3\times10^{-6}`$: nonzero, but small, because the sweep leaves
+    $`\beta=0`$ only by $`O(\varepsilon^2/|\alpha|)`$.
+- *Run 1's S5 did not model $`C_{\rm tube}`$.* Its arc was centred at
+  $`+\rho/\beta`$ instead of $`\alpha_2=-\rho/\beta`$, with the wrong
+  $`\rho`$ and the wrong arc. Its slope (0.400) is withdrawn; run 3
+  replaces it.
+- *The internal review corrected the first draft.* The draft:
+  - marked zero the J1 and $`H\times E_{0+}`$ rows at $`Y`$, which are not
+    zero in the zone;
+  - took $`w`$ to be real on J1 faces, whose $`\alpha`$-fibres are
+    two-dimensional;
+  - gave mechanism (i) for part 1's faces at $`E_{12}`$, which is the span
+    count;
+  - gave (ii) for $`F_0`$ at $`\{I,Y\}`$;
+  - stated the change in $`\beta`$ as at most $`2\varepsilon^{1/2}`$;
+  - attributed the zone to Lemma W's bound;
+  - applied Sard on the diagonal for $`|J|\ge2`$;
+  - called $`\alpha=-\rho/T`$ "deep inside" its disc, which fails up to
+    $`\rho\approx56`$;
+  - called $`F_0`$ "tame with period 0";
+  - left out $`[b,a]\ne0`$, six face-and-end rows, the tube functions, and
+    the argument that only $`Y`$ is met near $`\alpha=0`$.
+- *The action defect* in Proposition W was found while preparing these
+  checks. It does not change Proposition W's orders.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 
@@ -6672,7 +7109,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; the faces of the remainder and $`C_{\rm tube}`$ are argued, not checked. Each of these was reviewed internally, with corrections | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; some rows argued rather than checked, and two corner terms of $`F_0`$ at $`I`$ not counted), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′ |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the

@@ -596,6 +596,61 @@ def test_keyhole_chain_ends_meet_only_positive_divisors():
     assert abs(tc.chain_point_boundary(mp.mpf(10) ** 6, 0.5, mp.mpf(10) ** 12, at_infinity=True)["B"]) > 1e5
 
 
+def test_face_torus_terms_lemma_v_and_corrected_actions():
+    """Lemma V and the corrected actions (after Proposition W). Proposition W's b moves |u3| near L3, fails to commute
+    with c, and moves |B| near P0; b~ does none of these. Swept faces predicted to carry no holomorphic 5-form give a
+    normalised determinant of 0 to working precision; two controls must not."""
+    import mpmath as mp
+    act = tc.boundary_action
+    with mp.workdps(40):
+        rng = np.random.default_rng(3)
+        th, ph = mp.mpf("0.9"), mp.mpf("1.7")
+        for _ in range(10):
+            a = mp.mpf(rng.uniform(0.05, 2.0))
+            k, n, m = [mp.mpf(v) for v in rng.normal(size=3) * 0.01]
+            rho = k * k + n * n + m * m
+            U = mp.mpf("1e-3") * mp.expj(rng.uniform(0, 6.28))
+            x = [a, 1 - (U + rho) / a, k, n, abs(m)]
+            u3 = lambda y: (1 - y[1]) * y[0] - (y[2] ** 2 + y[3] ** 2 + y[4] ** 2)
+            dist = lambda p, q: mp.sqrt(sum(abs(pi - qi) ** 2 for pi, qi in zip(p, q)))
+            assert abs(abs(u3(act("b", th, x))) / abs(U) - 1) > 1e-4
+            assert dist(act("b", th, act("c", ph, x)), act("c", ph, act("b", th, x))) > 1e-9
+            assert abs(abs(u3(act("bt", th, x))) / abs(U) - 1) < 1e-30
+            assert dist(act("bt", th, act("c", ph, x)), act("c", ph, act("bt", th, x))) < 1e-30
+            for other in ("a", "E", "I"):
+                assert dist(act("bt", th, act(other, ph, x)), act(other, ph, act("bt", th, x))) < 1e-30
+        eps = mp.mpf("1e-3")
+        T, C = mp.mpf("1.7"), mp.sqrt(mp.mpf("1.7") * mp.mpf("2.7"))
+        sph = lambda r, c1, c2: [r * mp.cos(c1), r * mp.sin(c1) * mp.cos(c2), r * mp.sin(c1) * mp.sin(c2)]
+        zero_rows = {   # F0 (beta = 0, (kappa, nu, m) real) under the actions that keep {beta = 0} or with m real
+            "F0 at Y, b": lambda s: act("b", s[0], [s[1] + 1j * s[2], 0, s[3], s[4], eps]),
+            "F0 at Y, b~": lambda s: act("bt", s[0], [s[1] + 1j * s[2], 0, s[3], s[4], eps]),
+            "F0 at E12": lambda s: act("E", s[0], [s[1] + 1j * s[2]] + [0] + sph(eps, s[3], s[4])),
+            "F0 at I": lambda s: act("I", s[0], [s[1] + 1j * s[2]] + [0] + sph(1 / eps, s[3], s[4])),
+        }
+        for name, psi in zero_rows.items():
+            for _ in range(4):
+                s = [mp.mpf(v) for v in (rng.uniform(0, 6.28), rng.uniform(0.3, 3), rng.uniform(0.3, 3),
+                                         rng.uniform(0.3, 2.8), rng.uniform(0.3, 2.8))]
+                assert tc.sweep_normalised_determinant(psi, s) < 1e-15, name
+        # controls: a solid lip (real base point, real alpha) at Y under b~; F0 at T_inf under a
+        def lip(s):
+            beta, rho = s[1], s[2]
+            sig = rho * mp.sin(s[3]) ** 2
+            t = mp.sqrt(1 - eps ** 2 / sig)
+            k, ss = mp.sqrt(rho) * mp.cos(s[3]), mp.sqrt(sig)
+            return act("bt", s[0], [(s[4] + rho) / (1 - beta), beta, k, ss * t, ss * mp.sqrt(1 - t * t)])
+        def f0_inf(s):
+            r = mp.sqrt(s[2] / eps)
+            return act("a", s[0], [mp.expj(s[1]) / eps, 0] + sph(r, s[3], s[4]))
+        for psi, draw in ((lip, lambda: (rng.uniform(0, 6.28), rng.uniform(0.2, 0.8), rng.uniform(0.05, 1),
+                                         rng.uniform(0.3, 2.8), rng.uniform(0.1, 3))),
+                          (f0_inf, lambda: (rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0.3, 0.6),
+                                            rng.uniform(0.3, 2.8), rng.uniform(0.3, 2.8)))):
+            vals = [tc.sweep_normalised_determinant(psi, [mp.mpf(v) for v in draw()]) for _ in range(4)]
+            assert sorted(vals)[1] > 1e-6
+
+
 def test_quarter_claim_at_complex_base_points():
     """Lemma Q: the closed form of c(b) against explicit vectors, the lower bound, and the quarter claim on the disc
     |b| <= R_x for an admissible parameter set; A1 = 1 at T = 10 must fail."""

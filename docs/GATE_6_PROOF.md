@@ -60,9 +60,10 @@ diagonals"). In short:
   regularisation is unique (Lemma C);
 - the reduced chains lift to the complement (Lemma P), but the steps proved
   as identities of integrals still need chain-level versions;
-- the tameness of the remainder is given for its solid chains by Lemma W
-  and Proposition W (its faces are argued, not checked); the statement for
-  $`\eta\ne0`$ is open.
+- the tameness of the remainder is given by Lemma W and Propositions W
+  and W′, for its solid chains and its faces. Some rows of W′ are argued
+  rather than checked, and two corner terms at $`I`$ are not counted. The
+  statement for $`\eta\ne0`$ is open.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -648,11 +649,14 @@ internal review):
      piece $`-T<\beta<0`$ at $`x_1`$; they are at $`x_4`$, and its near end
      is at $`x_1`$.
    - *Still needed:*
-     - the tameness of $`\tilde R`$'s faces and of $`C_{\rm tube}`$ (argued,
-       not checked). For $`\tilde R`$'s solid chains at $`K`$'s ends it is
-       Lemma W and Proposition W, for $`-1<p<0`$, continued in $`p`$ as
-       $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
-       (reviewed internally, with corrections).
+     - for the tameness of $`\tilde R`$ at $`K`$'s ends: Lemma W and
+       Proposition W (solid chains), and Lemma V and Proposition W′
+       (faces, $`C_{\rm tube}`$, $`F_0`$), for $`-1<p<0`$, continued in $`p`$
+       as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
+       (reviewed internally, with corrections). Still needed: the rows of W′
+       that are argued rather than checked, and two corner terms of $`F_0`$ at
+       $`I`$ whose densities are not counted. W′ also corrects Proposition
+       W's action at $`Y`$.
    - The avoidance conditions for the homotopy at the caps of item 7 are
      proved for small $`R_r`$ (Lemma T3, part 6; reviewed internally, with
      corrections).
@@ -707,7 +711,8 @@ internal review):
      reduced forms.
    - The tameness of $`K`$ (for its period), reduced to that of
      $`\tilde R`$ (item 4), is Proposition W for $`\tilde R`$'s solid
-     chains; its faces are argued, not checked.
+     chains and Proposition W′ for its faces, $`C_{\rm tube}`$ and $`F_0`$
+     (some rows argued; two corner terms at $`I`$ not counted).
    - The earlier note on this item: The global resolved space of
    GATE_6_CLOSURE omits the radial coordinate and the blow-ups along
    $`L_3`$, $`L_4`$, where the exponents include $`2\eta\mp2p`$. The exponents are
@@ -773,8 +778,9 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
   4's chain-level completion use (Lemma A‴, Lemma O).
 
 Remaining:
-- the tameness of $`\tilde R`$'s faces and of $`C_{\rm tube}`$ (argued, not
-  checked; the solid chains are Proposition W);
+- in the tameness of $`\tilde R`$, the rows of Proposition W′ that are
+  argued rather than checked, and two corner terms of $`F_0`$ at $`I`$ (the
+  solid chains are Proposition W);
 - item 7: weights with branches at $`\eta\ne0`$ (the avoidance at the caps
   of example 36's own tube is proved for small $`R_r`$, Lemma T3, part 6);
 - then a review of the whole assembled argument.
@@ -857,8 +863,8 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above. Of it remain the tameness of $`\tilde R`$'s
-  faces (its solid chains are Proposition W) and weights with branches at
+- (b) is the ledger above. Of it remain the argued rows of Proposition
+  W′ and two corner terms of $`F_0`$ at $`I`$, and weights with branches at
   $`\eta\ne0`$. Item 1 holds only for iterated
   integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:

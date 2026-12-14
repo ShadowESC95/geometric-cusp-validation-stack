@@ -48,9 +48,11 @@ section 6. The open steps, roughly in the order they depend on each other:
    system and non-resonance are done (Lemmas C and P). Lemma W and
    Proposition W give it for the solid chains, for $`-1<p<0`$, continued
    in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
-   (reviewed internally, with corrections). What remains is the faces of
-   the remainder and $`C_{\rm tube}`$ (argued, not checked), $`F_0`$ and the
-   faces at $`\beta=0`$.
+   (reviewed internally, with corrections). Lemma V and Proposition W′
+   give the faces, $`C_{\rm tube}`$, $`F_0`$ and the faces at $`\beta=0`$
+   (reviewed internally, with corrections). What remains is the rows of
+   W′ that are argued rather than checked, and two corner terms of $`F_0`$
+   at $`I`$ whose densities are not counted.
 5. **The identification at $`\eta\ne0`$**, for the lifted regularised
    local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
    diagonals spacelike, also for weights with branches). Lemma T3: each is

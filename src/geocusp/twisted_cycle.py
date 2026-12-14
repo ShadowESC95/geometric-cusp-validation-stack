@@ -718,6 +718,67 @@ def boundary_orders(family, T: float = 1.7, at_infinity: bool = False, taus=(1e-
             for k in ("T1", "T2", "T3", "T4", "Tinf", "Y")}
 
 
+# Proposition W's circle actions near the boundary, corrected (GATE_6_GLOBAL, after Proposition W), and Lemma V's
+# test for torus terms of chains on which every holomorphic 5-form vanishes. Points are x = (alpha, beta, kappa, nu, m)
+# with x_2 = 0, s = -1: u3 = (1 - beta) alpha - rho, B = beta + rho/alpha, rho = kappa^2 + nu^2 + m^2.
+
+def boundary_action(name: str, theta, x):
+    """One of the circle actions, as a map of x = (alpha, beta, kappa, nu, m) (mpmath or complex entries):
+    'b'  m rotated at fixed (alpha, beta, kappa, nu)             (Proposition W as first written);
+    'bt' m rotated at fixed (alpha, B, kappa, nu)                (the corrected action for Y);
+    'c'  u3 = alpha (1 - B) rotated at fixed (alpha, kappa, nu, m) (T3; the same as Proposition W's d);
+    'a'  w = 1/alpha rotated at fixed (B, kappa/alpha, nu/alpha, m/alpha) (T_inf);
+    'E'  (B, kappa, nu, m) rotated with weights (2, 1, 1, 1) at fixed alpha (E12);
+    'I'  every coordinate scaled by e^{i theta} (I)."""
+    import mpmath as mp
+    e = mp.expj(theta)
+    a, beta, k, n, m = x
+    rho = k * k + n * n + m * m
+    B = beta + rho / a
+    if name == "b":
+        return [a, beta, k, n, e * m]
+    if name == "bt":
+        m2 = e * m
+        return [a, B - (k * k + n * n + m2 * m2) / a, k, n, m2]
+    if name == "c":
+        return [a, 1 - e * (1 - B) - rho / a, k, n, m]
+    if name == "a":
+        a2 = a / e
+        return [a2, B - rho / (e * a), k / e, n / e, m / e]
+    if name == "E":
+        return [a, e * e * beta, e * k, e * n, e * m]
+    if name == "I":
+        return [e * v for v in x]
+    raise ValueError(name)
+
+
+def sweep_normalised_determinant(psi, s, h=None) -> float:
+    """|det| of the 5 x 5 complex Jacobian of a real 5-parameter sweep psi(s) -> C^5, divided by the product of its
+    column norms (central differences at the working precision; 0 means the swept chain carries no holomorphic
+    5-form there, Lemma J)."""
+    import mpmath as mp
+    h = h or mp.mpf(10) ** (-(mp.mp.dps // 2))
+    cols = []
+    for i in range(5):
+        sp = list(s); sm = list(s)
+        sp[i] += h; sm[i] -= h
+        fp, fm = psi(sp), psi(sm)
+        cols.append([(fp[r] - fm[r]) / (2 * h) for r in range(5)])
+    norms = [mp.sqrt(sum(abs(c) ** 2 for c in col)) for col in cols]
+    A = [[cols[i][r] / norms[i] if norms[i] else 0 for i in range(5)] for r in range(5)]
+    det = mp.mpf(1)
+    for j in range(5):                      # elimination with partial pivoting; an exactly singular matrix gives 0
+        piv = max(range(j, 5), key=lambda r: abs(A[r][j]))
+        if A[piv][j] == 0:
+            return 0.0
+        A[j], A[piv] = A[piv], A[j]
+        det *= A[j][j]
+        for r in range(j + 1, 5):
+            f = A[r][j] / A[j][j]
+            A[r] = [A[r][c] - f * A[j][c] for c in range(5)]
+    return float(abs(det))
+
+
 def quarter_complex_c(b, P, theta, T: float):
     """Lemma M's base coordinate c continued to complex b (Lemma Q): the zero of x04^2 in U = u3/b^2 is -c(b),
     c(b) = (T+1)((w - k cos theta)^2 + k^2 sin^2 theta)/(T+1-b), w = sqrt((1-b)P), k = sqrt(T/(T+1))."""
