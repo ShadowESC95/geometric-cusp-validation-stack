@@ -835,6 +835,55 @@ def sweep_normalised_determinant(psi, s, h=None) -> float:
     return float(abs(det))
 
 
+def face_weight(x, p: float, eta: float, T: float):
+    """|G| = |z|^p |m|^(2 eta - 1) / |X1 X2 X3 X4| at x = (alpha, beta, kappa, nu, m), with the invariants of this
+    section (x_2 = 0, s = -1): X1 = -((alpha+1) beta + rho), X2 = -(alpha beta + rho), X3 = (1-beta) alpha - rho,
+    X4 = -(alpha-T)(beta+T) - (kappa-C)^2 - nu^2 - m^2, C = sqrt(T(T+1)), z = X2 X4 / (T X1 X3)."""
+    import mpmath as mp
+    a, beta, k, n, m = x
+    rho = k * k + n * n + m * m
+    C = mp.sqrt(T * (T + 1))
+    X1, X2, X3 = -((a + 1) * beta + rho), -(a * beta + rho), (1 - beta) * a - rho
+    X4 = -(a - T) * (beta + T) - (k - C) ** 2 - n * n - m * m
+    z = X2 * X4 / (T * X1 * X3)
+    return abs(z) ** p * abs(m) ** (2 * eta - 1) / abs(X1 * X2 * X3 * X4)
+
+
+def sweep_density(psi, s, p: float, eta: float, T: float, h=None):
+    """|G| |det J| for a real 5-parameter sweep psi(s) -> C^5 (central differences at the working precision): the
+    density of a torus term's absolute integral W(eps) in the parameters s."""
+    import mpmath as mp
+    h = h or mp.mpf(10) ** (-(mp.mp.dps // 2))
+    cols = []
+    for i in range(5):
+        sp = list(s); sm = list(s)
+        sp[i] += h; sm[i] -= h
+        fp, fm = psi(sp), psi(sm)
+        cols.append([(fp[r] - fm[r]) / (2 * h) for r in range(5)])
+    J = mp.matrix([[cols[i][r] for i in range(5)] for r in range(5)])
+    return face_weight(psi(s), p, eta, T) * abs(mp.det(J))
+
+
+def tube_functions_near_infinity(x, chi=1) -> dict:
+    """Tube functions near I and P0 (Proposition W'), as moduli invariant under the actions of Y, T_inf, E12 and I.
+    chi is the cut-off chi(|alpha|/eps^(3/2)) of the actions; B_chi = beta + chi rho/alpha. With
+    N = max(|alpha|, ||(kappa, nu, m)||) and w = 1/alpha:
+    'I'    N / (|alpha B_chi| + (1 - chi)(|kappa^2 + nu^2| + |m|^2)), finite where chi < 1 (only F0 reaches I);
+    'Y_I'  |m| / N, Y's function near I;
+    'inf'  h(|B_chi|) / |alpha|, h(b) = max(1, b/2)   (|1/alpha| = |1/B| |B/alpha| is not adapted near I);
+    'E_P0' max(|B|^(1/2), |w| ||(kappa, nu, m)||), E12's weighted norm in the chart (w, B, kappa w, nu w, m w) at P0;
+    'Y_P0' |m| |w| / E_P0, Y's strict transform there."""
+    import mpmath as mp
+    a, beta, k, n, m = x
+    rho = k * k + n * n + m * m
+    Bc = beta + chi * rho / a
+    t = mp.sqrt(abs(k) ** 2 + abs(n) ** 2 + abs(m) ** 2)
+    N = max(abs(a), t)
+    NE = max(mp.sqrt(abs(Bc)), t / abs(a))
+    return {"I": N / (abs(a * Bc) + (1 - chi) * (abs(k * k + n * n) + abs(m) ** 2)), "Y_I": abs(m) / N,
+            "inf": max(1, abs(Bc) / 2) / abs(a), "E_P0": NE, "Y_P0": abs(m) / (abs(a) * NE)}
+
+
 def quarter_complex_c(b, P, theta, T: float):
     """Lemma M's base coordinate c continued to complex b (Lemma Q): the zero of x04^2 in U = u3/b^2 is -c(b),
     c(b) = (T+1)((w - k cos theta)^2 + k^2 sin^2 theta)/(T+1-b), w = sqrt((1-b)P), k = sqrt(T/(T+1))."""

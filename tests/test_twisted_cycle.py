@@ -680,6 +680,82 @@ def test_face_torus_terms_lemma_v_and_corrected_actions():
             assert sorted(vals)[1] > 1e-6
 
 
+def test_f0_torus_terms_at_infinity():
+    """Proposition W', F0 at I. The tube functions near I and P0 are invariant under the actions of I, T_inf, Y
+    and E12, and I's function is N/rho on F0 also where chi < 1. Where ||(kappa, nu, m)|| >= |alpha| and
+    chi = 1 the {I,Y} term carries no holomorphic 5-form; with the l2 norm of (alpha, kappa, nu,
+    m) in place of the max it does (control). Where |alpha| is the larger, the {I,Y} density is
+    T^-p eps^(2 eta + 5) A^(2 eta - 2), A = |alpha| (the first count, eps^4 in W, missed a cancellation and failed),
+    and the {I, T_inf, Y} density is T^-p 2^(2 - 2 eta) eps^(6 - 2 eta), both up to O(eps)."""
+    import mpmath as mp
+    act = tc.boundary_action
+    with mp.workdps(40):
+        rng = np.random.default_rng(15)
+        T, p, eta = mp.mpf("1.7"), mp.mpf("-0.3"), mp.mpf("0.2")
+        for scale in (mp.mpf(10) ** 5, mp.mpf(10) ** -2):
+            for _ in range(5):
+                v = [mp.mpc(*rng.normal(size=2)) * scale for _ in range(5)]
+                x = [mp.mpc(*rng.normal(size=2)) * 10 ** 5] + v[1:] if scale < 1 else v
+                g0 = tc.tube_functions_near_infinity(x)
+                for name in ("I", "a", "bt", "E"):
+                    g1 = tc.tube_functions_near_infinity(act(name, mp.mpf(rng.uniform(0, 6.28)), x))
+                    assert max(abs(g1[k] / g0[k] - 1) for k in g0) < 1e-30, name
+        for chi in (0, mp.mpf("0.4"), 1):      # on F0, I's function is N/rho also where the cut-off chi < 1
+            x = [mp.mpc(3e-6, 1e-6), 0] + [mp.mpf(v) for v in rng.normal(size=3) * 1e3]
+            rho = x[2] ** 2 + x[3] ** 2 + x[4] ** 2
+            assert abs(tc.tube_functions_near_infinity(x, chi)["I"] * rho / mp.sqrt(rho) - 1) < 1e-30
+        eps = mp.mpf("1e-3")
+
+        def kappa_region(s):
+            r = mp.sqrt(eps ** -2 - 1)
+            return act("bt", s[1], act("I", s[0], [s[2] + 1j * s[3], 0, r * mp.cos(s[4]), r * mp.sin(s[4]), 1]))
+
+        def l2_control(s):
+            A = s[3]
+            rho = (1 + mp.sqrt(1 + 4 * eps ** 2 * A ** 2)) / (2 * eps ** 2)
+            m = eps ** 2 * rho
+            r = mp.sqrt(rho - m * m)
+            return act("bt", s[1], act("I", s[0], [A * mp.expj(s[2]), 0, r * mp.cos(s[4]), r * mp.sin(s[4]), m]))
+        for _ in range(4):
+            A, ph = rng.uniform(0.05, 1.0) / 1e-3, rng.uniform(0, 6.28)
+            s = [mp.mpf(v) for v in (rng.uniform(0, 6.28), rng.uniform(0, 6.28), A * np.cos(ph), A * np.sin(ph),
+                                     rng.uniform(0, 6.28))]
+            x = kappa_region(s)
+            g = tc.tube_functions_near_infinity(x)
+            assert abs(g["I"] / eps - 1) < 1e-30 and abs(g["Y_I"] / eps - 1) < 1e-30
+            assert tc.sweep_normalised_determinant(kappa_region, s) < 1e-15
+        ctrl = [tc.sweep_normalised_determinant(l2_control, [mp.mpf(v) for v in (
+            rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0, 6.28), rng.uniform(0.05, 1.0) / 1e-3,
+            rng.uniform(0, 6.28))]) for _ in range(4)]
+        assert sorted(ctrl)[1] > 1e-8
+        eps = mp.mpf("1e-5")
+
+        def alpha_region(s):           # {I,Y}: |B| = 1/eps, |m/alpha| = eps, s = (theta_I, theta_Y, phi, A, omega)
+            A = s[3]
+            rho, m = A / eps, eps * A
+            r = mp.sqrt(rho - m * m)
+            return act("bt", s[1], act("I", s[0], [A * mp.expj(s[2]), 0, r * mp.cos(s[4]), r * mp.sin(s[4]), m]))
+
+        def triple(s):                 # {I, T_inf, Y}: |alpha| = 1/(2 eps^2), |B| = 1/eps, m = eps |alpha|
+            A = 1 / (2 * eps ** 2)
+            rho, m = A / eps, eps * A
+            r = mp.sqrt(rho - m * m)
+            x = [A * mp.expj(s[3]), 0, r * mp.cos(s[4]), r * mp.sin(s[4]), m]
+            return act("bt", s[2], act("a", s[1], act("I", s[0], x)))
+        for _ in range(4):
+            A = mp.exp(mp.mpf(rng.uniform(np.log(1e5), np.log(5e9))))
+            s = [mp.mpf(rng.uniform(0, 6.28)) for _ in range(3)] + [A, mp.mpf(rng.uniform(0, 6.28))]
+            g = tc.tube_functions_near_infinity(alpha_region(s))
+            assert abs(g["I"] / eps - 1) < 1e-30 and abs(g["Y_I"] / eps - 1) < 1e-30 and g["inf"] >= eps
+            dens = tc.sweep_density(alpha_region, s, p, eta, T)
+            assert abs(dens / (T ** -p * eps ** (2 * eta + 5) * A ** (2 * eta - 2)) - 1) < 1e-3
+            s3 = [mp.mpf(rng.uniform(0, 6.28)) for _ in range(5)]
+            g = tc.tube_functions_near_infinity(triple(s3))
+            assert max(abs(g[k] / eps - 1) for k in ("I", "Y_I", "inf")) < 1e-30
+            dens = tc.sweep_density(triple, s3, p, eta, T)
+            assert abs(dens / (T ** -p * 2 ** (2 - 2 * eta) * eps ** (6 - 2 * eta)) - 1) < 1e-3
+
+
 def test_quarter_claim_at_complex_base_points():
     """Lemma Q: the closed form of c(b) against explicit vectors, the lower bound, and the quarter claim on the disc
     |b| <= R_x for an admissible parameter set; A1 = 1 at T = 10 must fail."""

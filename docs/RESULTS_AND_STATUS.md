@@ -57,21 +57,23 @@ boundaries:
   $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$ (Lemma Q).
 
 Each was reviewed internally, with corrections. Still missing:
-- in the tameness of the remainder, the rows of Proposition W′ that are
-  argued rather than checked, and two corner terms of $`F_0`$ at $`I`$ whose
-  densities are not counted. The rest is Lemma W and Proposition W for
+- in the tameness of the remainder, six rows of Proposition W′ that are
+  argued rather than checked, the J2 faces among them ($`F_0`$'s terms at
+  $`I`$ are counted, and its corners with $`Y`$ near $`P_0`$ added). The rest is Lemma W and Proposition W for
   the solid chains, and Lemma V and Proposition W′ for the faces, the
   chain on the tube boundaries, $`F_0`$ and the faces at $`\beta=0`$, for
   $`-1<p<0`$, continued in $`p`$ (reviewed internally, with corrections;
   W′ also corrects Proposition W's action at $`Y`$);
-- at $`\eta\ne0`$, an explicit bound on $`R_r`$.
+- at $`\eta\ne0`$, nothing for the conclusion. An explicit bound on
+  $`R_r`$ is not given and not needed: the conclusion is a statement about
+  classes, and any $`R_r`$ below the bound that exists serves.
   - Each regularised corner chain is $`c_c`$ times a tube over the
     geometric cycle in the resolved coordinates (Lemma T3).
   - That tube is joined to example 36's at all three ends, the caps
     included: a translation, then a straight homotopy of degree 2 (the
     fold).
   - That the homotopy avoids the divisors is proved for small $`R_r`$
-    (Lemma T3, part 6), with no explicit bound.
+    (Lemma T3, part 6).
   - For weights holomorphic only near the segment, the compact identity
     at each corner is Lemma T4. On the closed bidisc $`L`$ stays within
     an explicit $`O(\sqrt{R_Y})`$ of the segment. The closed corner chain

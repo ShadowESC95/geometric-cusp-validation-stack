@@ -51,8 +51,8 @@ section 6. The open steps, roughly in the order they depend on each other:
    (reviewed internally, with corrections). Lemma V and Proposition W′
    give the faces, $`C_{\rm tube}`$, $`F_0`$ and the faces at $`\beta=0`$
    (reviewed internally, with corrections). What remains is the rows of
-   W′ that are argued rather than checked, and two corner terms of $`F_0`$
-   at $`I`$ whose densities are not counted.
+   W′ that are argued rather than checked: six, the J2 faces among them.
+   $`F_0`$'s terms at $`I`$ are counted.
 5. **The identification at $`\eta\ne0`$**, for the lifted regularised
    local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
    diagonals spacelike, also for weights with branches). Lemma T3: each is
@@ -62,8 +62,9 @@ section 6. The open steps, roughly in the order they depend on each other:
    avoidance conditions of that homotopy are proved for small $`R_r`$
    (Lemma T3, part 6; reviewed internally, with corrections). For
    weights holomorphic only near the segment, the compact identity at
-   each corner is Lemma T4 (reviewed internally, with corrections). Open:
-   an explicit bound on $`R_r`$.
+   each corner is Lemma T4 (reviewed internally, with corrections). An
+   explicit bound on $`R_r`$ is not needed: the conclusion is a statement
+   about classes, and any $`R_r`$ below the $`R_0`$ of part 6 serves.
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.
