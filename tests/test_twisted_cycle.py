@@ -161,6 +161,35 @@ def test_far_end_corners_of_the_full_integrand(corner):
             tc.far_end_corner(f, 0.3, 1.7, **{"corner": corner, **bad})
 
 
+def test_weights_holomorphic_near_the_segment_lemma_t4():
+    """Lemma T4 of GATE_6_GLOBAL (criteria fixed before the run). On the closed bidisc, every loop point and every
+    transverse angle, |L - i phi| stays below the explicit bound e at all three ends and vanishes on the edge divisor.
+    A weight with a pole at distance 0.35 from the segment (inside |Im L| < pi, so holomorphic on no strip) then
+    satisfies the rectangle-torus identity of Proposition T'' at radii with e < 0.35. Control: at R_Y = 0.02 the
+    bidisc reaches the pole and the identity fails (by about 3e-2; that size is not converged in the quadrature
+    orders, because the pole then lies on the chain, so only the failure is asserted)."""
+    T = 1.7
+    phi = np.concatenate([-pi * (1 - np.linspace(0, 1, 81)[:-1] ** 4), pi * (1 - np.linspace(0, 1, 81)[:-1] ** 4)])
+    theta = np.linspace(0.0, pi, 7)
+    ring = np.exp(2j * pi * np.arange(12) / 12)
+    for end, R_b, R_Y in (("near", 0.05, 0.05), ("corner1", 0.1, 0.002), ("corner2", 0.1, 0.002)):
+        e = tc.bidisc_excursion_bound(end, R_b, R_Y, T)
+        bs = np.concatenate([[0], 0.5 * R_b * ring, R_b * ring])
+        Ys = np.concatenate([[0], 0.5 * R_Y * ring, R_Y * ring])
+        sampled = max(float(np.max(np.abs(tc.bidisc_excursion(end, b, Ys, phi, theta, T)))) for b in bs)
+        on_divisor = float(np.max(np.abs(tc.bidisc_excursion(end, bs, np.zeros_like(bs), phi, theta, T))))
+        assert sampled <= e < 0.35 and sampled > 0.6 * e
+        assert on_divisor < 1e-13
+
+    pole = 0.35 + 1.0j
+    f = lambda L: 1 / (L - pole)                                               # noqa: E731
+    res = tc.far_end_corner(f, 0.3, T, corner=1, R_b=0.1, R_Y=0.002)
+    assert abs(res["rectangle"] - res["torus_over_factors"]) < 1e-10 * abs(res["rectangle"])
+    control = tc.far_end_corner(f, 0.3, T, corner=1, R_b=0.1, R_Y=0.02)
+    assert tc.bidisc_excursion_bound("corner1", 0.1, 0.02, T) > 0.35
+    assert abs(control["rectangle"] - control["torus_over_factors"]) > 1e-4 * abs(control["rectangle"])
+
+
 def test_weighted_chart_against_resolved_coordinates():
     """Proposition T3 (the tube): the coordinates of the weighted chart are exact ratios of invariants,
     and on the exceptional divisor y = 0 the chart coordinate a is a multiple of beta/(1 - beta) and

@@ -919,9 +919,13 @@ $`x_{0i}^2=0`$ in the chart.
   - the benchmark weights $`\bar F^{(0)},\dots,\bar F^{(3)}`$. They are
     regular at $`z=-1`$, so they are holomorphic near $`L=\pm i\pi`$.
 
-  $`N`$ hugs the unit-circle segment rather than a full strip. The
-  two-loop weight's polylogarithms have cuts on $`\operatorname{Im}L=\pm\pi`$
-  away from $`z=-1`$.
+  $`N`$ hugs the unit-circle segment rather than a full strip.
+  - On their principal branches, the two-loop weight's polylogarithms
+    have cuts on $`\operatorname{Im}L=\pm\pi`$ away from $`z=-1`$.
+  - The weight itself continues across those cuts. It is holomorphic on
+    $`|\operatorname{Im}L|<3\pi`$ (GATE_6_BOUNDS, section 2).
+  - What $`N`$ adds is weights with poles or branch points inside the
+    strip, away from the segment.
 - *Checks* (criteria fixed before the run).
   - At $`R=0.02`$, for $`z^p`$ at five exponents (one complex),
     $`\log^2z+\pi^2`$ and $`\log^4z`$, both periods over
@@ -1008,9 +1012,10 @@ $`x_{0i}^2=0`$ in the chart.
   - It covers both ends of both edge pieces, with both diagonals
     spacelike.
   - Proposition T″ assumes $`F`$ holomorphic on a strip. For weights
-    holomorphic only on $`N`$, tying the Lorentzian double pole to the
-    tori needs a variant of T″ that keeps the bidisc's values of $`L`$ in
-    $`N`$. At small radii that variant holds, but it is not written.
+    holomorphic only on $`N`$, the variant that keeps the bidisc's values
+    of $`L`$ in $`N`$ is Lemma T4 below. It gives the compact identity at
+    each corner, with explicit radii, at every $`\eta`$. It does not give
+    the closed corner chain, whose tails leave $`N`$.
   - It covers the compact chain only. The step from the real chain to it
     is still Lemma S.
 
@@ -1533,10 +1538,12 @@ against $`R_a`$.
   $`T=2.66`$, $`0.41`$ and $`5.59`$ (the radii are listed at the end of
   part 6).
 
-*What it does not settle.* An explicit $`R_0`$. Weights holomorphic only
-near the segment (the variant of T″ that keeps the bidisc's values of
-$`L`$ in $`N`$, as at $`\eta=0`$). The hypotheses of Lemma P's
-consequence.
+*What it does not settle.*
+- An explicit $`R_0`$.
+- Weights holomorphic only near the segment. For them Lemma T4 below
+  gives the compact identity at each corner, but not the statement for the
+  closed chain $`\tilde A_c`$.
+- The hypotheses of Lemma P's consequence.
 
 *Checks* (criteria fixed before each run):
 - `twisted_cycle.edge_divisor_chart_check`, from the twistor chart (not
@@ -1559,6 +1566,283 @@ consequence.
   $`z=-x`$.
 - The same review found the draft's "item 7 settled" too strong (the caps,
   and weights with branches); the statement above is the corrected one.
+
+**Lemma T4 (weights holomorphic only near the segment; GATE_6_PROOF,
+item 7).** Keep the setting of Lemma T3, but do not ask $`f`$ to be
+holomorphic on a strip or to have any growth.
+- *The weights.* Let $`\Sigma_0=\{i\varphi:|\varphi|\le\pi\}`$ be the
+  unit-circle segment, and for $`r>0`$ let
+  $`\mathcal N_r=\{L:\operatorname{dist}(L,\Sigma_0)\le r\}`$, a convex
+  stadium. Suppose the germ of $`f`$ on $`\Sigma_0`$ continues
+  holomorphically to an open set $`U\supset\mathcal N_r`$. On
+  $`\mathcal N_r`$ the continuation is single-valued, because
+  $`\mathcal N_r`$ is convex.
+- This covers weights $`F(z)`$ with branches, through $`f(L)=F(e^L)`$
+  continued from the segment. Their poles and branch points may lie
+  inside the strip $`|\operatorname{Im}L|<\pi`$, away from the segment.
+- *Notation.* Put $`\Delta=L-\log(-1/x)=L-i\varphi`$, with
+  $`x=-e^{-i\varphi}`$ on $`\ell`$, and $`c=2\sqrt{T(1+T)}`$. Let $`s`$ be
+  the transverse term:
+  - $`\sqrt\rho\cos\vartheta`$ at the near end (Proposition T′);
+  - $`\sqrt P\cos\vartheta`$ at corner 1 and $`\sqrt{P_2}\cos\vartheta'`$ at
+    corner 2 (Proposition T″).
+
+1. *The values of $`L`$ on the bidisc.*
+   - *Radii.* $`R_\beta,R_y<1`$ at the near end; $`R_b,R_Y<1`$ at the
+     corners.
+   - *The bound.* On the closed bidisc ($`|\beta|\le R_\beta`$,
+     $`|y|\le R_y`$, or $`|b|\le R_b`$, $`|Y|\le R_Y`$) we have
+     $`|\Delta|\le\bar\Delta`$ for every $`x`$ on $`\ell`$ and every complex
+     $`s`$ with $`|s|^2\le\bar\rho`$ (resp. $`\bar p_1`$, $`\bar p_2`$),
+     real angles included. Here:
+
+     | end | $`\bar\Delta`$ | needs |
+     | --- | --- | --- |
+     | near | $`-\log(1-R_y)-\log(1-\bar q)`$ | $`\bar q<1`$ |
+     | corner 1 | $`-\log(1-\bar q_1)-\log(1-R_bR_Y)`$ | $`\bar q_1<1`$ |
+     | corner 2 | $`-\log(1-\bar q_2)`$ | $`\bar v<1`$, $`\bar q_2<1`$ |
+
+     with
+     - $`\bar\rho=2R_\beta(1+R_\beta)R_y`$ and
+       $`\bar q=\big[R_y(1+2R_\beta)(1+R_\beta/T)+\bar\rho/T+(c/T)\sqrt{\bar\rho}\,\big]/(1-R_\beta)`$;
+     - $`\bar p_1=2(1+R_b)R_Y`$ and
+       $`\bar q_1=(1+\tfrac1T)R_Y(1+2R_b)+\tfrac cT\sqrt{\bar p_1}+\tfrac{R_b}T\big(\bar p_1+R_Y(1+2R_b)\big)`$;
+     - $`k=\sqrt{T/(T+1)}`$, $`\bar p_2=2R_Y(T+1+R_b)/(T+1)`$,
+       $`d_r=2k\sqrt{\bar p_2}+\bar p_2`$,
+       $`d_a=(R_bd_r+c\sqrt{\bar p_2})/(T+1-R_b)+R_Y`$,
+       $`d_W=(1+R_b)d_a+R_bd_r`$, $`\bar w=d_W(T+1)/T`$,
+       $`\bar v=R_bd_W(T+1)/(T+1-R_b)`$ and
+       $`\bar q_2=(\bar w+\bar v)/(1-\bar v)`$.
+   - *On the edge divisor.* At the points of the chains $`s`$ vanishes on
+     the edge divisor ($`y=0`$ or $`Y=0`$), and so does $`\Delta`$, for
+     every $`\beta`$ or $`b`$ (part 1 of Lemma T3).
+   - *Size.* $`\bar\Delta=O(\sqrt{R_Y})`$ (or $`O(R_y+\sqrt{R_\beta R_y})`$),
+     with no term in $`R_b`$ or $`R_\beta`$ alone, since $`\Delta`$
+     vanishes on the divisor. The leading coefficient still depends on
+     $`R_b`$:
+     - at corner 1 the bound's leading term is
+       $`\sqrt{1+R_b}\cdot2\sqrt{2R_Y(1+T)/T}`$;
+     - at corner 2 the supremum's is
+       $`(1+R_b)\sqrt{(T+1)/(T+1+R_b)}\cdot2\sqrt{2R_Y(1+T)/T}`$, and the
+       bound's is larger;
+     - the internal review measured both factors, for the supremum, to
+       $`10^{-4}`$;
+     - as $`R_b\to0`$ both tend to the growth found at $`\eta=0`$ ("Weights
+       with branches", *Radius*).
+
+     Near the caps the image is narrower: $`|\Delta|=O(R_Y)`$ at $`x=1`$.
+     So the stadium is conservative.
+   - *At the near end* the term $`-\log(1-\beta)`$ of $`L`$ cancels against
+     the factor $`1-\beta`$ of $`r`$. That accounts for one of the two
+     $`\arcsin R`$ in Proposition T′'s strip condition,
+     $`\pi+2\arcsin R+\arcsin\delta(R)+\delta_0`$.
+2. *The compact identity.* Let $`\bar\Delta\le r`$. Write $`(R_1,R_2)`$
+   for $`(R_\beta,R_y)`$ at the near end and $`(R_b,R_Y)`$ at the corners,
+   and $`(\lambda_1,\lambda_2)`$ for their exponents ($`(\eta,\eta)`$ and
+   $`(2\eta,\eta)`$), with $`c_\lambda`$ and $`c_c`$ as in Lemma T3. Then
+   at each end, for the integrand of T′ (or T″) and as chains carrying
+   the branches of the powers and of $`f`$,
+
+   ```math
+   (0,R_1]\times(0,R_2]\times\ell=c_c\,S_{R_1}\times S_{R_2}\times\ell-c_{\lambda_2}[R_1]\times D_{R_2}\times\ell+c_{\lambda_1}D_{R_1}\times[R_2]\times\ell+\partial\big(c_c\,(S_{R_1}\times D_{R_2}-D_{R_1}\times S_{R_2}+D_{R_1}\times\partial D_{R_2})\times\ell\big).
+   ```
+
+   - Every chain in it lies over the closed bidisc.
+   - On the two chains with one factor a coordinate is fixed, so the form
+     restricts to zero there. So the rectangle's period is $`c_c`$ times
+     the torus's.
+   - At $`\eta=0`$ the torus period is $`(2\pi i)^3M[F]`$, with
+     $`M[F]=\frac1{2\pi}\int_{-\pi}^{\pi}f(i\varphi)\,d\varphi`$.
+   - Lemma T3's Apollonius curve may replace $`S_{R_1}`$ where it is
+     admissible for part 2 of Lemma T3 with these radii (at the near end,
+     $`k/(1-k)\le R_\beta`$). Then the torus is $`T_C`$.
+3. *The join to example 36's tube.* Read parts 4 and 6 of Lemma T3 with
+   $`U`$ in place of $`N`$.
+   - Along H1 and H2, part 6 gives $`L=\log(-1/x)+O(R_r)`$. So $`L`$ stays
+     in $`U`$ for $`R_r`$ below an $`R_0`$ that now depends on
+     $`\operatorname{dist}(\Sigma_0,\partial U)`$ as well.
+   - Part 4's identity
+     $`c_c(T-T')=-\partial(c_cH)-c_{\lambda_2}H_1-c_{\lambda_1}H_2`$ is an
+     identity of compact chains.
+
+   So, for $`f`$ holomorphic only near the segment, each corner
+   rectangle is, locally, $`c_c`$ times example 36's tube (the fold
+   counted once), plus compact chains with one factor $`c_\lambda`$, plus a
+   boundary.
+
+*Proof.*
+1. *Near end.* By Lemma T1 and Proposition T′,
+   $`L=\log(-1/x)-\log(1-\beta)-\log(1+y)+\log r`$ with
+   $`r=1-\beta+\alpha(1+\beta/T)+\rho/T-(c/T)\,s`$,
+   $`\alpha=y(x+\beta(1-x))`$ and $`\rho=\beta(1-\beta)(1-x)y`$.
+   - Write $`r=(1-\beta)(1+q)`$. Then $`\Delta=-\log(1+y)+\log(1+q)`$.
+   - $`|x|=1`$ and $`|1-x|\le2`$ give $`|\alpha|\le R_y(1+2R_\beta)`$,
+     $`|\rho|\le\bar\rho`$ and, for $`|s|\le\sqrt{\bar\rho}`$,
+     $`|q|\le\bar q`$.
+   - $`|\log(1+w)|\le-\log(1-|w|)`$ for $`|w|<1`$, on the principal branch.
+     That is the branch continued from $`\Delta=0`$ on $`y=0`$, because the
+     set of parameters is connected and $`1+q`$, $`1+y`$ stay in the disc
+     of radius 1 about 1.
+   - On $`y=0`$, $`\alpha=\rho=0`$, so $`q=0`$ and $`\Delta=0`$.
+
+   *Corner 1.* By Proposition T″, $`\Delta=\log N-\log(1+bY)`$, with
+   $`N-1=(1+1/T)A-(c/T)s+b(P-A)/T`$, $`|A|\le R_Y(1+2R_b)`$ and
+   $`|P|\le\bar p_1`$. On $`Y=0`$, $`A=P=0`$.
+
+   *Corner 2.* By Proposition T″, $`\Delta=\log Q`$ with
+   $`Q=-W(T+1-b)/(x_{01}^2T)`$. Here:
+   - $`\rho/b^2=k^2+2ks+P_2`$ and $`\kappa/b=k+s`$;
+   - $`\alpha/b=(-T-b\rho/b^2+c\kappa/b)/(T+1-b)+Y`$;
+   - $`W=(1-b)\alpha/b+b\rho/b^2`$ and $`x_{01}^2=-bW-(1-b)`$.
+
+   The steps are:
+   - On $`Y=0`$, $`ck=2T`$ gives $`\alpha/b=W=W_0=T/(T+1)`$ and
+     $`x_{01}^2=x_{01,0}^2=-(T+1-b)/(T+1)`$. So $`Q=1`$.
+   - The changes from these values are bounded by $`d_r`$, $`d_a`$,
+     $`d_W`$ and $`R_bd_W`$, in turn.
+   - $`Q=(1+\omega)/(1+v)`$, with $`\omega=(W-W_0)/W_0`$ and
+     $`v=-b(W-W_0)/x_{01,0}^2`$. This gives $`|Q-1|\le\bar q_2`$.
+
+   Only $`|s|`$ enters, so the bounds hold for complex $`s`$.
+2. *Holomorphy, then the identity.* By part 1 and compactness, a
+   neighbourhood of the closed polydisc in $`(\beta,y,s)`$ (or $`(b,Y,s)`$),
+   with $`x`$ on $`\ell`$, is mapped into $`U`$. So the integrand of T′
+   (T″) before the angle is averaged is holomorphic there.
+   - Its even part in $`s`$ is a holomorphic function $`h`$ of
+     $`(\beta,y,x,s^2)`$, and the average over the angle is
+     $`\int h(\beta,y,x,\rho\cos^2\vartheta)`$.
+   - That average is holomorphic in $`(\beta,y)`$ (or $`(b,Y)`$) on the
+     closed bidisc.
+   - Lemma T2 in each variable gives
+     $`(0,R]=c_\lambda(S_R-\partial D_R)`$ with
+     $`\partial S_R=c_\lambda^{-1}[R]`$. Multiplying out gives the identity
+     of part 2. The face $`\partial\ell`$ lies in $`\sigma=0`$, at infinity
+     by Lemma P.
+   - At $`\eta=0`$ the two residues are at $`\beta=y=0`$ (or $`b=Y=0`$),
+     where $`L=i\varphi`$ and the units are 1.
+3. Parts 4 to 6 use $`f`$ only through the values of $`L`$ along H1 and
+   H2. $`\blacksquare`$
+
+*What it does not cover.*
+- *The closed chain $`\tilde A_c`$.* Lemma T3's part 3 and its conclusion
+  are about the closed chain $`\tilde A_c`$, which contains:
+  - Theorem T's tails $`\tau_\beta`$ and $`\tau_y`$;
+  - the chains with one circle listed after Proposition A″.
+
+  On those tails $`|\operatorname{Re}L|`$ is unbounded. On the contour,
+  the keyhole chain and $`\tilde R`$, $`|\operatorname{Im}L|`$ reaches
+  about $`2\pi`$ (section 12 of CUSP_LOCAL_MODEL needs $`W>2\pi`$). So for
+  a weight holomorphic only near the segment, the periods of these
+  chains and the global integral are not defined, and no global statement
+  is made. This is the same scope as at $`\eta=0`$.
+- *Theorem T's model integrand.* There
+  $`\Delta=-\log(1-\beta)-\log(1+y)`$, which does not vanish on $`y=0`$.
+  With $`-\log(1-R_\beta)-\log(1-R_y)`$ in place of $`\bar\Delta`$ the
+  same argument applies to it.
+- An explicit $`R_0`$.
+
+*Which weights need it.* The physical weights are holomorphic on a strip,
+so Lemma T3 already covers them:
+- polynomials in $`\log z`$;
+- $`\bar F^{(0)}`$ and $`\bar F^{(1)}`$, polynomials in $`L`$;
+- $`\bar F^{(2)}`$, holomorphic on $`|\operatorname{Im}L|<3\pi`$
+  (GATE_6_BOUNDS, section 2);
+- the three-loop weight (THREE_LOOP_WEIGHT, "Corollary (the strip)");
+- $`z^p`$ for $`|\operatorname{Re}p|<1-\eta`$, the growth condition that
+  Theorem T's tails need.
+
+Lemma T4's compact identity also holds for $`z^p`$ at every $`p`$, and
+for weights with poles or branch points inside the strip, away from the
+segment. With $`U`$ the strip $`|\operatorname{Im}L|<\pi+\delta_1`$, part 1
+gives explicit radii for the compact identity of Proposition T″:
+$`\bar\Delta<\delta_1`$.
+
+*Checks* (`twisted_cycle.bidisc_excursion_bound` and
+`twisted_cycle.bidisc_excursion`; criteria fixed before the run).
+- *The bound.*
+  - Settings: $`T=0.6`$, $`1.7`$ and $`5.59`$; at the near end
+    $`(R_\beta,R_y)=(0.05,0.05)`$ and $`(0.05,10^{-3})`$; at the corners
+    $`R_b=0.1`$ with $`R_Y=0.002`$ and $`2\times10^{-4}`$.
+  - Samples: 49 points of each closed disc, 400 loop points clustered at
+    the caps, and 13 angles.
+  - The largest $`|\Delta|`$ is 0.65 to 0.99 of the bound in all 18
+    cases.
+  - $`\Delta=0`$ on the edge divisor, to $`6\times10^{-16}`$.
+- *The $`\sqrt{R_Y}`$ law.* From $`R_Y`$ (or $`R_y`$) $`=10^{-4}`$ to
+  $`10^{-6}`$ at $`T=1.7`$, the largest $`|\Delta|`$ falls by 10.25, 10.12
+  and 10.12 at the three ends (pre-set interval $`[9,11]`$).
+- *The identity.*
+  - Five weights, none holomorphic on a strip:
+    - poles at $`0.6+2i`$ and at $`0.35+i`$;
+    - $`e^{0.3L}/(L+0.7+2.5i)`$;
+    - $`\log(0.6-L)`$ and $`(L+0.6-i)^{1/3}`$, on principal branches,
+      with cuts pointing away from the segment.
+  - Settings: $`\eta=0.3`$ and $`0.1`$; $`T=0.6`$ and $`1.7`$; all three
+    ends; near end $`R=0.05`$, corners $`R_b=0.1`$, $`R_Y=0.002`$.
+  - In 56 cases rectangle and $`c_c`$ times torus agree to
+    $`1.8\times10^{-15}`$ (pre-set $`10^{-10}`$).
+  - Four cases were skipped, as the criteria require, because the bound
+    exceeded the pole's distance 0.35 ($`T=0.6`$, near end and corner 2).
+- *At $`\eta=0`$*, the torus over $`(2\pi i)^3`$ against $`M[F]`$ (pre-set
+  $`10^{-10}`$).
+  - Three weights pass at all three ends, to $`5.6\times10^{-11}`$ or
+    better.
+  - *Failed* for the pole at $`0.6+2i`$: $`1.3\times10^{-10}`$ at the near
+    end and $`6.3\times10^{-9}`$ at the corners.
+  - A diagnostic traced this to the loop's quadrature (its expectation
+    was written before it ran):
+    - the same $`\varphi`$ nodes applied to $`f(i\varphi)`$ alone miss by
+      $`1.27\times10^{-10}`$ and $`6.25\times10^{-9}`$;
+    - with twice as many nodes the torus agrees to $`3\times10^{-14}`$.
+  - The compact identity holds node by node in $`\varphi`$, so it does not
+    see this.
+- *Controls* ($`T=1.7`$, $`\eta=0.3`$): the pole at distance 0.35, at
+  radii where the largest $`|\Delta|`$ is 0.67 to 1.3.
+  - At the near end the identity fails by 0.21, and stays at 0.21 when all
+    quadrature orders are doubled.
+  - At the corners it misses by $`3.0`$ and $`3.1\times10^{-2}`$, but by
+    $`4.6`$ and $`5.1\times10^{-2}`$ at doubled orders. The size is not
+    converged, because the pole then lies on the chain. By the pre-set
+    rule these two controls are *inconclusive*.
+  - At $`\eta=0`$ the same three miss the mean by 0.089, 0.089 and 0.21.
+- *Internal review* (independent code, criteria fixed before each run).
+  - It re-derived the three bounds by hand.
+  - In 90 cases the largest $`|\Delta|`$ is at most 0.9985 of the bound,
+    for real and complex $`s`$:
+    - $`T`$ from 0.3 to 10;
+    - first radius up to 0.9;
+    - second radius where the inner quantity is 0.5 or 0.9;
+    - a grid, then Nelder–Mead.
+  - $`\Delta`$ computed from the invariants of explicit Minkowski vectors
+    agrees with the code: at 40 digits, to $`4\times10^{-16}`$.
+  - With its own integrand and quadrature:
+    - the compact identity holds;
+    - the torus at $`\eta=0`$ equals the mean to $`1.1\times10^{-12}`$;
+    - the Apollonius curve gives the torus to $`6.5\times10^{-14}`$.
+  - *Its own failed criteria, kept:*
+    - its divisor test could not be evaluated in its implementation
+      (0/0);
+    - float rounding at corner 2 missed a tolerance of $`10^{-11}`$, at
+      $`1.7\times10^{-11}`$ and $`1.2\times10^{-10}`$;
+    - 15 of 90 identity cases did not converge at corner 2,
+      $`\eta=0.1`$. That is its quadrature: with T″'s formulas the same
+      cases agree to $`2.6\times10^{-15}`$;
+    - its corner controls were placed where they could not fail;
+    - one run had a bug in its integrand.
+- *Record.*
+  - The draft, reviewed internally, had four errors:
+    - It stated part 2 for Theorem T's model integrand, which part 1
+      does not bound. Counterexample, at $`R_\beta=0.05`$,
+      $`R_y=10^{-3}`$, $`T=1.7`$, with a pole at $`0.04+i`$: Theorem T's
+      identity fails by 0.16, while T′'s holds to $`2\times10^{-12}`$.
+    - It claimed Lemma T3's conclusion for the closed chain
+      $`\tilde A_c`$, whose tails leave the segment.
+    - It said the leading term at the corners does not depend on $`R_b`$.
+    - It left out the radius hypotheses: the proposed code returned
+      negative bounds for radii above 1.
+  - The first run was stopped by hand before its controls. Their doubled
+    orders would have needed about 40 GB at the near end. The rerun sums
+    the grid row by row, with the criteria unchanged.
 
 **Theorem A (attachment in the model).** Let $`0<\psi<\pi`$ and let
 $`\Lambda_\psi`$ be the Lorentzian chain of the model with the
@@ -4377,9 +4661,15 @@ items 1 to 4.
   (faces, $`C_{\rm tube}`$, $`F_0`$). Rows of W′ are argued rather than
   checked, and two of $`F_0`$'s corner terms at $`I`$ are not counted.
 - Proposition H (a) in $`D`$ dimensions: now written out, after Theorem L.
-- Item 7 at $`\eta\ne0`$: stated for the $`\tilde A_c`$ in Lemma T3,
-  except weights with branches. Its part 5, the caps included, is proved
-  for small $`R_r`$ (part 6; reviewed internally, with corrections).
+- Item 7 at $`\eta\ne0`$:
+  - for weights holomorphic on a strip, stated for the $`\tilde A_c`$ in
+    Lemma T3;
+  - for weights holomorphic only near the segment, Lemma T4 gives the
+    compact identity at each corner, but not $`\tilde A_c`$;
+  - part 5 of T3, the caps included, is proved for small $`R_r`$ (part 6).
+
+  Both lemmas were reviewed internally, with corrections. No explicit
+  $`R_0`$ is given.
 - Weights other than $`z^p`$.
 
 *Checks* (`twisted_cycle.transverse_segment_checks`; criteria fixed before

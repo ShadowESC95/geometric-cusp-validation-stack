@@ -64,13 +64,20 @@ Each was reviewed internally, with corrections. Still missing:
   chain on the tube boundaries, $`F_0`$ and the faces at $`\beta=0`$, for
   $`-1<p<0`$, continued in $`p`$ (reviewed internally, with corrections;
   W′ also corrects Proposition W's action at $`Y`$);
-- at $`\eta\ne0`$, weights with branches. Each regularised corner chain
-  is $`c_c`$ times a tube over the geometric cycle in the resolved
-  coordinates (Lemma T3). That tube is joined to example 36's at all three
-  ends, the caps included: a translation, then a straight homotopy of
-  degree 2 (the fold). That the homotopy avoids the divisors is now
-  proved for small $`R_r`$ (Lemma T3, part 6; reviewed internally, with
-  corrections), with no explicit bound on $`R_r`$.
+- at $`\eta\ne0`$, an explicit bound on $`R_r`$.
+  - Each regularised corner chain is $`c_c`$ times a tube over the
+    geometric cycle in the resolved coordinates (Lemma T3).
+  - That tube is joined to example 36's at all three ends, the caps
+    included: a translation, then a straight homotopy of degree 2 (the
+    fold).
+  - That the homotopy avoids the divisors is proved for small $`R_r`$
+    (Lemma T3, part 6), with no explicit bound.
+  - For weights holomorphic only near the segment, the compact identity
+    at each corner is Lemma T4. On the closed bidisc $`L`$ stays within
+    an explicit $`O(\sqrt{R_Y})`$ of the segment. The closed corner chain
+    is not defined for them.
+
+  Both lemmas were reviewed internally, with corrections.
 
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.

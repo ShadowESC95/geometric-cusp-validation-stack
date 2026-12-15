@@ -448,6 +448,62 @@ def far_end_corner(f, eta: float, T: float, corner: int, R_b: float = 0.1, R_Y: 
             "torus": torus, "torus_over_factors": torus / factor}
 
 
+def bidisc_excursion_bound(end: str, R_b: float, R_Y: float, T: float) -> float:
+    """Lemma T4 of GATE_6_GLOBAL: a bound for |L - log(-1/x)| on the closed bidisc |b| <= R_b, |Y| <= R_Y
+    (|beta| <= R_b, |y| <= R_Y at the near end), every x on the loop and every transverse term s, complex, with |s|
+    up to its supremum (real angles included), for the integrands of Propositions T' and T''. A weight holomorphic
+    on a neighbourhood of {dist(L, [-i pi, i pi]) <= bound} then satisfies the compact rectangle-torus identity of
+    each corner (not the identity for the closed corner chain, whose tails leave the segment).
+    `end` is "near", "corner1" or "corner2"; the radii must lie in (0, 1). Returns inf where an inner quantity
+    reaches 1, so that the bound does not apply."""
+    if not T > 0 or not 0 < R_b < 1 or not 0 < R_Y < 1:
+        raise ValueError("need T > 0 and both radii in (0, 1)")
+    c = 2 * np.sqrt(T * (1 + T))
+    if end == "near":
+        rho = 2 * R_b * (1 + R_b) * R_Y
+        q = (R_Y * (1 + 2 * R_b) * (1 + R_b / T) + rho / T + c / T * np.sqrt(rho)) / (1 - R_b)
+        return float(-np.log(1 - R_Y) - np.log(1 - q)) if q < 1 else np.inf
+    if end == "corner1":
+        p1 = 2 * (1 + R_b) * R_Y
+        n1 = (1 + 1 / T) * R_Y * (1 + 2 * R_b) + c / T * np.sqrt(p1) + R_b * (p1 + R_Y * (1 + 2 * R_b)) / T
+        return float(-np.log(1 - n1) - np.log(1 - R_b * R_Y)) if n1 < 1 else np.inf
+    if end != "corner2":
+        raise ValueError("end is 'near', 'corner1' or 'corner2'")
+    k = np.sqrt(T / (T + 1))
+    p2 = 2 * R_Y * (T + 1 + R_b) / (T + 1)
+    dr = 2 * k * np.sqrt(p2) + p2
+    da = (R_b * dr + c * np.sqrt(p2)) / (T + 1 - R_b) + R_Y
+    dW = (1 + R_b) * da + R_b * dr
+    w = dW * (T + 1) / T
+    v = R_b * dW * (T + 1) / (T + 1 - R_b)
+    if v >= 1 or (w + v) / (1 - v) >= 1:
+        return np.inf
+    return float(-np.log(1 - (w + v) / (1 - v)))
+
+
+def bidisc_excursion(end: str, b, Y, phi, theta, T: float):
+    """Delta = L - i phi at the points (b, Y) (or (beta, y) at the near end), x = -e^{-i phi}, real transverse angle
+    theta, for the full integrand (Propositions T' and T''; principal branches, continued from Delta = 0 on the edge
+    divisor). Shape: broadcast(b, Y) + (len(phi), len(theta))."""
+    c = 2 * np.sqrt(T * (1 + T))
+    x = -np.exp(-1j * np.asarray(phi, dtype=float))[:, None]
+    B, Yy = np.asarray(b, dtype=complex)[..., None, None], np.asarray(Y, dtype=complex)[..., None, None]
+    th = np.asarray(theta, dtype=float)[None, :]
+    if end == "near":
+        return -np.log(1 - B) - np.log1p(Yy) + np.log(far_propagator_ratio(B, Yy, x, th, T))
+    if end == "corner1":
+        A = Yy * (1 - B * (1 - x))
+        P = (1 - B) * (1 - x) * Yy
+        N = (T + (T + 1) * A - c * np.sqrt(P) * np.cos(th) + B * (P - A)) / T
+        return np.log(N) - np.log1p(B * Yy)
+    P2 = (T + 1 - B) * (1 - x) * Yy / (T + 1)
+    k = np.sqrt(T / (T + 1))
+    r = k * k + 2 * k * np.sqrt(P2) * np.cos(th) + P2
+    a = (-T - B * r + c * (k + np.sqrt(P2) * np.cos(th))) / (T + 1 - B) + Yy
+    W = a * (1 - B) + B * r
+    return np.log(-W * (T + 1 - B) / ((-B * W - (1 - B)) * T))
+
+
 def tube_bound(beta: float, radius: float, T: float) -> float:
     """An upper bound for |x04^2/(t (1 - beta)) - 1| on |y| <= radius, |x| <= 1 and every transverse
     angle, at a real position 0 < beta < 1 along the edge.

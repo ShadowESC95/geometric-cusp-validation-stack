@@ -755,9 +755,18 @@ internal review):
        $`N`$, are proved for $`R_r`$ below some $`R_0`$ (GATE_6_GLOBAL,
        Lemma T3, part 6, with part 4 read in $`(\kappa,\sigma)`$ along the
        translation), and checked at samples. No explicit $`R_0`$ is given.
-   - Still open:
-     - for weights holomorphic only near the segment, a variant of
-       Proposition T″ that keeps the bidisc's values of $`L`$ there.
+   - *Weights holomorphic only near the segment* (GATE_6_GLOBAL, Lemma T4;
+     reviewed internally, with corrections).
+     - On the closed bidisc $`L`$ stays within an explicit distance of the
+       segment. That distance is $`O(\sqrt{R_Y})`$, and $`L`$ is on the
+       segment where the chain meets the edge divisor.
+     - So each corner's compact identity holds for these weights: the
+       rectangle is $`c_c`$ times the tube, plus compact chains with one
+       factor, plus a boundary. The join to example 36's tube holds too.
+     - The closed chain $`\tilde A_c`$ is not covered, because its tails
+       leave the segment. For such weights the global integral is not
+       defined.
+   - Still open: an explicit $`R_0`$.
 
 An attempt to assemble the argument in locally finite homology (the
 contour, the keyhole chain and the local propositions in one statement)
@@ -771,7 +780,8 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 - item 5;
 - item 6 (Lemmas C and P);
 - item 7 at $`\eta=0`$, and at $`\eta\ne0`$ for the tubes of the resolved
-  coordinates (Lemma T3);
+  coordinates (Lemma T3); for weights holomorphic only near the segment,
+  as a compact identity at each corner (Lemma T4);
 - item 4's lift (Lemma P);
 - the quarter claim of part 2 of R at real and complex base points
   (Proposition P′'s checks, Lemma Q), which item 1's passage and item
@@ -781,8 +791,8 @@ Remaining:
 - in the tameness of $`\tilde R`$, the rows of Proposition W′ that are
   argued rather than checked, and two corner terms of $`F_0`$ at $`I`$ (the
   solid chains are Proposition W);
-- item 7: weights with branches at $`\eta\ne0`$ (the avoidance at the caps
-  of example 36's own tube is proved for small $`R_r`$, Lemma T3, part 6);
+- item 7: an explicit $`R_0`$ in Lemma T3, part 6 (the avoidance at the
+  caps of example 36's own tube is proved for small $`R_r`$);
 - then a review of the whole assembled argument.
 
 A check that can fail was added at the push-forward level. For a weight
@@ -864,9 +874,8 @@ particular construction, the capped lift, becomes one of two routes.
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
 - (b) is the ledger above. Of it remain the argued rows of Proposition
-  W′ and two corner terms of $`F_0`$ at $`I`$, and weights with branches at
-  $`\eta\ne0`$. Item 1 holds only for iterated
-  integrals;
+  W′, two corner terms of $`F_0`$ at $`I`$, and an explicit $`R_0`$ in item
+  7. Item 1 holds only for iterated integrals;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

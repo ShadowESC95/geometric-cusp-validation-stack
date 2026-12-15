@@ -60,8 +60,10 @@ section 6. The open steps, roughly in the order they depend on each other:
    coordinates, modulo chains with at most simple poles. Example 36's own
    tube is joined to it at all three ends, the caps included; the
    avoidance conditions of that homotopy are proved for small $`R_r`$
-   (Lemma T3, part 6; reviewed internally, with corrections). Open:
-   weights with branches, and an explicit bound on $`R_r`$.
+   (Lemma T3, part 6; reviewed internally, with corrections). For
+   weights holomorphic only near the segment, the compact identity at
+   each corner is Lemma T4 (reviewed internally, with corrections). Open:
+   an explicit bound on $`R_r`$.
 6. **A timelike diagonal** as chains: a continuous end field, the Stokes
    step, integrability; or the uniform-mass route with its limit
    $`M\to0`$.
