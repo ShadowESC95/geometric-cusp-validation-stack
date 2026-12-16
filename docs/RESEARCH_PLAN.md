@@ -77,6 +77,19 @@ section 6. The open steps, roughly in the order they depend on each other:
    $`-2\pi i\,M[\bar F^{(1)}]`$.
 8. **A review by a specialist.**
 
+A side route, the period matrix in Baikov variables, was tried as a check of
+the class statement (GATE_6_PROOF, "The Baikov frame"). The map from the
+reduced chains and the tube as a twisted cycle are in place. But at
+$`\eta=0`$ the three power forms span one class,
+$`z^qw=(M[z^q]/M[z^{p+1}])\,z^{p+1}w`$, so the double poles of periods
+against them cannot certify the class identity. Proposition S explains why: at $`D=4`$ the
+stabiliser of the null square makes $`F(z)\,w`$ exact away from $`z=-1`$, and
+$`M[F]`$ is the difference of the primitive's two principal values there. A
+basis that stays a basis at $`\eta=0`$ needs forms divided by $`\eta`$ and by
+$`\eta^2`$: an internal review found that the power forms have index
+$`\eta^3`$ in such a frame. The class statement would then involve the
+subleading terms of the power periods; that is not done.
+
 Every new step is prototyped outside the repository first, with its pass
 criteria written down before it is run (see
 [RESEARCH_PROTOCOL](RESEARCH_PROTOCOL.md)).

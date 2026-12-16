@@ -101,6 +101,9 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 61. P. A. Baikov, *Explicit solutions of the multi-loop integral recurrence relations and its application*, Nucl. Instrum. Meth. A 389 (1997) 347, arXiv:hep-ph/9611449. The Baikov variables of `twisted_basis`.
 62. R. N. Lee, A. A. Pomeransky, *Critical points and number of master integrals*, JHEP 11 (2013) 165, arXiv:1308.6676. The count of critical points behind the dimension 3.
 63. J. Huh, *The maximum likelihood degree of a very affine variety*, Compos. Math. 149 (2013) 1245, arXiv:1207.0553; T. Bitoun, C. Bogner, R. P. Klausen, E. Panzer, *Feynman integral relations from parametric annihilators*, Lett. Math. Phys. 109 (2019) 497, arXiv:1712.09215. The number of critical points as the signed Euler characteristic, and as the number of master integrals.
+64. N. Arkani-Hamed, J. L. Bourjaily, F. Cachazo, J. Trnka, *Local integrals for planar scattering amplitudes*, JHEP 06 (2012) 125, arXiv:1012.6032. The d log form of the box integrand: the closest known material to Proposition S of GATE_6_PROOF (recalled, not re-read for this use).
+65. R. Britto, F. Cachazo, B. Feng, *Generalized unitarity and one-loop amplitudes in N=4 super-Yang-Mills*, Nucl. Phys. B 725 (2005) 275, arXiv:hep-th/0412103. The quadruple-cut points, whose light cones are the set z = -1 of Proposition S.
+66. J. M. Drummond, J. Henn, V. A. Smirnov, E. Sokatchev, *Magic identities for conformal four-point integrals*, JHEP 01 (2007) 064, arXiv:hep-th/0607160. Dual conformal invariance of the box integrals.
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are

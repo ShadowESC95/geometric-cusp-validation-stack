@@ -1105,6 +1105,9 @@ def main(argv=None) -> None:
     bas = sub.add_parser("basis", help="twisted cohomology in Baikov variables: dimension, double pole, independence")
     bas.add_argument("--exponent", type=float, default=.13, help="q of the period of z^q")
     bas.add_argument("--fast", action="store_true", help="only the dimension and the double pole")
+    bas.add_argument("--frame", action="store_true",
+                     help="the Baikov frame: the map, the renormalised local frame, integration by parts at eta = 0 "
+                          "(window N = 2; needs python-flint)")
 
     lft = sub.add_parser("lift", help="Lemma P: the transverse segment that lifts the reduced chains")
     lft.add_argument("--eta", type=float, default=.3)
@@ -1224,6 +1227,20 @@ def main(argv=None) -> None:
                           twisted_basis.double_pole_ratio(q, etas=("4e-3", "2e-3", "1e-3")))}
             if not args.fast:
                 result["independence of z^(q-1), z^q, z^(q+1)"] = _plain(twisted_basis.power_basis_determinant())
+            if args.frame:
+                ids = twisted_basis.baikov_map_identities()
+                result["map: G + T(T+1) sigma/4"] = str(ids["G_minus_prediction"])
+                result["map: Jacobian"] = str(ids["jacobian"])
+                result["renormalised local frame"] = _plain(twisted_basis.renormalised_local_frame(etas=("1e-3",)))
+                try:
+                    windows = {e: twisted_basis.ibp_window(N=2, eta=e) for e in ("0", "1/5")}
+                    result["IBP, N = 2: rank at eta = 0, 1/5"] = [windows[e]["rank"] for e in ("0", "1/5")]
+                    result["IBP, N = 2: relations at eta = 0"] = [
+                        {str(c): str(v) for c, v in rel.items()} for rel in windows["0"]["relations"]]
+                    result["IBP, N = 2: relations against the tube (0 = annihilated)"] = [
+                        str(twisted_basis.tube_annihilates(rel)) for rel in windows["0"]["relations"]]
+                except ImportError:
+                    result["IBP"] = "python-flint not installed"
         elif args.command == "lift":
             from . import twisted_cycle
 

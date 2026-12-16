@@ -43,12 +43,31 @@ homology. Two facts about the Baikov form of the integral are computed here.
    this basis must be regular at eta = 0. They are for z^(p+2) w and (z1/z3) z^p w (checked numerically by
    an internal review), but this is not proved.
 
-What this does not give: a statement about classes. That needs (i) a frame of cycles that stays a basis at
-eta = 0, where the exponents on the collinear (edge) divisors become integers (the facet value eta of item 1).
-The frame of local solutions in `power_basis_determinant` degenerates there: its determinant over the product
-of row norms is proportional to eta. It also needs (ii) the tube over the geometric cycle as a twisted cycle
-for eta != 0, which it is not; and (iii) a map from the position-space chains of GATE_6_PROOF to this Baikov
-space, by integrating out the transverse directions, which is not addressed here. All three are open.
+The Baikov frame (GATE_6_PROOF, "The Baikov frame"; the three things a statement about classes needs).
+
+(iii) The map. Lemma P's reduced space Z = {(x_par, sigma)} is this Baikov space: z_i = (x_par - x_i)^2 - sigma is a
+   polynomial isomorphism with constant Jacobian, and G = -T(T+1) sigma/4 (s = -1, t = -T). So the reduced chains of
+   Lemma P are twisted chains here, and pi_* K, the position-space chain, is the lift of a Baikov chain (Theorem L);
+   the cycle is K + F_0, and F_0 (in beta = 0, where every holomorphic form vanishes) is not covered by Lemma P's
+   statement (`baikov_map_identities`).
+(ii) The tube. The torus is not a twisted cycle for eta != 0; T(eta) = (e^(2 pi i eta) - 1)^2 times the regularised
+   corner chain is (at a near end; at a far end (e^(4 pi i eta) - 1)(e^(2 pi i eta) - 1) times it, equal at eta = 0 to
+   the two corner tori). It equals the torus at eta = 0, and is locally finite, not compact, for eta != 0.
+(i) The frame at eta = 0. The determinant over the row norms of the frame of local solutions is proportional to eta;
+   that frame is not holomorphic in eta, so this tests nothing either way (`renormalised_local_frame`: renormalised,
+   the limit is 0.54, which tests nothing either). z^(p-1) w, z^p w, z^(p+1) w do not stay a basis: at eta = 0 they span
+   one class, with exact relations (integration by parts over a finite field, `ibp_window`) that annihilate the tube's
+   periods. So no frame of cycles holomorphic in eta (with bounded periods against the window forms) has an invertible
+   period matrix against them at eta = 0, and at the double pole the identities 4 M[z^q] for q = p - 1, p, p + 1 are
+   one identity, given that the Lorentzian periods of window forms have at most a double pole (not proved). The drop
+   in rank at eta = 0 is 2, and it occurs only for the z^p family, where the four edge facets and the facet at
+   infinity are resonant together: for no other resonance pattern computed (all that can occur, up to the
+   reflections 1 <-> 3 and 2 <-> 4, at one point).
+Why (Proposition S, `stabiliser_generators`, `stabiliser_checks`): at D = 4 the conformal Killing fields vanishing at the
+   four corners form a 3-dimensional abelian algebra preserving z and w, and w = P^-1 dlog z ^ dlog u1 ^ dlog u2 ^ dlog u3
+   with P constant, so F(z) w = d(P^-1 Fcal(z) dlog u1 ^ dlog u2 ^ dlog u3) off {z = -1}, Fcal' = F/z. A compact cycle
+   on which Fcal is single-valued sees F only through Fcal over z = -1; M[F] = (Fcal(e^(i pi)) - Fcal(e^(-i pi)))/(2 pi i).
+   ({z = -1} is the union of the light cones of the two points null-separated from the four corners.)
 """
 from __future__ import annotations
 
@@ -184,3 +203,405 @@ def power_basis_determinant(p=mp.mpc("0.13", "0.07"), eta="1e-3", x=None, N: int
     with mp.workdps(dps):
         return {"det": complex(d1), "det_over_rows": float(abs(d1) / r1),
                 "precision_change": float(abs(d1 - d2) / abs(d1))}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The Baikov frame (GATE_6_PROOF, "The Baikov frame"): the map from the reduced space of Lemma P, the local frame
+# renormalised, and integration by parts over a finite field at eta = 0.
+
+def baikov_map_identities() -> dict:
+    """Lemma P's reduced space Z = {(x_par, sigma)} is the Baikov space (exact, sympy).
+
+    Square of `twisted_cycle._square_vectors` (x2 = 0, s = x13^2 = -1, t = x24^2 = -T, mostly-minus metric), x_par =
+    alpha p1 + beta p2 + kappa e1, z_i = (x_par - x_i)^2 - sigma (= x0i^2 - mu in D dimensions, sigma = nu^2 + mu).
+    Returns: whether z_i - z_1 is linear; the Jacobian of (alpha, beta, kappa, sigma) -> z (c = sqrt(T(T+1)));
+    G(z) + T(T+1) sigma/4 (zero: G = Gram(l, q2, q3, q4) = -Gram(q) sigma); the inverse map; the images of the four
+    cusps with G there; G on the four planes {z_i = z_(i+1) = 0} (perfect squares: the quadric is tangent to them
+    along the images of the edges); and the image of the null line x1 x2."""
+    T, c, al, be, ka, si = sp.symbols("T c alpha beta kappa sigma")
+    e = [sp.Matrix([1 if i == j else 0 for i in range(4)]) for j in range(4)]
+    p1, p2 = (e[0] + e[3]) / 2, -(e[0] - e[3]) / 2
+    xs = [-p1, 0 * e[0], p2, T * p1 - T * p2 + c * e[1]]
+    md = lambda a, b: a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+    red = lambda ex: sp.expand(sp.expand(ex).subs(c ** 2, T * (T + 1)))
+    xpar = al * p1 + be * p2 + ka * e[1]
+    z = [red(md(xpar - xi, xpar - xi) - si) for xi in xs]
+    G, zs = baikov_gram(sp.Integer(-1), -T)
+    out = {"differences_linear": all(sp.Poly(z[i] - z[0], al, be, ka, si).total_degree() <= 1 for i in range(1, 4)),
+           "jacobian": sp.factor(red(sp.Matrix([[sp.diff(zi, v) for v in (al, be, ka, si)] for zi in z]).det())),
+           "G_minus_prediction": sp.simplify(red(G.subs(dict(zip(zs, z)))) + T * (T + 1) * si / 4)}
+    w = sp.symbols("w1:5")
+    sol = sp.solve([z[i] - w[i] for i in range(4)], [al, be, ka, si], dict=True)
+    out["inverse"] = {str(k): sp.simplify(v) for k, v in sol[0].items()} if len(sol) == 1 else None
+    out["cusps"] = [([red(md(xc - xi, xc - xi)) for xi in xs]) for xc in xs]
+    out["G_at_cusps"] = [red(G.subs(dict(zip(zs, zc)))) for zc in out["cusps"]]
+    out["G_on_edge_planes"] = {f"z{i + 1}=z{(i + 1) % 4 + 1}=0": sp.factor(G.subs({zs[i]: 0, zs[(i + 1) % 4]: 0}))
+                               for i in range(4)}
+    tt = sp.Symbol("t")
+    xl = xs[0] + tt * (xs[1] - xs[0])
+    zl = [red(md(xl - xi, xl - xi)) for xi in xs]
+    out["null_line_x1x2"] = (zl, red(G.subs(dict(zip(zs, zl)))))
+    return out
+
+
+def renormalised_local_frame(p=mp.mpc("0.13", "0.07"), etas=("1e-3", "1e-4", "1e-5"), x=None, N: int = 150,
+                             dps: int = 60) -> dict:
+    """The frame of local solutions of `power_basis_determinant`, renormalised so that it has a limit at eta = 0.
+
+    The renormalisation is not holomorphic at eta = 0 (rows rescaled by powers of eta, psi(eta) ~ -1/eta), so the limit
+    says nothing about whether the forms stay a basis against cycles holomorphic in eta (they do not: `ibp_window`).
+
+    Rows: f_A = pref A / eta, f_C = eta pref C x^k, f_B = eta pref (B - 2 psi(eta) C) x^k, pref = 1/(Gamma(1+q)^2
+    Gamma(1-q)^2 Gamma(2 eta)), q = p + k, k = -1, 0, 1 (the change B -> B - 2 psi(eta) C is a change of frame and keeps
+    the determinant). Limits: f_A(0) = 2 (sin pi q/pi q)^2 A_q|_(eta=0), f_C(0) = -2 M[z^q] x^k, f_B(0) = -2 M[z^q] d_q x^k,
+    d_q = psi(1+q) - psi(1-q) + 2 gamma_E. Returns det(0), det(0) over the product of the row norms, |det(eta)/det(0) - 1|
+    at the given eta, and f_C at the last eta over the tube's period vector (M[z^q] x^k)_k (tends to -2)."""
+    with mp.workdps(dps):
+        xx = mp.mpf(x) if x is not None else mp.mpf("1.1") / mp.mpf("2.9")
+        pp = mp.mpmathify(p)
+
+        def frame(eta):
+            eta = mp.mpf(eta)
+            M = mp.matrix(3, 3)
+            for col, k in enumerate((-1, 0, 1)):
+                q = pp + k
+                A, B, C = _components(q, eta, xx, N)
+                pref = 1 / (mp.gamma(1 + q) ** 2 * mp.gamma(1 - q) ** 2 * mp.gamma(2 * eta))
+                M[0, col] = pref * A / eta
+                M[1, col] = eta * pref * C * xx ** k
+                M[2, col] = eta * pref * (B - 2 * mp.digamma(eta) * C) * xx ** k
+            return M
+
+        M0 = mp.matrix(3, 3)
+        tube = []
+        for col, k in enumerate((-1, 0, 1)):
+            q = pp + k
+            A0 = mp.fsum((-1) ** n / mp.factorial(n) * mp.gamma(2 + n) * mp.gamma(q - 1 - n) ** 2
+                         * mp.gamma(1 - q + n) ** 2 * xx ** n for n in range(N))
+            Mq = mp.sin(mp.pi * q) / (mp.pi * q)
+            M0[0, col] = 2 * Mq ** 2 * A0
+            M0[1, col] = -2 * Mq * xx ** k
+            M0[2, col] = -2 * Mq * (mp.digamma(1 + q) - mp.digamma(1 - q) + 2 * mp.euler) * xx ** k
+            tube.append(Mq * xx ** k)
+        d0 = mp.det(M0)
+        rows = mp.fprod(mp.sqrt(mp.fsum(abs(M0[i, j]) ** 2 for j in range(3))) for i in range(3))
+        last = frame(etas[-1])
+        return {"det0": complex(d0), "det0_over_rows": float(abs(d0) / rows),
+                "deviation": [(e, float(abs(mp.det(frame(e)) / d0 - 1))) for e in etas],
+                "fC_over_tube": [complex(last[1, j] / tube[j]) for j in range(3)]}
+
+
+IBP_PRIMES = (2147483647, 4611686018427387847)
+
+
+def _mod(r, prime):
+    from fractions import Fraction
+    r = Fraction(r)
+    return (r.numerator % prime) * pow(r.denominator % prime, -1, prime) % prime
+
+
+def _rational_reconstruction(a, m):
+    import math
+    from fractions import Fraction
+    bound = math.isqrt(m // 2)
+    r0, r1, s0, s1 = m, a % m, 0, 1
+    while r1 > bound:
+        k = r0 // r1
+        r0, r1, s0, s1 = r1, r0 - k * r1, s1, s0 - k * s1
+    if s1 == 0 or abs(s1) > bound:
+        return None
+    return Fraction(r1 * (1 if s1 > 0 else -1), abs(s1))
+
+
+def ibp_window(N: int = 3, eta="0", p="1/7", s="-1", t="-17/10", prime: int = IBP_PRIMES[1], nu=None,
+               drop_j=None, seed: int = 9, extra=()) -> dict:
+    """Integration by parts in the Baikov variables over F_prime, in the window n in [-N, N]^4 (needs python-flint).
+
+    Unknowns J(n, m) = int z^n G^(gamma + m) prod z_i^(-nu_i) d^4z for m in {-1, 0}, gamma = eta - 1/2, nu = (1+p, 1-p,
+    1+p, 1-p) unless given. Relations: d/dz_j of z^n G^(gamma + m) prod z^(-nu) d^4z for m = 0 and m = 1 (the latter
+    written at level 0), and J(n, 0) = sum_k g_k J(n + k, -1) (G = sum_k g_k z^k); only relations all of whose unknowns
+    lie in the window. eta is a rational (string) or "random" (a random element of F_prime: generic eta with high
+    probability). `extra` lists exponent vectors n whose level-0 coordinates on the non-pivot columns are returned
+    (rationals reconstructed; meaningful for the large prime). The forms of the basis, w_k = J((-k, k, -k, k), 0) for k = -1, 0, 1 (z^(p+k) w up to (t/s)^k), are
+    ordered last, so that the reduced row echelon form expresses everything through them where it can.
+
+    Returns the rank of the relations, whether w_-1, w_0, w_1 are independent modulo them, the relations among them
+    (rationals reconstructed from F_prime; meaningful for the large prime), and the dimension of the span of the 81
+    level-0 forms with n in [-1, 1]^4 modulo the relations, with whether they all reduce to the basis."""
+    import itertools
+    import random
+    from fractions import Fraction
+
+    import flint
+
+    q = prime
+    Gs, zs = baikov_gram(sp.Rational(s), sp.Rational(t))
+    P = sp.Poly(Gs, *zs)
+    g = {tuple(m): _mod(Fraction(int(sp.Rational(cf).p), int(sp.Rational(cf).q)), q) for m, cf in zip(P.monoms(), P.coeffs())}
+    if eta == "random":
+        eta_q = random.Random(seed).randrange(2, q - 1)
+    else:
+        eta_q = _mod(Fraction(eta), q)
+    gam = (eta_q - _mod(Fraction(1, 2), q)) % q
+    pf = Fraction(p)
+    nus = [1 + pf, 1 - pf, 1 + pf, 1 - pf] if nu is None else [Fraction(v) for v in nu]
+    beta = [(-_mod(v, q)) % q for v in nus]
+    box = list(itertools.product(range(-N, N + 1), repeat=4))
+    inside = lambda n: all(-N <= a <= N for a in n)
+    add = lambda n, k: tuple(a + b for a, b in zip(n, k))
+    omega = [(0, (1, -1, 1, -1)), (0, (0, 0, 0, 0)), (0, (-1, 1, -1, 1))]
+    cols = [(m, n) for m in (-1, 0) for n in box if (m, n) not in omega]
+    cols.sort(key=lambda c: (c[0] != -1, -max(abs(a) for a in c[1]), -sum(abs(a) for a in c[1]), c[1]))
+    cols += omega
+    index = {c: i for i, c in enumerate(cols)}
+    rows = []
+    for n in box:
+        for j in range(4):
+            if drop_j is not None and j == drop_j:
+                continue
+            nm = tuple(a - (1 if i == j else 0) for i, a in enumerate(n))
+            if inside(nm):
+                r, ok = {(0, nm): (n[j] + beta[j]) % q}, True
+                for k, gk in g.items():
+                    if k[j] >= 1:
+                        c = add(nm, k)
+                        if not inside(c):
+                            ok = False
+                            break
+                        r[(-1, c)] = (r.get((-1, c), 0) + gam * gk * k[j]) % q
+                if ok:
+                    rows.append(r)
+            r, ok = {}, True
+            for k, gk in g.items():
+                c = add(nm, k)
+                if not inside(c):
+                    ok = False
+                    break
+                r[(0, c)] = (r.get((0, c), 0) + gk * (n[j] + beta[j] + (gam + 1) * k[j])) % q
+            if ok:
+                rows.append(r)
+        r, ok = {(0, n): 1}, True
+        for k, gk in g.items():
+            c = add(n, k)
+            if not inside(c):
+                ok = False
+                break
+            r[(-1, c)] = (r.get((-1, c), 0) - gk) % q
+        if ok:
+            rows.append(r)
+    M = flint.nmod_mat(len(rows), len(cols), q)
+    for i, r in enumerate(rows):
+        for c, v in r.items():
+            if v:
+                M[i, index[c]] = v
+    R, rank = M.rref()
+    piv, j = [], 0
+    for i in range(rank):
+        while R[i, j] == 0:
+            j += 1
+        piv.append(j)
+        j += 1
+    pivset = set(piv)
+    nonpiv = [c for c in range(len(cols)) if c not in pivset]
+    row_of = {c: i for i, c in enumerate(piv)}
+    om = [index[c] for c in omega]
+
+    def coords(col):
+        if col not in pivset:
+            return {col: 1}
+        i = row_of[col]
+        return {d: (-int(R[i, d])) % q for d in nonpiv if d > col and int(R[i, d])}
+
+    relations = []
+    for c in om:
+        if c in pivset:
+            rel = {cols[c]: Fraction(1)}
+            for d, v in coords(c).items():
+                rel[cols[d]] = -_rational_reconstruction(v, q) if _rational_reconstruction(v, q) is not None else None
+            relations.append(rel)
+    inner = [coords(index[(0, n)]) for n in itertools.product((-1, 0, 1), repeat=4)]
+    support = sorted(set().union(*[set(v) for v in inner]))
+    S = flint.nmod_mat(len(inner), max(len(support), 1), q)
+    for i, v in enumerate(inner):
+        for d, a in v.items():
+            S[i, support.index(d)] = a
+    extra_coords, extra_raw = {}, {}
+    for n in extra:
+        co = coords(index[(0, tuple(n))])
+        extra_coords[tuple(n)] = {cols[d]: _rational_reconstruction(v, q) for d, v in co.items()}
+        extra_raw[tuple(n)] = {cols[d]: v for d, v in co.items()}
+    return {"rank": rank, "columns": len(cols), "rows": len(rows),
+            "basis_independent": all(c not in pivset for c in om), "relations": relations,
+            "inner_span": S.rank() if support else 0, "inner_reduce_to_basis": set(support) <= set(om),
+            "extra_coordinates": extra_coords, "extra_residues": extra_raw}
+
+
+def tube_annihilates(relation: dict, p="1/7", s="-1", t="-17/10"):
+    """sum_k a_k (-t/s)^k / (p + k) for a relation sum_k a_k w_k = 0 among w_k = J((-k, k, -k, k), 0): the tube's period
+    of w_k is (t/s)^k M[z^(p+k)] times a constant independent of k, and M[z^(p+k)] = (-1)^k sin(pi p)/(pi (p + k)).
+    Zero (exactly) if the relation annihilates the tube."""
+    from fractions import Fraction
+    k_of = {(0, (1, -1, 1, -1)): -1, (0, (0, 0, 0, 0)): 0, (0, (-1, 1, -1, 1)): 1}
+    p, s, t = Fraction(p), Fraction(s), Fraction(t)
+    return sum(v * (-t / s) ** k_of[c] / (p + k_of[c]) for c, v in relation.items())
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Why the power forms collapse at eta = 0: the stabiliser of the null square in the conformal group
+# (GATE_6_PROOF, "The Baikov frame", Proposition S).
+
+def _stabiliser_frame(T, dps):
+    """Embedding X(x) = (x, x^2, 1) with <X, Y> = x.y - (a d + b c)/2 (so <X(x), X(y)> = -(x - y)^2/2), the square of
+    `twisted_cycle._square_vectors` (x2 = 0, s = -1, t = -T), and isotropic vectors e+, e- of the plane orthogonal to the
+    span V of the four X(x_i): N = (e2, 0, 0) and the solution M with no e2 component."""
+    T = mp.mpmathify(T)
+    G = [1, -1, -1, -1]
+    md = lambda u, v: sum(G[i] * u[i] * v[i] for i in range(4))
+    p1 = [mp.mpf(1) / 2, 0, 0, mp.mpf(1) / 2]
+    p2 = [-mp.mpf(1) / 2, 0, 0, mp.mpf(1) / 2]
+    e1 = [0, 1, 0, 0]
+    c = mp.sqrt(T * (T + 1))
+    xs = [[-v for v in p1], [mp.mpf(0)] * 4, p2, [T * p1[i] - T * p2[i] + c * e1[i] for i in range(4)]]
+    # M = (m0, m1, 0, m3; a, b): <X(x_i), M> = md(x_i, m) - (x_i^2 b + a)/2 = 0, normalised by m1 = 1
+    A = mp.matrix(5, 5)
+    rhs = mp.matrix(5, 1)
+    for r, x in enumerate(xs):
+        A[r, 0], A[r, 1], A[r, 2] = x[0], -x[1], -x[3]
+        A[r, 3], A[r, 4] = -mp.mpf(1) / 2, -md(x, x) / 2
+    A[4, 1], rhs[4] = 1, 1
+    m0, m1, m3, a, b = mp.lu_solve(A, rhs)
+    M = [m0, m1, 0, m3, a, b]
+    gM = md(M[:4], M[:4]) - M[4] * M[5]
+    N = [0, 0, 1, 0, 0, 0]
+    lam = 1 / mp.sqrt(gM)
+    ep = [N[i] + lam * M[i] for i in range(6)]
+    em = [N[i] - lam * M[i] for i in range(6)]
+    return xs, md, G, ep, em, T
+
+
+def stabiliser_checks(T="1/3", points: int = 40, dps: int = 50, seed: int = 10) -> dict:
+    """The weight form of the null square at D = 4 is exact away from z = -1.
+
+    With u1 = x03^2/x01^2, u2 = x04^2/x02^2, u3 = w+/w- (w+- = <X(x0), e+->, the components of X(x0) orthogonal to the
+    four X(x_i)) and z = x02^2 x04^2 x13^2/(x01^2 x03^2 x24^2), returns
+      P_first, P_spread   P = x01^2 x02^2 x03^2 x04^2 det[d log(z, u1, u2, u3)/d x0] at random complex x0: a constant, so
+                          d^4x0/prod x0i^2 = P^-1 dlog z ^ dlog u1 ^ dlog u2 ^ dlog u3;
+      z_on_wpm            max |z + 1| on {w+ = 0} and {w- = 0} (both lie in z = -1);
+      quad_cut_points_null, light_cones
+                          the two points x*+- = (0, 1/(2 mu), -+ i/(2 mu), 0), mu^2 = (T+1)/T, are null-separated
+                          from the four corners, and w+- is a constant times (x0 - x*)^2 for one of them: D+- are
+                          their light cones, and u3 is a constant times (x0 - x*+)^2/(x0 - x*-)^2 (internal review)."""
+    import random
+
+    with mp.workdps(dps):
+        xs, md, G, ep, em, Tm = _stabiliser_frame(mp.mpf(sp.Rational(T).p) / sp.Rational(T).q, dps)
+        st = 1 / Tm                                       # x13^2 / x24^2 = s/t = (-1)/(-T)
+
+        def w_of(x, e):
+            return md(x, e[:4]) - (md(x, x) * e[5] + e[4]) / 2
+
+        def invariants(x):
+            Xs = [md([x[m] - xi[m] for m in range(4)], [x[m] - xi[m] for m in range(4)]) for xi in xs]
+            return Xs, Xs[1] * Xs[3] * st / (Xs[0] * Xs[2])
+
+        def P(x):
+            Xs, _ = invariants(x)
+            gX = [[2 * G[m] * (x[m] - xi[m]) / Xi for m in range(4)] for xi, Xi in zip(xs, Xs)]
+            rows = [[gX[1][m] + gX[3][m] - gX[0][m] - gX[2][m] for m in range(4)],
+                    [gX[2][m] - gX[0][m] for m in range(4)],
+                    [gX[3][m] - gX[1][m] for m in range(4)]]
+            wp, wm = w_of(x, ep), w_of(x, em)
+            gp = [G[m] * ep[m] - G[m] * x[m] * ep[5] for m in range(4)]
+            gm = [G[m] * em[m] - G[m] * x[m] * em[5] for m in range(4)]
+            rows.append([gp[m] / wp - gm[m] / wm for m in range(4)])
+            return Xs[0] * Xs[1] * Xs[2] * Xs[3] * mp.det(mp.matrix(rows))
+
+        rng = random.Random(seed)
+        vals = [P([mp.mpc(rng.gauss(0, 1), rng.gauss(0, 1)) for _ in range(4)]) for _ in range(points)]
+        worst = mp.mpf(0)
+        for e in (ep, em):
+            for _ in range(max(points // 2, 1)):
+                x = [mp.mpc(rng.gauss(0, 1), rng.gauss(0, 1)) for _ in range(3)]
+                f = lambda s: w_of(x + [s], e)
+                C0 = f(0)
+                A2, B1 = (f(1) + f(-1)) / 2 - C0, (f(1) - f(-1)) / 2
+                r = mp.polyroots([A2, B1, C0], extraprec=2 * dps)[0] if abs(A2) > mp.mpf(10) ** (-dps // 2) else -C0 / B1
+                worst = max(worst, abs(invariants(x + [r])[1] + 1))
+        # D+- are the light cones of the two points null-separated from the four corners (quadruple-cut points):
+        # x*+- = (0, 1/(2 mu), -+ i/(2 mu), 0), mu^2 = (T + 1)/T, and w+- is a constant times (x0 - x*+-)^2.
+        mu = mp.sqrt((Tm + 1) / Tm)
+        stars = [[0, 1 / (2 * mu), -1j / (2 * mu), 0], [0, 1 / (2 * mu), 1j / (2 * mu), 0]]
+        null_dev = max(abs(md([st[m] - xi[m] for m in range(4)], [st[m] - xi[m] for m in range(4)]))
+                       for st in stars for xi in xs)
+        cone_dev = mp.mpf(0)
+        for e in (ep, em):
+            ratios = []
+            for _ in range(6):
+                x = [mp.mpc(rng.gauss(0, 1), rng.gauss(0, 1)) for _ in range(4)]
+                ratios.append([w_of(x, e) / md([x[m] - st[m] for m in range(4)], [x[m] - st[m] for m in range(4)])
+                               for st in stars])
+            # one of the two stars gives a constant ratio for each of e+, e-
+            cone_dev = max(cone_dev, min(max(abs(r[i] / ratios[0][i] - 1) for r in ratios) for i in range(2)))
+        return {"P_first": complex(vals[0]), "P_spread": float(max(abs(v / vals[0] - 1) for v in vals)),
+                "z_on_wpm": float(worst), "quad_cut_points_null": float(null_dev), "light_cones": float(cone_dev)}
+
+
+def stabiliser_generators(T="1/3") -> dict:
+    """The conformal Killing fields of four-dimensional Minkowski space that vanish at the four corners (exact, sympy;
+    T must make sqrt(T(T+1)) rational, e.g. 1/3). Returns their number, whether they commute, whether they preserve
+    z and d^4x0/prod x0i^2, and the matrix of V_a(log u_b) for u1, u2, u3, whether it is constant, and its determinant
+    (nonzero; its value depends on the basis of the algebra: -2i in this one at T = 1/3)."""
+    T = sp.Rational(T)
+    c = sp.sqrt(T * (T + 1))
+    if not c.is_rational:
+        raise ValueError("choose T with sqrt(T(T+1)) rational")
+    t = sp.symbols("t0:4")
+    x0 = sp.Matrix(t)
+    E = [sp.Matrix([1 if i == j else 0 for i in range(4)]) for j in range(4)]
+    p1, p2 = (E[0] + E[3]) / 2, -(E[0] - E[3]) / 2
+    xs = [-p1, 0 * E[0], p2, T * p1 - T * p2 + c * E[1]]
+    eta = sp.diag(1, -1, -1, -1)
+    md = lambda a, b: a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+    a = sp.symbols("a0:4")
+    b = sp.symbols("b0:4")
+    lm = sp.Symbol("l")
+    om = sp.symbols("o0:6")
+    W = sp.zeros(4, 4)
+    k = 0
+    for i in range(4):
+        for j in range(i + 1, 4):
+            W[i, j], W[j, i] = om[k], -om[k]
+            k += 1
+    Wup = eta.inv() * W
+
+    def field(xv):
+        xv = sp.Matrix(xv)
+        return sp.Matrix(a) + Wup * xv + lm * xv + 2 * md(sp.Matrix(b), xv) * xv - md(xv, xv) * sp.Matrix(b)
+
+    params = list(a) + list(om) + [lm] + list(b)
+    eqs = [comp for xi in xs for comp in field(xi)]
+    ns = sp.Matrix([[sp.diff(e, q) for q in params] for e in eqs]).nullspace()
+    gens = [sp.expand(field(x0).subs(dict(zip(params, v)))) for v in ns]
+    X = [sp.expand(md(x0 - xi, x0 - xi)) for xi in xs]
+    lie = lambda V, f: sp.cancel(sum(V[i] * sp.diff(f, t[i]) for i in range(4)))
+    commute = all(sp.expand(sum(gens[i][j] * sp.diff(gens[k2][m], t[j]) - gens[k2][j] * sp.diff(gens[i][m], t[j])
+                                for j in range(4))) == 0
+                  for i in range(len(gens)) for k2 in range(i + 1, len(gens)) for m in range(4))
+    logz = sp.log(X[1]) + sp.log(X[3]) - sp.log(X[0]) - sp.log(X[2])
+    logw = -sum(sp.log(Xi) for Xi in X)
+    # u3 = w+/w-: the isotropic vectors of the plane orthogonal to the four X(x_i), X(x) = (x, x^2, 1)
+    emb = lambda x: [x[0], x[1], x[2], x[3], md(x, x), 1]
+    br = lambda P_, Q_: md(P_[:4], Q_[:4]) - (P_[4] * Q_[5] + P_[5] * Q_[4]) / 2
+    rows = [[xi[0], -xi[1], -xi[2], -xi[3], -sp.Rational(1, 2), -md(xi, xi) / 2] for xi in xs]
+    N1, N2 = [list(v) for v in sp.Matrix(rows).nullspace()]
+    lam = sp.Symbol("lam")
+    r1, r2 = sp.solve(br(N1, N1) + 2 * lam * br(N1, N2) + lam ** 2 * br(N2, N2), lam)
+    wp = sp.expand(br(emb(x0), [N1[i] + r1 * N2[i] for i in range(6)]))
+    wm = sp.expand(br(emb(x0), [N1[i] + r2 * N2[i] for i in range(6)]))
+    chars = sp.Matrix([[lie(V, sp.log(X[2]) - sp.log(X[0])), lie(V, sp.log(X[3]) - sp.log(X[1])),
+                        lie(V, sp.log(wp) - sp.log(wm))] for V in gens])
+    return {"count": len(gens), "commute": commute,
+            "preserve_z": all(lie(V, logz) == 0 for V in gens),
+            "preserve_w": all(sp.cancel(sum(sp.diff(V[i], t[i]) for i in range(4)) + lie(V, logw)) == 0 for V in gens),
+            "characters": chars, "characters_constant": all(sp.diff(ch, v) == 0 for ch in chars for v in t),
+            "characters_det": sp.simplify(chars.det())}

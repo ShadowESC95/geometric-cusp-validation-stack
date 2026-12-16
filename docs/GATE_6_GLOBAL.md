@@ -7956,6 +7956,7 @@ PYTHONPATH=src python -m geocusp.solver margins                        # Lemmas 
 PYTHONPATH=src python -m geocusp.solver lift                           # Lemma P
 PYTHONPATH=src python -m geocusp.solver boundary                       # Lemma C (needs Singular)
 PYTHONPATH=src python -m geocusp.solver basis                          # the twisted cohomology in Baikov variables
+PYTHONPATH=src python -m geocusp.solver basis --fast --frame          # the Baikov frame (GATE_6_PROOF)
 PYTHONPATH=src python scripts/make_gate6_figures.py --html             # the figures, with interactive versions
 ```
 

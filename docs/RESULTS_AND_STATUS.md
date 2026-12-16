@@ -87,6 +87,25 @@ Each was reviewed internally, with corrections. Still missing:
 
   Both lemmas were reviewed internally, with corrections.
 
+The Baikov frame (GATE_6_PROOF): Lemma P's reduced space is the Baikov
+space, so the reduced chains are twisted chains there, and
+$`(e^{2\pi i\eta}-1)^2`$ times a regularised corner chain is a twisted cycle
+that equals the torus at $`\eta=0`$. At $`\eta=0`$ the forms $`z^{p-1}w`$,
+$`z^pw`$, $`z^{p+1}w`$ span one class,
+$`z^qw=(M[z^q]/M[z^{p+1}])\,z^{p+1}w`$ (integration by parts over finite
+fields, at three choices of $`p`$ and $`t`$). Proposition S proves this for
+every $`q\in p+\mathbb Z`$. At $`D=4`$ the stabiliser of the null square in
+the conformal group makes $`F(z)\,w`$ exact away from $`z=-1`$, with
+primitive $`P^{-1}\mathcal F(z)\,\eta_H`$, $`\mathcal F'=F/z`$. Here $`z=-1`$ is
+the pair of light cones of the two quadruple-cut points. So a compact cycle
+on which $`\mathcal F`$ is single-valued sees the weight only through
+$`\mathcal F`$ over $`z=-1`$, and $`M[F]`$ is the difference of its two
+principal values there. Both parts were reviewed internally, with
+corrections. So no frame of cycles
+stays a basis against the three forms, and the double poles of their periods
+cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their full
+periods do determine the class).
+
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.
 

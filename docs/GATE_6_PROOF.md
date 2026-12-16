@@ -509,21 +509,410 @@ of chains, which the gate excludes.
     because the columns grow like $`\eta^{-3}`$. The failure is recorded,
     and the second criterion was fixed before its run.
 - *What this gives.* The double-pole identity $`4M[F]`$ holds for the three
-  weights of a basis of the twisted cohomology.
+  weights of a basis of the twisted cohomology for $`\eta\ne0`$.
   - For $`z^{p\pm1}`$ this goes beyond Theorem G. Their Lorentzian
     integrals diverge, so they are not in its class of weights.
   - It is still an identity of numbers, weight by weight. It does not
     extend by linearity: $`M[F]`$ is defined for forms $`F(z)w`$ only.
-- *What it does not give: a statement about classes.* That needs three
-  things, all open:
-  - a frame of cycles that stays a basis at $`\eta=0`$ (the frame of local
-    solutions degenerates there, its normalised determinant proportional
-    to $`\eta`$);
-  - the tube as a twisted cycle for $`\eta\ne0`$;
-  - a map from the position-space chains to the Baikov space.
+  - At the double pole the three identities are one: at $`\eta=0`$ the
+    three forms span a single class (*The Baikov frame*, below; given the
+    bound on window forms stated there).
+- *What it does not give: a statement about classes.* That needs a map
+  from the position-space chains to the Baikov space, the tube as a twisted
+  cycle for $`\eta\ne0`$, and a frame of cycles that stays a basis at
+  $`\eta=0`$. The first two are now given; the third fails for this basis
+  of forms (*The Baikov frame*, below).
 - Reviewed internally. The review re-derived the formula, checked it
   against Feynman parameters to $`10^{-12}`$, and corrected the scope as
   stated here.
+
+*The Baikov frame* (`geocusp.twisted_basis`; run 9, criteria fixed before
+each run).
+
+1. *The map from position space.* Lemma P's reduced space
+   $`Z=\{(x_\parallel,\sigma)\}`$ (GATE_6_GLOBAL) is the Baikov space.
+   - With the square of the code ($`x_2=0`$, $`s=-1`$, $`t=-T`$) and
+     $`x_\parallel=\alpha p_1+\beta p_2+\kappa e_1`$, the map
+     $`z_i=(x_\parallel-x_i)^2-\sigma`$, which is $`x_{0i}^2-\mu`$ in $`D`$
+     dimensions, is a polynomial isomorphism $`Z\to\mathbb C^4`$. The
+     differences $`z_i-z_1`$ are linear, the Jacobian is the constant
+     $`-2\sqrt{T(T+1)}`$, and the inverse is polynomial.
+   - The Gram determinant is linear in $`\sigma`$:
+     $`G=\operatorname{Gram}(l,q_2,q_3,q_4)=-\tfrac14T(T+1)\,\sigma`$. The
+     reason: $`l_\perp^2=-\sigma`$, and the rest of $`l`$ lies in the span
+     of the $`q_i`$. So the Baikov form
+     $`G^{\eta-1/2}\prod_iz_i^{\beta_i}\,d^4z`$ is a constant times the
+     reduced form of Lemma P.
+   - The divisors match: the cones go to $`z_i=0`$ and $`\sigma=0`$ to
+     $`G=0`$. Each cusp goes to a point where three $`z_i`$ and $`G`$
+     vanish ($`x_2\mapsto(0,0,0,-T)`$). Each edge goes to a line in a plane
+     $`\{z_i=z_{i+1}=0\}`$ on which $`G`$ is a constant times a perfect
+     square: the quadric is tangent to those planes along the edges.
+   - Hence the reduced chains of Lemma P are locally finite twisted chains
+     in $`U_B=\{G\prod_iz_i\ne0\}`$ with the Baikov local system. These
+     are $`K`$'s reduced keyholes, the regularised corner chains and the
+     pieces of $`\tilde R`$. Lemma P's lift (attach the transverse segment)
+     carries their Baikov periods to the periods in $`X'`$, times $`c_\eta`$
+     and a constant independent of the weight. So $`\pi_*K`$, the
+     position-space chain, is the lift of a Baikov chain (Theorem L). The
+     cycle is $`K+F_0`$; $`F_0`$ lies in $`\beta=0`$, where every holomorphic
+     form vanishes, and Lemma P's statement does not cover it.
+   - At $`\eta=0`$ there is no segment: $`x_0\mapsto(x_\parallel,\nu^2)`$ is
+     the double cover of $`Z`$ branched over $`G=0`$, on which $`G^{-1/2}`$
+     is single-valued.
+   - *Checks.* The identities hold in exact arithmetic (consistency
+     checks). The test that could fail compared $`G`$ with the
+     repository's own parametrisation
+     (`twisted_cycle.chain_point_boundary`) at 90 complex points.
+     - Its registered run failed: $`8.6\times10^{-16}`$ against
+       $`10^{-30}`$. It passed $`T`$ to that function as a binary float and
+       to $`G`$ as an exact rational.
+     - Rerun with $`T`$ given as a decimal string: at most
+       $`2\times10^{-39}`$ at 40 digits.
+2. *The tube as a twisted cycle.* The torus over the geometric cycle is
+   not a twisted cycle for $`\eta\ne0`$. The family
+   $`T_c(\eta)=(e^{2\pi i\eta}-1)^2\tilde A_c`$ at a near end (at a far end
+   $`(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)\tilde A_c`$) is one.
+   - It is closed, because $`\tilde A_c`$ is (Lemma P).
+   - At a near end, by Theorem T (Proposition T′ for the full integrand),
+     it is the torus plus $`e^{2\pi i\eta}-1`$ times locally finite chains,
+     so it equals the torus at $`\eta=0`$. At a far end (Proposition T″)
+     it equals the sum of the two corner tori.
+   - For $`\eta\ne0`$ it is a locally finite cycle, compact only at
+     $`\eta=0`$.
+   - At a near end its period,
+     $`P_\eta+(e^{2\pi i\eta}-1)(E^\beta_\eta+E^y_\eta)+(e^{2\pi i\eta}-1)^2G_\eta`$,
+     is analytic and equals $`(2\pi i)^3M[F]`$ at $`\eta=0`$ (at a far end
+     $`2(2\pi i)^3M[F]`$). This holds for weights in Theorem T's class
+     ($`|\operatorname{Re}q|<1-\eta`$ for $`z^q`$); for $`z^{p+1}`$ the chain
+     with no circle needs a further regularisation at $`\beta\to1`$.
+   - *Check* in Theorem T's model with $`z^{0.2}`$: within $`6.3\,\eta`$ of
+     $`P_0`$ at $`\eta=10^{-2},10^{-3},10^{-4}`$ (criterion $`30\,\eta`$).
+     An internal review reproduced the four terms from its own closed form
+     to $`2\times10^{-15}`$.
+3. *The frame at $`\eta=0`$.*
+   - *The recorded degeneration is not a test.* The frame of local
+     solutions is not a family of cycles holomorphic in $`\eta`$, so its
+     normalised determinant, proportional to $`\eta`$, says nothing about
+     whether the forms stay a basis.
+     - After the change of frame $`B\to B-2\psi(\eta)C`$ and a rescaling of
+       the rows by powers of $`\eta`$, it has a limit. Its determinant over
+       the row norms is 0.54 at $`\eta=0`$ (closed form). The numerical
+       frame is within $`13\,\eta`$ of it (criterion $`100\,\eta`$).
+     - Its pure-power row tends to $`-2`$ times the tube's period vector
+       (within $`6.1\,\eta`$; internal review).
+     - This settles nothing either. The renormalisation is not holomorphic
+       at $`\eta=0`$: rows are rescaled by powers of $`\eta`$, and
+       $`\psi(\eta)\sim-1/\eta`$. The rows other than the pure power are
+       not limits of periods of cycles holomorphic in $`\eta`$: their values
+       at $`\eta=0`$ are not proportional to the tube's period vector, as
+       the collapse below would require. What matters is whether the forms
+       stay a basis.
+   - *They do not.* The computation is integration by parts over two
+     finite fields, in a window $`n\in[-N,N]^4`$.
+     - Its setup: $`s=-1`$; unknowns $`\int z^nG^{\gamma+m}\prod_iz_i^{\beta_i}d^4z`$
+       with $`m=-1,0`$ and $`\gamma=\eta-\tfrac12`$. The relations are
+       $`\partial_j(z^nG^{\gamma+m}\prod_iz_i^{\beta_i})`$ for $`m=0,1`$ and the
+       links $`J(n,0)=\sum_kg_kJ(n+k,-1)`$ that stay in the window. Adding
+       the level $`m=-2`$ changes none of the results (internal review).
+     - For generic $`\eta`$, and at $`\eta=1/5\ (N=3)`$, the 81 forms with
+       $`n\in[-1,1]^4`$ reduce to $`z^{p-1}w`$, $`z^pw`$, $`z^{p+1}w`$, which
+       are independent. So do $`z^{p\pm2}w`$, $`(z_1/z_3)z^pw`$ and
+       $`Gz^pw`$.
+     - At $`\eta=0`$ the relations lose rank 2, at $`N=2`$ and $`N=3`$,
+       and at $`N=4`$ (11484 against 11486, a stability check fixed before
+       its run). The three forms then satisfy two relations (at $`N=2`$ one
+       combination of them; both from $`N=3`$ on). They are the same modulo
+       both primes, and exact over $`\mathbb Q`$ at $`N=3`$ (internal review,
+       with its own implementation):
+
+       ```math
+       z^{q}w\;=\;\frac{M[z^{q}]}{M[z^{p+1}]}\;z^{p+1}w\quad\text{in }H^4\text{ at }\eta=0,\qquad q=p-1,\,p .
+       ```
+
+     - The display was computed at three $`(p,t)`$ with $`s=-1`$; given the
+       collapse, its coefficients are forced by the tube's periods.
+     - At $`p=1/7`$, $`t=-17/10`$ the coefficients are $`-4/3`$ and $`-8`$.
+       That the relations annihilate the tube's periods was a prediction
+       fixed before the run, and it held exactly.
+     - Two further points, $`(p,t)=(2/9,-29/10)`$ and $`(3/11,-6/5)`$, were
+       a test fixed before their run: drop 2, two relations, both
+       annihilating the tube exactly. It held.
+   - *Where the drop comes from.* Opposite edge values and the value at
+     infinity add up to $`D/2`$, so four resonant edges force infinity.
+     Among the patterns that can occur, the drop is 2 only for the
+     $`z^p`$ family: at one point and $`N=3`$, every other pattern gives 0,
+     up to the reflections $`1\leftrightarrow3`$ and $`2\leftrightarrow4`$.
+     - The patterns computed: only infinity resonant; only edges 12 and
+       23; only edges 23 and 34 (internal review); only edge 12; only one
+       opposite pair with infinity.
+     - The hypothesis fixed before the last two cases, a drop of 1 for
+       each opposite pair with infinity, failed. That is recorded.
+     - The pattern is that of Proposition S below: the form
+       $`\prod_ix_{0i}^{-2\nu_i}d^4x_0`$ is invariant under the stabiliser of
+       the square exactly when $`\sum_i\nu_i=4`$, $`\nu_1=\nu_3`$ and
+       $`\nu_2=\nu_4`$, and each of the diagnostic patterns breaks one of
+       these conditions.
+   - *Consequences.*
+     - At $`\eta=0`$ every compact twisted cycle pairs with
+       $`z^qw`$, for every $`q\in p+\mathbb Z`$, as $`M[z^q]`$ times a
+       constant of the cycle (Proposition S, which proves the collapse for
+       all $`q\in p+\mathbb Z`$, all $`p\notin\mathbb Z`$ and all $`s,t`$).
+       That covers the value at $`\eta=0`$ of any holomorphic family of
+       compact cycles. It also covers the limit of the periods of any family
+       whose periods against the window forms stay bounded as $`\eta\to0`$.
+     - The unit-circle functional is the coefficient of the collapse, not a
+       property of the tube alone. The double poles of the Mellin–Barnes
+       form, $`M[z^q]`$ times one constant, are consistent with this.
+     - At the double pole the identities for $`z^{p\pm1}`$ follow from the
+       one for $`z^p`$, if the Lorentzian periods of the window forms have
+       at most a double pole at $`\eta=0`$. That bound is not proved here.
+       - It would follow from the strip statement above, which makes the
+         Lorentzian and Euclidean classes proportional for $`\eta\ne0`$,
+         together with a pinch count of the Euclidean Mellin–Barnes form.
+         That count gives at most a double pole for every window form
+         (internal review).
+       - The Mellin–Barnes check verifies the identities directly.
+     - Consider any frame of cycles holomorphic in $`\eta`$, with periods
+       against the window forms bounded near $`\eta=0`$. Its period matrix
+       against these three forms has rank at most 1 at $`\eta=0`$. So no
+       frame stays a basis against them.
+     - Hence the double-pole coefficients of their periods (the identities
+       $`4M[z^q]`$) cannot certify the class identity of condition 2: at
+       $`\eta=0`$ two directions of the cycle lattice are invisible to them.
+       At each fixed $`\eta\ne0`$ they are a basis, so their full periods
+       there do determine the class.
+     - At $`\eta=0`$ the window's quotient also grows. Modulo the window's
+       relations the 81 forms span 5 dimensions at $`N=3`$, against 3 for
+       $`\eta\ne0`$. It is also 5 with level $`-2`$ added and in the window
+       $`|n|_1\le8`$.
+       - The two extra directions are torsion: they are $`b^TR_1`$ with
+         $`b^TR(0)=0`$, so they are exact for every $`\eta\ne0`$.
+       - Modulo them the span is 3 (internal review).
+       - Whether they survive as classes of $`H^4`$ at $`\eta=0`$ is not
+         settled.
+   - *What a frame that stays a basis would need.*
+     - The relations are affine in $`\eta`$. So
+       $`u_q=z^qw-(M[z^q]/M[z^{p+1}])\,z^{p+1}w`$, exact at $`\eta=0`$, is
+       $`\eta`$ times a fixed combination of window forms, modulo the
+       relations, at every $`\eta\ne0`$. The class of $`u_q/\eta`$ therefore
+       extends holomorphically to $`\eta=0`$.
+     - $`z^{p+1}w`$, $`u_{p-1}/\eta`$ and $`u_p/\eta`$ are still dependent at
+       $`\eta=0`$. The combination
+       $`(1+p)\,z^{p+1}w+p(1-p)^2\,u_{p-1}/\eta+2p^3\,u_p/\eta`$
+       is exact at $`\eta=0`$ modulo the window's relations, so it is
+       $`\eta`$ times a holomorphic family.
+       - This was found by the internal review at $`N=3`$: at
+         $`(p,t)=(1/7,-17/10)`$ and $`(2/9,-29/10)`$, and at $`(3/11,-6/5)`$
+         as a prediction fixed before the run.
+       - It implies an identity between the double-pole coefficient of
+         $`z^{p+1}w`$ and the simple-pole coefficients of the $`u_q`$. For the
+         Euclidean Mellin–Barnes periods that identity holds to $`10^{-21}`$
+         or better.
+     - Divide that combination by $`\eta`$ once more. Together with
+       $`u_{p-1}/\eta`$ and $`u_p/\eta`$ it gives three classes that are
+       independent at $`\eta=0`$, modulo the window's relations and its two
+       torsion directions (at $`p=1/7`$).
+       - The power forms have index $`\eta^3`$ in this frame: against any
+         frame of cycles holomorphic in $`\eta`$, their period matrix has
+         determinant $`O(\eta^3)`$.
+       - Simple monomials such as $`(z_1/z_3)z^pw`$ and $`Gz^pw`$ are zero
+         modulo the relations and the torsion at $`\eta=0`$, so they give no
+         frame.
+     - Whether this is a frame of $`H^4`$ at $`\eta=0`$, and dual to the
+       cycle lattice, is not checked.
+     - With it, the class statement at the double pole involves the
+       $`1/\eta`$ and $`\eta^0`$ terms of the power periods. Neither is
+       computed.
+   - The chain-level route (Lemma P and what follows it) does not depend on
+     any of this.
+   - *Record.* Four predictions fixed before their runs failed, and are
+     kept:
+     - the comparison with `chain_point_boundary` (the harness, above);
+     - no drop in rank at $`\eta=0`$;
+     - the three forms a basis at $`\eta=0`$;
+     - a drop of 1 for each opposite pair of edges with infinity.
+
+     All of the internal review's own checks passed. One of its runs was
+     repeated after a typing error in its configuration.
+4. *Why the forms collapse: the stabiliser of the null square.*
+
+   **Proposition S** ($`D=4`$). Let $`U`$ be the complement of the four
+   cones in $`\mathbb C^4`$ and $`w=d^4x_0/\prod_ix_{0i}^2`$. Embed
+   $`x\mapsto X(x)=(x,x^2,1)`$, with $`\langle X(x),X(y)\rangle=-(x-y)^2/2`$.
+   Let $`V`$ be the span of the four $`X(x_i)`$, let $`e_\pm`$ be the
+   isotropic vectors of the plane $`V^\perp`$, and put
+   $`w_\pm=\langle X(x_0),e_\pm\rangle`$. Put
+   $`u_1=x_{03}^2/x_{01}^2`$, $`u_2=x_{04}^2/x_{02}^2`$, $`u_3=w_+/w_-`$, and
+   $`\eta_H=d\log u_1\wedge d\log u_2\wedge d\log u_3`$. Then:
+
+   1. The conformal Killing fields that vanish at the four corners form an
+      abelian algebra of dimension 3. It preserves $`z`$ and $`w`$, and
+      acts on $`u_1,u_2,u_3`$ by constant characters. Their matrix is
+      nonsingular ($`-2i`$ in the basis of `stabiliser_generators`).
+   2. On $`U`$,
+      $`w=P^{-1}\,d\log z\wedge\eta_H`$ with $`P`$ a constant
+      ($`P=\pm16iT`$ for $`s=-1`$, $`t=-T`$; the sign is the labelling of
+      $`e_\pm`$).
+   3. $`w_+w_-=\tfrac12\langle e_+,e_-\rangle\,(x_{01}^2x_{03}^2/s)\,(1+z)`$.
+      So on $`U`$ the set $`\{w_+w_-=0\}`$ is the hypersurface
+      $`\{z=-1\}`$. Its two components $`D_\pm=\{w_\pm=0\}`$ are
+      exchanged by $`\nu\to-\nu`$.
+      - They are the light cones of the two points $`x_*^\pm`$ that are
+        null-separated from all four corners, the quadruple-cut points.
+        $`e_\pm`$ is proportional to $`X(x_*^\pm)`$, so $`w_\pm`$ is a
+        constant times $`(x_0-x_*^\pm)^2`$.
+      - So $`u_3`$ is a constant times $`(x_0-x_*^+)^2/(x_0-x_*^-)^2`$.
+      - $`D_\pm`$ are smooth in $`U`$: their vertices $`x_*^\pm`$ lie on all
+        four cones.
+   4. For a weight $`F`$ and a primitive $`\mathcal F`$ with
+      $`\mathcal F'(z)=F(z)/z`$,
+      $`F(z)\,w=d\big(P^{-1}\mathcal F(z)\,\eta_H\big)`$ on
+      $`U\setminus\{z=-1\}`$, on the cover where $`\mathcal F`$ is
+      defined.
+   5. For $`q\in p+\mathbb Z`$, $`p\notin\mathbb Z`$, the form
+      $`z^qw-\big(M[z^q]/M[z^{p+1}]\big)\,z^{p+1}w`$ is zero in the twisted
+      de Rham cohomology of $`U`$ with the local system of $`z^p`$. The
+      same holds in the Baikov space.
+
+   *Proof.*
+   1. Solve the 16 linear conditions on the 15 parameters of a conformal
+      Killing field; the solution space has dimension 3. The three fields
+      commute, and for each of them
+      $`\operatorname{div}V=\sum_iV(\log x_{0i}^2)`$ and $`V(\log z)=0`$.
+      All of this is exact (`stabiliser_generators`, at $`T=1/3`$). For
+      every $`T`$ it holds symbolically, with $`T=1/(\mu^2-1)`$ and
+      $`\sqrt{T(T+1)}=\mu/(\mu^2-1)`$ (internal review). In the embedding
+      the stabiliser is $`X_i\to\lambda_iX_i`$ with
+      $`\lambda_1\lambda_3=\lambda_2\lambda_4=1`$ (adjacent corners are
+      orthogonal), times the rotations of $`V^\perp`$: a 3-dimensional
+      torus. For four generic points it would be 1-dimensional.
+   2. Each of $`w`$, $`d\log z`$, $`d\log u_a`$ is invariant under the
+      three fields, so $`P`$ is a function of $`z`$ alone (Lüroth: the
+      invariant rational functions are functions of one generator).
+      - Along a rational line on which $`z`$ varies, $`P`$ cancels exactly
+        to $`16i/3`$ ($`T=1/3`$).
+      - For every $`T`$, with the rows of the Jacobian cleared of
+        denominators, the determinant is $`\mp(8T/\mu)\prod_ix_{0i}^2\,w_+w_-`$
+        identically in $`\mathbb Q(\mu)[x_0]`$. So $`P=\pm16iT`$ (internal
+        review).
+      - Numerically, at $`T=1.7`$ and $`5.59`$, it is constant to
+        $`10^{-49}`$ at 40 random complex points (`stabiliser_checks`).
+   3. Write $`X(x_0)=v+w`$ with $`v\in V`$ and $`w\in V^\perp`$. From
+      $`\langle X(x_0),X(x_i)\rangle=-x_{0i}^2/2`$, the coefficients of $`v`$
+      are $`x_{03}^2/s`$, $`x_{04}^2/t`$, $`x_{01}^2/s`$, $`x_{02}^2/t`$. The
+      null condition $`\langle X,X\rangle=0`$ then gives
+      $`\langle w,w\rangle=x_{01}^2x_{03}^2/s+x_{02}^2x_{04}^2/t=(x_{01}^2x_{03}^2/s)(1+z)`$,
+      and $`\langle w,w\rangle=2w_+w_-/\langle e_+,e_-\rangle`$. Finally
+      $`w_\pm=-\nu\pm\lambda\langle X,M\rangle`$, with $`N=(e_2,0,0)`$
+      and $`M`$ spanning $`V^\perp`$, and $`\langle X,M\rangle`$ even in
+      $`\nu`$. The light cones: $`x_*^\pm=(0,1/2\mu,\mp i/2\mu,0)`$ with
+      $`\mu^2=(T+1)/T`$ are null-separated from the corners, and
+      $`w_\pm/(x_0-x_*^\pm)^2`$ is constant (exact for every $`T`$ in the
+      internal review; to $`10^{-50}`$ in `stabiliser_checks`).
+   4. By 2, since $`d\mathcal F=F\,d\log z`$ and $`d\eta_H=0`$.
+   5. For $`F=z^q`$, $`\mathcal F=z^q/q`$ is a section of the same local
+      system, so $`z^qw`$ is exact off $`D_\pm`$. Let $`\gamma`$ be a
+      compact twisted cycle in general position. Stokes on $`\gamma`$
+      minus a tube around $`D_+\cup D_-`$ gives
+      $`\int_\gamma z^qw=(2\pi i/P)\sum_\pm\pm\int_{\gamma\cap D_\pm}(z^q/q)\,d\log u_1\wedge d\log u_2`$.
+      - The residues of $`d\log u_3`$ are $`\pm1`$, and the crossings of
+        $`D_+`$ and $`D_-`$ give no double residue.
+      - On $`D_\pm`$ the cross-ratio is $`-1`$, so
+        $`z^{p+k}=(-1)^kz^p`$ there, and
+        $`\int_\gamma z^{p+k}w=\frac{(-1)^k}{p+k}\,C(\gamma)`$ with
+        $`C(\gamma)`$ independent of $`k`$.
+      - Since $`M[z^{p+k}]`$ is proportional to $`(-1)^k/(p+k)`$, the form
+        of part 5 pairs to zero with every compact twisted cycle.
+      - $`\nabla=d+p\,d\log z`$ is regular singular. So
+        $`H^4_{\rm dR}(U,\nabla)\cong H^4(U,L)`$ (Deligne's comparison), and
+        this is dual over $`\mathbb C`$ to the compact twisted homology
+        $`H_4(U,L^\vee)`$. Hence the form is zero in cohomology.
+      - Restrict to $`\nu\ne0`$ and take the part odd under
+        $`\nu\to-\nu`$ ($`w`$ is odd, $`z`$ even). That is the Baikov
+        space at $`\eta=0`$ (part 1). $`\blacksquare`$
+
+   *What it settles.*
+   - The collapse found by integration by parts, for every
+     $`q\in p+\mathbb Z`$ and all $`p`$, $`s`$, $`t`$.
+   - The integration by parts agrees with it in all the cases tested: the
+     two relations at three points, and, as a prediction fixed before the
+     run, the coefficients for $`k=\pm2`$. Those are $`-68/75`$ and
+     $`8000/63869`$ at $`p=1/7`$, $`t=-17/10`$, and they hold modulo both
+     primes.
+   - Take a weight $`F`$ such that $`F`$ and its primitive $`\mathcal F`$
+     are single-valued on $`\gamma`$, for instance when $`\gamma`$ lifts to
+     the cover of $`\log z`$, as the tube does. The same computation gives
+     $`\int_\gamma F\,w=\big((2\pi i)^3/P\big)\sum_ja_jn_j\,\mathcal F(\zeta_j)`$.
+     - Here the $`\zeta_j`$ are points over $`z=-1`$, the $`n_j`$ integers
+       (from $`H_2((\mathbb C^*)^2)`$), and the $`a_j`$ the coefficients of
+       the twisted chain.
+     - So such a cycle sees the weight only through the values of
+       $`\mathcal F=\int F\,dz/z`$ over $`z=-1`$.
+     - The hypothesis on $`\mathcal F`$ is needed. A small 4-torus around a
+       quadruple-cut point does not meet $`z=-1`$. Yet $`\int w`$ over it
+       is $`(2\pi i)^4/\det(\partial(x_{0i}^2)/\partial x_0)\ne0`$: that is
+       $`F=1`$, $`\mathcal F=\log z`$, and the box's leading singularity
+       (internal review, to $`2\times10^{-16}`$).
+     - Part 5 is unaffected: $`z^q/q`$ is a twisted section, and that torus
+       is not a twisted cycle for $`p\notin\mathbb Z`$.
+   - The unit-circle functional is the difference of the two principal
+     values,
+     $`M[F]=\big(\mathcal F(e^{i\pi})-\mathcal F(e^{-i\pi})\big)/2\pi i`$.
+     The tube of Theorem T has period $`(2\pi i)^3M[F]`$. That is of the
+     form above with the two principal points and opposite signs: $`\log z`$
+     is single-valued on the tube, so the formula applies to it. Its
+     arc $`\ell`$ ends at $`x=1`$, where $`\rho=0`$ and the transverse circle
+     collapses; only in the corner limit $`\beta,y\to0`$ are its ends at
+     $`z=e^{\mp i\pi}`$. That the tube meets $`D_\pm`$ on the two principal
+     sheets is inferred from its period, not checked directly.
+   - The diagnostic exponents (a) to (e) break the invariance, and there
+     the drop disappears.
+
+   *What it does not settle.*
+   - Which combination the Lorentzian contour selects. That is the
+     principal pair, four times, and it is the content of Theorem G and of
+     the chain-level route.
+   - Anything at $`\eta\ne0`$. There $`\sum_i\nu_i=4\ne D`$ breaks the
+     invariance, and the three forms are independent.
+   - The dependence at first order in $`\eta`$ found by the review of
+     part 3,
+     $`(1+p)\,z^{p+1}w+p(1-p)^2u_{p-1}/\eta+2p^3u_p/\eta\equiv0`$ at
+     $`\eta=0`$. Proposition S works at $`\eta=0`$ only.
+   - The extra two classes of the window at $`\eta=0`$. They are torsion
+     directions of the window's relations, exact for every $`\eta\ne0`$
+     (internal review). Whether they come from the same mechanism is open.
+   - Whether this exactness identity appears in the literature. That was
+     not checked.
+     - The closest known material is the $`d\log`$ form of the
+       four-dimensional box integrand (Arkani-Hamed, Bourjaily, Cachazo and
+       Trnka), whose arguments involve $`(x_0-x_*)^2`$ at the
+       quadruple-cut points (Britto, Cachazo and Feng).
+     - Also close: the dual conformal invariance of the box (Drummond,
+       Henn, Smirnov and Sokatchev).
+     - These were recalled from memory by the internal review, not
+       re-read.
+
+   *Checks* (criteria fixed before each run).
+   - Exact: the generators, and the constancy of $`P`$ along a rational
+     line.
+   - Numerical: $`P`$ constant to $`10^{-49}`$ and $`|z+1|\le2\times10^{-49}`$
+     on $`D_\pm`$, at three values of $`T`$.
+   - The first run of the last check failed: $`|z+1|=2/3`$, because its
+     criterion used $`z`$ without the factor $`x_{13}^2/x_{24}^2=3`$. The
+     rerun with the cross-ratio passed. The failure is recorded.
+   - Reviewed internally (review 10), with corrections. The review's
+     corrections: the hypothesis on $`\mathcal F`$ in the statement for
+     general weights, which was false without it; the proof for every
+     $`T`$; and the light cones.
+   - Its own checks:
+     - the algebra exact for every $`T`$;
+     - the coefficients of part 5 for $`k=-2,-1,0,2`$ at a second point
+       with $`s\ne-1`$, by its own integration by parts;
+     - the counterexample above.
+
+     For $`k=\pm3`$ the window was too small to decide; that is recorded
+     as inconclusive.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

@@ -502,6 +502,22 @@ the actual image runs out towards $`z=0`$ and $`z=\infty`$. So the statement
 is about the endpoints, the two lips of $`z=-1`$, and the sheet. It concerns
 the $`z`$ fibre only.
 
+**A global counterpart at $`D=4`$** (GATE_6_PROOF, "The Baikov frame",
+Proposition S; reviewed internally).
+- On the whole complement of the four cones,
+  $`F(z)\,d^4x_0/\prod_ix_{0i}^2=d\big(P^{-1}\mathcal F(z)\,\eta_H\big)`$
+  away from $`z=-1`$, with $`\mathcal F'=F/z`$.
+  - $`\eta_H`$ is the closed invariant 3-form of the stabiliser of the
+    square in the conformal group.
+  - $`z=-1`$ is the pair of light cones of the two quadruple-cut points.
+- So a compact cycle on which $`\mathcal F`$ is single-valued sees the
+  weight only through $`\mathcal F`$ over $`z=-1`$.
+- $`2\pi i\,M[F]=g(i\pi)-g(-i\pi)`$ is the combination of the two
+  principal values. This is the global form of "the statement is about the
+  endpoints".
+- It says nothing about which combination the Lorentzian contour
+  selects.
+
 **Relation to the capped cycle.** The cycle of example 36 is
 $`\{|a|=R\}\times\{z=e^{i\phi}\}\times\{\theta\}`$. The Lorentzian chain on
 $`E`$ is $`\{a\ \text{real}\}\times\gamma\times S^1_\theta`$. The factor in
@@ -627,6 +643,7 @@ rendering.
 | The weights $`(1,1,2)`$: the weights on the tie plane $`w_d=w_b+w_c`$ are those whose divisor carries a log pole with $`z`$ as a coordinate, and the real structure selects $`(1,1,2)`$ | **The power counting is standard**: the collinear scaling, and regions from Landau equations and Newton polytopes (Gardi, Herzog, Jones, Ma and Schlenk, arXiv:2211.14845). The selection by the real structure, and the smooth symmetric resolution, were **not found** (section 3 above) |
 | A uniform mass gives the same leading coefficient as dimensional regularisation | **Published in substance** at one loop (Alday, Henn, Plefka and Schuster, arXiv:0908.0684), and for the cusp anomalous dimension to three loops (Henn, Naculich, Schnitzer and Spradlin, arXiv:1001.1358). Checked here for the weight $`z^p`$ (GATE_6_BOUNDS section 4) |
 | A chain-level comparison of the Lorentzian cycle with the cycle on the exceptional divisor | **Not found**, and not completed here either (GATE_6_PROOF section 6) |
+| At $`D=4`$, $`F(z)\,w`$ is exact away from $`z=-1`$, with primitive $`P^{-1}\mathcal F(z)\,\eta_H`$ (GATE_6_PROOF, Proposition S) | **Not checked.** The closest known material is the d log form of the box integrand (Arkani-Hamed, Bourjaily, Cachazo and Trnka, arXiv:1012.6032), recalled by an internal review and not re-read |
 
 Three works named in an outside assessment were not re-checked for this
 table: Ceyhan and Marcolli on exceptional divisors and periods, Hannesdottir

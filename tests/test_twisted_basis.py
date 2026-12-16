@@ -27,8 +27,125 @@ def test_power_basis_is_independent():
     over the product of the column norms, failed (6e-8 and 7e-13): the column norms grow like eta^-3, so that ratio
     falls like eta^5 whatever the rank. The second run's criteria, fixed before it: the determinant is the same at
     60 and 30 digits to 1e-20, and is above 1e-20 of the product of the row norms. (That ratio is proportional to
-    eta: the frame of local solutions degenerates at eta = 0, which this test does not detect.)"""
+    eta; that frame is not holomorphic in eta, so this tests nothing either way. At eta = 0 the three forms do span a
+    single class (`test_power_forms_collapse_at_eta_zero`).)"""
     for eta in ("1e-2", "1e-3"):
         rep = tb.power_basis_determinant(eta=eta)
         assert rep["precision_change"] < 1e-20
         assert rep["det_over_rows"] > 1e-20
+
+
+def test_baikov_space_is_the_reduced_space():
+    """The map (iii) of GATE_6_PROOF, "The Baikov frame": Lemma P's reduced space is the Baikov space. Exact: z_i - z_1
+    linear, Jacobian -2 sqrt(T(T+1)), G = -T(T+1) sigma/4, a polynomial inverse, the cusps on G = 0, G a perfect square
+    on the four planes {z_i = z_(i+1) = 0}, the null line x1 x2 inside {z1 = z2 = 0, G = 0} (predictions fixed before
+    the run; all held). Numerically, against `twisted_cycle.chain_point_boundary` at 40 digits: the registered run
+    (bound 1e-30) failed at 8.6e-16 because it passed T as a binary float to that function and as an exact rational to
+    G; rerun with T as a decimal string, 2e-39 at most. This test is a reduced version of the rerun (2 values of T,
+    6 points each)."""
+    import mpmath as mp
+    import numpy as np
+    from geocusp import twisted_cycle as tc
+
+    r = tb.baikov_map_identities()
+    T, c = sp.symbols("T c")
+    assert r["differences_linear"] and r["G_minus_prediction"] == 0 and r["inverse"] is not None
+    assert sp.simplify(r["jacobian"] + 2 * c) == 0
+    assert all(g == 0 for g in r["G_at_cusps"])
+    for g in r["G_on_edge_planes"].values():
+        num = sp.factor(g * 16)
+        assert num.is_Pow and num.exp == 2
+    zl, gl = r["null_line_x1x2"]
+    assert zl[0] == 0 and zl[1] == 0 and gl == 0
+    rng = np.random.default_rng(11)
+    dps0 = mp.mp.dps          # chain_point_boundary sets the global precision; restore it afterwards
+    for Ts in ("0.6", "5.59"):
+        Gs, zs = tb.baikov_gram(sp.Integer(-1), -sp.Rational(Ts))
+        Gf = sp.lambdify(zs, Gs, "mpmath")
+        for _ in range(6):
+            a, b, rho = (complex(rng.normal(), rng.normal()) for _ in range(3))
+            th, t = complex(rng.uniform(0, 3), rng.normal() * .3), complex(rng.uniform(-1, 1), rng.normal() * .3)
+            out = tc.chain_point_boundary(a, b, rho, T=Ts, theta=mp.mpmathify(th), t=mp.mpmathify(t), dps=40)
+            with mp.workdps(40):
+                z = [-2 * out[k] for k in ("T1", "T2", "T3", "T4")]
+                sigma = mp.mpmathify(rho) * mp.sin(mp.mpmathify(th)) ** 2
+                Tm = mp.mpf(Ts)
+                assert abs(Gf(*z) + Tm * (Tm + 1) * sigma / 4) <= mp.mpf("1e-30") * (abs(sigma) + 1)
+    mp.mp.dps = dps0
+
+
+def test_tube_family_is_the_torus_at_eta_zero():
+    """The tube as a twisted cycle (ii): T(eta) = (e^(2 pi i eta) - 1)^2 (A_beta x A_y x l) in Theorem T's model is
+    closed for eta != 0 and equals the torus at eta = 0; its period tends to P_0 = (2 pi i)^3 M[z^0.2]. Criterion fixed
+    before the run: within 30 eta (measured: 6.3 eta at eta = 1e-2, 1e-3, 1e-4)."""
+    import numpy as np
+    from geocusp import twisted_cycle as tc
+
+    P0 = (2j * np.pi) ** 3 * np.sin(np.pi * .2) / (np.pi * .2)
+    for eta in (1e-2, 1e-3):
+        d = tc.decomposition(lambda L: np.exp(.2 * L), eta)
+        e1 = np.exp(2j * np.pi * eta) - 1
+        period = d["torus"] + e1 * sum(d["one_circle"]) + e1 ** 2 * d["no_circle"]
+        assert abs(period - P0) <= 30 * eta * abs(P0)
+
+
+def test_renormalised_local_frame():
+    """The determinant of the frame of local solutions over its row norms is proportional to eta; after the change of
+    frame B -> B - 2 psi(eta) C and the rescaling of the rows it has the limit det(0) of the closed form, with
+    det(0) over the row norms 0.54, and the row of the pure power tends to -2 times the tube's period vector. Criteria
+    fixed before the run: |det(eta)/det(0) - 1| <= 100 eta (measured 13.4 eta), det(0) over the row norms >= 1e-3. The
+    renormalisation is not holomorphic in eta, so none of this tests whether the forms stay a basis (internal review);
+    the first version of this test compared the closed form with itself for the pure-power row (internal review)."""
+    r = tb.renormalised_local_frame(etas=("1e-3", "1e-4"))
+    assert r["det0_over_rows"] >= 1e-3
+    for eta, dev in r["deviation"]:
+        assert dev <= 100 * float(eta)
+    assert all(abs(v + 2) <= 100 * 1e-4 for v in r["fC_over_tube"])   # from the frame at eta = 1e-4 (review: <= 6.2 eta)
+
+
+def test_power_forms_collapse_at_eta_zero():
+    """At eta = 0 the forms z^(p-1) w, z^p w, z^(p+1) w span one class (integration by parts over F_prime, window
+    [-N, N]^4, s = -1, t = -17/10, p = 1/7). Window N = 2 (fast): the rank of the relations drops by 2 at eta = 0
+    (812 against 814 at eta = 1/5), the forms are dependent, and the relation annihilates the tube's periods exactly
+    (registered prediction; held). Window N = 3: two relations, w_-1 = -(400/867) w_1 and w_0 = -(80/17) w_1, the same
+    modulo both primes, both annihilating the tube; at eta = 1/5 the 81 forms of [-1, 1]^4 reduce to the three, which are
+    independent. Registered predictions that failed: no rank drop at eta = 0 (it is 2 at N = 2 and 3), and the three
+    forms a basis at eta = 0."""
+    from fractions import Fraction
+
+    pytest = __import__("pytest")
+    pytest.importorskip("flint")
+    r0 = tb.ibp_window(N=2, eta="0")
+    r1 = tb.ibp_window(N=2, eta="1/5")
+    assert r1["rank"] - r0["rank"] == 2
+    assert r1["basis_independent"] and not r0["basis_independent"]
+    assert len(r0["relations"]) == 1 and tb.tube_annihilates(r0["relations"][0]) == 0
+    r0 = tb.ibp_window(N=3, eta="0", extra=[(2, -2, 2, -2), (-2, 2, -2, 2)])
+    r1 = tb.ibp_window(N=3, eta="1/5")
+    assert r1["rank"] - r0["rank"] == 2
+    assert r1["basis_independent"] and r1["inner_reduce_to_basis"] and r1["inner_span"] == 3
+    coeffs = sorted(v for rel in r0["relations"] for c, v in rel.items() if c == (0, (-1, 1, -1, 1)))
+    assert coeffs == [Fraction(400, 867), Fraction(80, 17)]
+    assert all(tb.tube_annihilates(rel) == 0 for rel in r0["relations"])
+    # Proposition S's prediction for k = +-2 (fixed before the run): J(n_2) = (t/s)(M_(p+2)/M_(p+1)) J(n_1) = -68/75 J(n_1)
+    # and J(n_-2) = (t/s)^-3 (M_(p-2)/M_(p+1)) J(n_1) = 8000/63869 J(n_1), n_k = (-k, k, -k, k).
+    assert r0["extra_coordinates"][(-2, 2, -2, 2)] == {(0, (-1, 1, -1, 1)): Fraction(-68, 75)}
+    assert r0["extra_coordinates"][(2, -2, 2, -2)] == {(0, (-1, 1, -1, 1)): Fraction(8000, 63869)}
+
+
+def test_stabiliser_makes_the_weight_exact():
+    """Proposition S: the conformal Killing fields vanishing at the four corners form a 3-dimensional abelian algebra
+    preserving z and d^4x0/prod x0i^2, and d^4x0/prod x0i^2 = P^-1 dlog z ^ dlog u1 ^ dlog u2 ^ dlog u3 with P constant
+    (P = 16 i T), so F(z) w = d(P^-1 Fcal(z) dlog u1 ^ dlog u2 ^ dlog u3) off {z = -1} = {w+ w- = 0}. Criteria fixed before
+    the run: P constant to 1e-40 at random complex points, |z + 1| <= 1e-40 on {w+ = 0} and {w- = 0} (the first run's
+    criterion used z without x13^2/x24^2 and failed at 2/3, recorded; this is the rerun with the cross-ratio). Added
+    after the internal review: D+- are the light cones of the two quadruple-cut points, and u3's character is
+    constant (determinant -2i in this basis)."""
+    for T, P in (("1/3", 16j / 3), ("17/10", 27.2j)):
+        r = tb.stabiliser_checks(T=T, points=12)
+        assert r["P_spread"] <= 1e-40 and r["z_on_wpm"] <= 1e-40
+        assert abs(r["P_first"] - P) < 1e-12
+        assert r["quad_cut_points_null"] <= 1e-40 and r["light_cones"] <= 1e-40
+    g = tb.stabiliser_generators("1/3")
+    assert g["count"] == 3 and g["commute"] and g["preserve_z"] and g["preserve_w"]
+    assert g["characters_constant"] and g["characters_det"] == -2 * sp.I
