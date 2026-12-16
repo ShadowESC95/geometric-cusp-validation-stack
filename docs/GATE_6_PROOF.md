@@ -878,7 +878,8 @@ each run).
    - The dependence at first order in $`\eta`$ found by the review of
      part 3,
      $`(1+p)\,z^{p+1}w+p(1-p)^2u_{p-1}/\eta+2p^3u_p/\eta\equiv0`$ at
-     $`\eta=0`$. Proposition S works at $`\eta=0`$ only.
+     $`\eta=0`$. Proposition S works at $`\eta=0`$ only; part 5 below
+     reduces this dependence to one exact identity.
    - The extra two classes of the window at $`\eta=0`$. They are torsion
      directions of the window's relations, exact for every $`\eta\ne0`$
      (internal review). Whether they come from the same mechanism is open.
@@ -913,6 +914,123 @@ each run).
 
      For $`k=\pm3`$ the window was too small to decide; that is recorded
      as inconclusive.
+5. *The first order in $`\eta`$.*
+
+   **Proposition S′.** Let $`q\in p+\mathbb Z`$,
+   $`c_q=M[z^q]/M[z^{p+1}]`$, $`u_q=z^qw-c_q\,z^{p+1}w`$,
+   $`f_q=z^q/q-c_q\,z^{p+1}/(p+1)`$, and $`\Psi_q=P^{-1}f_q(z)\,\eta_H`$.
+
+   1. $`f_q`$ vanishes on $`z=-1`$, on every sheet, and $`(1+z)\,d\log u_3`$
+      is regular on $`U`$. So $`\Psi_q`$ is regular on $`U`$.
+      - On $`U\cap\{G\ne0\}`$, the double cover of the Baikov space,
+        $`\nabla_\eta\Psi_q=u_q+\eta\,d\log G\wedge\Psi_q`$.
+      - $`\Psi_q`$ is odd under $`\nu\to-\nu`$, so this holds on the Baikov
+        space, for every $`\eta`$.
+      - Hence $`u_q=\eta\,v_q`$ in $`H^4`$ for every $`\eta\ne0`$, with
+
+      ```math
+      v_q=-d\log G\wedge\Psi_q=K(z)\,\varphi_q(z)\,w,\qquad
+      \varphi_q=\frac{f_q}{1+z},\qquad
+      K=\frac st\Big(\frac{z_2z_4(z_1+z_3)}{z_1z_3}-z_2-z_4\Big).
+      ```
+
+      So the holomorphic extension of $`u_q/\eta`$ is an explicit form, not
+      only a class found in the window.
+   2. The identity behind it. Let $`Z`$ be the vector field dual to
+      $`d\log z`$ in the frame $`(d\log z,d\log u_1,d\log u_2,d\log u_3)`$.
+      Then $`(1+z)\,Z(\log G)=-K`$.
+      - In Baikov variables $`Z`$ is fixed by $`Z(\log z)=1`$,
+        $`Z(\log z_3/z_1)=Z(\log z_4/z_2)=0`$ and $`Z(\log G/m^2)=0`$.
+      - Here $`m=\langle X(x_0),M\rangle`$, which turns out to be linear in
+        $`z`$.
+      - Equivalently $`(1+z)\,Z(\log x_{01}^2x_{03}^2)=-(K+z)`$, since
+        $`G/(w_+w_-)`$ depends on $`u_3`$ alone (internal review).
+   3. Modulo the torsion (classes exact for every $`\eta\ne0`$), the
+      first-order relation of the review of part 3 is equivalent to one
+      statement: $`(K+z)\,\tilde g\,w`$ is exact at $`\eta=0`$, where
+      $`\tilde g=z^{p-1}\big((1+p)z-(1-p)\big)`$.
+      - Integration by parts certifies the stronger form, modulo the
+        window's relations themselves.
+      - The two forms of the relation, with $`v_q`$ and with the window's
+        representatives, differ by torsion. $`v_q`$ and the window's
+        representative of $`u_q/\eta`$ differ by a class that is not zero
+        modulo the window's relations (internal review).
+
+   *Proof.*
+   1. By Proposition S part 2, $`\nabla_0\Psi_q=u_q`$. The twist $`G^\eta`$
+      adds $`\eta\,d\log G\wedge\Psi_q`$. Finally
+      $`d\log G\wedge\eta_H=Z(\log G)\,d\log z\wedge\eta_H=P\,Z(\log G)\,w`$,
+      and part 2 gives $`Z(\log G)`$.
+   2. $`Z`$ is determined by the four conditions. Since $`G`$ and $`m`$ are
+      explicit, $`(1+z)Z(\log G)+K`$ is a rational function.
+      - It is identically zero at $`T=1/3`$ and $`T=1/8`$ (exact;
+        `frame_log_G`).
+      - It is identically zero for every $`T`$, with $`T=1/(\mu^2-1)`$ and
+        $`\mu`$ a symbol (`frame_log_G("mu")`). An internal review found the
+        same independently: in $`\mathbb Q(\mu)[x_0]`$, with $`Z`$ computed
+        in position space by Cramer's rule. There $`Z(\log G/m^2)=0`$ also
+        holds identically.
+   3. With $`h=z^{p-1}(1+z)^2`$ one has
+      $`p(1-p)^2f_{p-1}+2p^3f_p=p\,z\,h'(z)=p(1+z)\tilde g`$. So
+      $`p(1-p)^2v_{p-1}+2p^3v_p=pK\tilde gw`$. By the collapse,
+      $`z\tilde gw\equiv\frac{1+p}p\,z^{p+1}w`$ at $`\eta=0`$. The relation
+      $`(1+p)z^{p+1}w+pK\tilde gw\equiv0`$ is therefore
+      $`p(K+z)\tilde gw\equiv0`$. $`\blacksquare`$
+
+   *What it settles.*
+   - The holomorphic extension of $`u_q/\eta`$ is global and explicit.
+   - The coefficients $`1+p`$, $`p(1-p)^2`$ and $`2p^3`$ of the review's
+     relation are those for which the combination of the $`f_q`$ is
+     $`p\,z\,h'(z)`$. Here $`h=z^{p-1}(1+z)^2`$ vanishes to second order at
+     $`z=-1`$, while the $`f_q`$ of Proposition S vanish only to first order.
+     Why that combination vanishes at first order is the open statement
+     below.
+   - The relation itself is reduced to the exactness of $`(K+z)\tilde gw`$
+     at $`\eta=0`$.
+
+   *What it does not settle.* Why $`(K+z)\tilde gw`$ is exact at $`\eta=0`$.
+   - Integration by parts certifies it in the window, modulo the window's
+     relations themselves and not only modulo its torsion.
+   - It is exact on position space too, not only on the Baikov space. It
+     reduces to zero with the relations from vector fields tangent to
+     $`G=0`$ alone: 31 polynomial fields of degree at most 2, times
+     monomials, at $`N=3`$ (internal review). So a primitive regular at
+     $`\nu=0`$ exists.
+   - No primitive of the equivariant kind was found. Three searches failed,
+     all recorded:
+     - $`\sum_aV_a(B_a)\tilde gw`$ plus an invariant remainder, with the
+       three stabiliser generators and $`B_a`$ Laurent monomials up to
+       exponent 3 (exact up to exponent 2, modulo a prime up to 3);
+     - the same with the primitives $`P^{-1}F\eta_H`$ along $`Z`$ added, for
+       $`F`$ divisible by $`1+z`$ (internal review, up to exponent 2);
+     - the same with the odd forms
+       $`P^{-1}z^p(1+z)\tilde h\,d\log G\wedge d\log u_a\wedge d\log u_3`$
+       added (internal review, up to exponent 2).
+   - So the obstacle is the Laurent ansatz in the frame. The certified
+     primitive's frame coefficients presumably have denominators such as
+     $`w_\pm`$, $`1+z`$ or $`\nu`$.
+
+   *Checks* (criteria fixed before each run).
+   - The identity of part 2, exact at $`T=1/3`$ and $`T=1/8`$ (the
+     registered check), and for symbolic $`T`$ (added after the review).
+   - In the window ($`N=3`$, $`p=1/7`$, $`s=-1`$, $`t=-1/3`$; both primes):
+     - $`u_q-\eta v_q`$ reduces to zero at random $`\eta`$ and at
+       $`\eta=1/5`$, for $`q=p-1,p`$;
+     - $`(K+z)\tilde gw`$ reduces to zero at $`\eta=0`$;
+     - $`z^{p+1}w`$ does not (control).
+     - The same at $`t=-17/10`$, a further prediction fixed before its
+       run.
+   - The torsion of the window is again 2-dimensional (rank of the jet
+     matrix).
+   - Reviewed internally (review 11), with corrections:
+     - the place where the identity of part 1 holds;
+     - part 2 for every $`T`$;
+     - the equivalence of part 3 holds modulo torsion;
+     - the interpretation of the coefficients;
+     - the scope of the failed search.
+
+     The review confirmed part 1, the frame identity, the algebra and the
+     window results with its own code; none of its checks failed.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

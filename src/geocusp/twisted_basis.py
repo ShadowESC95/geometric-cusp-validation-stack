@@ -314,7 +314,7 @@ def _rational_reconstruction(a, m):
 
 
 def ibp_window(N: int = 3, eta="0", p="1/7", s="-1", t="-17/10", prime: int = IBP_PRIMES[1], nu=None,
-               drop_j=None, seed: int = 9, extra=()) -> dict:
+               drop_j=None, seed: int = 9, extra=(), forms=None) -> dict:
     """Integration by parts in the Baikov variables over F_prime, in the window n in [-N, N]^4 (needs python-flint).
 
     Unknowns J(n, m) = int z^n G^(gamma + m) prod z_i^(-nu_i) d^4z for m in {-1, 0}, gamma = eta - 1/2, nu = (1+p, 1-p,
@@ -322,7 +322,9 @@ def ibp_window(N: int = 3, eta="0", p="1/7", s="-1", t="-17/10", prime: int = IB
     written at level 0), and J(n, 0) = sum_k g_k J(n + k, -1) (G = sum_k g_k z^k); only relations all of whose unknowns
     lie in the window. eta is a rational (string) or "random" (a random element of F_prime: generic eta with high
     probability). `extra` lists exponent vectors n whose level-0 coordinates on the non-pivot columns are returned
-    (rationals reconstructed; meaningful for the large prime). The forms of the basis, w_k = J((-k, k, -k, k), 0) for k = -1, 0, 1 (z^(p+k) w up to (t/s)^k), are
+    (rationals reconstructed; meaningful for the large prime). `forms` maps names to level-0 forms given as
+    {exponent n: rational coefficient} (the form z^p z^n w for each n, as in `first_order_forms`); their reduced
+    coordinates are returned under "form_residues" (an empty dict means the form is zero modulo the window's relations). The forms of the basis, w_k = J((-k, k, -k, k), 0) for k = -1, 0, 1 (z^(p+k) w up to (t/s)^k), are
     ordered last, so that the reduced row echelon form expresses everything through them where it can.
 
     Returns the rank of the relations, whether w_-1, w_0, w_1 are independent modulo them, the relations among them
@@ -430,10 +432,20 @@ def ibp_window(N: int = 3, eta="0", p="1/7", s="-1", t="-17/10", prime: int = IB
         co = coords(index[(0, tuple(n))])
         extra_coords[tuple(n)] = {cols[d]: _rational_reconstruction(v, q) for d, v in co.items()}
         extra_raw[tuple(n)] = {cols[d]: v for d, v in co.items()}
+    form_res = {}
+    for name, form in (forms or {}).items():
+        acc = {}
+        for n, cf in form.items():
+            col = index.get((0, tuple(n)))
+            if col is None:
+                raise ValueError("form %s leaves the window at %s" % (name, n))
+            for d, v in coords(col).items():
+                acc[d] = (acc.get(d, 0) + _mod(cf, q) * v) % q
+        form_res[name] = {cols[d]: v for d, v in acc.items() if v}
     return {"rank": rank, "columns": len(cols), "rows": len(rows),
             "basis_independent": all(c not in pivset for c in om), "relations": relations,
             "inner_span": S.rank() if support else 0, "inner_reduce_to_basis": set(support) <= set(om),
-            "extra_coordinates": extra_coords, "extra_residues": extra_raw}
+            "extra_coordinates": extra_coords, "extra_residues": extra_raw, "form_residues": form_res}
 
 
 def tube_annihilates(relation: dict, p="1/7", s="-1", t="-17/10"):
@@ -605,3 +617,86 @@ def stabiliser_generators(T="1/3") -> dict:
             "preserve_w": all(sp.cancel(sum(sp.diff(V[i], t[i]) for i in range(4)) + lie(V, logw)) == 0 for V in gens),
             "characters": chars, "characters_constant": all(sp.diff(ch, v) == 0 for ch in chars for v in t),
             "characters_det": sp.simplify(chars.det())}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The first order in eta (GATE_6_PROOF, "The Baikov frame", Proposition S'): u_q = eta v_q with v_q explicit.
+
+def _laurent(expr, z):
+    """{exponent tuple: Fraction} of a Laurent polynomial in z (denominator a monomial)."""
+    from fractions import Fraction
+    num, den = sp.fraction(sp.together(sp.expand(expr)))
+    dpoly = sp.Poly(sp.factor(den), *z)
+    if len(dpoly.terms()) != 1:
+        raise ValueError("denominator is not a monomial")
+    (dexp, dcoef), = dpoly.terms()
+    out = {}
+    for e, cf in sp.Poly(sp.expand(num), *z).terms():
+        k = tuple(a - b for a, b in zip(e, dexp))
+        r = sp.Rational(cf) / dcoef
+        out[k] = out.get(k, Fraction(0)) + Fraction(int(r.p), int(r.q))
+    return {k: v for k, v in out.items() if v}
+
+
+def first_order_forms(p="1/7", s="-1", t="-1/3", eta=None) -> dict:
+    """The forms of Proposition S', as {exponent n: coefficient} for z^p z^n w (window normalisation, level 0).
+
+    z = (s/t) z2 z4/(z1 z3), c_k = M[z^(p+k)]/M[z^(p+1)] = (-1)^(k-1) (p+1)/(p+k), u_k = z^(p+k) w - c_k z^(p+1) w,
+    K = (s/t)[z2 z4 (z1 + z3)/(z1 z3) - (z2 + z4)] = -(1+z) Z(log G), v_k = K phi_k w with phi_k = f_k/(1+z),
+    f_k = z^(p+k)/(p+k) - c_k z^(p+1)/(p+1); gt = z^(p-1)((1+p) z - (1-p)). Returns u_k, v_k (k = -1, 0), "KzG" =
+    (K + z) gt w, "omega1" = z^(p+1) w, and, if eta is given, "u_k - eta v_k"."""
+    P, S_, T_ = sp.Rational(p), sp.Rational(s), sp.Rational(t)
+    z = sp.symbols("z1:5")
+    st = S_ / T_
+    Zc = st * z[1] * z[3] / (z[0] * z[2])
+    c = lambda k: (-1) ** (k - 1) * (P + 1) / (P + k)
+    K = st * (z[1] * z[3] * (z[0] + z[2]) / (z[0] * z[2]) - (z[1] + z[3]))
+    phi = {-1: (1 - Zc) / (Zc * (P - 1)), 0: 1 / P}
+    out = {"omega1": _laurent(Zc, z), "KzG": _laurent((K + Zc) * ((1 + P) - (1 - P) / Zc), z)}
+    for k in (-1, 0):
+        out[f"u{k}"] = _laurent(Zc ** k - c(k) * Zc, z)
+        out[f"v{k}"] = _laurent(K * phi[k], z)
+        if eta is not None:
+            out[f"u{k} - eta v{k}"] = _laurent(Zc ** k - c(k) * Zc - sp.Rational(eta) * K * phi[k], z)
+    return out
+
+
+def frame_log_G(T="1/3") -> dict:
+    """The vector field Z dual to dlog z in the frame (dlog z, dlog u1, dlog u2, dlog u3), in Baikov variables: Z(log z) =
+    1, Z(log z3/z1) = Z(log z4/z2) = 0, Z(log G/m^2) = 0 with m = <X(x0), M> (linear in z). Returns m, and (1 + z) Z(log G)
+    + K, which vanishes identically (exact). T must make sqrt(T(T+1)) rational, or be "mu": then T = 1/(mu^2 - 1),
+    sqrt(T(T+1)) = mu/(mu^2 - 1) with mu a symbol, and the identity is checked for every T at once."""
+    if T == "mu":
+        mu = sp.Symbol("mu", positive=True)
+        T, c = 1 / (mu ** 2 - 1), mu / (mu ** 2 - 1)
+    else:
+        T = sp.Rational(T)
+        c = sp.sqrt(T * (T + 1))
+        if not c.is_rational:
+            raise ValueError("choose T with sqrt(T(T+1)) rational, or T = 'mu'")
+    s_, t_ = sp.Integer(-1), -T
+    al, be, ka, si = sp.symbols("alpha beta kappa sigma")
+    z = sp.symbols("z1:5")
+    E = [sp.Matrix([1 if i == j else 0 for i in range(4)]) for j in range(4)]
+    p1, p2 = (E[0] + E[3]) / 2, -(E[0] - E[3]) / 2
+    xs = [-p1, 0 * E[0], p2, T * p1 - T * p2 + c * E[1]]
+    md = lambda a, b: a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+    xpar = al * p1 + be * p2 + ka * E[1]
+    zz = [sp.expand(md(xpar - xi, xpar - xi) - si) for xi in xs]
+    sol = sp.solve([zz[i] - z[i] for i in range(4)], [al, be, ka, si], dict=True)[0]
+    emb = lambda x, x2: [x[0], x[1], x[2], x[3], x2, 1]
+    br = lambda X, Y: md(X[:4], Y[:4]) - (X[4] * Y[5] + X[5] * Y[4]) / 2
+    m0, m1, m3, a, b = sp.symbols("m0 m1 m3 a b")
+    Mv = [m0, m1, 0, m3, a, b]
+    msol = sp.solve([br(emb(xi, md(xi, xi)), Mv) for xi in xs] + [m1 - 1], [m0, m1, m3, a, b], dict=True)[0]
+    Mv = [sp.sympify(v).subs(msol) for v in Mv]
+    m = sp.expand(br(emb(xpar, md(xpar, xpar) - si), Mv).subs(sol))
+    G, zs = baikov_gram(s_, t_)
+    G = sp.expand(G.subs(dict(zip(zs, z))))
+    Eu = lambda f, idx: sp.expand(sum(z[i] * sp.diff(f, z[i]) for i in idx))
+    A = -(m * Eu(G, (1, 3)) - 2 * G * Eu(m, (1, 3))) / (2 * (m * Eu(G, (0, 1, 2, 3)) - 2 * G * Eu(m, (0, 1, 2, 3))))
+    ZlogG = (A * Eu(G, (0, 1, 2, 3)) + Eu(G, (1, 3)) / 2) / G
+    st = s_ / t_
+    Zc = st * z[1] * z[3] / (z[0] * z[2])
+    K = st * (z[1] * z[3] * (z[0] + z[2]) / (z[0] * z[2]) - (z[1] + z[3]))
+    return {"m": sp.factor(m), "identity": sp.simplify(sp.cancel((1 + Zc) * ZlogG + K))}

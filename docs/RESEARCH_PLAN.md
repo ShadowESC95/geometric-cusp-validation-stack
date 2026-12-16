@@ -88,7 +88,10 @@ $`M[F]`$ is the difference of the primitive's two principal values there. A
 basis that stays a basis at $`\eta=0`$ needs forms divided by $`\eta`$ and by
 $`\eta^2`$: an internal review found that the power forms have index
 $`\eta^3`$ in such a frame. The class statement would then involve the
-subleading terms of the power periods; that is not done.
+subleading terms of the power periods; that is not done. At first order,
+Proposition S′ makes $`u_q/\eta`$ explicit and reduces the review's
+dependence to the exactness of one form at $`\eta=0`$ (certified by
+integration by parts, not explained).
 
 Every new step is prototyped outside the repository first, with its pass
 criteria written down before it is run (see

@@ -100,8 +100,11 @@ primitive $`P^{-1}\mathcal F(z)\,\eta_H`$, $`\mathcal F'=F/z`$. Here $`z=-1`$ is
 the pair of light cones of the two quadruple-cut points. So a compact cycle
 on which $`\mathcal F`$ is single-valued sees the weight only through
 $`\mathcal F`$ over $`z=-1`$, and $`M[F]`$ is the difference of its two
-principal values there. Both parts were reviewed internally, with
-corrections. So no frame of cycles
+principal values there. At first order in $`\eta`$ (Proposition S′),
+$`u_q/\eta`$ is an explicit form, and the dependence found by the review
+reduces to the exactness of one form at $`\eta=0`$. Integration by parts
+certifies that exactness; no conceptual primitive was found. All parts were
+reviewed internally, with corrections. So no frame of cycles
 stays a basis against the three forms, and the double poles of their periods
 cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their full
 periods do determine the class).

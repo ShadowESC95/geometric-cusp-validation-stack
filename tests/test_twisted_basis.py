@@ -120,8 +120,11 @@ def test_power_forms_collapse_at_eta_zero():
     assert r1["rank"] - r0["rank"] == 2
     assert r1["basis_independent"] and not r0["basis_independent"]
     assert len(r0["relations"]) == 1 and tb.tube_annihilates(r0["relations"][0]) == 0
-    r0 = tb.ibp_window(N=3, eta="0", extra=[(2, -2, 2, -2), (-2, 2, -2, 2)])
-    r1 = tb.ibp_window(N=3, eta="1/5")
+    f0 = tb.first_order_forms(t="-17/10")
+    f1 = tb.first_order_forms(t="-17/10", eta="1/5")
+    r0 = tb.ibp_window(N=3, eta="0", extra=[(2, -2, 2, -2), (-2, 2, -2, 2)],
+                       forms={"KzG": f0["KzG"], "omega1": f0["omega1"]})
+    r1 = tb.ibp_window(N=3, eta="1/5", forms={k: f1[k] for k in ("u-1 - eta v-1", "u0 - eta v0")})
     assert r1["rank"] - r0["rank"] == 2
     assert r1["basis_independent"] and r1["inner_reduce_to_basis"] and r1["inner_span"] == 3
     coeffs = sorted(v for rel in r0["relations"] for c, v in rel.items() if c == (0, (-1, 1, -1, 1)))
@@ -131,6 +134,22 @@ def test_power_forms_collapse_at_eta_zero():
     # and J(n_-2) = (t/s)^-3 (M_(p-2)/M_(p+1)) J(n_1) = 8000/63869 J(n_1), n_k = (-k, k, -k, k).
     assert r0["extra_coordinates"][(-2, 2, -2, 2)] == {(0, (-1, 1, -1, 1)): Fraction(-68, 75)}
     assert r0["extra_coordinates"][(2, -2, 2, -2)] == {(0, (-1, 1, -1, 1)): Fraction(8000, 63869)}
+    # Proposition S' (criteria F1, F4 fixed before the runs): u_k = eta v_k with the explicit v_k = K phi_k w, and the
+    # first-order relation of the internal review reduced to the exactness of (K + z) gt w at eta = 0.
+    assert all(not v for v in r1["form_residues"].values())
+    assert not r0["form_residues"]["KzG"] and r0["form_residues"]["omega1"]      # z^(p+1) w does not reduce (control)
+
+
+def test_first_order_frame_identity():
+    """Proposition S': with Z the vector field dual to dlog z in the stabiliser's frame, (1 + z) Z(log G) = -K,
+    K = (s/t)[z2 z4 (z1 + z3)/(z1 z3) - (z2 + z4)], identically (criterion F0, fixed before the run; exact at T = 1/3
+    and T = 1/8). Also m = <X(x0), M> is linear in z. Added after the internal review: for every T at once, with
+    T = 1/(mu^2 - 1)."""
+    for T in ("1/3", "1/8"):
+        r = tb.frame_log_G(T)
+        assert r["identity"] == 0
+        assert sp.Poly(r["m"], *sp.symbols("z1:5")).total_degree() == 1
+    assert tb.frame_log_G("mu")["identity"] == 0
 
 
 def test_stabiliser_makes_the_weight_exact():
