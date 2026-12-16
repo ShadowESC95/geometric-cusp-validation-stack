@@ -59,11 +59,17 @@ boundaries:
 Each was reviewed internally, with corrections. Still missing:
 - in the tameness of the remainder, six rows of Proposition W′ that are
   argued rather than checked, the J2 faces among them ($`F_0`$'s terms at
-  $`I`$ are counted, and its corners with $`Y`$ near $`P_0`$ added). The rest is Lemma W and Proposition W for
+  $`I`$ are counted, and its corners with $`Y`$ near $`P_0`$ added). The
+  rest is Lemma W and Proposition W for
   the solid chains, and Lemma V and Proposition W′ for the faces, the
   chain on the tube boundaries, $`F_0`$ and the faces at $`\beta=0`$, for
   $`-1<p<0`$, continued in $`p`$ (reviewed internally, with corrections;
-  W′ also corrects Proposition W's action at $`Y`$);
+  W′ also corrects Proposition W's action at $`Y`$). For weights other than
+  $`z^p`$ with a strip wider than $`2\pi+4e`$ plus Proposition H's margin,
+  which include the benchmark weights and the three-loop weight,
+  Proposition F gives the decomposition as an identity of periods over the
+  same chains, superposed from powers (reviewed internally, with
+  corrections);
 - at $`\eta\ne0`$, nothing for the conclusion. An explicit bound on
   $`R_r`$ is not given and not needed: the conclusion is a statement about
   classes, and any $`R_r`$ below the bound that exists serves.

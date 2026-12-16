@@ -884,6 +884,110 @@ def tube_functions_near_infinity(x, chi=1) -> dict:
             "inf": max(1, abs(Bc) / 2) / abs(a), "E_P0": NE, "Y_P0": abs(m) / (abs(a) * NE)}
 
 
+def im_L_ranges(T: float, points: int = 40, seed: int = 0, radius_fraction: float = 0.5, n: int = 801) -> dict:
+    """Proposition F (GATE_6_GLOBAL): the largest |Im L|, L = log z, z = x02^2 x04^2/(x01^2 x03^2 T), on chains of the
+    first edge piece (0 < beta < 1, s = -1, t = -T), at random real base points (beta, rho, theta):
+    'line'    the real alpha line turned by 45 degrees about the gap, as in slice_integrals;
+    'circle'  K's keyhole circle |alpha - alpha_3| = radius_fraction * D (D the distance to the nearest other zero);
+    'lips'    the largest | |Im L| - pi | on the two lips of the real ray alpha > alpha_3 + r;
+    'loop'    the loop H of slice_integrals (centres 0, 0.3, 0.45), at its points inside A''s tube |y| <= R_y = 0.05
+              (base points with tube_bound(beta, R_y, T) < 1 only);
+    'x3'      R''s keyhole next to x3 (b- and lambda-charts of Proposition R part 2, default fibre boxes, lip and
+              circle, radial values on [0, 0.05] and on |radial| = 0.05, r0 = 0.01) on the physical branch
+              L_chart - i pi, at the fibre values where the circle meets R''s quarter condition against the zero of
+              x04^2 (|U_4| >= 4 r0 (1 + P), resp. |V_4| >= 4 r0 (1 + q)); elsewhere that zero can enter the circle
+              (the default b-box at T = 0.6 reaches the tube around (3,4)). Lemma Q's whole admissible fibre at
+              R_x = 0.1 reaches pi + 0.54 (internal review), more than these boxes;
+    'x3_sign' the largest |zeta_chart/(-z) - 1| at real b-chart points: the charts' zeta is -z.
+    Principal logarithms give the branch continued from the slice's real line."""
+    if not T > 0 or not 0 < radius_fraction < 1:
+        raise ValueError("need T > 0 and 0 < radius_fraction < 1")
+    rng = np.random.default_rng(seed)
+    c = 2 * np.sqrt(T * (1 + T))
+
+    def L(alpha, beta, a_w, a_1, a_3, a_4):
+        return (np.log(alpha - a_w) + np.log(alpha - a_4) + np.log(T + beta) - np.log(alpha - a_1)
+                - np.log(a_3 - alpha) - np.log(1 - beta) - np.log(T))
+
+    v = np.linspace(0.0, 1.0, n)
+    phi = np.linspace(1e-9, 2 * pi - 1e-9, n)
+    reach_t = np.geomspace(1.0, 1e12, n)
+    out = {"line": 0.0, "circle": 0.0, "lips": 0.0, "loop": 0.0}
+    done = 0
+    while done < points:
+        beta, rho, theta = rng.uniform(0.02, 0.98), 10 ** rng.uniform(-3, 2), rng.uniform(0, pi)
+        kappa = np.sqrt(rho) * np.cos(theta)
+        a_w, a_1, a_3 = -rho / beta, -1 - rho / beta, rho / (1 - beta)
+        a_4 = (-T * (1 - beta) - rho + c * kappa) / (T + beta)
+        near = max(a_w, a_4)
+        if not near < a_3:
+            continue
+        done += 1
+        args = (beta, a_w, a_1, a_3, a_4)
+        middle, h = 0.5 * (near + a_3), 0.5 * (a_3 - near)
+        reach = h * np.expm1(v * np.log(1e13 / h + 1))
+        tilt = np.exp(-0.25j * pi)
+        line = np.concatenate([middle - reach * tilt, middle + reach * tilt])
+        out["line"] = max(out["line"], np.abs(L(line, *args).imag).max())
+        r = radius_fraction * (a_3 - near)
+        out["circle"] = max(out["circle"], np.abs(L(a_3 + r * np.exp(1j * phi), *args).imag).max())
+        for sign in (1, -1):
+            lip = a_3 + r * reach_t * (1 + sign * 1e-14j)
+            out["lips"] = max(out["lips"], np.abs(np.abs(L(lip, *args).imag) - pi).max())
+        ph = np.linspace(-pi * (1 - 1e-9), pi * (1 - 1e-9), n)
+        if tube_bound(beta, 0.05, T) >= 1:
+            continue
+        for centre in (0.0, 0.3, 0.45):
+            x = centre - (1 - centre) * np.exp(-1j * ph)
+            y = rho / (beta * (1 - beta) * (1 - x))
+            u4 = -T * (1 - beta) - y * (x + beta * (1 - x)) * (T + beta) - rho + c * kappa
+            Lh = np.log(-1 / x) - np.log(1 - beta) - np.log1p(y) + np.log(u4 / (-T))
+            inside = np.abs(y) <= 0.05
+            if inside.any():
+                out["loop"] = max(out["loop"], np.abs(Lh.imag[inside]).max())
+
+    R, r0 = 0.05, 0.01
+    radials = np.concatenate([np.linspace(1e-13 * R, R, 20), R * np.exp(2j * pi * np.arange(40) / 40)]).astype(complex)
+    ring_phi = np.linspace(0, 2 * pi, 200)
+    worst = 0.0
+    for chart, (box, keep) in (("b", ((0.1, 0.25), 1.0)), ("lambda", ((0.2, 0.6), 2.0))):
+        F = np.linspace(*box, 13)[:, None]
+        radius = r0 * (1 + F)
+        lipK = np.exp(np.log(radius) + (np.log(keep) - np.log(radius)) * np.linspace(0, 1, 100))
+        K = np.concatenate([lipK.astype(complex), radius * np.exp(-1j * ring_phi)], axis=1)
+        logK = np.concatenate([np.log(lipK).astype(complex), np.log(radius) - 1j * ring_phi], axis=1)
+        for rad in radials:
+            for C in np.cos(np.linspace(0, pi, 9)):
+                if chart == "b":
+                    b = rad
+                    x02, x01 = -b * (1 - b) * (K + F), -(1 - b) * (1 + b * (K + F))
+                    x04 = -b * (T + (K + (1 - b) * F) * (T + 1 - b) + b * (1 - b) * F - c * np.sqrt((1 - b) * F) * C)
+                    A = -x02 * x04 / (x01 * b * b * T)
+                    zero4 = -(T + b * (1 - b) * F - c * np.sqrt((1 - b) * F) * C) / (T + 1 - b) - (1 - b) * F
+                else:
+                    b = F * rad
+                    x02, x01 = -rad * (1 - b) * (K + 1), -(1 - b) * (1 + rad * (K + 1))
+                    x04 = -rad * (T * F + (K + 1 - b) * (T + 1 - b) + b * (1 - b) - c * np.sqrt(F * (1 - b)) * C)
+                    A = -x02 * x04 / (x01 * F * rad * rad * T)
+                    zero4 = -(T * F + b * (1 - b) - c * np.sqrt(F * (1 - b)) * C) / (T + 1 - b) - 1 + b
+                quarter = (np.abs(zero4) >= 4 * radius)[:, 0]
+                if quarter.any():
+                    worst = max(worst, np.abs((np.log(A) - logK).imag[quarter] - pi).max())
+    out["x3"] = worst
+    sign = 0.0
+    for _ in range(points):
+        b, P, U, th = rng.uniform(0.005, 0.05), rng.uniform(0.1, 0.25), rng.uniform(0.01, 1.0), rng.uniform(0, pi)
+        beta, rho = 1 - b, P * b * b * (1 - b)
+        alpha = (U * b * b + rho) / b
+        X1, X2, X3 = -((alpha + 1) * beta + rho), -(alpha * beta + rho), b * alpha - rho
+        X4 = -alpha * (T + beta) - T * (1 - beta) - rho + c * np.sqrt(rho) * np.cos(th)
+        x02, x01 = -b * (1 - b) * (U + P), -(1 - b) * (1 + b * (U + P))
+        x04 = -b * (T + (U + (1 - b) * P) * (T + 1 - b) + b * (1 - b) * P - c * np.sqrt((1 - b) * P) * np.cos(th))
+        sign = max(sign, abs((-x02 * x04 / (x01 * b * b * U * T)) / (-(X2 * X4 / (T * X1 * X3))) - 1))
+    out["x3_sign"] = sign
+    return {k: float(val) for k, val in out.items()}
+
+
 def quarter_complex_c(b, P, theta, T: float):
     """Lemma M's base coordinate c continued to complex b (Lemma Q): the zero of x04^2 in U = u3/b^2 is -c(b),
     c(b) = (T+1)((w - k cos theta)^2 + k^2 sin^2 theta)/(T+1-b), w = sqrt((1-b)P), k = sqrt(T/(T+1))."""

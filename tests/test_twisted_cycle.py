@@ -756,6 +756,21 @@ def test_f0_torus_terms_at_infinity():
             assert abs(dens / (T ** -p * 2 ** (2 - 2 * eta) * eps ** (6 - 2 * eta)) - 1) < 1e-3
 
 
+def test_im_L_on_the_chains_for_superposed_weights():
+    """Proposition F: Fubini on each chain needs sup |Im L| below the weight's strip. Bounds fixed before run 8:
+    the slice's tilted real line within 2 pi, K's keyhole lips at exactly |Im L| = pi and its circle within pi, the
+    loops H inside A''s tube within 2 pi + 0.43. R''s keyhole next to x3, on the default boxes at radial <= 0.05
+    and where the circle meets R''s quarter condition, within pi + 0.39 on the physical branch (the chart's zeta
+    is -z). These are samples, not the ranges of the whole chains: at the largest admissible radii the internal
+    review found about pi + 0.54 next to x3 and 4.40 on the loops, all below 2 pi."""
+    for T in (0.6, 1.7, 5.59):
+        r = tc.im_L_ranges(T, points=40, seed=8)
+        assert r["line"] <= 2 * np.pi + 1e-9
+        assert r["lips"] < 1e-12 and r["circle"] <= np.pi + 1e-9
+        assert r["loop"] <= 2 * np.pi + 0.43
+        assert r["x3"] <= np.pi + 0.39 and r["x3_sign"] < 1e-12
+
+
 def test_quarter_claim_at_complex_base_points():
     """Lemma Q: the closed form of c(b) against explicit vectors, the lower bound, and the quarter claim on the disc
     |b| <= R_x for an admissible parameter set; A1 = 1 at T = 10 must fail."""

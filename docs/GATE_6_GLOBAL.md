@@ -4506,7 +4506,10 @@ the weight $`F=z^p`$.
     R proved at real base points and, under three added conditions, at
     complex ones (Lemma Q). The faces at $`\beta=0`$ are kept in
     $`\tilde R`$;
-  - weights other than $`z^p`$.
+  - weights other than $`z^p`$. Proposition F gives their periods for
+    GATE_6_BOUNDS Lemma 3's class with a strip wider than $`2\pi+4e`$ plus
+    Proposition H's margin, superposed from powers. There is no
+    regularisation for them as such.
 
 *Record* (criteria fixed before each run):
 - The first prediction for step 1 counted nine components; there are five,
@@ -4686,7 +4689,12 @@ items 1 to 4.
 
   Both lemmas were reviewed internally, with corrections. No explicit
   $`R_0`$ is given, and the conclusion does not need one (part 6).
-- Weights other than $`z^p`$.
+- Weights other than $`z^p`$: Proposition F, for the weights of
+  GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus
+  Proposition H's margin (the benchmark weights and the three-loop
+  weight). It gives an identity of periods over the same chains,
+  superposed from the identities for powers on two lines. There is no
+  class identity for them as such.
 
 *Checks* (`twisted_cycle.transverse_segment_checks`; criteria fixed before
 the run, in the test):
@@ -5873,7 +5881,12 @@ of the regularising cycle.
 - The identity with $`\int_K\Omega`$ beyond Lemma S′'s range. On
   $`-1<\operatorname{Re}p<1-\eta`$, what continues is
   $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$.
-- Weights other than $`z^p`$.
+- Weights other than $`z^p`$: Proposition F, for the weights of
+  GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus
+  Proposition H's margin (the benchmark weights and the three-loop
+  weight). It gives an identity of periods over the same chains,
+  superposed from the identities for powers on two lines. There is no
+  class identity for them as such.
 
 *Checks* (criteria fixed before each run; the square at $`T=1.7`$ in
 explicit Minkowski vectors; 80 digits; orders as slopes of $`\log|f|`$
@@ -6344,7 +6357,12 @@ up to the six rows still marked "argued".
   rest on the J2 rows.
 - The $`O(\varepsilon)`$ difference between the corner's scaling and each
   chart's radial rotation is not estimated in closed form.
-- Weights other than $`z^p`$.
+- Weights other than $`z^p`$: Proposition F, for the weights of
+  GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus
+  Proposition H's margin (the benchmark weights and the three-loop
+  weight). It gives an identity of periods over the same chains,
+  superposed from the identities for powers on two lines. There is no
+  class identity for them as such.
 
 *Checks* (criteria fixed before each run; the square at $`T=1.7`$ in
 Proposition W's run-4 conventions; $`\eta=0.2`$, $`p=-0.3`$ unless stated;
@@ -6551,6 +6569,234 @@ tangent vectors by automatic differentiation).
     the argument that only $`Y`$ is met near $`\alpha=0`$.
 - *The action defect* in Proposition W was found while preparing these
   checks. It does not change Proposition W's orders.
+
+**Proposition F (weights other than $`z^p`$, by superposition).** Let both
+diagonals be spacelike and $`0<\eta<\tfrac12`$. Let $`f(L)=F(e^L)`$ be
+holomorphic on $`|\operatorname{Im}L|<W`$ with $`|f(L)|\le A(1+|L|)^k`$
+there (GATE_6_BOUNDS, Lemma 3). Assume:
+- $`W>2\pi+4e+4\arctan(2h_0/w)`$, as in Proposition H, with $`h_0/w`$
+  chosen after the weight;
+- what the corollary after Proposition W assumes, with the radii of T″,
+  R′ and A″ chosen for the strip of $`f`$.
+
+Take that corollary's chains:
+- $`K`$;
+- $`K'`$, built with R′'s keyholes (circle kept);
+- the corner chains $`\tilde A_c`$;
+- $`\tilde R`$.
+
+None of them depends on the weight. Then:
+1. Each is absolutely integrable against $`F\Omega`$, and
+   $`\int_\Sigma F\Omega=\int_KF\Omega=\int_{K'}F\Omega=\sum_cP_F(\tilde A_c)+\int_{\tilde R}F\Omega`$,
+   as an identity of periods over these chains.
+2. $`P_F(\tilde A_c)`$ is $`c_c\int_{T_c}F\Omega`$, modulo boundaries and
+   chains whose $`F`$-periods have at most a simple pole at $`\eta=0`$
+   (Lemma T3).
+3. $`\int_{\tilde R}F\Omega`$ has at most a simple pole at $`\eta=0`$.
+
+This is not a class identity for $`F`$: $`F`$ defines no rank-one local
+system.
+
+The weights covered:
+- $`\bar F^{(0)}`$, $`\bar F^{(1)}`$ and every polynomial in $`\log z`$
+  (any $`W`$).
+- $`\bar F^{(2)}`$ and the three-loop weight ($`W=3\pi-\delta`$).
+  - This needs $`4\arctan(2h_0/w)<\pi-4e-\delta-\delta'`$, about
+    $`h_0/w\le0.33`$.
+  - At Lemma S′'s limit $`h_0/w=\tfrac12`$ they would not be covered.
+
+These are the repository's benchmark weights and the published
+three-loop weight. For $`z^p`$ itself the statement is the corollary.
+
+*Proof.*
+1. *Two lines of powers.* Take $`m\pi\ge W`$. Lemma 3 writes
+   $`f=\int_{\operatorname{Re}p=-\sigma}c_+e^{pL}dp+\int_{\operatorname{Re}p=\sigma}c_-e^{pL}dp`$
+   on the strip, with $`|c_\pm(\sigma'+i\tau)|\le Ce^{-(W-\delta')|\tau|}`$.
+   Take $`\delta'<W-2\pi-4e`$ and
+   $`0<\sigma<\tfrac12\min(\eta,\tfrac12-\eta,1/m)`$.
+2. *Each power on the lines.* Let $`p`$ lie on either line, so $`p\ne0`$
+   and $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$.
+   - *$`\int_Kz^p\Omega=\int_{K'}z^p\Omega`$.*
+     - Proposition P′ writes $`K=K'+\partial\big(\bigcup_bE_b\big)+V`$.
+     - Each $`E_b`$ is swept by a homotopy in the $`\alpha`$-line minus
+       the zeros, so Cauchy's theorem applies slice by slice.
+     - $`V`$ is vertical and carries no holomorphic 5-form (Lemma J).
+     - $`K`$ is absolutely integrable there (Lemma S′), and so is $`K'`$
+       (R's part 3 with the circle kept, and R′). So the slice identities
+       integrate over the base.
+   - *$`\int_{K'}z^p\Omega=\sum_cP_p(\tilde A_c)+\int_{\tilde R}z^p\Omega`$.*
+     This holds region by region, from the reduced identities:
+     - R′ part 1, for $`-1<\operatorname{Re}p<1-\eta`$;
+     - Lemma T3 with Theorem T, for $`|\operatorname{Re}p|<1-\eta`$;
+     - A″.
+
+     Each is analytic in $`p`$ on its range.
+   - No regularisation enters. The corollary's
+     $`\langle\operatorname{reg}K,z^p\Omega\rangle`$ agrees: it is
+     holomorphic off the integers, and
+     $`\{-1<\operatorname{Re}p<1-\eta\}\setminus\{0\}`$ is connected.
+3. *Fubini on each chain.* On a chain $`X`$,
+   $`|z^p|\le|z|^{\pm\sigma}e^{\Phi_X|\tau|}`$, with
+   $`\Phi_X=\sup_X|\operatorname{Im}L|`$.
+   - The double integral over $`X`$ and a line converges absolutely if
+     $`\Phi_X<W-\delta'`$ and $`\int_X|z|^{\pm\sigma}|\Omega|<\infty`$.
+   - $`\Phi_X<W`$ also makes Lemma 3's representation hold pointwise on
+     $`X`$.
+
+   The chains:
+   - *$`K`$.* Lemma S′, for both signs.
+     - $`\Phi_K=\pi`$ with the lips on the real ray (run 8; internal
+       review, 3 600 base points).
+     - For the other rays Lemma S′ allows, $`2\pi`$ ("two edges").
+   - *$`K'`$ and $`\tilde R`$.*
+     - R's part-3 dominating table with the circle kept
+       ($`\operatorname{Re}p<1-\eta_0`$), and R′, on the geometric chain:
+       two lips and the circle. Next to $`x_3`$ the circle's radius
+       $`r_0(b^2+\tilde\rho)`$ tends to 0; there R's row
+       $`b^{-\eta_0-\operatorname{Re}p}`$ applies.
+     - The Lemma T2 regions of R's parts 1 and 2.
+     - The faces of $`\tilde R`$ lie in complex hypersurfaces, so
+       $`\Omega`$ vanishes on them and they carry no $`F`$-period (Lemma
+       J). This covers the J1 annuli, the interface sweeps, Lemma M's side
+       faces, the lip ends, $`F_0`$ and $`H\times E_{0\pm}`$.
+     - $`\Phi`$ depends on the radii.
+       - On R′'s keyholes next to $`x_3`$: $`\pi+0.54`$ on Lemma Q's
+         admissible set at $`R_x=0.1`$, and $`\pi+0.28`$ at $`R_x=0.05`$.
+       - On A″'s loops: below $`\pi`$ inside a tube of radius 0.05, and
+         about 4.40 at the largest admissible radius.
+       - On the circle loops of the region around $`(3,4)`$: $`\pi+1.04`$.
+       - Sources: the internal review and run 8.
+   - *$`\tilde A_c`$.* The compact tori, Theorem T's tails and the chains
+     with one circle. They lie within the strip hypotheses of T′ and T″:
+     - $`\pi+2\arcsin R+\arcsin\delta(R)+\delta_0`$ at the near end;
+     - $`\pi+\delta_1`$ at the far corners.
+
+   All these ranges are below $`2\pi`$.
+   - Integrating the identities of step 2 against $`c_\pm`$ gives part 1
+     from $`K`$ on.
+   - The step $`\int_\Sigma=\int_K`$ is Proposition H with Lemmas S and
+     S′, which are stated for these weights.
+4. *Part 2* is Lemma T3. Its tubes lie within Lemma T4's distance of the
+   segment.
+5. *Part 3.*
+   - *The contour.* $`\int_\Sigma F\Omega`$ is meromorphic near
+     $`\eta=0`$, with double pole $`4M[F]`$ in the normalisation of
+     GATE_6_BOUNDS section 5. This is steps A to D and Theorem M there,
+     which need $`W>\Phi`$ and $`W>\pi`$.
+   - *The corners.* By Lemma T3 the double pole of
+     $`\sum_cP_F(\tilde A_c)`$ is that of
+     $`\sum_cc_c\int_{T_c}F\Omega`$.
+     - Theorems T, T′ and T″ give each torus period at $`\eta=0`$ as
+       $`(2\pi i)^3M[F]`$, and the corner periods are meromorphic.
+     - So that double pole is $`\kappa M[F]`$, with $`\kappa`$ independent
+       of $`F`$.
+   - *$`\kappa=4`$.* Take $`z^{i\tau}`$, $`\tau\ne0`$. It lies in Lemma S′'s
+     range for every $`\eta`$.
+     - Part 1 holds for it, and R̃'s period has at most a simple pole (R
+       and R′). So its corner double pole is $`4M[z^{i\tau}]`$.
+     - $`M[z^{i\tau}]=\sinh(\pi\tau)/(\pi\tau)\ne0`$.
+   - *The remainder.* Subtracting,
+     $`\int_{\tilde R}F\Omega=\int_KF\Omega-\sum_cP_F(\tilde A_c)`$ has no
+     double pole, and it is meromorphic. $`\blacksquare`$
+
+*What it settles.* The ledger's "weights other than $`z^p`$" (Lemma C's
+scope, Lemma P, Propositions W and W′) for the weights of Lemma 3's class
+with $`W>2\pi+4e+4\arctan(2h_0/w)`$. These include the benchmark weights
+and the three-loop weight.
+- For them the decomposition holds as an identity of $`F`$-periods over
+  the same chains.
+- It is a superposition, over two lines, of period identities for $`z^p`$
+  continued in $`p`$.
+
+*What it does not settle.*
+- A class identity for $`F`$ itself. $`F`$ defines no rank-one local
+  system, and the regularisations of Lemmas C and W are for $`z^p`$.
+- Weights holomorphic only on narrower strips.
+  - From $`K`$ on, the sampled chains need $`W`$ above about 4.4, which
+    depends on the radii.
+  - The contour needs $`W>\Phi`$ (Theorem G).
+  - Lemma T4 gives the compact identity at each corner.
+- Weights with poles in the strip. They add a class (CUSP_LOCAL_MODEL
+  section 12).
+- The finite part on the divisor over $`x_3`$ for a general $`f`$ (R′
+  part 2). Exchanging the regulator limit with the $`p`$-integral needs a
+  bound uniform in $`\operatorname{Im}p`$, which is not given.
+- Timelike diagonals.
+- The six rows of W′ that are argued rather than checked.
+
+*Checks.* Run 8, with criteria fixed before the run; the internal review,
+with its own code; `twisted_cycle.im_L_ranges`.
+- *The range of $`\operatorname{Im}L`$*, at $`T=0.6`$, 1.7 and 5.59.
+  Run 8's registered criterion was at most $`2\pi+0.43`$ everywhere, and
+  it held as written.
+
+  | Piece | Run 8 | Internal review |
+  | --- | --- | --- |
+  | the tilted real line of the slice | 5.112 | 5.368 |
+  | $`K`$'s keyhole, real ray | $`\pi`$ at the lips (to $`7\times10^{-15}`$), below $`\pi`$ on the circle | the same, radii up to $`0.95D`$ |
+  | A″'s loops | 4.375 (whole loops of `slice_integrals`, many points off the chain) | 4.40 at admissible base points; $`\pi+1.04`$ on the circle loops around $`(3,4)`$ |
+  | R′'s keyholes next to $`x_3`$ | $`\pi+0.17`$ on the default boxes | $`\pi+0.54`$ on Lemma Q's admissible set at $`R_x=0.1`$ |
+
+  - The values on the chains are all below $`2\pi`$.
+- *$`T_3`$ at positive $`p`$.* This check is not used by the proof as
+  revised.
+  - Run 4's row $`H\times E_{0+}`$ at $`\{\infty,3\}`$ was rerun
+    unchanged at $`p=+0.1`$ and $`+0.2`$ ($`\eta=0.2`$).
+  - The slopes were 2.677 and 2.577, against counts 2.70 and 2.60.
+  - The slope difference from $`p=-0.3`$ was $`-0.400`$, against
+    $`-0.4`$.
+
+*Record.*
+- *The keyhole charts next to $`x_3`$ use $`-z`$.*
+  - `_x3_integrand`'s $`\zeta=-x_{02}^2x_{04}^2/(x_{01}^2x_{03}^2T)`$ is
+    $`-z`$, to $`1.5\times10^{-14}`$.
+  - This was found after run 8, when the range came out near $`2\pi`$, not
+    $`\pi`$. The internal review confirmed it in all three charts.
+  - For $`z^p`$ it is a constant phase, absorbed in Proposition R's
+    normalisation.
+  - For a general $`f`$ the physical branch is $`L_{\rm chart}-i\pi`$. No
+    code evaluates a general $`f`$ there.
+- *Some of run 8's samples next to $`x_3`$ were off the chain.*
+  - The default $`b`$-box of `near_x3_region`, chosen for $`T`$ near 1.7,
+    reaches the tube around $`(3,4)`$ at $`T=0.6`$. There the zero of
+    $`x_{04}^2`$ enters the keyhole circle.
+  - At those points the physical $`|\operatorname{Im}L|`$ reaches
+    $`\pi+1.41`$. Principal logarithms wrapped it to the $`\pi+0.20`$ that
+    was printed.
+  - The internal review found this. `im_L_ranges` now keeps only the points
+    where the circle meets R′'s quarter condition, and only the points of
+    A″'s loops inside the tube.
+  - Every call of `near_x3_region` in the tests is at $`T=1.7`$.
+- *One registered prediction failed.* It asked that $`\pi`$ plus Lemma
+  T4's bound at the corner tubes be at most $`\pi+0.01`$. It was 3.30 to
+  3.58. The criterion was set wrongly: the function gives the proved
+  bound, not the sampled excursion.
+- *Two registered bounds held but were loose.* They were for $`K`$'s
+  circles: $`4\pi/3`$ and $`\pi+2.24`$.
+- *The internal review corrected the first draft.* The draft:
+  - cited Lemma S′ for $`\int_K=\langle\operatorname{reg}K\rangle`$, which
+    also needs tameness;
+  - continued one identity and used another;
+  - took the integrability of $`K'`$ and $`\tilde R`$ from the torus-term
+    orders of W and W′. It called them all positive at $`p=0`$, against
+    those texts' own "weakest bound $`\varepsilon^{-p}`$";
+  - quoted $`\pi+0.20`$ next to $`x_3`$ and 4.38 on the loops, which are
+    samples of part of the chains;
+  - gave no range of $`\operatorname{Im}L`$ for the corner tails;
+  - used dominated convergence in $`\eta`$ on lines that move with
+    $`\eta`$. It also used Theorem U, whose hypothesis
+    $`W>2\pi+0.8`$ is not implied;
+  - claimed the finite part over $`x_3`$ for every weight of the class;
+  - left the order of choices implicit ($`h_0/w`$ after the weight);
+  - called the covered weights "all the physical ones".
+- *The review's own failures, kept.*
+  - A loop criterion failed: 4.575 against its prediction, from points off
+    the chain.
+  - One run crashed at radial $`5\times10^{-22}`$, where digits were
+    lost.
+  - Two of 180 sign checks failed, at the box off the chain.
+  - It found $`\delta_1=0.393`$ against R′'s 0.39, with its own choice of
+    $`\tilde R`$.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 
@@ -7578,7 +7824,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′ |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the

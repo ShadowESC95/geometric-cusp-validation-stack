@@ -658,6 +658,14 @@ internal review):
        $`F_0`$'s terms at $`I`$ are counted, and its corners with $`Y`$ near
        $`P_0`$, missing at first, are added. W′ also corrects Proposition
        W's action at $`Y`$ and gives the tube functions at $`I`$.
+     - for weights other than $`z^p`$: Proposition F (GATE_6_GLOBAL;
+       reviewed internally, with corrections). For the weights of
+       GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus
+       Proposition H's margin, which include the benchmark weights and the
+       three-loop weight, the decomposition holds as an identity of periods
+       over the same chains. It is superposed, over two lines, from the
+       period identities for $`z^p`$ continued in $`p`$. There is no class
+       identity for those weights as such.
    - The avoidance conditions for the homotopy at the caps of item 7 are
      proved for small $`R_r`$ (Lemma T3, part 6; reviewed internally, with
      corrections).
@@ -788,6 +796,9 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
   coordinates (Lemma T3); for weights holomorphic only near the segment,
   as a compact identity at each corner (Lemma T4);
 - item 4's lift (Lemma P);
+- the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than
+  $`2\pi+4e`$ plus Proposition H's margin, as identities of periods over
+  the same chains, superposed from powers (Proposition F);
 - the quarter claim of part 2 of R at real and complex base points
   (Proposition P′'s checks, Lemma Q), which item 1's passage and item
   4's chain-level completion use (Lemma A‴, Lemma O).

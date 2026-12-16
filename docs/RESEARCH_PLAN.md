@@ -52,7 +52,10 @@ section 6. The open steps, roughly in the order they depend on each other:
    give the faces, $`C_{\rm tube}`$, $`F_0`$ and the faces at $`\beta=0`$
    (reviewed internally, with corrections). What remains is the rows of
    W′ that are argued rather than checked: six, the J2 faces among them.
-   $`F_0`$'s terms at $`I`$ are counted.
+   $`F_0`$'s terms at $`I`$ are counted. Proposition F carries the
+   decomposition, as an identity of periods over the same chains, to
+   weights holomorphic on a strip wider than $`2\pi+4e`$ plus Proposition
+   H's margin (the benchmark weights and the three-loop weight).
 5. **The identification at $`\eta\ne0`$**, for the lifted regularised
    local chains of Lemma P (at $`\eta=0`$ both ends are done, for both
    diagonals spacelike, also for weights with branches). Lemma T3: each is
