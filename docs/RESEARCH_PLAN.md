@@ -92,8 +92,10 @@ subleading terms of the power periods; that is not done. At first order,
 Proposition S′ makes $`u_q/\eta`$ explicit and reduces the review's
 dependence to the exactness of one form at $`\eta=0`$ (certified by
 integration by parts, not explained). The window's torsion at $`\eta=0`$
-comes from two classes of $`H^3`$ that exist there (Proposition J); whether
-$`H^4`$ jumps is not settled. In the saturated frame, the necessary
+comes from two classes of $`H^3`$ that exist there (Proposition J). It is
+genuine: compact cycles at $`\eta=0`$ pair nonzero with it, so $`H^4`$ has
+dimension at least 4 there. Whether that is a jump depends on concentration
+for $`\eta\ne0`$. In the saturated frame, the necessary
 condition of the class identity at the double pole is satisfied in one of
 the two hidden directions (to a few $`10^{-9}`$ at two points); the other
 needs the $`\eta^0`$ terms and the $`\eta`$-derivatives of the corner

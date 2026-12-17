@@ -227,3 +227,17 @@ def test_class_identity_in_the_hidden_directions():
         assert abs(r[key]["tube_consistency"]) < 1e-6 and abs(r[key]["MB_consistency"]) < 1e-10
     ends = r["ends"]
     assert abs(ends["N"]["v_(p-1)"] - ends["F1"]["v_(p-1)"]) > 0.1        # the ends differ for v; only the sum matches
+
+
+def test_corner_tori_see_the_torsion_at_eta_zero():
+    """Part 9: the corner tori are compact twisted cycles at eta = 0. On each, tau_a = sigma_a(corner) z^(p+1) w, so
+    tau_1 and tau_2 are not exact at eta = 0; the period matrix on z^(p+1) w, v_(p-1), v_p, tau_1, tau_2 has rank 4,
+    its null vector the first-order relation. Criteria fixed before run 17 (1e-6 there, measured 1e-11 and 1e-9); here
+    a coarse grid with 1e-5."""
+    r = tb.corner_torus_period_matrix(p=0.3, n=6, nxi=12)
+    pred = {"N": (0, -1), "F1": (1, 0), "F2": (1, 0), "gN": (0, 1), "gF1": (-1, 0), "gF2": (-1, 0)}
+    for k, (a, b) in r["sigma"].items():
+        assert abs(a - pred[k][0]) < 1e-5 and abs(b - pred[k][1]) < 1e-5
+    sv = r["singular_values"]
+    assert sv[3] > 1e-3 and sv[4] < 1e-5 and r["null_vector_error"] < 1e-5
+    assert min(abs(v) for v in r["z^(p+1)_periods"].values()) > 0.1     # nonzero: the tau periods are not zero

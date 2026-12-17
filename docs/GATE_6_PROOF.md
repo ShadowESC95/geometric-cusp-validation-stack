@@ -587,6 +587,9 @@ each run).
      $`2(2\pi i)^3M[F]`$). This holds for weights in Theorem T's class
      ($`|\operatorname{Re}q|<1-\eta`$ for $`z^q`$); for $`z^{p+1}`$ the chain
      with no circle needs a further regularisation at $`\beta\to1`$.
+     Outside that class the limit can fail. For the torsion forms
+     $`\sigma_az^{p+1}w`$ of part 7, the locally finite pieces contribute at
+     $`\eta=0`$, and a single corner torus is not the limit (part 9).
    - *Check* in Theorem T's model with $`z^{0.2}`$: within $`6.3\,\eta`$ of
      $`P_0`$ at $`\eta=10^{-2},10^{-3},10^{-4}`$ (criterion $`30\,\eta`$).
      An internal review reproduced the four terms from its own closed form
@@ -1213,10 +1216,14 @@ each run).
      - That is consistent with every window ($`N=2,3,4`$, other window
        shapes, an extra level, exact over $`\mathbb Q`$). The window's 5 is an
        upper bound.
-     - None of these three conditions is proved here. The Baikov complement
+     - None of these three conditions is proved here (part 9 makes two of
+       them unnecessary). The Baikov complement
        is very affine, so generic vanishing applies for generic exponents.
        The family $`(p,\eta)`$ is a special locus, though, and the resonance
        at $`\eta=0`$ is exactly such a special point.
+     - Part 9 proves directly, from compact cycles at $`\eta=0`$, that
+       $`\tau_a`$ is not exact there. The jump then needs only that the
+       dimension is 3 for $`\eta\ne0`$.
    - *The diagnostic runs.* With the perturbed exponents of the diagnostic
      runs the forms are not invariant under the stabiliser. The
      construction of $`\xi_a`$ fails there, and the drop in rank is 0. This
@@ -1264,8 +1271,10 @@ each run).
      - The three are independent at $`\eta=0`$ modulo the window's
        relations and its two torsion directions (internal review, at
        $`p=1/7`$; the power forms have index $`\eta^3`$ in this frame).
-     - The torsion classes pair to zero with every holomorphic family of
-       compact cycles, since they are exact for $`\eta\ne0`$.
+     - The torsion classes pair to zero with the value at $`\eta=0`$ of
+       every closed family of cycles whose periods are continuous there,
+       since they are exact for $`\eta\ne0`$. A single corner torus is not
+       such a value (part 9).
      - So modulo the torsion this frame is dual to the cycle lattice,
        provided that $`H^4`$ at $`\eta=0`$ is that dual plus the torsion (the
        conditions of part 7), and that the frame stays independent there.
@@ -1275,9 +1284,18 @@ each run).
      class identity means
      $`[\Sigma]=\sum_c T_c(\eta)/(e^{2\pi i\eta}-1)^2+(\text{far ends})+R`$
      with $`R`$ in $`\eta^{-1}`$ times the cycle lattice.
-     - Here the $`T_c(\eta)`$ are holomorphic families whose periods on the
-       window forms are holomorphic at $`\eta=0`$, and $`R`$ is $`\eta^{-1}`$
-       times families with bounded window periods.
+     - Here $`\eta^2`$ times the weighted sum over both edge pieces,
+       $`\eta^2\big(\sum_{\text{near}}T_c(\eta)/(e^{2\pi i\eta}-1)^2+\sum_{\text{far}}T_c(\eta)/((e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1))\big)`$,
+       is a holomorphic family whose periods on the window forms are
+       holomorphic at $`\eta=0`$. $`R`$ is $`\eta^{-1}`$ times families with
+       bounded window periods.
+     - Given the class identity, this follows from it: $`\eta^2[\Sigma]`$ has
+       holomorphic window periods (part 6), and $`\eta^2R=O(\eta)`$
+       (internal review).
+     - The individual corner terms are not closed families with continuous
+       periods: each torus pairs nonzero with the torsion (part 9). The sum
+       pairs to zero with it, since $`\sigma_a`$ changes sign under
+       $`i\to i+2`$.
      - The argument also uses the pole bound (part 6) and $`u_q=\eta v_q`$
        (Proposition S′).
 
@@ -1354,8 +1372,8 @@ each run).
      - The other hidden direction, $`F_3`$. Its double pole involves the
        $`\eta^0`$ terms of the power periods and the $`\eta`$-derivatives of
        the corner chains; neither is computed here.
-     - That the frame stays a basis in the full cohomology (part 7's
-       conditions).
+     - That the frame stays a basis in the full cohomology. Part 9 shows it
+       for two of the three directions.
      - A proof. This is a check of a necessary condition, at two points.
    - *Checks* (criteria fixed before each run; `hidden_direction_check`).
      - Consistency: the tube ratios $`A(z^q)/A(z^{p+1})`$ equal
@@ -1373,6 +1391,124 @@ each run).
        $`10^{-22}`$) and the near-end torus with its own Jacobian
        ($`3\times10^{-9}`$), and confirmed $`K`$ for general $`s`$ and the
        congruence. The far tori were not recomputed independently.
+
+9. *The corner tori at $`\eta=0`$: the torsion is genuine.*
+   - *The cycles.* The corner tori of part 8 are compact chains of position
+     space. Each closes on the cover where $`\log z`$ is single-valued, since
+     the transverse circle collapses at the cap. So each is a twisted cycle
+     at $`\eta=0`$.
+     - There are six: $`N`$ at $`x_2`$, $`F_1,F_2`$ at $`x_3`$, and their images
+       $`gN`$ at $`x_4`$ and $`gF_1,gF_2`$ at $`x_1`$. Here $`g`$ is the proper
+       orthochronous isometry $`x_i\mapsto x_{i+2}`$.
+     - They descend to the Baikov space. Every window form is odd under the
+       reflection $`R`$ in the hyperplane of $`x_1,\dots,x_4`$: $`w`$ changes
+       sign and the $`x_{0i}^2`$ do not. So a torus $`C`$ and the odd cycle
+       $`(C-R_*C)/2`$ have the same periods.
+     - The parity lemma of part 7 holds for $`k`$-cycles. $`R`$ acts
+       trivially on $`D=\{\nu=0\}`$ and on the local system there, and by
+       $`-1`$ on the normal bundle. That is a complex scalar, so the Thom class
+       is invariant, and the intersection class of an odd cycle in
+       $`H_{k-2}(D)`$ vanishes.
+     - So the odd cycle is homologous to an odd cycle avoiding $`D`$, which
+       descends to a compact cycle of the Baikov space. That the tori meet
+       $`D`$ in a real 3-dimensional set does not matter: the argument is
+       about classes (internal review).
+   - *The result* (run 17, criteria fixed before it). On each torus the
+     period of $`\tau_a`$ is $`\sigma_a(\text{corner})`$ times that of
+     $`z^{p+1}w`$. Here $`\sigma=(0,-1)`$ at $`x_2`$, $`(1,0)`$ at $`x_3`$,
+     $`(0,1)`$ at $`x_4`$ and $`(-1,0)`$ at $`x_1`$.
+     - Measured to about $`10^{-11}`$ at $`p=0.3`$ (angle 1.1) and at
+       $`p=0.13+0.07i`$ (angle 1.5).
+     - *Why it is exact, not $`\sigma_a(\text{corner})+O(R)`$* (internal
+       review).
+       - In the coordinates of Lemma T1 the form has simple poles at
+         $`\beta=0`$ and $`y=0`$. The torus period is an iterated residue
+         there, followed by an integral over the fibre $`\{\beta=y=0\}`$ (the
+         $`x`$-loop times the transverse circle).
+       - That fibre maps to the corner point. So a weight regular at the
+         corner contributes exactly its value there.
+       - The same mechanism gives $`K=1`$ on the near fibre and $`K\equiv-z`$
+         on the far fibres. Hence $`R_N(q)=M[\varphi_q]/M[z^{p+1}]`$ and
+         $`R_F(q)=-M[z\varphi_q]/M[z^{p+1}]`$, which give the closed forms of
+         run 16 and its determinant.
+       - Confirmed at two torus radii, a factor 4 apart, with no change.
+     - The period of $`z^{p+1}w`$ on each torus is
+       $`\pm(2\pi i)^4M[z^{p+1}]\ne0`$.
+     - The matrix of periods of $`z^{p+1}w,v_{p-1},v_p,\tau_1,\tau_2`$ on the
+       six tori has rank 4. Its fourth singular value is 0.058 and 0.019 of
+       the first at the two points, and the fifth is below $`10^{-9}`$.
+     - Its null vector is the first-order relation
+       $`((1+p),\,p(1-p)^2,\,2p^3,\,0,\,0)`$, to $`10^{-9}`$.
+   - *Consequences.*
+     1. $`\tau_1`$ and $`\tau_2`$ are not exact at $`\eta=0`$. The window's two
+        extra classes are genuine.
+     2. At $`\eta=0`$, $`H^4`$ has dimension at least 4.
+        - $`v_{p-1}(0)`$, $`v_p(0)`$, $`\tau_1`$ and $`\tau_2`$ are independent,
+          and $`Y`$ is the only relation among the five forms on these
+          cycles.
+        - This is the full cohomology, by explicit cycles, not a window.
+     3. In the family, $`\eta\tau_a=\nabla_\eta\xi_a/(2c_a)`$ is exact. So
+        $`[\tau_a]`$ is $`\eta`$-torsion of $`H^4`$ of the family, and is
+        nonzero at $`\eta=0`$.
+        - Part 7's route needed three conditions. Two of them are no longer
+          needed: $`H^2=0`$ at $`\eta=0`$, and torsion of order $`\eta`$.
+        - If $`H^4`$ has dimension 3 for $`\eta\ne0`$ (concentration in
+          degree 4, with $`\chi=3`$), the cohomology jumps at $`\eta=0`$, from
+          3 to at least 4.
+        - Suppose moreover that $`H^4`$ of the family is finitely generated
+          over the local ring at $`\eta=0`$ (expected for this Mellin-type
+          family; not checked here). Then it is $`\mathcal O^r`$ plus
+          torsion summands $`\mathcal O/(\eta^{k_i})`$.
+        - Modulo $`\eta H^4`$ the $`\tau_a`$ span two dimensions of the
+          simple-torsion part. So there are at least two summands
+          $`\mathcal O/(\eta)`$, and the dimension at $`\eta=0`$ is at least
+          $`r+2`$. That is 5, the window's count, if the generic dimension $`r`$
+          is 3.
+     4. For the frame of part 8:
+        - $`v_{p-1}(0)`$ and $`v_p(0)`$ are independent in the full cohomology
+          at $`\eta=0`$, and independent of the torsion.
+        - A single corner torus is not the value at $`\eta=0`$ of a closed
+          family with continuous periods, since such a value pairs to zero
+          with $`\tau_a`$. The hypothesis of part 8 is for the sum over both
+          edge pieces. That sum does pair to zero with $`\tau_a`$, because
+          $`\sigma_a`$ changes sign under $`g`$.
+        - The sums $`N+gN`$ and $`F_1+gF_1`$ pair with $`(v_{p-1},v_p)`$
+          through a nonsingular matrix. The determinant of the ratios is
+          $`-(1+p)/(p^3(1-p)^2)`$ (run 16, to $`1.5\times10^{-8}`$).
+        - So two of the frame's three directions are dual to the cycle
+          lattice, if those sums lie in it.
+   - *What it does not settle.*
+     - The third direction. Its value at $`\eta=0`$ is
+       $`F_3(0)=-d\log G\wedge\psi`$, with $`\psi`$ a primitive of $`Y`$ at
+       $`\eta=0`$. No explicit primitive is known (part 5), so its periods
+       are not computed.
+     - Concentration for $`\eta\ne0`$, and with it whether the dimension
+       there is exactly 3.
+     - That the corner sums lie in the cycle lattice.
+   - *Checks* (criteria fixed before each run; `corner_torus_period_matrix`).
+     - Run 16: on $`N`$ and $`F`$ the ratios match closed forms, to
+       $`10^{-8}`$ or better:
+       - $`R_N(p)=-(1+p)/p^2`$ and $`R_F(p)=-1/p`$;
+       - $`R_N(p-1)=(1+p)(2p-1)/(p(1-p)^2)`$ and $`R_F(p-1)=(2p+1)/(p(p-1))`$.
+     - Run 16 also predicted that the torsion pairs to zero with each
+       torus. That failed. Its premise, that each torus is the value of a
+       closed family, was wrong; it is recorded, and run 17 was set up from
+       it.
+     - The test runs `corner_torus_period_matrix` on a coarse grid, with
+       criteria $`10^{-5}`$.
+     - Reviewed internally (review 15), with corrections:
+       - the parity lemma stated for $`k`$-cycles;
+       - the residue explanation of the exact values;
+       - the wording of the torsion summands;
+       - part 8's hypothesis stated with $`\eta^2`$ and the weights.
+
+       The review computed the near tori with its own code at two radii and
+       the far tori at two radius pairs, and it rebuilt the period matrix
+       (rank 4, null vector to $`2\times10^{-9}`$). It also computed one
+       second-piece torus directly on the mapped chain. Against the weight
+       pullback this agreed to $`3\times10^{-9}`$, which missed the review's
+       own tolerance of $`10^{-9}`$; the excess is finite-difference noise.
+       That failure is recorded.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

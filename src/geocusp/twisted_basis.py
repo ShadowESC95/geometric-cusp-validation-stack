@@ -954,3 +954,50 @@ def hidden_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int
                              "tube_consistency": A[zname] / A["z^(p+1)"] / c[k] - 1,
                              "MB_consistency": ab[k][0] / ab[1][0] / c[k] - 1}
     return out
+
+
+def corner_torus_period_matrix(p=0.3, angle: float = 1.1, region: str = "--", n: int = 8, nxi: int = 16) -> dict:
+    """The corner tori as cycles at eta = 0 (GATE_6_PROOF, "The Baikov frame", part 9).
+
+    Rows: the tori N (near end, x2), F1, F2 (far corners, x3) of the first edge piece, and gN, gF1, gF2 of the second,
+    g the proper orthochronous isometry x_i -> x_(i+2) (their periods are those of N, F with the weight pulled back,
+    I_j -> I_(j+2); z, K and w are invariant). Each is a compact chain closed on the cover where log z is single-valued,
+    so a twisted cycle at eta = 0. Columns: z^(p+1) w, v_(p-1), v_p, tau_1, tau_2, each row divided by its z^(p+1) w
+    period. Returns the matrix, sigma = (tau_1, tau_2)/z^(p+1) w per torus (sigma_a at the corner: (0, -1) at x2,
+    (1, 0) at x3, (0, 1) at x4, (-1, 0) at x1), the singular values divided by the largest, and the null vector scaled
+    to compare with ((1 + p), p (1 - p)^2, 2 p^3, 0, 0), the first-order relation (Y exact at eta = 0)."""
+    import numpy as np
+
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+    from . import twisted_cycle as tc
+
+    Z, X = lc.real_square_twistors(region, angle)
+    s = complex(le.msq(X[2] - X[0])).real
+    t = complex(le.msq(X[3] - X[1])).real
+    K = lambda I: -(1 / t) * (I[1] * I[3] * (I[0] + I[2]) / (I[0] * I[2]) - (I[1] + I[3]))
+    cols = ("z^(p+1)", "v_(p-1)", "v_p", "tau_1", "tau_2")
+
+    def forms(P):
+        return {"z^(p+1)": lambda L, I: np.exp((p + 1) * L),
+                "v_(p-1)": lambda L, I: K(P(I)) * np.exp((p - 1) * L) * (1 - np.exp(L)) / (p - 1),
+                "v_p": lambda L, I: K(P(I)) * np.exp(p * L) / p,
+                "tau_1": lambda L, I: (P(I)[0] - P(I)[2]) / s * np.exp((p + 1) * L),
+                "tau_2": lambda L, I: (P(I)[1] - P(I)[3]) / t * np.exp((p + 1) * L)}
+
+    W = {("", k): f for k, f in forms(lambda I: I).items()}
+    W.update({("g", k): f for k, f in forms(lambda I: (I[2], I[3], I[0], I[1])).items()})
+    ends = {"N": tc.near_end_lifted_periods(ps=(), n=n, nxi=nxi, region=region, angle=angle, general=W)["general"]}
+    for c in (1, 2):
+        ends[f"F{c}"] = tc.far_end_lifted_periods(c, ps=(), n=n, nxi=nxi, region=region, angle=angle,
+                                                  general=W)["general"]
+    rows = {pre + name: [P[(pre, k)] / P[(pre, "z^(p+1)")] for k in cols] for pre in ("", "g") for name, P in ends.items()}
+    M = np.array(list(rows.values()))
+    _, sv, Vh = np.linalg.svd(M)
+    null = Vh[-1].conj()
+    ref = np.array([1 + p, p * (1 - p) ** 2, 2 * p ** 3, 0, 0], complex)
+    null = null / null[0] * ref[0]
+    return {"columns": cols, "rows": rows, "sigma": {k: (r[3], r[4]) for k, r in rows.items()},
+            "singular_values": [float(x / sv[0]) for x in sv],
+            "null_vector_error": float(np.max(np.abs(null - ref)) / np.max(np.abs(ref))),
+            "z^(p+1)_periods": {k: P[("", "z^(p+1)")] for k, P in ends.items()}}
