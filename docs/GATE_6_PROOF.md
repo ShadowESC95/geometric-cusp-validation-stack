@@ -1256,6 +1256,123 @@ each run).
      generators, the Cartan identity exactly for every $`T`$, and the
      torsion span with its own window. Two of its own tolerance checks
      failed on double-precision rounding, and its 30-digit rechecks passed.
+8. *A frame that stays a basis, and the class identity in the hidden directions.*
+   - *The frame.* Take $`v_{p-1}`$ and $`v_p`$ (Proposition S′) and
+     $`F_3=Y/\eta`$, with $`Y=(1+p)\,z^{p+1}w+pK\tilde gw`$.
+     - $`Y`$ is exact at $`\eta=0`$ (part 5), so $`F_3`$ is a holomorphic
+       family.
+     - The three are independent at $`\eta=0`$ modulo the window's
+       relations and its two torsion directions (internal review, at
+       $`p=1/7`$; the power forms have index $`\eta^3`$ in this frame).
+     - The torsion classes pair to zero with every holomorphic family of
+       compact cycles, since they are exact for $`\eta\ne0`$.
+     - So modulo the torsion this frame is dual to the cycle lattice,
+       provided that $`H^4`$ at $`\eta=0`$ is that dual plus the torsion (the
+       conditions of part 7), and that the frame stays independent there.
+       The window shows independence only modulo its own relations; more
+       relations could add dependences.
+   - *What the class identity requires in this frame.* Condition 2 as a
+     class identity means
+     $`[\Sigma]=\sum_c T_c(\eta)/(e^{2\pi i\eta}-1)^2+(\text{far ends})+R`$
+     with $`R`$ in $`\eta^{-1}`$ times the cycle lattice.
+     - Here the $`T_c(\eta)`$ are holomorphic families whose periods on the
+       window forms are holomorphic at $`\eta=0`$, and $`R`$ is $`\eta^{-1}`$
+       times families with bounded window periods.
+     - The argument also uses the pole bound (part 6) and $`u_q=\eta v_q`$
+       (Proposition S′).
+
+     In particular:
+     - Each frame form has the same double pole on $`[\Sigma]`$ as on the
+       tubes.
+     - For $`v_q`$, the double pole of the Lorentzian period is the
+       simple-pole coefficient of the period of $`u_q`$, because
+       $`u_q=\eta v_q`$. That is $`b_q-c_qb_{p+1}`$, with $`a_q,b_q`$ the $`\eta^{-2}`$,
+       $`\eta^{-1}`$ coefficients of the period of $`z^qw`$.
+     - The tubes give $`\sum_c\int_{T_c(0)}v_q/(2\pi i)^2`$, a direct
+       integral of an explicit form over the compact tori.
+     - Normalised by the double pole of $`z^{p+1}w`$, the condition reads
+       $`R_\Sigma(q)=R_T(q)`$:
+
+       ```math
+       R_\Sigma(q)=\frac{b_q-c_qb_{p+1}}{a_{p+1}},\qquad
+       R_T(q)=\frac{A(v_q)}{A(z^{p+1}w)},\qquad A(F)=N(F)+\tfrac12\big(F_1(F)+F_2(F)\big).
+       ```
+
+     - Here $`N`$ is the near-end torus at $`x_2`$, and $`F_1,F_2`$ are the far
+       corner tori at $`x_3`$, with the far ends' factor
+       $`(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)`$. The second edge piece is
+       congruent by a proper orthochronous isometry, which preserves $`w`$,
+       the chain orientations and the $`-i0`$ prescription. $`K`$ and $`z`$ are
+       invariant under $`i\to i+2`$ (checked by the internal review).
+   - *The result.* $`R_T(q)=R_\Sigma(q)`$ to a few $`10^{-9}`$, for $`q=p-1`$
+     and $`q=p`$, at two points. This was a prediction fixed before the runs.
+     - At $`p=0.3`$ on the square at angle 1.1: $`-5.5782312925`$ against
+       $`-5.5782312808`$, and $`-8.8888888889`$ against $`-8.8888888800`$.
+     - At $`p=0.13+0.07i`$ on another square ($`t/s=1.15`$): relative
+       differences $`3\times10^{-9}`$ and $`1.5\times10^{-9}`$.
+     - The ends differ for $`v_q`$: at the first point $`N(v_{p-1})=0.7007`$
+       against $`F_1=F_2=1.5093`$. Only the weighted sum matches the
+       Mellin–Barnes coefficient. For functions of $`z`$ alone the three
+       ends are equal.
+   - *How much it tests.* The two ratios are not independent. The
+     first-order relation $`(1+p)z^{p+1}w+p(1-p)^2v_{p-1}+2p^3v_p\equiv0`$ at
+     $`\eta=0`$ holds on both sides.
+     - On the Mellin–Barnes side,
+       $`(1+p)+p(1-p)^2R_\Sigma(p-1)+2p^3R_\Sigma(p)=0`$.
+     - On the tube side the same holds automatically, since the combination
+       is exact at $`\eta=0`$.
+     - So the two ratios carry one condition beyond the scalar identity
+       $`4M[F]`$: one of the two directions the power forms cannot see.
+     - *Both sides are universal* (internal review).
+       - The Mellin–Barnes side, from the single pinch: with
+         $`\Psi_q=\psi(1+q)+\psi(1-q)`$,
+         $`R_\Sigma(q)=-\tfrac{c_q}2(\Psi_q-\Psi_{p+1})`$. So
+         $`R_\Sigma(p)=-(1+2p)/(2p^2)`$ and
+         $`R_\Sigma(p-1)=(2p^2-1)/(p(1-p)^2)`$, independent of $`s,t`$.
+       - The tube side: the near torus gives $`-(1+p)/p^2`$, the
+         $`\psi(1-q)`$ part, and each far torus $`-1/p`$, the $`\psi(1+q)`$
+         part.
+       - These are the two end terms of CUSP_LOCAL_MODEL section 11:
+         $`\epsilon^2st\,I_\eta[z^p]=2(s/t)^\eta/(\Gamma(1+p)\Gamma(1+\eta-p))+2/(\Gamma(1-p)\Gamma(1+\eta+p))+O(\eta^2)`$.
+         The near end carries $`\psi(1-p)`$, the far end $`\psi(1+p)`$.
+     - So the check shows that the corner tori, carrying the non-invariant
+       form $`v_q`$, reproduce the end-term structure of the single pole
+       established there. It re-expresses that result at the level of
+       classes and tests the near : far weighting. Other weightings fail by
+       large margins: near only, far only, and equal thirds. It is not
+       independent evidence beyond section 11's end terms, unless those were
+       not already identified with the corner chains' first-order periods.
+   - *What it settles.*
+     - The class identity of condition 2 imposes a necessary condition at
+       the double pole in one direction the power forms cannot see at
+       $`\eta=0`$. That condition is satisfied numerically at two points, to
+       a few $`10^{-9}`$, and in closed form on both sides.
+     - It tests the decomposition into corner chains and a remainder with at
+       most a simple pole, including its bookkeeping of near and far ends.
+       The Lorentzian side enters through the box identity.
+   - *What it does not settle.*
+     - The other hidden direction, $`F_3`$. Its double pole involves the
+       $`\eta^0`$ terms of the power periods and the $`\eta`$-derivatives of
+       the corner chains; neither is computed here.
+     - That the frame stays a basis in the full cohomology (part 7's
+       conditions).
+     - A proof. This is a check of a necessary condition, at two points.
+   - *Checks* (criteria fixed before each run; `hidden_direction_check`).
+     - Consistency: the tube ratios $`A(z^q)/A(z^{p+1})`$ equal
+       $`c_q=M[z^q]/M[z^{p+1}]`$ to $`10^{-8}`$, and the Mellin–Barnes ratios
+       $`a_q/a_{p+1}`$ to $`10^{-15}`$.
+     - The test: $`R_T`$ against $`R_\Sigma`$ within $`10^{-3}`$ (measured a
+       few $`10^{-9}`$), on two resolutions.
+     - Reviewed internally (review 14), with corrections:
+       - "holds" replaced by a necessary condition satisfied numerically;
+       - the closed forms and their relation to CUSP_LOCAL_MODEL section 11;
+       - the hypotheses on the tube families and on the remainder;
+       - the conditional duality of the frame.
+
+       The review reproduced the Mellin–Barnes side (closed forms, to
+       $`10^{-22}`$) and the near-end torus with its own Jacobian
+       ($`3\times10^{-9}`$), and confirmed $`K`$ for general $`s`$ and the
+       congruence. The far tori were not recomputed independently.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

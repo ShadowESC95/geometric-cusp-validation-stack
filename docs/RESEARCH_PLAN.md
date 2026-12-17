@@ -93,7 +93,11 @@ Proposition S′ makes $`u_q/\eta`$ explicit and reduces the review's
 dependence to the exactness of one form at $`\eta=0`$ (certified by
 integration by parts, not explained). The window's torsion at $`\eta=0`$
 comes from two classes of $`H^3`$ that exist there (Proposition J); whether
-$`H^4`$ jumps is not settled.
+$`H^4`$ jumps is not settled. In the saturated frame, the necessary
+condition of the class identity at the double pole is satisfied in one of
+the two hidden directions (to a few $`10^{-9}`$ at two points); the other
+needs the $`\eta^0`$ terms and the $`\eta`$-derivatives of the corner
+chains.
 
 Every new step is prototyped outside the repository first, with its pass
 criteria written down before it is run (see

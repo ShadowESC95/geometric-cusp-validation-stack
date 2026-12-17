@@ -903,3 +903,54 @@ def h3_cycle_periods(cycle: int = 2, p=1 / 7, T="1/3", u1=None, u2=None, n_phi: 
         out[gi] = {"characters": (round(ch1.real, 8), round(ch2.real, 8)), "period": period, "predicted_abs": pred}
     out["X5_lower_bound"], out["X5_min"] = X5_bound, X5_min
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The class identity in the directions the power forms do not see (GATE_6_PROOF, "The Baikov frame", part 8).
+
+def hidden_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int = 8, nxi: int = 16, dps: int = 30) -> dict:
+    """Compare, for q = p - 1 and q = p, the Mellin-Barnes ratio R_Sigma(q) = (b_q - c_q b_(p+1))/a_(p+1) with the
+    corner-tube ratio R_T(q) = A(v_q)/A(z^(p+1) w), A(F) = N(F) + (F1(F) + F2(F))/2 over one edge piece (near-end torus at
+    x2, far corner tori at x3).
+
+    a_q, b_q are the eta^-2, eta^-1 coefficients of the period of z^q w (the box, by the box identity), fitted from
+    eta = 4e-3 .. 2.5e-4; c_q = M[z^q]/M[z^(p+1)]; v_q = K phi_q w is the holomorphic extension of u_q/eta (Proposition
+    S'), with K = -(1/t)[z2 z4 (z1 + z3)/(z1 z3) - (z2 + z4)] for general s, phi_(p-1) = z^(p-1)(1 - z)/(p - 1),
+    phi_p = z^p/p. If condition 2 holds as a class identity, R_Sigma = R_T. Also returns the consistency ratios
+    A(z^q)/A(z^(p+1)) and a_q/a_(p+1), both equal to c_q."""
+    import numpy as np
+
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+    from . import twisted_cycle as tc
+
+    Z, X = lc.real_square_twistors(region, angle)
+    s = complex(le.msq(X[2] - X[0])).real
+    t = complex(le.msq(X[3] - X[1])).real
+    K = lambda I: -(1 / t) * (I[1] * I[3] * (I[0] + I[2]) / (I[0] * I[2]) - (I[1] + I[3]))
+    W = {"z^(p+1)": lambda L, I: np.exp((p + 1) * L), "z^(p-1)": lambda L, I: np.exp((p - 1) * L),
+         "z^p": lambda L, I: np.exp(p * L),
+         "v_(p-1)": lambda L, I: K(I) * np.exp((p - 1) * L) * (1 - np.exp(L)) / (p - 1),
+         "v_p": lambda L, I: K(I) * np.exp(p * L) / p}
+    N = tc.near_end_lifted_periods(ps=(), n=n, nxi=nxi, region=region, angle=angle, general=W)["general"]
+    F1 = tc.far_end_lifted_periods(1, ps=(), n=n, nxi=nxi, region=region, angle=angle, general=W)["general"]
+    F2 = tc.far_end_lifted_periods(2, ps=(), n=n, nxi=nxi, region=region, angle=angle, general=W)["general"]
+    A = {k: N[k] + (F1[k] + F2[k]) / 2 for k in W}
+    M = lambda q: np.sin(np.pi * q) / (np.pi * q)
+    c = {-1: M(p - 1) / M(p + 1), 0: M(p) / M(p + 1)}
+    with mp.workdps(dps):
+        etas = [mp.mpf(e) for e in ("4e-3", "2e-3", "1e-3", "5e-4", "2.5e-4")]
+        V = mp.matrix([[e ** k for k in range(len(etas))] for e in etas])
+        ab = {}
+        for k in (-1, 0, 1):
+            vals = [e ** 2 * box_power_period(mp.mpmathify(p) + k, e, mp.mpf(-s), mp.mpf(-t)) for e in etas]
+            co = mp.lu_solve(V, mp.matrix(vals))
+            ab[k] = (complex(co[0]), complex(co[1]))
+    out = {"s": s, "t": t, "ends": {"N": N, "F1": F1, "F2": F2}}
+    for k, name, zname in ((-1, "v_(p-1)", "z^(p-1)"), (0, "v_p", "z^p")):
+        RS = (ab[k][1] - c[k] * ab[1][1]) / ab[1][0]
+        RT = A[name] / A["z^(p+1)"]
+        out[f"q=p{k:+d}"] = {"R_Sigma": RS, "R_T": RT, "relative_difference": abs(RT - RS) / abs(RS),
+                             "tube_consistency": A[zname] / A["z^(p+1)"] / c[k] - 1,
+                             "MB_consistency": ab[k][0] / ab[1][0] / c[k] - 1}
+    return out

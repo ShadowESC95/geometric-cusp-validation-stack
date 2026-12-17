@@ -214,3 +214,16 @@ def test_h3_classes_at_eta_zero():
             main = max(r.values(), key=lambda v: v["predicted_abs"])
             assert abs(abs(main["period"]) / main["predicted_abs"] - 1) < 1e-6
             assert all(abs(v["period"]) < 1e-6 * abs(main["period"]) for v in r.values() if v is not main)
+
+
+def test_class_identity_in_the_hidden_directions():
+    """Part 8: the class identity of condition 2 at the double pole, in the directions v_(p-1), v_p that the power forms
+    do not see at eta = 0. R_Sigma(q) = (b_q - c_q b_(p+1))/a_(p+1) from the Mellin-Barnes Laurent coefficients against
+    R_T(q) = A(v_q)/A(z^(p+1) w), A = near-end torus + half the two far corner tori. Criterion fixed before run 15:
+    relative difference within 1e-3 (measured 1e-9 at two points); here a coarse grid, and the consistency ratios."""
+    r = tb.hidden_direction_check(p=0.3, n=6, nxi=12)
+    for key in ("q=p-1", "q=p+0"):
+        assert r[key]["relative_difference"] < 1e-3
+        assert abs(r[key]["tube_consistency"]) < 1e-6 and abs(r[key]["MB_consistency"]) < 1e-10
+    ends = r["ends"]
+    assert abs(ends["N"]["v_(p-1)"] - ends["F1"]["v_(p-1)"]) > 0.1        # the ends differ for v; only the sum matches

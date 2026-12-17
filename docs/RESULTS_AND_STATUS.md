@@ -110,8 +110,14 @@ the identities for $`z^{p\pm1}`$ follow from the one for $`z^p`$. The two
 extra classes the window finds at $`\eta=0`$ are $`\sigma_az^{p+1}w`$, with
 $`\sigma_a`$ the conformal factors of the two scaling generators. They come
 from two classes of $`H^3`$ at $`\eta=0`$, shown by explicit 3-cycles
-(Proposition J); that $`H^4`$ jumps is not proved. All parts were reviewed
-internally, with corrections. So no frame of cycles
+(Proposition J); that $`H^4`$ jumps is not proved. In the saturated frame,
+the necessary condition that the class identity of condition 2 imposes at
+the double pole, in one direction the power forms cannot see, is satisfied.
+The subleading Mellin–Barnes coefficients equal the corner tori's periods of
+the explicit forms $`v_q`$, to a few $`10^{-9}`$ at two points and in closed
+form. This re-expresses the two end terms of CUSP_LOCAL_MODEL section 11.
+The other hidden direction is not computed.
+All parts were reviewed internally, with corrections. So no frame of cycles
 stays a basis against the three forms, and the double poles of their periods
 cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their full
 periods do determine the class).

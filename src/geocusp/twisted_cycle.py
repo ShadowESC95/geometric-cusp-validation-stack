@@ -1492,7 +1492,7 @@ def example36_orientation(n: int = 10, R: float = 0.02, region: str = "--", angl
 
 
 def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8, nxi: int = 16, R: float = 0.02,
-                            region: str = "--", angle: float = 1.1) -> dict:
+                            region: str = "--", angle: float = 1.1, general=None) -> dict:
     """Weights with branches at eta = 0 (GATE_6_GLOBAL section 7, "Weights with branches").
 
     On the cover of U where L = log z is single-valued, restricted to a contractible neighbourhood N of the segment
@@ -1503,7 +1503,11 @@ def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8,
 
     Returns, for F = z^p (each p) and the weights log^2 z + pi^2 and log^4 z: the period over the near-end chain and over
     example 36's lifted tube divided by (2 pi i)^4 M[F]; and the range of L on the chain (max |Re L|, max |Im L| - pi),
-    which must lie in N. Gauss-Legendre in xi (the cut at the cap), trapezoid rule in the other angles."""
+    which must lie in N. Gauss-Legendre in xi (the cut at the cap), trapezoid rule in the other angles.
+
+    `general` maps names to weights f(L, I), I the four x0i^2 at the node: their periods over the near-end chain,
+    divided by (2 pi i)^4 (not by M), are returned under "general" (used for forms that are not functions of z alone,
+    GATE_6_PROOF, "The Baikov frame", part 8)."""
     import itertools
     from . import lorentzian_cusp as lc
     from . import lorentzian_edges as le
@@ -1536,6 +1540,7 @@ def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8,
     ang = 2 * np.pi * np.arange(n) / n
     gx, gw = np.polynomial.legendre.leggauss(nxi)
     lor = {k: 0j for k in weights}
+    gen = {k: 0j for k in (general or {})}
     re_max, im_excess = 0.0, -np.inf
     for (psi, chi), (xi, wx) in itertools.product(itertools.product(ang, ang), zip(np.pi * gx, np.pi * gw)):
         beta, y, x = R * np.exp(1j * psi), R * np.exp(1j * chi), -np.exp(-1j * xi)
@@ -1554,6 +1559,8 @@ def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8,
             g = G(x0) * jac
             for k, (f, _) in weights.items():
                 lor[k] += g * f(L)
+            for k, f in (general or {}).items():
+                gen[k] += g * f(L, I)
     sign = float(np.sign(-J0))
     tube = {k: 0j for k in weights}
     for phi, wp in zip(np.pi * gx, np.pi * gw):        # the lifted tube: w pulls back to 2 dpsi dphi dtheta domega
@@ -1561,11 +1568,13 @@ def near_end_lifted_periods(ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8,
             tube[k] += 2 * (1j) ** 4 * f(1j * phi) * wp * (2 * np.pi) ** 2 * np.pi
     return {"lorentzian": {k: complex(sign * lor[k] / (norm * m)) for k, (_, m) in weights.items()},
             "example36": {k: complex(tube[k] / (norm * m)) for k, (_, m) in weights.items()},
+            "general": {k: complex(sign * v / norm) for k, v in gen.items()},
             "max_abs_re_L": float(re_max), "max_im_L_minus_pi": float(im_excess)}
 
 
 def far_end_lifted_periods(corner: int, ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85), n: int = 8, nxi: int = 16,
-                           R_b: float = 0.002, R_Y: float = 0.0008, region: str = "--", angle: float = 1.1) -> dict:
+                           R_b: float = 0.002, R_Y: float = 0.0008, region: str = "--", angle: float = 1.1,
+                           general=None) -> dict:
     """Weights with branches at the far end (GATE_6_GLOBAL section 7, "Weights with branches"): the far-end corner torus
     `corner` (1: the edge (2,3); 2: the edge (3,4); both at the cusp x3, Proposition T-double-prime) against the lifted
     tube, on the cover where L = log z is single-valued.
@@ -1584,7 +1593,9 @@ def far_end_lifted_periods(corner: int, ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85),
     reaches |Re L| = 0.6, and 2.0 at angle 2.3). Both diagonals must be spacelike (T > 0).
 
     The second edge piece (near end at x4, far corners at x1) is congruent to this one: with both diagonals
-    spacelike the relabelling i -> i+2 is a proper orthochronous rotation."""
+    spacelike the relabelling i -> i+2 is a proper orthochronous rotation.
+
+    `general`: weights f(L, I), I the four x0i^2; their periods divided by (2 pi i)^4 (not by M) under "general"."""
     import itertools
     import math
     from . import lorentzian_cusp as lc
@@ -1634,6 +1645,7 @@ def far_end_lifted_periods(corner: int, ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85),
     ang = 2 * np.pi * np.arange(n) / n
     gx, gw = np.polynomial.legendre.leggauss(nxi)
     tot = {key: 0j for key in weights}
+    gen = {key: 0j for key in (general or {})}
     re_max, im_excess, h = 0.0, -np.inf, 1e-6
     for psi, chi in itertools.product(ang, ang):
         for xi, wx in zip(np.pi * gx, np.pi * gw):
@@ -1651,9 +1663,12 @@ def far_end_lifted_periods(corner: int, ps=(0.3, -0.4, 0.25 + 0.3j, 0.7, -0.85),
                 re_max, im_excess = max(re_max, abs(L.real)), max(im_excess, abs(L.imag) - np.pi)
                 for key, (f, _) in weights.items():
                     tot[key] += g * f(L) * wx
+                for key, f in (general or {}).items():
+                    gen[key] += g * f(L, I) * wx
     scale = (2 * np.pi / n) ** 3 / (2j * np.pi) ** 4
     sign = float(np.sign(-J0)) * -1.0
     return {"ratios": {key: complex(sign * tot[key] * scale / m) for key, (_, m) in weights.items()},
+            "general": {key: complex(sign * v * scale) for key, v in gen.items()},
             "max_abs_re_L": float(re_max), "max_im_L_minus_pi": float(im_excess)}
 
 def attachment_report(exponent: float = 0.2, eta: float = 0.3, T: float = 1.7, R: float = 0.05,
