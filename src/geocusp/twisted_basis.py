@@ -59,7 +59,7 @@ The Baikov frame (GATE_6_PROOF, "The Baikov frame"; the three things a statement
    one class, with exact relations (integration by parts over a finite field, `ibp_window`) that annihilate the tube's
    periods. So no frame of cycles holomorphic in eta (with bounded periods against the window forms) has an invertible
    period matrix against them at eta = 0, and at the double pole the identities 4 M[z^q] for q = p - 1, p, p + 1 are
-   one identity, given that the Lorentzian periods of window forms have at most a double pole (not proved). The drop
+   one identity, because the Lorentzian periods of window forms have at most a double pole (`window_pole_order`). The drop
    in rank at eta = 0 is 2, and it occurs only for the z^p family, where the four edge facets and the facet at
    infinity are resonant together: for no other resonance pattern computed (all that can occur, up to the
    reflections 1 <-> 3 and 2 <-> 4, at one point).
@@ -700,3 +700,63 @@ def frame_log_G(T="1/3") -> dict:
     Zc = st * z[1] * z[3] / (z[0] * z[2])
     K = st * (z[1] * z[3] * (z[0] + z[2]) / (z[0] * z[2]) - (z[1] + z[3]))
     return {"m": sp.factor(m), "identity": sp.simplify(sp.cancel((1 + Zc) * ZlogG + K))}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The pole bound on the window forms (GATE_6_PROOF, "The Baikov frame", part 6).
+
+def window_pole_order(n, m) -> int:
+    """Upper bound on the order of the pole at eta = 0 of the period of the window form J(n, m) = int z^n G^(gamma+m)
+    prod z_i^beta_i d^4z (beta = -(1+p, 1-p, 1+p, 1-p), p not an integer), from the pinches of its Mellin-Barnes form.
+    Its box has indices nu0 + d with d = -n, i.e. (1+p+d1, 1-p+d2, 1+p+d3, 1-p+d4), in D = 4 + 2 eta + 2m (an internal
+    review corrected the sign: an earlier version attached nu0 + n).
+
+    With D_ = sum d: left p-type poles Gamma(nu2 + w), Gamma(nu4 + w) at w = p - 1 - j, j >= d2 (resp. d4); right p-type
+    poles Gamma(nu1 - lambda - w), Gamma(nu3 - lambda - w) at w = p - 1 + J + eta, J >= d1 - D_ + m (resp. d3 - D_ + m).
+    A left pole of order a meeting a right pole of order b gives eta^-(a+b-1). The integer-type poles (Gamma(lambda + w)
+    against Gamma(-w)) pinch, simply, iff 2 + D_ - m <= 0. The prefactor 1/Gamma(2 eta + 2m - D_) has a simple zero iff
+    2m <= D_. A double-double pinch forces 2m <= D_, so the bound is at most 2."""
+    d = [-x for x in n]
+    N = sum(d)
+    lo = min(-d[1], -d[3], d[0] - N + m, d[2] - N + m) - 1
+    hi = max(-d[1], -d[3], d[0] - N + m, d[2] - N + m) + 1
+    best = 0
+    for J in range(lo, hi + 1):
+        a = sum(1 for i in (1, 3) if J <= -d[i])
+        b = sum(1 for i in (0, 2) if J >= d[i] - N + m)
+        if a and b:
+            best = max(best, a + b - 1)
+    if 2 + N - m <= 0:
+        best = max(best, 1)
+    return best - (1 if 2 * m - N <= 0 else 0)
+
+
+def mb_box_general(nu, D, S="2.9", T="1.1", K: int = 60):
+    """The massless box with light-like legs and general indices nu in D dimensions, from its one-fold Mellin-Barnes
+    form closed to the right (residues on small circles, so that double poles and nearly pinching poles are handled;
+    S, T > 0, T < S). Use at 25 digits or more. Returns pi^(D/2)/(prod Gamma(nu_i) Gamma(D - |nu|)) times the sum."""
+    S, T = mp.mpf(S), mp.mpf(T)
+    nu1, nu2, nu3, nu4 = [mp.mpmathify(v) for v in nu]
+    D = mp.mpmathify(D)
+    lam = nu1 + nu2 + nu3 + nu4 - D / 2
+
+    def f(w):
+        return (mp.gamma(-w) * mp.gamma(lam + w) * mp.gamma(nu1 - lam - w) * mp.gamma(nu3 - lam - w)
+                * mp.gamma(nu2 + w) * mp.gamma(nu4 + w) * T ** w * S ** (-lam - w))
+
+    right = [mp.mpf(k) for k in range(K)] + [nu1 - lam + k for k in range(K)] + [nu3 - lam + k for k in range(K)]
+    left = [-lam - k for k in range(K + 10)] + [-nu2 - k for k in range(K + 10)] + [-nu4 - k for k in range(K + 10)]
+    tiny = mp.mpf(10) ** (-(mp.mp.dps - 10))
+    clusters = []
+    for w0 in right:
+        if not any(abs(w0 - c) < tiny for c in clusters):
+            clusters.append(w0)
+    total = mp.mpf(0)
+    for w0 in clusters:
+        r = min(abs(w0 - x) for x in right + left if abs(w0 - x) > tiny) / 4
+        total -= mp.quad(lambda th: f(w0 + r * mp.expj(th)) * r * mp.expj(th),
+                         [0, mp.pi / 2, mp.pi, 3 * mp.pi / 2, 2 * mp.pi]) / (2 * mp.pi)
+    pref = mp.pi ** (D / 2) * mp.rgamma(D - (nu1 + nu2 + nu3 + nu4))
+    for x in (nu1, nu2, nu3, nu4):
+        pref /= mp.gamma(x)
+    return pref * total

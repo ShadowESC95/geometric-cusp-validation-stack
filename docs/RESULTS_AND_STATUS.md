@@ -103,8 +103,11 @@ $`\mathcal F`$ over $`z=-1`$, and $`M[F]`$ is the difference of its two
 principal values there. At first order in $`\eta`$ (Proposition S′),
 $`u_q/\eta`$ is an explicit form, and the dependence found by the review
 reduces to the exactness of one form at $`\eta=0`$. Integration by parts
-certifies that exactness; no conceptual primitive was found. All parts were
-reviewed internally, with corrections. So no frame of cycles
+certifies that exactness; no conceptual primitive was found. Every window
+form has at most a double pole at $`\eta=0`$ (a pinch count of its
+Mellin–Barnes form, transported by the box identity), so at the double pole
+the identities for $`z^{p\pm1}`$ follow from the one for $`z^p`$. All parts
+were reviewed internally, with corrections. So no frame of cycles
 stays a basis against the three forms, and the double poles of their periods
 cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their full
 periods do determine the class).

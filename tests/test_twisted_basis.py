@@ -168,3 +168,28 @@ def test_stabiliser_makes_the_weight_exact():
     g = tb.stabiliser_generators("1/3")
     assert g["count"] == 3 and g["commute"] and g["preserve_z"] and g["preserve_w"]
     assert g["characters_constant"] and g["characters_det"] == -2 * sp.I
+
+
+def test_window_pole_bound():
+    """The pole bound (GATE_6_PROOF, "The Baikov frame", part 6): the period of every window form has at most a double
+    pole at eta = 0. The pinch formula's counts over [-3, 3]^4 equal an internal review's independent count (1195 and
+    1206 forms of orders 1 and 2 at level -1, 1365 and 1036 at level 0); its maximum is 2 on [-4, 4]^4 for -2 <= m <= 2.
+    Numerically (criterion fixed before the run: slope within 0.01 of the predicted order; measured within about 1e-4 for
+    six forms), one form here: the window form z1 z2 z3 z4 z^p w (n = (1, 1, 1, 1), box indices (p, -p, p, -p)) at level 0,
+    whose only pinch is of integer type (order 1). The window form z^n has box indices nu0 - n (sign corrected after an
+    internal review; the counts are symmetric under n -> -n)."""
+    import itertools
+    from collections import Counter
+
+    import mpmath as mp
+
+    box = list(itertools.product(range(-3, 4), repeat=4))
+    assert Counter(tb.window_pole_order(n, -1) for n in box) == Counter({1: 1195, 2: 1206})
+    assert Counter(tb.window_pole_order(n, 0) for n in box) == Counter({1: 1365, 2: 1036})
+    assert max(tb.window_pole_order(n, m) for n in itertools.product(range(-4, 5), repeat=4) for m in range(-2, 3)) == 2
+    with mp.workdps(25):
+        p = mp.mpc("0.13", "0.07")
+        nu = (p, -p, p, -p)
+        vals = [tb.mb_box_general(nu, 4 + 2 * mp.mpf(e), K=30) for e in ("1e-4", "1e-5")]
+        slope = mp.log(abs(vals[1] / vals[0])) / mp.log(10)
+    assert abs(slope - tb.window_pole_order((1, 1, 1, 1), 0)) <= 0.01

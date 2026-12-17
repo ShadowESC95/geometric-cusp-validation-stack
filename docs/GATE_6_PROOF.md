@@ -496,8 +496,9 @@ of chains, which the gate excludes.
   the box with indices $`(1+q,1-q,1+q,1-q)`$, the only pinch as
   $`\eta\to0`$ is between $`w=q-1`$ and $`w=q-1+\eta`$, both double poles.
   Its residue gives the double pole $`4M[z^q]`$ for every $`q`$, in one
-  normalisation. The Lorentzian period equals this function on the strip
-  $`|\operatorname{Re}q|<\eta`$, so this is its continuation. Numerically,
+  normalisation. The Lorentzian period equals this function for
+  $`|\operatorname{Re}q|<1-\eta`$, $`0<\eta<\tfrac12`$ (the box identity,
+  CUSP_LOCAL_MODEL section 13, consequence 2), so this is its continuation. Numerically,
   $`q=p-2,\dots,p+2`$ agree to $`10^{-11}`$.
 - *A basis.* $`z^{p-1}w`$, $`z^pw`$ and $`z^{p+1}w`$ are independent: closing
   the contour splits each period into three local behaviours at
@@ -515,8 +516,8 @@ of chains, which the gate excludes.
   - It is still an identity of numbers, weight by weight. It does not
     extend by linearity: $`M[F]`$ is defined for forms $`F(z)w`$ only.
   - At the double pole the three identities are one: at $`\eta=0`$ the
-    three forms span a single class (*The Baikov frame*, below; given the
-    bound on window forms stated there).
+    three forms span a single class (*The Baikov frame*, below, with the
+    pole bound of its part 6).
 - *What it does not give: a statement about classes.* That needs a map
   from the position-space chains to the Baikov space, the tube as a twisted
   cycle for $`\eta\ne0`$, and a frame of cycles that stays a basis at
@@ -665,14 +666,9 @@ each run).
        property of the tube alone. The double poles of the Mellin–Barnes
        form, $`M[z^q]`$ times one constant, are consistent with this.
      - At the double pole the identities for $`z^{p\pm1}`$ follow from the
-       one for $`z^p`$, if the Lorentzian periods of the window forms have
-       at most a double pole at $`\eta=0`$. That bound is not proved here.
-       - It would follow from the strip statement above, which makes the
-         Lorentzian and Euclidean classes proportional for $`\eta\ne0`$,
-         together with a pinch count of the Euclidean Mellin–Barnes form.
-         That count gives at most a double pole for every window form
-         (internal review).
-       - The Mellin–Barnes check verifies the identities directly.
+       one for $`z^p`$, because the Lorentzian periods of the window forms
+       have at most a double pole at $`\eta=0`$ (part 6, the pole bound).
+       The Mellin–Barnes check also verifies the identities directly.
      - Consider any frame of cycles holomorphic in $`\eta`$, with periods
        against the window forms bounded near $`\eta=0`$. Its period matrix
        against these three forms has rank at most 1 at $`\eta=0`$. So no
@@ -1031,6 +1027,98 @@ each run).
 
      The review confirmed part 1, the frame identity, the algebra and the
      window results with its own code; none of its checks failed.
+6. *The pole bound on the window forms.*
+
+   **Lemma (pole bound).** Let $`p\notin\mathbb Z`$. For every window form
+   $`z^nG^{\gamma+m}\prod_iz_i^{\beta_i}d^4z`$ ($`n\in\mathbb Z^4`$, $`m\in\mathbb Z`$),
+   the Lorentzian period has a pole of order at most 2 at $`\eta=0`$.
+   - More precisely, write $`d=-n`$ for the shift of the box's indices
+     (part 2 of the proof), and $`D_d=\sum_id_i`$. The order is at most
+     $`\max(o_p,o_{\rm int})-[\,2m\le D_d\,]`$.
+   - Here $`o_p`$ is the largest $`a+b-1`$ over the pinches of $`p`$-type
+     below, and $`o_{\rm int}=1`$ if $`2+D_d-m\le0`$, else 0
+     (`window_pole_order`).
+
+   *Proof.*
+   1. *The two classes coincide.*
+      - For $`\eta\ne0`$, the Mellin–Barnes functions times Baikov's constant
+        satisfy the integration-by-parts and dimension-shift relations. So
+        they are the periods of a class, the Euclidean class. (No real
+        Euclidean domain exists for light-like legs; the class is defined by
+        its periods.)
+      - By the box identity (CUSP_LOCAL_MODEL section 13, consequence 2:
+        $`|\operatorname{Re}p|<1-\eta`$, $`0<\eta<\tfrac12`$, spacelike
+        diagonals, all $`T>0`$), continued in $`q`$, it has the Lorentzian
+        periods on $`z^{p-1}w`$, $`z^pw`$ and $`z^{p+1}w`$.
+      - The continuation is legitimate. The regularised cycle depends on
+        $`q`$ only modulo 1, and the identity's constant is independent of
+        $`q`$.
+      - These three forms are a basis for $`\eta\ne0`$, so the two classes
+        are equal, and they have the same period on every window form.
+      - So the lemma bounds the class with the continued Lorentzian
+        periods. That the actual Lorentzian chain has this class is the
+        chain-level route.
+   2. *Each window form is a box.* The window form has $`z_i`$-exponents
+      $`n_i-\nu_{0,i}`$, with $`\nu_0=(1+p,1-p,1+p,1-p)`$. By Baikov's formula
+      its Euclidean period is a constant times the box with indices
+      $`\nu_0+d=(1+p+d_1,1-p+d_2,1+p+d_3,1-p+d_4)`$, $`d=-n`$, in $`D+2m`$
+      dimensions.
+      - The constant is
+        $`\pi^{(D'-3)/2}\Gamma((D'-3)/2)^{-1}G(q)^{(4-D')/2}/8`$, with
+        $`D'=D+2m`$. It is finite and nonzero at $`\eta=0`$ for every $`m`$
+        (internal review, which also checked the dimension-shift link with
+        it to $`10^{-42}`$).
+      - An earlier version attached $`\nu_0+n`$. The internal review
+        corrected the sign. The bound and the counts over symmetric windows
+        do not depend on it.
+   3. *Its poles come from pinches.* In the one-fold Mellin–Barnes form with
+      these indices, the poles at $`\eta=0`$ come only from pinches between
+      left and right poles. A left pole of order $`a`$ meeting a right pole of
+      order $`b`$ gives $`\eta^{-(a+b-1)}`$.
+      - *The $`p`$-type poles.* On the left, $`\Gamma(\nu_2+w)`$ and
+        $`\Gamma(\nu_4+w)`$ have poles at $`w=p-1-j`$, for $`j\ge d_2`$ and
+        $`j\ge d_4`$ respectively. On the right, $`\Gamma(\nu_1-\lambda-w)`$
+        and $`\Gamma(\nu_3-\lambda-w)`$ have poles at $`w=p-1+J+\eta`$, for
+        $`J\ge d_1-D_d+m`$ and $`J\ge d_3-D_d+m`$.
+      - *The integer-type poles* ($`\Gamma(\lambda+w)`$ against $`\Gamma(-w)`$)
+        pinch, simply, exactly when $`2+D_d-m\le0`$.
+      - *The prefactor* $`1/\Gamma(2\eta+2m-D_d)`$ has a simple zero exactly
+        when $`2m\le D_d`$.
+      - For $`p\notin\mathbb Z`$, $`p`$-type and integer-type poles never
+        coincide, and separate pinches do not add.
+   4. *The worst case is 2.* A double–double pinch needs
+      $`\min(d_1,d_3)+\min(d_2,d_4)\ge m`$. That forces $`D_d\ge2m`$, so the
+      prefactor vanishes and the order is $`3-1=2`$. Every other pinch has
+      $`a+b-1\le2`$. $`\blacksquare`$
+
+   *What it settles.* The bound used in part 3. So at the double pole the
+   identities $`4M[z^q]`$ for $`q=p\pm1`$ do follow from the one for
+   $`q=p`$. It also bounds the window periods of the Lorentzian class, as the
+   rank statement there requires.
+
+   *Checks* (criteria fixed before the run).
+   - Over the window $`[-3,3]^4`$ the predicted orders agree with the internal
+     review's independent pinch count: 1195 and 1206 forms of orders 1 and 2
+     at level $`-1`$, and 1365 and 1036 at level 0, none of order 3 or more.
+     - This is a consistency check.
+     - With the corrected sign they also agree form by form, on all 257 049
+       pairs $`(n,m)`$ in $`[-6,6]^4\times[-4,4]`$ (internal review).
+     - The maximum there is 2.
+   - The test that could fail: direct numerical evaluation of the
+     Mellin–Barnes box for six forms, covering the four mechanisms and both
+     levels.
+     - The forms are given by their index shifts $`d`$: $`0`$, $`(0,0,0,-1)`$,
+       $`(-1,-1,-1,-1)`$ and $`(3,-3,-3,3)`$ at $`m=0`$; $`0`$ and
+       $`(-2,-2,-2,-2)`$ at $`m=-1`$.
+     - The slope of $`\log|I|`$ between $`\eta=10^{-4}`$ and $`10^{-5}`$ is
+       within about $`10^{-4}`$ of the predicted order for each (criterion
+       $`0.01`$).
+   - Reviewed internally (review 12), with corrections: the sign of the
+     index shift, and the source of step 1.
+     - The review's own evaluator agrees with `mb_box_general` to
+       $`10^{-30}`$.
+     - It confirmed the six slopes, and four more forms (orders 0 and 2 at
+       $`m=1`$, order 2 at $`m=-2`$, order 1), all within the criterion.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 
