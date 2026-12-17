@@ -122,9 +122,10 @@ def test_power_forms_collapse_at_eta_zero():
     assert len(r0["relations"]) == 1 and tb.tube_annihilates(r0["relations"][0]) == 0
     f0 = tb.first_order_forms(t="-17/10")
     f1 = tb.first_order_forms(t="-17/10", eta="1/5")
+    tf = tb.torsion_forms()
     r0 = tb.ibp_window(N=3, eta="0", extra=[(2, -2, 2, -2), (-2, 2, -2, 2)],
-                       forms={"KzG": f0["KzG"], "omega1": f0["omega1"]})
-    r1 = tb.ibp_window(N=3, eta="1/5", forms={k: f1[k] for k in ("u-1 - eta v-1", "u0 - eta v0")})
+                       forms={"KzG": f0["KzG"], "omega1": f0["omega1"], **tf})
+    r1 = tb.ibp_window(N=3, eta="1/5", forms={**{k: f1[k] for k in ("u-1 - eta v-1", "u0 - eta v0")}, **tf})
     assert r1["rank"] - r0["rank"] == 2
     assert r1["basis_independent"] and r1["inner_reduce_to_basis"] and r1["inner_span"] == 3
     coeffs = sorted(v for rel in r0["relations"] for c, v in rel.items() if c == (0, (-1, 1, -1, 1)))
@@ -138,6 +139,10 @@ def test_power_forms_collapse_at_eta_zero():
     # first-order relation of the internal review reduced to the exactness of (K + z) gt w at eta = 0.
     assert all(not v for v in r1["form_residues"].values())
     assert not r0["form_residues"]["KzG"] and r0["form_residues"]["omega1"]      # z^(p+1) w does not reduce (control)
+    # Proposition J (run 13, criteria fixed before it): the torsion forms sigma_a z^(p+1) w are exact at eta = 1/5 and not
+    # at eta = 0 (the run also showed that they span the window's torsion; that jet test is too slow for the suite).
+    assert not r1["form_residues"]["tau1"] and not r1["form_residues"]["tau2"]
+    assert r0["form_residues"]["tau1"] and r0["form_residues"]["tau2"]
 
 
 def test_first_order_frame_identity():
@@ -193,3 +198,19 @@ def test_window_pole_bound():
         vals = [tb.mb_box_general(nu, 4 + 2 * mp.mpf(e), K=30) for e in ("1e-4", "1e-5")]
         slope = mp.log(abs(vals[1] / vals[0])) / mp.log(10)
     assert abs(slope - tb.window_pole_order((1, 1, 1, 1), 0)) <= 0.01
+
+
+def test_h3_classes_at_eta_zero():
+    """Proposition J: at eta = 0 the closed 3-forms xi_a = iota_(V_a)(z^(p+1) w) of the two scaling generators have
+    nonzero periods on the 3-cycles C2, C1 (S^2 x S^1), with the diagonal pairing predicted by Proposition S's frame,
+    so H^3 has dimension at least 2 at eta = 0. Criteria fixed before run 14 (30 digits): ratio 1 within 1e-8 and the
+    others below 1e-10 relative (held, 15 digits); here numpy with finite differences: 1e-6 and 1e-6. After an internal
+    review: the cycles of run 14 (u1 = 9) passed through infinity, which its grid check missed; the parameters are now
+    chosen so that a lower bound on |X[5]| is positive, and the periods are unchanged."""
+    for p in (1 / 7, 0.13 + 0.07j):
+        for cycle in (2, 1):
+            r = tb.h3_cycle_periods(cycle=cycle, p=p)
+            assert r.pop("X5_lower_bound") > 0.5 and r.pop("X5_min") > 0.5      # the cycle avoids infinity
+            main = max(r.values(), key=lambda v: v["predicted_abs"])
+            assert abs(abs(main["period"]) / main["predicted_abs"] - 1) < 1e-6
+            assert all(abs(v["period"]) < 1e-6 * abs(main["period"]) for v in r.values() if v is not main)

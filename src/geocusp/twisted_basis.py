@@ -760,3 +760,146 @@ def mb_box_general(nu, D, S="2.9", T="1.1", K: int = 60):
     for x in (nu1, nu2, nu3, nu4):
         pref /= mp.gamma(x)
     return pref * total
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The torsion at eta = 0 (GATE_6_PROOF, "The Baikov frame", part 7, Proposition J).
+
+def torsion_forms(p="1/7", s="-1", t="-17/10") -> dict:
+    """tau_a = sigma_a z^(p+1) w with sigma_1 = (z1 - z3)/s, sigma_2 = (z2 - z4)/t, the conformal factors of the two
+    scaling generators of the stabiliser (normalised with characters (2,0,0) and (0,2,0) on (u1, u2, u3)), as
+    {exponent n: coefficient} for z^p z^n w (window normalisation). Each is exact for every eta != 0:
+    nabla_eta iota_V(z^(p+1) w) = 2 eta sigma_V z^(p+1) w."""
+    S_, T_ = sp.Rational(s), sp.Rational(t)
+    z = sp.symbols("z1:5")
+    Zc = (S_ / T_) * z[1] * z[3] / (z[0] * z[2])
+    return {"tau1": _laurent((z[0] - z[2]) / S_ * Zc, z), "tau2": _laurent((z[1] - z[3]) / T_ * Zc, z)}
+
+
+def _stabiliser_fields(T):
+    """The conformal Killing fields vanishing at the four corners (sympy, exact; T with sqrt(T(T+1)) rational)."""
+    T = sp.Rational(T)
+    c = sp.sqrt(T * (T + 1))
+    t = sp.symbols("t0:4")
+    x0 = sp.Matrix(t)
+    E = [sp.Matrix([1 if i == j else 0 for i in range(4)]) for j in range(4)]
+    p1, p2 = (E[0] + E[3]) / 2, -(E[0] - E[3]) / 2
+    xs = [-p1, 0 * E[0], p2, T * p1 - T * p2 + c * E[1]]
+    eta = sp.diag(1, -1, -1, -1)
+    md = lambda a, b: a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+    a = sp.symbols("a0:4"); b = sp.symbols("b0:4"); lm = sp.Symbol("l"); om = sp.symbols("o0:6")
+    W = sp.zeros(4, 4)
+    k = 0
+    for i in range(4):
+        for j in range(i + 1, 4):
+            W[i, j], W[j, i] = om[k], -om[k]
+            k += 1
+    Wup = eta.inv() * W
+
+    def field(xv):
+        xv = sp.Matrix(xv)
+        return sp.Matrix(a) + Wup * xv + lm * xv + 2 * md(sp.Matrix(b), xv) * xv - md(xv, xv) * sp.Matrix(b)
+
+    params = list(a) + list(om) + [lm] + list(b)
+    ns = sp.Matrix([[sp.diff(e, q) for q in params] for xi in xs for e in field(xi)]).nullspace()
+    return [sp.expand(field(x0).subs(dict(zip(params, v)))) for v in ns], t
+
+
+def h3_cycle_periods(cycle: int = 2, p=1 / 7, T="1/3", u1=None, u2=None, n_phi: int = 48, n_psi: int = 12) -> dict:
+    """Periods of the closed 3-forms xi_V = iota_V(z^(p+1) w), at eta = 0, over the 3-cycle C_cycle = S^2 x S^1.
+
+    In the embedding, X = c1 X1 + c3 X3 + c2 X2 + c4 X4 + alpha e+ + beta e- with c1 c3 = 1, c1/c3 = u1, c2 c4 = (s/t) z,
+    c2/c4 = u2, alpha beta = s(1+z)/(2<e+,e->), beta/alpha = u3 = 1, and x0 = X[0:4]/X[5]. The S^2 is z = e^(i phi),
+    phi in [-pi, pi], times the circle (alpha, beta) -> (alpha e^(-i psi3), beta e^(i psi3)), which collapses at
+    phi = +-pi (alpha = beta = 0). The S^1 is (c2, c4) -> (c2 e^(i psi), c4 e^(-i psi)) for cycle 2, (c1, c3) for cycle 1.
+    Gauss-Legendre in phi, trapezoid in the circles, numpy (finite differences of step 1e-6). Returns, for each
+    generator (identified by its characters on u1, u2), the period and the prediction from Proposition S's frame:
+    (4 i chi/P)(2 pi)^2 * 2 sin(pi(p+1))/(p+1) in absolute value, P = 16 i T, with chi the generator's character on u1
+    for cycle 2 and on u2 for cycle 1 (iota_V w = -(chi/P) dlog z ^ dlog u2 ^ dlog u3 for V acting on u1, so it pairs
+    with the u2-circle); the prediction is zero for the others.
+
+    The cycle must avoid infinity (X[5] = 0). The defaults (u1, u2) = (100, 2) for cycle 2 and (9, 100) for cycle 1
+    make the fixed pair dominate: "X5_lower_bound" is |c1 + c3| - max|c2 + c4| - max|alpha e+[5] + beta e-[5]| (cycle 2;
+    the roles exchanged for cycle 1), positive, and "X5_min" the smallest |X[5]| on the nodes. (An earlier version used
+    u1 = 9, u2 = 2 for both; an internal review found that the cycle then passes through infinity, which a grid check
+    had missed.)"""
+    import numpy as np
+
+    if u1 is None:
+        u1 = 100.0 if cycle == 2 else 9.0
+    if u2 is None:
+        u2 = 2.0 if cycle == 2 else 100.0
+
+    Tf = float(sp.Rational(T))
+    gens, tsym = _stabiliser_fields(T)
+    fns = [sp.lambdify(tsym, list(V), "numpy") for V in gens]
+    with mp.workdps(30):
+        xs, md_, G, ep, em, _ = _stabiliser_frame(mp.mpf(sp.Rational(T).p) / sp.Rational(T).q, 30)
+        xs = np.array([[complex(v) for v in x] for x in xs])
+        ep = np.array([complex(v) for v in ep])
+        em = np.array([complex(v) for v in em])
+    s_, t_ = -1.0, -Tf
+    Gm = np.array([1.0, -1.0, -1.0, -1.0])
+    md = lambda a, b: np.sum(Gm * a * b, axis=-1)
+    emb = lambda x: np.array([x[0], x[1], x[2], x[3], md(x, x), 1.0])
+    br = lambda X, Y: md(X[:4], Y[:4]) - (X[4] * Y[5] + X[5] * Y[4]) / 2
+    Xc = [emb(x) for x in xs]
+    kap = br(ep, em)
+
+    def points(phi, psi, psi3):
+        z = np.exp(1j * phi)
+        sz = np.exp(0.5j * phi)
+        opz = 1 + z
+        amp = np.sqrt(np.abs(opz)) * np.exp(0.5j * np.angle(opz))
+        rot = np.exp(1j * psi)
+        c1, c3 = np.sqrt(u1) * (rot if cycle == 1 else 1), (1 / rot if cycle == 1 else 1) / np.sqrt(u1)
+        c2 = np.sqrt(s_ / t_ * u2) * sz * (rot if cycle == 2 else 1)
+        c4 = np.sqrt(s_ / t_ / u2) * sz * (1 / rot if cycle == 2 else 1)
+        al = amp * np.sqrt(s_ / (2 * kap)) * np.exp(-1j * psi3)
+        be = amp * np.sqrt(s_ / (2 * kap)) * np.exp(1j * psi3)
+        X = (np.multiply.outer(c1, Xc[0]) + np.multiply.outer(c3, Xc[2]) + np.multiply.outer(c2, Xc[1])
+             + np.multiply.outer(c4, Xc[3]) + np.multiply.outer(al, ep) + np.multiply.outer(be, em))
+        return X[..., :4] / X[..., 5:6]
+
+    xg, wg = np.polynomial.legendre.leggauss(n_phi)
+    phis, wphi = np.pi * xg, np.pi * wg
+    psis = 2 * np.pi * np.arange(n_psi) / n_psi
+    PHI, PSI, PSI3 = np.meshgrid(phis, psis, psis, indexing="ij")
+    h = 1e-6
+    x = points(PHI, PSI, PSI3)
+    a_max = np.sqrt(2.0) * abs(np.sqrt(s_ / (2 * kap)))
+    tail = a_max * (abs(ep[5]) + abs(em[5]))
+    pair_fixed = (np.sqrt(u1) + 1 / np.sqrt(u1)) if cycle == 2 else np.sqrt(abs(s_ / t_)) * (np.sqrt(u2) + 1 / np.sqrt(u2))
+    pair_rot = np.sqrt(abs(s_ / t_)) * (np.sqrt(u2) + 1 / np.sqrt(u2)) if cycle == 2 else (np.sqrt(u1) + 1 / np.sqrt(u1))
+    X5_bound = float(pair_fixed - pair_rot - tail)
+    def x5(phi, psi, psi3):
+        z = np.exp(1j * phi); sz = np.exp(0.5j * phi); opz = 1 + z
+        amp = np.sqrt(np.abs(opz)) * np.exp(0.5j * np.angle(opz)); rot = np.exp(1j * psi)
+        c1, c3 = np.sqrt(u1) * (rot if cycle == 1 else 1), (1 / rot if cycle == 1 else 1) / np.sqrt(u1)
+        c2 = np.sqrt(s_ / t_ * u2) * sz * (rot if cycle == 2 else 1)
+        c4 = np.sqrt(s_ / t_ / u2) * sz * (1 / rot if cycle == 2 else 1)
+        al = amp * np.sqrt(s_ / (2 * kap)) * np.exp(-1j * psi3); be = amp * np.sqrt(s_ / (2 * kap)) * np.exp(1j * psi3)
+        return c1 + c3 + c2 + c4 + al * ep[5] + be * em[5]
+    fine = np.linspace(-np.pi, np.pi, 121)
+    F1_, F2_, F3_ = np.meshgrid(fine, np.linspace(0, 2 * np.pi, 121), np.linspace(0, 2 * np.pi, 121), indexing="ij")
+    X5_min = float(np.min(np.abs(x5(F1_, F2_, F3_))))
+    d = [(points(PHI + h, PSI, PSI3) - points(PHI - h, PSI, PSI3)) / (2 * h),
+         (points(PHI, PSI + h, PSI3) - points(PHI, PSI - h, PSI3)) / (2 * h),
+         (points(PHI, PSI, PSI3 + h) - points(PHI, PSI, PSI3 - h)) / (2 * h)]
+    X2 = np.stack([md(x - xi, x - xi) for xi in xs], axis=-1)
+    den = np.prod(X2, axis=-1)
+    grad = lambda i: 2 * Gm * (x - xs[i]) / X2[..., i:i + 1]
+    out = {}
+    for gi, f in enumerate(fns):
+        V = np.stack(np.broadcast_arrays(*[np.asarray(c, dtype=complex) for c in f(*np.moveaxis(x, -1, 0))]), axis=-1)
+        ch1 = complex(np.mean(np.sum(V * (grad(2) - grad(0)), axis=-1)))
+        ch2 = complex(np.mean(np.sum(V * (grad(3) - grad(1)), axis=-1)))
+        M = np.stack([V, d[0], d[1], d[2]], axis=-2)
+        dens = np.linalg.det(M) / den
+        inner = dens.sum(axis=(1, 2)) * (2 * np.pi / n_psi) ** 2
+        period = complex(np.sum(wphi * np.exp(1j * (p + 1) * phis) * inner))
+        chi = ch1 if cycle == 2 else ch2          # iota_V w contains dlog u2 (cycle 2) when V acts on u1, and vice versa
+        pred = abs(4 * chi / (16 * Tf)) * (2 * np.pi) ** 2 * abs(2 * np.sin(np.pi * (p + 1)) / (p + 1))
+        out[gi] = {"characters": (round(ch1.real, 8), round(ch2.real, 8)), "period": period, "predicted_abs": pred}
+    out["X5_lower_bound"], out["X5_min"] = X5_bound, X5_min
+    return out

@@ -685,8 +685,9 @@ each run).
        - The two extra directions are torsion: they are $`b^TR_1`$ with
          $`b^TR(0)=0`$, so they are exact for every $`\eta\ne0`$.
        - Modulo them the span is 3 (internal review).
-       - Whether they survive as classes of $`H^4`$ at $`\eta=0`$ is not
-         settled.
+       - Whether they survive as classes of $`H^4`$ at $`\eta=0`$: part 7.
+         They are $`\sigma_az^{p+1}w`$, the images of two classes of $`H^3`$
+         that exist only at $`\eta=0`$.
    - *What a frame that stays a basis would need.*
      - The relations are affine in $`\eta`$. So
        $`u_q=z^qw-(M[z^q]/M[z^{p+1}])\,z^{p+1}w`$, exact at $`\eta=0`$, is
@@ -1119,6 +1120,142 @@ each run).
        $`10^{-30}`$.
      - It confirmed the six slopes, and four more forms (orders 0 and 2 at
        $`m=1`$, order 2 at $`m=-2`$, order 1), all within the criterion.
+7. *The torsion at $`\eta=0`$, and whether the cohomology jumps.*
+
+   **Proposition J.** Let $`V_1,V_2`$ be the two scaling generators of the
+   stabiliser (characters $`(-2,0,0)`$ and $`(0,-1,0)`$ on $`(u_1,u_2,u_3)`$ in
+   the basis of `stabiliser_generators`). Let $`\sigma_1=(z_1-z_3)/s`$ and
+   $`\sigma_2=(z_2-z_4)/t`$ be their conformal factors: the affine functions
+   on $`E`$ with the corner values. Put $`\xi_a=\iota_{V_a}(z^{p+1}w)`$ and
+   $`\tau_a=\sigma_a\,z^{p+1}w`$ (`torsion_forms`).
+
+   1. On the Baikov space, $`\nabla_\eta\xi_a=2\eta c_a\tau_a`$ for every
+      $`\eta`$, with $`c_1=-1`$, $`c_2=-\tfrac12`$ in that basis. So $`\tau_a`$
+      is exact for every $`\eta\ne0`$, and $`\xi_a`$ is closed at $`\eta=0`$.
+      - With the generators rescaled to characters $`(2,0,0)`$ and $`(0,2,0)`$,
+        $`\sigma_a`$ are exactly their conformal factors and $`c_a=1`$
+        (internal review).
+   2. At $`\eta=0`$, $`\xi_1`$ and $`\xi_2`$ are independent and not exact:
+      $`H^3`$ of the twisted de Rham complex has dimension at least 2.
+      - There are 3-cycles $`C_2`$ and $`C_1`$, each $`\cong S^2\times S^1`$.
+        $`\int_{C_2}\xi_1`$ and $`\int_{C_1}\xi_2`$ are nonzero constants times
+        $`\sin\pi(p+1)/(p+1)`$, and $`\int_{C_1}\xi_1=\int_{C_2}\xi_2=0`$
+        (`h3_cycle_periods`).
+      - The $`S^2`$ is the unit-circle arc of $`z`$, from $`e^{-i\pi}`$ to
+        $`e^{i\pi}`$, times the circle of the rotation of $`V^\perp`$. That
+        circle collapses at the arc's ends, where $`w_+=w_-=0`$.
+      - The $`S^1`$ is the orbit circle of $`V_2`$ (for $`C_2`$) or of
+        $`V_1`$ (for $`C_1`$).
+   3. The window's two torsion directions are $`\tau_1`$ and $`\tau_2`$. They
+      are the images of $`\xi_1,\xi_2`$ under the connecting map of the
+      family: $`\tau_a=(\nabla_\eta\xi_a)/2\eta`$.
+
+   *Proof.*
+   1. For a scaling generator, $`V(\nu)=\nu\,\sigma_V`$, with $`\sigma_V`$ its
+      conformal factor ($`-\sigma_1`$ and $`-\sigma_2/2`$ for the two
+      generators of the stated basis). Its component along
+      $`n`$ is $`\nu(\lambda+2b_\parallel\cdot x_\parallel)`$, because it
+      commutes with $`\nu\to-\nu`$ (an internal review checked
+      $`V_a(\nu)=\sigma_a\nu`$ for every $`T`$). $`z^{p+1}w`$ is invariant
+      (Proposition S), so with the twist $`\nu^{2\eta}z^p`$ Cartan's formula
+      gives $`\nabla_\eta\iota_{V}(z^{p+1}w)=L^\nabla_V(z^{p+1}w)=2\eta\,V(\log\nu)\,z^{p+1}w`$.
+   2. By Proposition S,
+      $`\iota_{V}w=-P^{-1}d\log z\wedge\iota_V\eta_H`$. For $`V_1`$ this is
+      $`-(\chi_1/P)\,d\log z\wedge d\log u_2\wedge d\log u_3`$, with
+      $`\chi_1=-2`$.
+      - In the embedding, $`C_2`$ is
+        $`X=c_1X_1+c_3X_3+c_2e^{i\psi_2}X_2+c_4e^{-i\psi_2}X_4+\alpha e^{-i\psi_3}e_++\beta e^{i\psi_3}e_-`$,
+        with $`z=e^{i\varphi}`$, $`\varphi\in[-\pi,\pi]`$, and $`|u_3|=1`$.
+      - $`\alpha\beta\propto1+z`$ vanishes at $`\varphi=\pm\pi`$, where the
+        $`\psi_3`$-circle collapses.
+      - The period factorises as
+        $`(4i\chi_1/P)(2\pi)^2\int_{-\pi}^{\pi}e^{i(p+1)\varphi}d\varphi`$.
+      - *It avoids infinity and the cones.* Take $`u_1=100`$, $`u_2=2`$ for
+        $`C_2`$ (and $`u_2=100`$, $`u_1=9`$ for $`C_1`$). Then
+        $`|X_b|\ge\sqrt{u_1}+1/\sqrt{u_1}-\sqrt{s/t}\,(\sqrt{u_2}+1/\sqrt{u_2})-\max|\alpha e_{+,b}+\beta e_{-,b}|>0`$
+        on the cycle (0.769 for $`C_2`$, 8.50 for $`C_1`$). Here $`X_b`$ is the
+        component that vanishes at infinity. The cones are avoided too,
+        since $`x_{0i}^2\propto c_j/X_b`$ with $`c_j\ne0`$.
+      - An earlier version used $`u_1=9`$, and its grid check reported that
+        the cycle avoids infinity. An internal review found that it does not:
+        $`X_b=0`$ at one point. The periods were right because $`\xi_a`$
+        extends to the conformal compactification. The check had missed the
+        crossing, and that is recorded.
+      - *Parity and the descent.* $`C_2`$ is odd under $`\nu\to-\nu`$, which
+        acts by $`\psi_3\to-\psi_3-\pi`$. It meets $`G=0`$ along
+        $`\{\psi_3=\pm\pi/2\}\times S^1`$ and at its poles.
+        - That map fixes $`\{\nu=0\}`$ and acts on its normal bundle by
+          $`-1`$. So an odd cycle has zero intersection class with it, and is
+          homologous to an odd cycle avoiding it.
+        - That cycle descends to a compact twisted cycle of the Baikov space,
+          with the same period (internal review).
+      - $`C_1`$ is the same with the roles of $`(c_1,c_3)`$ and $`(c_2,c_4)`$
+        exchanged.
+   3. Integration by parts in the window (run 13, below). $`\blacksquare`$
+
+   *Does the cohomology jump?*
+   - *In degree 3.* At $`\eta=0`$, $`H^3\ne0`$: part 2 shows it.
+     - For non-resonant exponents the twisted cohomology is expected to be
+       concentrated in degree 4, as it is for GKZ systems with non-resonant
+       parameters.
+     - That would make this a jump. For this Baikov complement it is not
+       proved here.
+   - *In degree 4.* The window's two extra classes at $`\eta=0`$ are genuine
+     if $`\tau_a`$ is not exact at $`\eta=0`$, that is, if $`\xi_a`$ has no
+     closed extension to first order in $`\eta`$.
+     - Concentration in degree 4 for $`\eta\ne0`$, together with $`H^2=0`$
+       at $`\eta=0`$, makes the connecting map an isomorphism from $`H^3`$ at
+       $`\eta=0`$ onto the $`\eta`$-torsion of $`H^4`$ of the family (the
+       universal coefficient sequences).
+     - If moreover that torsion is of order $`\eta`$, the $`\tau_a`$ are not
+       exact at $`\eta=0`$, and $`H^4`$ has dimension at least 5 there,
+       against 3 otherwise.
+     - That is consistent with every window ($`N=2,3,4`$, other window
+       shapes, an extra level, exact over $`\mathbb Q`$). The window's 5 is an
+       upper bound.
+     - None of these three conditions is proved here. The Baikov complement
+       is very affine, so generic vanishing applies for generic exponents.
+       The family $`(p,\eta)`$ is a special locus, though, and the resonance
+       at $`\eta=0`$ is exactly such a special point.
+   - *The diagnostic runs.* With the perturbed exponents of the diagnostic
+     runs the forms are not invariant under the stabiliser. The
+     construction of $`\xi_a`$ fails there, and the drop in rank is 0. This
+     is consistent with part 2, but it does not prove that no other
+     mechanism exists.
+
+   *Checks* (criteria fixed before each run).
+   - Run 13 (window $`N=3`$, $`t=-17/10`$):
+     - $`\tau_1`$ and $`\tau_2`$ reduce to zero at random $`\eta`$;
+     - at $`\eta=0`$ they do not reduce, but lie in the window's torsion;
+     - they are independent modulo the relations, so they span the torsion.
+   - Run 14 ($`T=1/3`$):
+     - the period of $`\xi_1`$ over $`C_2`$ equals the prediction to 15
+       digits at $`p=1/7`$ and $`p=0.13+0.07i`$;
+     - the $`\psi`$-sums are constant in $`\varphi`$, at $`-6\pi^2`$, as the
+       frame identity requires;
+     - the other two generators give $`10^{-18}`$.
+     - the same for $`\xi_2`$ over $`C_1`$ (a prediction fixed before its
+       run): 15 digits, $`\psi`$-sums constant at $`3\pi^2`$, the others
+       $`10^{-20}`$. So the matrix of periods of $`(\xi_1,\xi_2)`$ on
+       $`(C_2,C_1)`$ is diagonal and nonsingular.
+     - Run 14 used $`u_1=9`$, for which the cycle passes through infinity
+       (above). Rerun on the corrected cycles ($`u_1=100`$ for $`C_2`$,
+       $`u_2=100`$ for $`C_1`$; `h3_cycle_periods`): the periods agree with
+       the prediction to $`10^{-9}`$, and $`|X_b|`$ stays above its lower bound
+       on a fine grid.
+   - Reviewed internally (review 13), with corrections:
+     - the cycles of the first version passed through infinity, now fixed
+       with an explicit lower bound;
+     - they meet $`G=0`$ along a 2-torus, and the descent now goes by
+       parity;
+     - the normalisation constants $`c_a`$;
+     - the place of the simple-torsion hypothesis, and "first order" in the
+       extension.
+
+     The review reproduced the periods to 12 digits with its own frame and
+     generators, the Cartan identity exactly for every $`T`$, and the
+     torsion span with its own window. Two of its own tolerance checks
+     failed on double-precision rounding, and its 30-digit rechecks passed.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

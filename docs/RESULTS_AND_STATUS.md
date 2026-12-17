@@ -106,8 +106,12 @@ reduces to the exactness of one form at $`\eta=0`$. Integration by parts
 certifies that exactness; no conceptual primitive was found. Every window
 form has at most a double pole at $`\eta=0`$ (a pinch count of its
 Mellin–Barnes form, transported by the box identity), so at the double pole
-the identities for $`z^{p\pm1}`$ follow from the one for $`z^p`$. All parts
-were reviewed internally, with corrections. So no frame of cycles
+the identities for $`z^{p\pm1}`$ follow from the one for $`z^p`$. The two
+extra classes the window finds at $`\eta=0`$ are $`\sigma_az^{p+1}w`$, with
+$`\sigma_a`$ the conformal factors of the two scaling generators. They come
+from two classes of $`H^3`$ at $`\eta=0`$, shown by explicit 3-cycles
+(Proposition J); that $`H^4`$ jumps is not proved. All parts were reviewed
+internally, with corrections. So no frame of cycles
 stays a basis against the three forms, and the double poles of their periods
 cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their full
 periods do determine the class).
