@@ -1075,6 +1075,13 @@ each run).
       - An earlier version attached $`\nu_0+n`$. The internal review
         corrected the sign. The bound and the counts over symmetric windows
         do not depend on it.
+      - In the window's normalisation the $`z_i`$ are the Lorentzian
+        $`x_{0i}^2`$, the negatives of the Euclidean squared distances. So
+        the window form's period is a constant depending only on the level
+        $`m`$, times $`(-1)^{|n|}`$, times the box, with
+        $`|n|=n_1+n_2+n_3+n_4`$. The pole
+        orders do not see the sign; ratios between forms do (part 10, run
+        20).
    3. *Its poles come from pinches.* In the one-fold Mellin–Barnes form with
       these indices, the poles at $`\eta=0`$ come only from pinches between
       left and right poles. A left pole of order $`a`$ meeting a right pole of
@@ -1369,9 +1376,9 @@ each run).
        most a simple pole, including its bookkeeping of near and far ends.
        The Lorentzian side enters through the box identity.
    - *What it does not settle.*
-     - The other hidden direction, $`F_3`$. Its double pole involves the
-       $`\eta^0`$ terms of the power periods and the $`\eta`$-derivatives of
-       the corner chains; neither is computed here.
+     - The other hidden direction, $`F_3`$. In the power basis its double
+       pole involves the $`\eta^0`$ terms of the power periods. Part 10
+       shows that it adds no condition at the double pole.
      - That the frame stays a basis in the full cohomology. Part 9 shows it
        for two of the three directions.
      - A proof. This is a check of a necessary condition, at two points.
@@ -1480,8 +1487,9 @@ each run).
    - *What it does not settle.*
      - The third direction. Its value at $`\eta=0`$ is
        $`F_3(0)=-d\log G\wedge\psi`$, with $`\psi`$ a primitive of $`Y`$ at
-       $`\eta=0`$. No explicit primitive is known (part 5), so its periods
-       are not computed.
+       $`\eta=0`$. No conceptual primitive is known (part 5). The window
+       gives an explicit one, but its periods on the tori are not computed.
+       Its double pole needs none of them (part 10).
      - Concentration for $`\eta\ne0`$, and with it whether the dimension
        there is exactly 3.
      - That the corner sums lie in the cycle lattice.
@@ -1509,6 +1517,146 @@ each run).
        pullback this agreed to $`3\times10^{-9}`$, which missed the review's
        own tolerance of $`10^{-9}`$; the excess is finite-difference noise.
        That failure is recorded.
+
+10. *The third direction at the double pole.*
+    - *Two functionals.* For a window form $`F`$ that does not depend on
+      $`\eta`$, let $`D_\Sigma(F)`$ be the $`\eta^{-2}`$ coefficient of its
+      Lorentzian period. Let $`D_T(F)=A(F)+A(g^*F)`$, the corner tori over both
+      edge pieces with the weights of part 8.
+      - Both vanish on forms exact at $`\eta=0`$.
+        - For $`D_T`$, the tori are closed at $`\eta=0`$.
+        - For $`D_\Sigma`$: if $`F=\nabla_0\chi`$, the Lorentzian period of
+          $`F`$ is $`-\eta`$ times that of $`d\log G\wedge\chi`$.
+          - That is a finite sum of window forms, so its pole is at most
+            double (part 6 holds at every level).
+          - The sum is at levels $`-1,0`$ when $`\chi`$ is built from the
+            window's integration-by-parts vectors, as everywhere here.
+          - A $`\chi`$ that is algebraic on the Baikov space always exists,
+            by Deligne's comparison.
+        - For $`D_T`$, Stokes is applied on the Baikov space, to part 9's
+          tori moved down there: $`\chi`$ can have poles at $`\nu=0`$ in
+          position space.
+      - Both vanish on the torsion: on $`\Sigma`$ because $`\tau_a`$ is exact
+        for $`\eta\ne0`$, and on the tori by part 9.
+      - So both are functionals on $`H^4`$ at $`\eta=0`$ modulo the torsion.
+        Condition 2 as a class identity makes them proportional.
+    - *The frame's third direction is among them.* $`F_3`$ has double pole
+      $`D_\Sigma(F_3(0))`$, with $`F_3(0)=-d\log G\wedge\psi`$.
+      - $`Y`$ is exact at $`\eta=0`$ by window relations, so $`\psi`$ is a
+        combination of the window's integration-by-parts vectors.
+      - So $`d\log G\wedge\psi`$ consists of window monomials, those already
+        in the relations.
+      - So the third direction needs no $`\eta^0`$ terms.
+      - Reduction into the five classes below is not automatic.
+        - $`F_3(0)`$ has 699 monomials, and 439 of them lie on the window's
+          boundary, where the window does not reduce in general: its
+          quotient at $`\eta=0`$ has dimension 942.
+        - It does reduce. At $`(p,t)=(3/10,-17/10)`$, $`N=3`$:
+          $`F_3(0)\equiv-\tfrac{169}{30}z^{p+1}w-\tfrac{12}{25}v_p-\tfrac{200}{51}\Phi_0`$,
+          modulo the window's relations and the torsion. The coefficients
+          at $`p=1/7`$ are $`-64/7`$, $`-9/49`$ and $`-140/17`$.
+        - Two certificates (699 and 1831 terms), at two primes (internal
+          review), differ only in the torsion.
+        - The coefficient of $`\Phi_0`$ is not zero, so this part is needed.
+      - So it suffices to check the proportionality on those five forms.
+    - *A spanning set* (run 19, criteria fixed before it).
+      - $`z^{p+1}w`$, $`v_p`$ and $`\Phi_0=z_1z_2\,z^pw`$, together with
+        $`\tau_1,\tau_2`$, span the window's five classes at $`\eta=0`$. This
+        holds in four windows: $`N=3`$ at three values of $`(p,t)`$, and
+        $`N=4`$.
+      - At random $`\eta`$, $`\Phi_0`$ lies in the span of the power forms:
+        no extra class.
+      - A first rule (run 18) looked for a third form with a double pole.
+        It found none: $`z_1`$ and $`z_2`$, whose pole bound is 2, lie in the
+        span of the other five. That is recorded as a failed selection.
+    - *The three conditions.*
+      - $`z^{p+1}w`$: the scalar identity $`4M[F]`$.
+      - $`v_p`$: part 8, which is exact in closed form on both sides.
+      - $`\Phi_0`$: $`D_\Sigma(\Phi_0)=0`$ by the pole bound (order at most 1).
+        $`D_T(\Phi_0)=0`$ because $`z_1z_2`$ vanishes at all four corners
+        (part 9's residue mechanism).
+      - Measured (run 19) at $`p=0.3`$ on the square at angle 1.1 and at
+        $`p=0.13+0.07i`$ at angle 2.1, with the tori on the grid $`n=12`$,
+        $`n_\xi=24`$:
+        - $`D_\Sigma(\Phi_0)/D_\Sigma(z^{p+1}w)`$ is $`7\times10^{-16}`$ and
+          $`2\times10^{-15}`$. The simple pole is not zero: $`-0.452`$ and
+          $`1.194+0.249i`$.
+        - The tubes give $`2\times10^{-12}`$ and $`4\times10^{-12}`$, and no
+          single torus exceeds $`3.1\times10^{-11}`$.
+      - Controls on the same code paths: $`z^pw`$ gives
+        $`c_0=M[z^p]/M[z^{p+1}]`$ on both sides.
+        - The tubes agree to $`2.5\times10^{-9}`$ and $`1.9\times10^{-9}`$.
+          On the function's default grid ($`n=8`$, $`n_\xi=16`$) it is
+          $`1.05\times10^{-8}`$ and $`5.1\times10^{-9}`$.
+        - The relabelling of `mb_box_general` agrees with
+          `box_power_period` to $`10^{-27}`$.
+      - The third direction on both sides. Part 8's ratio
+        $`R_\Sigma(p)=-(1+2p)/(2p^2)`$ for $`v_p`$ holds on both sides, and
+        $`\Phi_0`$ contributes nothing. So with the coefficients above,
+        $`D(F_3(0))/D(z^{p+1}w)`$ is $`-41/30`$ at $`p=3/10`$ and $`-47/14`$ at
+        $`p=1/7`$, on either side.
+    - *What it settles.* At the double pole, condition 2 as a class identity
+      imposes two conditions, the scalar identity and part 8's. Both hold.
+      - The frame's third direction adds none. Nor does any form that the
+        window reduces into these five classes: all the inner forms, and
+        for instance $`z_2^2z^pw`$ and $`z_2^3z^pw`$.
+      - So the double poles are consistent with the class identity in every
+        direction the window sees.
+    - *What it does not settle.*
+      - That the window's forms span $`H^4`$ at $`\eta=0`$.
+      - Anything beyond the double pole. The simple poles carry the
+        remainder $`R`$, which this frame does not constrain.
+      - A proof of condition 2.
+    - *Checks.* Criteria were fixed before runs 18, 19 and 20.
+      - The test runs `third_direction_check` with the window at $`N=3`$ and
+        the tori on a coarse grid, and separately the Mellin–Barnes value
+        for $`z_1z^pw`$, which has odd $`|n|`$.
+      - *The parity sign* (run 20). An unfinished internal review compared
+        $`D_\Sigma`$ for $`z_1z^pw`$ and $`z_2z^pw`$ by Mellin–Barnes with
+        the tubes. The magnitudes agreed and the signs did not. The cause
+        is the sign in part 6, step 2: the Mellin–Barnes box needs the
+        factor $`(-1)^{|n|}`$.
+        - Run 20 tested this on five forms with pole bound 2:
+          $`n=(1,0,0,0)`$, $`(0,0,0,1)`$, $`(2,0,0,0)`$, $`(3,0,0,0)`$ and
+          $`(0,0,2,0)`$. The prediction comes from the residue mechanism of
+          part 9, with the corner values $`z_1=s`$ at $`x_3`$, $`z_3=s`$ at
+          $`x_1`$ and $`z_4=t`$ at $`x_2`$. It gives
+          $`D(F)/D(z^{p+1}w)=s^kc_0/4`$ or $`tc_0/4`$.
+        - With the sign, Mellin–Barnes agrees with the prediction to
+          $`8\times10^{-15}`$ at both points, for all five forms. Without
+          it the odd forms are off by a factor $`-1`$. The tubes agree to
+          $`3.4\times10^{-9}`$ at $`p=0.3`$.
+        - The earlier comparisons used $`|n|=0`$ or $`|n|=2`$ only
+          ($`z^{p+1}w`$, $`z^pw`$, $`\Phi_0`$), so none of them changes.
+          `third_direction_check` now carries the sign.
+      - Reviewed internally (review 16), with corrections:
+        - the reduction of $`F_3(0)`$ into the five classes, which the text
+          had taken for granted (now checked, above);
+        - the grid of run 19's tube values;
+        - "every window form" in what it settles;
+        - the level of $`\chi`$ in the exactness argument.
+      - The review's own checks:
+        - window ranks in three windows, and that the five classes are the
+          span of the inner forms;
+        - $`F_3(0)`$'s coordinates exactly, at two primes;
+        - its own Mellin–Barnes evaluator, which agrees with
+          `mb_box_general` to $`2\times10^{-30}`$.
+      - The review's checks of the sign, independent of the tubes:
+        - eight window relations at $`\eta=0.137`$, each with terms of both
+          parities, vanish to $`3\times10^{-31}`$ with the sign, and are off
+          by order 1 without it;
+        - the exact window coordinates of $`z_1z^pw`$ and $`z_2z^pw`$ force
+          $`13/12`$ and $`221/120`$ at $`(p,s,t)=(0.3,-1,-1.7)`$, and
+          Mellin–Barnes gives both to $`10^{-14}`$;
+        - at a third point ($`p=0.21+0.05i`$, angle 1.7) it checked new forms:
+          $`z_2^3`$, $`z_3`$ and $`z_4^3`$ (odd), and $`z_2^2`$ (even), against
+          $`t^3c_0/4`$, $`sc_0/4`$, $`t^3c_0/4`$ and $`t^2c_0/4`$.
+          Mellin–Barnes agrees to $`2\times10^{-14}`$, and the tubes to
+          $`3\times10^{-8}`$.
+      - One of the review's own criteria failed. Rerun on the function's
+        default grid, the $`c_0`$ control gave $`1.05\times10^{-8}`$ against
+        its $`5\times10^{-9}`$. The quoted values are from run 19's finer
+        grid, where they reproduce.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

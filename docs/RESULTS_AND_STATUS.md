@@ -119,7 +119,9 @@ the double pole, in one direction the power forms cannot see, is satisfied.
 The subleading Mellin–Barnes coefficients equal the corner tori's periods of
 the explicit forms $`v_q`$, to a few $`10^{-9}`$ at two points and in closed
 form. This re-expresses the two end terms of CUSP_LOCAL_MODEL section 11.
-The other hidden direction is not computed; $`v_{p-1}`$ and $`v_p`$ are
+The other hidden direction adds no condition at the double pole. With the
+torsion, $`z^{p+1}w`$, $`v_p`$ and $`z_1z_2\,z^pw`$ span the window's classes
+at $`\eta=0`$, and both sides vanish on the last. $`v_{p-1}`$ and $`v_p`$ are
 independent in the full cohomology at $`\eta=0`$. All parts were reviewed
 internally, with corrections. So no frame of cycles
 stays a basis against the three forms, and the double poles of their periods

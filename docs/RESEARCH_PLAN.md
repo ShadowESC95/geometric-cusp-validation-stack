@@ -97,9 +97,10 @@ genuine: compact cycles at $`\eta=0`$ pair nonzero with it, so $`H^4`$ has
 dimension at least 4 there. Whether that is a jump depends on concentration
 for $`\eta\ne0`$. In the saturated frame, the necessary
 condition of the class identity at the double pole is satisfied in one of
-the two hidden directions (to a few $`10^{-9}`$ at two points); the other
-needs the $`\eta^0`$ terms and the $`\eta`$-derivatives of the corner
-chains.
+the two hidden directions (to a few $`10^{-9}`$ at two points). The other
+adds no condition there: modulo $`z^{p+1}w`$, $`v_p`$ and the torsion it
+is a nonzero multiple of a form on which both sides vanish. What remains beyond the double pole is the remainder's simple
+pole.
 
 Every new step is prototyped outside the repository first, with its pass
 criteria written down before it is run (see

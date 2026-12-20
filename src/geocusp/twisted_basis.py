@@ -1001,3 +1001,103 @@ def corner_torus_period_matrix(p=0.3, angle: float = 1.1, region: str = "--", n:
             "singular_values": [float(x / sv[0]) for x in sv],
             "null_vector_error": float(np.max(np.abs(null - ref)) / np.max(np.abs(ref))),
             "z^(p+1)_periods": {k: P[("", "z^(p+1)")] for k, P in ends.items()}}
+
+
+def window_box(n, eta, p, S, T, K: int = 60):
+    """(-1)^|n| times the Euclidean box with indices nu0 - n, nu0 = (1+p, 1-p, 1+p, 1-p), in D = 4 + 2 eta (x13^2 = S,
+    x24^2 = T > 0; relabelled to (nu2, nu3, nu4, nu1) with (T, S) when T > S). At level 0 it is proportional, with one
+    constant for every n, to the Lorentzian period of the window form z^p z^n w (GATE_6_PROOF, part 6 step 2). The sign
+    (-1)^|n|, |n| = n1 + n2 + n3 + n4, is there because the window z_i are the Lorentzian x0i^2, the negatives of the
+    Euclidean squared distances (part 10, run 20)."""
+    p = mp.mpmathify(p)
+    nu = tuple((1 + p, 1 - p, 1 + p, 1 - p)[i] - n[i] for i in range(4))
+    sign = (-1) ** sum(n)
+    if T < S:
+        return sign * mb_box_general(nu, 4 + 2 * eta, S, T, K=K)
+    return sign * mb_box_general((nu[1], nu[2], nu[3], nu[0]), 4 + 2 * eta, T, S, K=K)
+
+
+def third_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int = 8, nxi: int = 16,
+                          window=("3/10", "-17/10", 3), mb: bool = True, dps: int = 30, tubes: bool = True) -> dict:
+    """The frame's third direction at the double pole (GATE_6_PROOF, "The Baikov frame", part 10).
+
+    Window (if `window` = (p, t, N) is given; s = -1, eta = 0, large prime): the ranks of z^(p+1) w, v_(p-1), v_p, tau_1,
+    tau_2 (4: the relation Y) and with Phi0 = z1 z2 z^p w added (5: Phi0 spans the remaining class), and at a random eta
+    the rank of the three frame forms with Phi0 (3: no extra class). Tubes: D_T(F) = A(F) + A(g^* F) over both edge
+    pieces (near torus + half the far tori; g^*: I_j -> I_(j+2)) for z^(p+1) w, z^p w and Phi0, divided by the first,
+    and the largest single-torus ratio for Phi0. Mellin-Barnes (if mb): the eta^-2 and eta^-1 coefficients of
+    `window_box` (with the sign (-1)^|n|), fitted from eta = 4e-3 .. 2.5e-4, for
+    the same forms and for z1 z^p w (odd |n|), divided by the eta^-2 coefficient of z^(p+1) w. Prediction: both sides
+    give c_0 = M[z^p]/M[z^(p+1)] for z^p w and 0 for Phi0 (the pole bound on one side, the corner values on the other),
+    and Mellin-Barnes gives s c_0/4 for z1 z^p w (z1 = s at x3 only; run 20). The quoted tube values used n = 12,
+    nxi = 24. `tubes` = False skips the tori; s and t of the square are returned."""
+    from fractions import Fraction
+
+    import flint
+    import numpy as np
+
+    from . import lorentzian_cusp as lc
+    from . import lorentzian_edges as le
+    from . import twisted_cycle as tc
+
+    phi = (1, 1, 0, 0)
+    out = {}
+    if window is not None:
+        P, Tw, N = window
+        q = IBP_PRIMES[1]
+        fo, tf = first_order_forms(p=P, s="-1", t=Tw), torsion_forms(p=P, s="-1", t=Tw)
+        forms = {"w1": fo["omega1"], "v-1": fo["v-1"], "v0": fo["v0"], "tau1": tf["tau1"], "tau2": tf["tau2"],
+                 "Phi0": {phi: Fraction(1)}}
+
+        def rank(eta, names):
+            res = ibp_window(N=N, eta=eta, p=P, s="-1", t=Tw, forms=forms)["form_residues"]
+            cols = sorted(set().union(*[set(res[k]) for k in names]))
+            M = flint.nmod_mat(len(names), max(len(cols), 1), q)
+            for i, k in enumerate(names):
+                for c, v in res[k].items():
+                    M[i, cols.index(c)] = v
+            return M.rank()
+
+        names = ["w1", "v-1", "v0", "tau1", "tau2"]
+        out["window"] = {"rank_five": rank("0", names), "rank_with_Phi0": rank("0", names + ["Phi0"]),
+                         "rank_random_eta": rank("random", ["w1", "v-1", "v0", "Phi0"])}
+    Z, X = lc.real_square_twistors(region, angle)
+    s = complex(le.msq(X[2] - X[0])).real
+    t = complex(le.msq(X[3] - X[1])).real
+    out["s"], out["t"] = s, t
+    F = {"w1": {(-1, 1, -1, 1): s / t}, "z^p": {(0, 0, 0, 0): 1.0}, "Phi0": {phi: 1.0}}
+    gperm = lambda m: (m[2], m[3], m[0], m[1])
+    W = {}
+    for k, f in (F.items() if tubes else ()):
+        for pre, perm in (("", lambda m: m), ("g", gperm)):
+            W[(pre, k)] = (lambda L, I, f=f, perm=perm: sum(c * np.prod([I[i] ** perm(m)[i] for i in range(4)])
+                                                            for m, c in f.items()) * np.exp(p * L))
+    if tubes:
+        ends = {"N": tc.near_end_lifted_periods(ps=(), n=n, nxi=nxi, region=region, angle=angle, general=W)["general"]}
+        for c in (1, 2):
+            ends[f"F{c}"] = tc.far_end_lifted_periods(c, ps=(), n=n, nxi=nxi, region=region, angle=angle,
+                                                      general=W)["general"]
+        A = {key: ends["N"][key] + (ends["F1"][key] + ends["F2"][key]) / 2 for key in W}
+        At = {k: A[("", k)] + A[("g", k)] for k in F}
+        out["tubes"] = {"z^p": At["z^p"] / At["w1"], "Phi0": At["Phi0"] / At["w1"],
+                        "Phi0_single_torus_max": max(abs(ends[k][(pre, "Phi0")] / ends[k][(pre, "w1")])
+                                                     for k in ends for pre in ("", "g"))}
+    pm = mp.mpmathify(p)
+    out["c_0"] = complex(mp.sin(mp.pi * pm) / (mp.pi * pm) / (mp.sin(mp.pi * (pm + 1)) / (mp.pi * (pm + 1))))
+    if mb:
+        with mp.workdps(dps):
+            S, T = mp.mpf(-s), mp.mpf(-t)
+
+            def box(m, eta):
+                return window_box(m, eta, pm, S, T)
+
+            etas = [mp.mpf(e) for e in ("4e-3", "2e-3", "1e-3", "5e-4", "2.5e-4")]
+            V = mp.matrix([[e ** k for k in range(5)] for e in etas])
+            co = {}
+            for k, f in dict(F, z1={(1, 0, 0, 0): 1.0}).items():
+                vals = [e ** 2 * sum(c * box(m, e) for m, c in f.items()) for e in etas]
+                sol = mp.lu_solve(V, mp.matrix(vals))
+                co[k] = (complex(sol[0]), complex(sol[1]))
+            out["mellin_barnes"] = {"z^p": co["z^p"][0] / co["w1"][0], "Phi0": co["Phi0"][0] / co["w1"][0],
+                                    "Phi0_simple_pole": co["Phi0"][1] / co["w1"][0], "z1": co["z1"][0] / co["w1"][0]}
+    return out

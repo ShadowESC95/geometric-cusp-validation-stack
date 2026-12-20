@@ -1,3 +1,4 @@
+import mpmath as mp
 import sympy as sp
 
 from geocusp import twisted_basis as tb
@@ -241,3 +242,24 @@ def test_corner_tori_see_the_torsion_at_eta_zero():
     sv = r["singular_values"]
     assert sv[3] > 1e-3 and sv[4] < 1e-5 and r["null_vector_error"] < 1e-5
     assert min(abs(v) for v in r["z^(p+1)_periods"].values()) > 0.1     # nonzero: the tau periods are not zero
+
+
+def test_third_direction_at_the_double_pole():
+    """Part 10: Phi0 = z1 z2 z^p w spans, with z^(p+1) w, v_p and the torsion, the window's classes at eta = 0, and both
+    double-pole functionals vanish on it (the pole bound; the corner values), while z^p w gives c_0 on the tube side.
+    Criteria fixed before run 19 (there 1e-6, measured 1e-11; Mellin-Barnes side there, 1e-15); here a coarse grid, the
+    window N = 3 and no Mellin-Barnes fit."""
+    r = tb.third_direction_check(p=0.3, n=6, nxi=12, mb=False)
+    assert r["window"] == {"rank_five": 4, "rank_with_Phi0": 5, "rank_random_eta": 3}
+    assert abs(r["tubes"]["z^p"] / r["c_0"] - 1) < 1e-5
+    assert abs(r["tubes"]["Phi0"]) < 1e-6 and r["tubes"]["Phi0_single_torus_max"] < 1e-6
+
+def test_window_box_parity_sign():
+    """Part 10, run 20: Mellin-Barnes boxes represent window forms with the sign (-1)^|n|. At p = 0.3, s = -1 the exact
+    window coordinates force D(z1 z^p w)/D(z^(p+1) w) = s c_0/4 = 13/12 (review 16); here from one eta = 1e-4 (error
+    O(eta)) at t = -1/5. Without the sign the ratio would be -13/12."""
+    with mp.workdps(25):
+        eta, S, T = mp.mpf("1e-4"), mp.mpf(1), mp.mpf("0.2")
+        z1 = tb.window_box((1, 0, 0, 0), eta, "0.3", S, T, K=30)
+        w1 = 5 * tb.window_box((-1, 1, -1, 1), eta, "0.3", S, T, K=30)
+        assert abs(z1 / w1 / (mp.mpf(13) / 12) - 1) < 1e-3
