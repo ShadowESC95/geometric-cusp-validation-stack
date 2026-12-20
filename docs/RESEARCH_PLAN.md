@@ -94,8 +94,10 @@ dependence to the exactness of one form at $`\eta=0`$ (certified by
 integration by parts, not explained). The window's torsion at $`\eta=0`$
 comes from two classes of $`H^3`$ that exist there (Proposition J). It is
 genuine: compact cycles at $`\eta=0`$ pair nonzero with it, so $`H^4`$ has
-dimension at least 4 there. Whether that is a jump depends on concentration
-for $`\eta\ne0`$. In the saturated frame, the necessary
+dimension at least 4 there. It is a jump: for $`2\eta\notin\mathbb Z`$ the
+cohomology is concentrated in degree 4 with dimension 3 (Proposition K,
+from the non-resonance at infinity). The dimension at $`\eta=0`$ is at least
+4; its exact value is open. In the saturated frame, the necessary
 condition of the class identity at the double pole is satisfied in one of
 the two hidden directions (to a few $`10^{-9}`$ at two points). The other
 adds no condition there: modulo $`z^{p+1}w`$, $`v_p`$ and the torsion it

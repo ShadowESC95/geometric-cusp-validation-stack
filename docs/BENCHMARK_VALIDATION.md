@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **706 pytest tests and 63 example groups**. This page says how
+The suite has **707 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce

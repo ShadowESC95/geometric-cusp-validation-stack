@@ -18,7 +18,10 @@ homology. Two facts about the Baikov form of the integral are computed here.
    D/2 - nu_i - nu_(i+1) = eta; the normalised volume is 3; and U + F is Newton non-degenerate for S, T > 0
    (an internal review's computation). The relation beta_1 + beta_2 = -2 is what makes the last facet value
    exactly eta, so the resonance sits at eta = 0. G restricted to {z_i = z_(i+1) = 0} is a perfect square:
-   the quadric is tangent to those planes along the images of the edges.
+   the quadric is tangent to those planes along the images of the edges. For the Baikov space itself the dimension
+   is proved directly (GATE_6_PROOF, part 11, Proposition K): for 2 eta not an integer and every p, the cohomology
+   is concentrated in degree 4 and has dimension chi = 3, because the local system is acyclic near the hyperplane at
+   infinity, whose monodromy is exp(-4 pi i eta) (`infinity_vanishing_data`).
 
 2. The double pole for every power. With the Euclidean one-fold Mellin-Barnes representation of the box with
    indices nu = (1+q, 1-q, 1+q, 1-q) (x13^2 = S, x24^2 = T, |nu| = 4),
@@ -1100,4 +1103,72 @@ def third_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int 
                 co[k] = (complex(sol[0]), complex(sol[1]))
             out["mellin_barnes"] = {"z^p": co["z^p"][0] / co["w1"][0], "Phi0": co["Phi0"][0] / co["w1"][0],
                                     "Phi0_simple_pole": co["Phi0"][1] / co["w1"][0], "z1": co["z1"][0] / co["w1"][0]}
+    return out
+
+
+def infinity_vanishing_data() -> dict:
+    """The exact data behind Proposition K (GATE_6_PROOF, "The Baikov frame", part 11), for symbolic s, t.
+
+    G_2, G_1, G_0 are the homogeneous parts of G; Gbar = G_2 + Z0 G_1 + Z0^2 G_0 is its closure in P^4. Returned: the rank
+    of G_2 and whether its kernel is (1,1,1,1) (the vertex P of the cone at infinity), G_1(P), det Gbar, the determinants
+    of the conics {G_2 = 0, Z_i = 0}, the discriminants of G_2 on {Z_1 = Z_3 = 0} and {Z_2 = Z_4 = 0}, for each adjacent
+    pair the discriminant (zero), the double root h and dG_2/dZ_i, dG_2/dZ_(i+1) at h, the rank of Gbar restricted to
+    {Z_i = Z_(i+1) = 0} (1: a perfect square, 16 Gbar = (s t Z0 - t Z3 - s Z4)^2 for i = 1) and its factored form, the
+    values G_2(e_l), and the Euler characteristics of the sixteen strata Q_S = {G = 0, z_i = 0 (i in S)} with chi(U_B) = -sum (-1)^|S| chi(Q_S).
+    A quadric of rank r in P^n has chi = (n - r + 1) + chi(smooth quadric in P^(r-1)); ranks are generic ranks, and
+    every determinant above is a constant times powers of s, t and s + t."""
+    import itertools
+
+    s, t = sp.symbols("s t")
+    G, z = baikov_gram(s, t)
+    Z0, Z = sp.Symbol("Z0"), sp.symbols("Z1:5")
+    terms = sp.Poly(G, *z).terms()
+
+    def part(d, v):
+        return sum(c * sp.prod([x ** e for x, e in zip(v, m)]) for m, c in terms if sum(m) == d)
+
+    def qmat(expr, v):
+        return sp.Matrix(len(v), len(v), lambda i, j: sp.diff(expr, v[i], v[j]) / 2)
+
+    G2, G1 = part(2, Z), part(1, Z)
+    Gbar = sp.expand(G2 + Z0 * G1 + Z0 ** 2 * part(0, Z))
+    M2 = qmat(G2, Z)
+    ker = M2.nullspace()
+    out = {"rank_G2": M2.rank(), "kernel_is_P": len(ker) == 1 and all(sp.simplify(k / ker[0][0] - 1) == 0 for k in ker[0]),
+           "G1_at_P": sp.factor(G1.subs({x: 1 for x in Z})), "det_Gbar": sp.factor(qmat(Gbar, (Z0,) + Z).det()),
+           "conic_dets": [sp.factor(M2.extract([j for j in range(4) if j != i], [j for j in range(4) if j != i]).det())
+                          for i in range(4)],
+           "lines": {}, "corner_values": [sp.factor(G2.subs({Z[k]: int(k == l) for k in range(4)})) for l in range(4)]}
+    for i, j in [(0, 2), (1, 3), (0, 1), (1, 2), (2, 3), (3, 0)]:
+        a, b = [k for k in range(4) if k not in (i, j)]
+        bq = sp.expand(G2.subs({Z[i]: 0, Z[j]: 0}))
+        A, B, C = bq.coeff(Z[a], 2), bq.coeff(Z[a], 1).coeff(Z[b], 1), bq.coeff(Z[b], 2)
+        entry = {"discriminant": sp.factor(B ** 2 - 4 * A * C), "end_coefficients": (sp.factor(A), sp.factor(C))}
+        if (j - i) % 2:
+            h = {Z[i]: 0, Z[j]: 0, Z[a]: -B, Z[b]: 2 * A}
+            entry["double_root"] = (sp.factor(-B), sp.factor(2 * A))
+            entry["derivatives"] = (sp.factor(sp.diff(G2, Z[i]).subs(h)), sp.factor(sp.diff(G2, Z[j]).subs(h)))
+            plane = sp.expand(Gbar.subs({Z[i]: 0, Z[j]: 0}))
+            entry["plane_rank"] = qmat(plane, (Z0, Z[a], Z[b])).rank()
+            entry["plane_form"] = sp.factor(plane)
+        out["lines"][(i + 1, j + 1)] = entry
+
+    def chi_proj(r, n):
+        return n + 1 if r == 0 else (n - r + 1) + ((r - 1) if (r - 1) % 2 == 0 else r)
+
+    chis, total = {}, 0
+    for S in itertools.chain.from_iterable(itertools.combinations(range(4), k) for k in range(5)):
+        free = [k for k in range(4) if k not in S]
+        g = sp.expand(G.subs({z[k]: 0 for k in S}))
+        if not free:
+            c = int(g == 0)
+        else:
+            Y = sp.symbols(f"Y0:{len(free) + 1}")
+            PG = sp.Poly(g, *[z[k] for k in free])
+            gh = sum(cf * Y[0] ** (2 - sum(e)) * sp.prod([Y[n + 1] ** e[n] for n in range(len(free))]) for e, cf in PG.terms())
+            g2 = sum(cf * sp.prod([Y[n + 1] ** e[n] for n in range(len(free))]) for e, cf in PG.terms() if sum(e) == 2)
+            c = chi_proj(qmat(gh, Y).rank(), len(free)) - chi_proj(qmat(g2, Y[1:]).rank(), len(free) - 1)
+        chis[tuple(k + 1 for k in S)] = c
+        total -= (-1) ** len(S) * c
+    out["chi_strata"], out["chi"] = chis, total
     return out

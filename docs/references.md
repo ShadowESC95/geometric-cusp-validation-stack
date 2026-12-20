@@ -105,6 +105,10 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 65. R. Britto, F. Cachazo, B. Feng, *Generalized unitarity and one-loop amplitudes in N=4 super-Yang-Mills*, Nucl. Phys. B 725 (2005) 275, arXiv:hep-th/0412103. The quadruple-cut points, whose light cones are the set z = -1 of Proposition S.
 66. J. M. Drummond, J. Henn, V. A. Smirnov, E. Sokatchev, *Magic identities for conformal four-point integrals*, JHEP 01 (2007) 064, arXiv:hep-th/0607160. Dual conformal invariance of the box integrals.
 
+67. A. A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982), section 4.1: Artin's vanishing theorem for perverse sheaves on affine varieties (Théorème 4.1.1) and the t-exactness of quasi-finite affine morphisms. Used in Proposition K (GATE_6_PROOF, part 11).
+
+68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10 and 11 of GATE_6_PROOF.
+
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are
 capability mappings, not tools used for the cusp calculation.

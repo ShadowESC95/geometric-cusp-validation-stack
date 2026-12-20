@@ -112,8 +112,11 @@ $`\sigma_a`$ the conformal factors of the two scaling generators. They come
 from two classes of $`H^3`$ at $`\eta=0`$, shown by explicit 3-cycles
 (Proposition J). They are genuine classes: the corner tori are compact
 cycles at $`\eta=0`$ on which they have nonzero periods, so $`H^4`$ has
-dimension at least 4 there. That is a jump if the dimension is 3 for
-$`\eta\ne0`$, which is not proved. In the saturated frame,
+dimension at least 4 there. For $`2\eta\notin\mathbb Z`$ and every $`p`$ the
+cohomology is concentrated in degree 4 with dimension 3 (Proposition K: the
+local system is acyclic near the hyperplane at infinity, whose monodromy is
+$`e^{-4\pi i\eta}`$; exact data). So $`H^4`$ jumps at $`\eta=0`$, to dimension
+at least 4; the exact dimension is open. In the saturated frame,
 the necessary condition that the class identity of condition 2 imposes at
 the double pole, in one direction the power forms cannot see, is satisfied.
 The subleading Mellin–Barnes coefficients equal the corner tori's periods of

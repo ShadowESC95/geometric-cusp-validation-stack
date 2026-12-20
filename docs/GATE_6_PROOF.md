@@ -1205,11 +1205,8 @@ each run).
 
    *Does the cohomology jump?*
    - *In degree 3.* At $`\eta=0`$, $`H^3\ne0`$: part 2 shows it.
-     - For non-resonant exponents the twisted cohomology is expected to be
-       concentrated in degree 4, as it is for GKZ systems with non-resonant
-       parameters.
-     - That would make this a jump. For this Baikov complement it is not
-       proved here.
+     - For $`2\eta\notin\mathbb Z`$ the twisted cohomology is concentrated
+       in degree 4 (part 11, Proposition K). So $`H^3`$ jumps at $`\eta=0`$.
    - *In degree 4.* The window's two extra classes at $`\eta=0`$ are genuine
      if $`\tau_a`$ is not exact at $`\eta=0`$, that is, if $`\xi_a`$ has no
      closed extension to first order in $`\eta`$.
@@ -1223,14 +1220,22 @@ each run).
      - That is consistent with every window ($`N=2,3,4`$, other window
        shapes, an extra level, exact over $`\mathbb Q`$). The window's 5 is an
        upper bound.
-     - None of these three conditions is proved here (part 9 makes two of
-       them unnecessary). The Baikov complement
-       is very affine, so generic vanishing applies for generic exponents.
-       The family $`(p,\eta)`$ is a special locus, though, and the resonance
-       at $`\eta=0`$ is exactly such a special point.
+     - None of these three conditions is proved in this part.
+       - Part 9 makes two of them unnecessary.
+       - Part 11 proves the first for $`2\eta\notin\mathbb Z`$. It fails at
+         integer $`\eta\ne0`$, because multiplication by $`G`$ identifies
+         the cohomology at $`\eta`$ and $`\eta+1`$.
+       - Generic vanishing would not have been enough. The family
+         $`(p,\eta)`$ is a special locus, and the resonance at $`\eta=0`$ is
+         exactly such a special point. Part 11 uses the non-resonance at
+         infinity instead.
      - Part 9 proves directly, from compact cycles at $`\eta=0`$, that
        $`\tau_a`$ is not exact there. The jump then needs only that the
        dimension is 3 for $`\eta\ne0`$.
+     - Part 11 proves that, for $`2\eta\notin\mathbb Z`$ and every $`p`$
+       (Proposition K). So $`H^4`$ jumps at $`\eta=0`$. The other two
+       conditions are not needed for that. $`H^2=0`$ at $`\eta=0`$ would
+       give dimension at least 5 there. No upper bound is proved.
    - *The diagnostic runs.* With the perturbed exponents of the diagnostic
      runs the forms are not invariant under the stabiliser. The
      construction of $`\xi_a`$ fails there, and the drop in rank is 0. This
@@ -1491,7 +1496,7 @@ each run).
        gives an explicit one, but its periods on the tori are not computed.
        Its double pole needs none of them (part 10).
      - Concentration for $`\eta\ne0`$, and with it whether the dimension
-       there is exactly 3.
+       there is exactly 3. Part 11 proves both for $`2\eta\notin\mathbb Z`$.
      - That the corner sums lie in the cycle lattice.
    - *Checks* (criteria fixed before each run; `corner_torus_period_matrix`).
      - Run 16: on $`N`$ and $`F`$ the ratios match closed forms, to
@@ -1657,6 +1662,198 @@ each run).
         default grid, the $`c_0`$ control gave $`1.05\times10^{-8}`$ against
         its $`5\times10^{-9}`$. The quoted values are from run 19's finer
         grid, where they reproduce.
+
+11. *The jump in $`H^4`$: concentration for $`2\eta\notin\mathbb Z`$.*
+
+    **Proposition K.** For every $`p`$ and every $`\eta`$ with
+    $`2\eta\notin\mathbb Z`$, the twisted cohomology of the Baikov space
+    $`U_B=\{G\prod z_i\ne0\}\subset\mathbb C^4`$, with the twist
+    $`G^{\eta-1/2}\prod z_i^{\beta_i}`$, is concentrated in degree 4, and
+    $`\dim H^4=\chi(U_B)=3`$.
+
+    *Corollary (the jump).* $`\dim H^4`$ is 3 for $`0<|\eta|<\tfrac12`$, and at
+    least 4 at $`\eta=0`$ (part 9). So $`H^4`$ jumps at $`\eta=0`$, and so
+    does $`H^3`$ (Proposition J).
+    - Of part 7's three conditions, this is the one that was left.
+    - The other two ($`H^2=0`$ at $`\eta=0`$, and torsion of order $`\eta`$)
+      are not needed for the jump: part 9 shows directly that $`\tau_a`$ is
+      not exact at $`\eta=0`$.
+
+    *Proof.* By Deligne's comparison theorem (Deligne, LNM 163, chapter II)
+    it is enough to prove this for the local system $`L`$ of the twist.
+    - $`L`$ has monodromy $`e^{2\pi i\beta_i}`$ about $`z_i=0`$ and
+      $`\lambda_G=e^{2\pi i(\eta-1/2)}`$ about $`G=0`$.
+    - The flat sections of $`\nabla_\eta`$ have the inverse monodromies.
+      The conditions below are invariant under inversion.
+
+    1. *Reduction to infinity.* Let $`i':U_B\to\mathbb C^4`$ and
+       $`\iota:\mathbb C^4\to\mathbb P^4`$ be the inclusions, and put
+       $`F=Ri'_*L`$.
+       - $`F[4]`$ is perverse: $`L[4]`$ is perverse, and $`i'`$ (the
+         complement of a hypersurface) is affine and quasi-finite
+         (Beilinson–Bernstein–Deligne, section 4.1).
+       - $`\mathbb C^4`$ is affine. So $`H^k(\mathbb C^4,F[4])=0`$ for
+         $`k>0`$ (Artin's vanishing theorem for perverse sheaves,
+         Beilinson–Bernstein–Deligne, Théorème 4.1.1), and
+         $`H^k_c(\mathbb C^4,F[4])=0`$ for $`k<0`$ (its dual).
+       - Suppose the stalks of $`R\iota_*F`$ vanish at every point of the
+         hyperplane at infinity $`H`$. Then $`R\iota_*F=\iota_!F`$, so
+         $`H^k(U_B,L)=H^k(\mathbb C^4,F)=H^k_c(\mathbb C^4,F)`$ for every
+         $`k`$, and both vanishing statements apply.
+       - So $`H^k(U_B,L)=0`$ for $`k\ne4`$, and $`\dim H^4=\chi(U_B)`$.
+    2. *The stalks at infinity.* The stalk at $`h\in H`$ is the cohomology
+       of $`L`$ on $`B_h\cap U_B`$, for small balls $`B_h`$.
+       - Along $`H`$, $`G`$ has order $`-2`$ and each $`z_i`$ order $`-1`$,
+         and $`\sum\beta_i=-4`$. So the monodromy about $`H`$ is
+         $`\lambda_H=e^{2\pi i(1-2\eta-\sum\beta_i)}=e^{-4\pi i\eta}`$. It is
+         not 1 exactly when $`2\eta\notin\mathbb Z`$.
+       - *Product points.* Suppose there are coordinates $`(a,y)`$ near $`h`$
+         with $`H=\{a=0\}`$, and every other divisor through $`h`$ defined
+         by an equation in $`y`$ alone.
+         - Then $`B_h\cap U_B`$ is a punctured disc times a space $`W`$, and
+           $`L`$ is an exterior product.
+         - By Künneth its cohomology is that of the punctured disc with
+           monodromy $`\lambda_H`$, tensored with that of $`W`$.
+         - It vanishes, because $`\lambda_H\ne1`$.
+       - *Every point of $`H`$ except five is a normal-crossing point* of
+         $`H`$, the coordinate hyperplanes and $`\bar G`$ (the closure of
+         $`G=0`$), so a product point. This rests on run 21's exact data,
+         valid whenever $`st(s+t)\ne0`$:
+         - $`\bar G`$ is a smooth quadric (rank 5). Its trace on $`H`$ is
+           the cone $`G_2=0`$, of rank 3, with vertex
+           $`P=[0:1:1:1:1]`$. So $`\bar G`$ is transversal to $`H`$ except at
+           $`P`$.
+         - The conics $`\{G_2=0,\ Z_i=0\}`$ are smooth.
+         - On $`\{Z_1=Z_3=0\}`$ and $`\{Z_2=Z_4=0\}`$, $`G_2`$ has two simple
+           roots.
+         - On each adjacent line $`\{Z_i=Z_{i+1}=0\}`$ it has one double root
+           $`h_{i,i+1}`$, the edge's point at infinity. It is where the
+           quadric's tangency to the plane $`z_i=z_{i+1}=0`$, along the image
+           of the edge, reaches infinity.
+         - The four coordinate points are not on $`\bar G`$.
+       - *The edge points $`h_{i,i+1}`$.* $`\bar G`$ restricted to
+         $`\{Z_i=Z_{i+1}=0\}`$ is the square of a linear form $`\lambda`$
+         that is not a multiple of $`Z_0`$. For $`i=1`$,
+         $`16\bar G=(stZ_0-tZ_3-sZ_4)^2`$ there, and similarly for the other
+         three (`infinity_vanishing_data`).
+         - So near $`h`$, in an affine chart,
+           $`\bar G=\lambda^2+Z_iA+Z_{i+1}B`$. Up to one nonzero factor,
+           $`A(h)`$ and $`B(h)`$ are $`\partial G_2/\partial Z_i(h)`$ and
+           $`\partial G_2/\partial Z_{i+1}(h)`$.
+         - These are $`\pm st^2(s+t)/32`$ or $`\pm s^2t(s+t)/32`$, never 0.
+         - In the coordinates $`(a,\,Z_iA,\,Z_{i+1}B,\,\lambda)`$ the
+           configuration is $`H`$ times
+           $`\{b'=0\}\cup\{c'=0\}\cup\{\lambda^2+b'+c'=0\}`$: a product point.
+       - *The vertex $`P`$.* No coordinate hyperplane passes through $`P`$.
+         - $`\bar G`$ is smooth at $`P`$ and tangent to $`H`$, with
+           $`\partial\bar G/\partial Z_0(P)=G_1(1,1,1,1)=-st(s+t)/4\ne0`$.
+         - Its restriction to $`H`$ has a nondegenerate critical point at
+           $`P`$: $`G_2`$ has rank 3, with kernel $`P`$.
+         - By the Morse lemma there are coordinates near $`P`$ with
+           $`H=\{z_0=0\}`$ and
+           $`\bar G=\text{unit}\cdot(z_0-x_1^2-x_2^2-x_3^2)`$.
+         - That model is invariant under
+           $`t\cdot(z_0,x)=(t^2z_0,tx)`$, with finite stabilisers ($`\pm1`$ on
+           $`x=0`$). A generic orbit circle winds twice about each divisor,
+           so its monodromy is $`(\lambda_H\lambda_G)^2=e^{-4\pi i\eta}`$. On
+           the orbits with stabiliser $`\pm1`$ the monodromy is a square root
+           of that.
+         - If it is not 1, every orbit circle has nontrivial monodromy. The
+           Leray sequence of the (proper) quotient by the circle then gives
+           zero.
+         - The weighted balls are cofinal, so the stalk at $`P`$ vanishes.
+    3. *The Euler characteristic.* By inclusion–exclusion over the coordinate
+       strata,
+       $`\chi(U_B)=-\sum_S(-1)^{|S|}\chi(Q_S)`$, with
+       $`Q_S=\{G=0\}\cap\{z_i=0,\ i\in S\}`$.
+       - Each $`\chi(Q_S)`$ is the closure's minus that of its part at
+         infinity. Both are read from exact ranks: a quadric of rank $`r`$ in
+         $`\mathbb P^n`$ has $`\chi=(n-r+1)+\chi_r`$, where $`\chi_r`$ is the
+         Euler characteristic of a smooth quadric in $`\mathbb P^{r-1}`$.
+       - The values:
+         - $`Q_\emptyset`$: 1;
+         - $`Q_i`$: 1 (cones with vertex at a corner);
+         - $`Q_{i,i+1}`$: 1 (double lines);
+         - $`Q_{13}`$, $`Q_{24}`$: 0;
+         - the four triple strata: 1 each (double points);
+         - $`Q_{1234}`$: empty.
+       - The total is 3. It agrees with the critical-point count
+         (`critical_point_count`), which this does not use.
+         $`\blacksquare`$
+
+    *Remarks.*
+    - $`p`$ plays no part. The condition $`2\eta\notin\mathbb Z`$ is
+      non-resonance at infinity.
+    - The cohomology depends only on $`\eta`$ modulo 1. Multiplication by
+      $`G`$, a unit on $`U_B`$, is an isomorphism of complexes from
+      $`\nabla_{\eta+1}`$ to $`\nabla_\eta`$ (internal review).
+      - So at every integer $`\eta`$, $`H^3\ne0`$ and $`\dim H^4\ge4`$, as at
+        $`\eta=0`$.
+      - The proposition covers $`\eta\notin\tfrac12\mathbb Z`$. The case
+        $`\eta\in\tfrac12+\mathbb Z`$ is open.
+    - At $`\eta=0`$, $`\lambda_H=1`$, and the stalks at infinity need not
+      vanish. By part 9 they do not all vanish: otherwise the dimension
+      would be 3.
+
+    *What it does not settle.*
+    - The dimension at $`\eta=0`$. There $`\chi=3`$ as well. $`H^0=0`$,
+      since $`\lambda_G=-1`$ makes $`L`$ nontrivial, and $`H^k=0`$ for $`k>4`$,
+      since $`U_B`$ is affine. So
+      $`\dim H^4(0)=3+h^3-h^2+h^1\ge5-h^2`$, using $`h^3\ge2`$
+      (Proposition J).
+      - So $`H^2=0`$ at $`\eta=0`$ would give at least 5. Part 9 gives at
+        least 4.
+      - Nothing here bounds it above. The window's 5 bounds only the span
+        of the window forms.
+    - Whether the window forms span $`H^4`$ at $`\eta=0`$.
+
+    *Checks* (run 21, criteria fixed before it).
+    - The exact data above hold for symbolic $`s,t`$ with $`st(s+t)\ne0`$:
+      - rank 3 and kernel $`(1,1,1,1)`$ for $`G_2`$;
+      - $`G_1(P)`$;
+      - $`\det\bar G=s^4t^4(s+t)^4/65536`$;
+      - the four conic determinants $`-s^2t^2(s+t)^2/1024`$;
+      - the discriminants on the opposite lines, $`s^2t(s+t)/16`$ and
+        $`st^2(s+t)/16`$;
+      - the four double roots and the derivatives there;
+      - the sixteen strata, total 3.
+    - Consistency check: the window ($`N=3`$, $`p=3/10`$) has inner span 3
+      at $`\eta=1/3,\ -1/5,\ 2/7,\ 7/10`$. The window rank is an upper bound
+      on the true span, so this check could not refute the proposition.
+    - Exploratory, outside the proposition. The window's span is 5 at
+      $`\eta=\pm1`$, which by the periodicity is the same case as
+      $`\eta=0`$. It is 0 at $`\eta=1/2`$: there the twist of $`G`$ is
+      trivial, and the level-0 forms are forms on the torus with a
+      nontrivial character.
+      - At $`\eta=3/2`$, the same case as $`\eta=1/2`$, an internal review
+        predicted span 0, and the window gave 3. That prediction failed.
+      - The cause: the window takes primitives only at levels 0 and 1, so
+        it misses the relations needed there. Its spans at
+        $`2\eta\in\mathbb Z`$ are upper bounds only.
+    - The test runs `infinity_vanishing_data`. It also checks that every
+      determinant is a constant times powers of $`s`$, $`t`$ and $`s+t`$, and
+      that $`\bar G`$ is a perfect square on the four adjacent planes.
+    - Reviewed internally (review 17), with corrections:
+      - the periodicity in $`\eta`$;
+      - no upper bound at $`\eta=0`$;
+      - the source of the perfect square at the edge points;
+      - why $`H^0=0`$;
+      - the citations.
+    - The review found no error in the proposition or its proof. Its own
+      checks:
+      - the exact data with its own code;
+      - the classification of points at infinity, through all principal
+        minors of $`G_2`$;
+      - the product structure at the edge points to all orders, and the
+        model at $`P`$ exactly (the Morse lemma is not needed);
+      - the orbit monodromies numerically at $`\eta=0.3`$ and $`-0.17`$, to
+        $`10^{-13}`$.
+    - Its independent checks of $`\chi=3`$:
+      - point counts over $`\mathbb F_\ell`$ at 18 pairs (prime, $`(s,t)`$).
+        All fit $`\ell^4-5\ell^3+10\ell^2-10\ell+5+e_{13}+e_{24}`$, with
+        $`e_{13},e_{24}`$ the Legendre symbols of $`t(s+t)`$ and $`s(s+t)`$.
+        This gives 3 at $`\ell=1`$, and is evidence, not proof.
+      - critical-point counts at four random exponent vectors.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

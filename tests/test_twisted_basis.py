@@ -263,3 +263,35 @@ def test_window_box_parity_sign():
         z1 = tb.window_box((1, 0, 0, 0), eta, "0.3", S, T, K=30)
         w1 = 5 * tb.window_box((-1, 1, -1, 1), eta, "0.3", S, T, K=30)
         assert abs(z1 / w1 / (mp.mpf(13) / 12) - 1) < 1e-3
+
+
+def test_infinity_vanishing_data():
+    """Part 11, Proposition K: the exact data at infinity (run 21, criteria fixed before it), for symbolic s, t. G_2
+    has rank 3 with kernel P = (1,1,1,1), Gbar is smooth and tangent to infinity only at P, the conics at infinity are
+    smooth, the opposite lines meet G_2 in simple roots, the adjacent lines in one double root where both plane
+    derivatives are nonzero, and chi(U_B) = 3 by inclusion-exclusion."""
+    s, t = sp.symbols("s t")
+    d = tb.infinity_vanishing_data()
+
+    def harmless(expr):  # a nonzero constant times powers of s, t, s + t: nonzero whenever s t (s + t) != 0
+        c, factors = sp.factor_list(sp.expand(expr))
+        return c != 0 and all(sp.expand(b ** 2) in {s ** 2, t ** 2, sp.expand((s + t) ** 2)} for b, _ in factors)
+
+    assert d["rank_G2"] == 3 and d["kernel_is_P"]
+    assert sp.simplify(d["G1_at_P"] + s * t * (s + t) / 4) == 0
+    assert sp.simplify(d["det_Gbar"] - s ** 4 * t ** 4 * (s + t) ** 4 / 65536) == 0
+    assert all(sp.simplify(c + s ** 2 * t ** 2 * (s + t) ** 2 / 1024) == 0 for c in d["conic_dets"])
+    for pair, e in d["lines"].items():
+        assert all(harmless(c) for c in e["end_coefficients"])
+        if pair in ((1, 3), (2, 4)):
+            assert harmless(e["discriminant"])
+        else:
+            assert e["discriminant"] == 0 and e["plane_rank"] == 1
+            assert all(harmless(c) for c in e["double_root"]) and all(harmless(c) for c in e["derivatives"])
+    assert sp.expand(16 * d["lines"][(1, 2)]["plane_form"] - (s * t * sp.Symbol("Z0") - t * sp.Symbol("Z3")
+                                                              - s * sp.Symbol("Z4")) ** 2) == 0
+    assert all(harmless(v) for v in d["corner_values"])
+    assert harmless(d["G1_at_P"]) and harmless(d["det_Gbar"]) and all(harmless(c) for c in d["conic_dets"])
+    assert d["chi"] == 3
+    assert d["chi_strata"][()] == 1 and d["chi_strata"][(1, 3)] == 0 and d["chi_strata"][(1, 2, 3, 4)] == 0
+
