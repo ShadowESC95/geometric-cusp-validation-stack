@@ -253,6 +253,9 @@ def test_third_direction_at_the_double_pole():
     assert r["window"] == {"rank_five": 4, "rank_with_Phi0": 5, "rank_random_eta": 3}
     assert abs(r["tubes"]["z^p"] / r["c_0"] - 1) < 1e-5
     assert abs(r["tubes"]["Phi0"]) < 1e-6 and r["tubes"]["Phi0_single_torus_max"] < 1e-6
+    # Part 12 (run 23): every corner torus annihilates (K+z) g~ w, by the residue mechanism (1e-11 on the fine grid).
+    assert r["tubes"]["Kg_single_torus_max"] < 1e-6
+    assert abs(r["tubes"]["K_near"] - 1) < 1e-6 and abs(r["tubes"]["K_far"] - 0.3 / 1.3) < 1e-6
 
 def test_window_box_parity_sign():
     """Part 10, run 20: Mellin-Barnes boxes represent window forms with the sign (-1)^|n|. At p = 0.3, s = -1 the exact

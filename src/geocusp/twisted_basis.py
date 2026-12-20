@@ -645,7 +645,8 @@ def first_order_forms(p="1/7", s="-1", t="-1/3", eta=None) -> dict:
     """The forms of Proposition S', as {exponent n: coefficient} for z^p z^n w (window normalisation, level 0).
 
     z = (s/t) z2 z4/(z1 z3), c_k = M[z^(p+k)]/M[z^(p+1)] = (-1)^(k-1) (p+1)/(p+k), u_k = z^(p+k) w - c_k z^(p+1) w,
-    K = (s/t)[z2 z4 (z1 + z3)/(z1 z3) - (z2 + z4)] = -(1+z) Z(log G), v_k = K phi_k w with phi_k = f_k/(1+z),
+    K = (s/t)[z2 z4 (z1 + z3)/(z1 z3) - (z2 + z4)] = -(1+z) Z(log G) at s = -1 (the window's s; for general s the
+    identity holds for (z2 + z4)/t - z (z1 + z3)/s, which is this divided by -s), v_k = K phi_k w with phi_k = f_k/(1+z),
     f_k = z^(p+k)/(p+k) - c_k z^(p+1)/(p+1); gt = z^(p-1)((1+p) z - (1-p)). Returns u_k, v_k (k = -1, 0), "KzG" =
     (K + z) gt w, "omega1" = z^(p+1) w, and, if eta is given, "u_k - eta v_k"."""
     P, S_, T_ = sp.Rational(p), sp.Rational(s), sp.Rational(t)
@@ -1033,7 +1034,10 @@ def third_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int 
     the same forms and for z1 z^p w (odd |n|), divided by the eta^-2 coefficient of z^(p+1) w. Prediction: both sides
     give c_0 = M[z^p]/M[z^(p+1)] for z^p w and 0 for Phi0 (the pole bound on one side, the corner values on the other),
     and Mellin-Barnes gives s c_0/4 for z1 z^p w (z1 = s at x3 only; run 20). The quoted tube values used n = 12,
-    nxi = 24. `tubes` = False skips the tori; s and t of the square are returned."""
+    nxi = 24. `tubes` = False skips the tori; s and t of the square are returned. The tubes also give the largest
+    single-torus ratio for (K+z) g~ w, g~ = z^(p-1)((1+p) z - (1-p)) (part 12: 0 on every torus, by the residue
+    mechanism), and the ratios K z^p w / z^p w on the near torus and on F1 (1 and p/(p+1): K is 1 on the near fibre and
+    acts as -z on the far one; here K = (z2 + z4)/t - z (z1 + z3)/s)."""
     from fractions import Fraction
 
     import flint
@@ -1069,9 +1073,14 @@ def third_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int 
     t = complex(le.msq(X[3] - X[1])).real
     out["s"], out["t"] = s, t
     F = {"w1": {(-1, 1, -1, 1): s / t}, "z^p": {(0, 0, 0, 0): 1.0}, "Phi0": {phi: 1.0}}
+    zm = (-1, 1, -1, 1)
+    Kg = {(0, 1, 0, 0): (1 + p) / t, (0, 0, 0, 1): (1 + p) / t, (0, 1, -1, 1): -(1 + p) / t, (-1, 1, 0, 1): -(1 + p) / t,
+          zm: (1 + p) * s / t, (1, 0, 1, -1): -(1 - p) / s, (1, -1, 1, 0): -(1 - p) / s, (1, 0, 0, 0): (1 - p) / s,
+          (0, 0, 1, 0): (1 - p) / s, (0, 0, 0, 0): -(1 - p)}
     gperm = lambda m: (m[2], m[3], m[0], m[1])
     W = {}
-    for k, f in (F.items() if tubes else ()):
+    Kp = {(0, 1, 0, 0): 1 / t, (0, 0, 0, 1): 1 / t, (0, 1, -1, 1): -1 / t, (-1, 1, 0, 1): -1 / t}
+    for k, f in (dict(F, Kg=Kg, **{"Kz^p": Kp}).items() if tubes else ()):
         for pre, perm in (("", lambda m: m), ("g", gperm)):
             W[(pre, k)] = (lambda L, I, f=f, perm=perm: sum(c * np.prod([I[i] ** perm(m)[i] for i in range(4)])
                                                             for m, c in f.items()) * np.exp(p * L))
@@ -1084,7 +1093,11 @@ def third_direction_check(p=0.3, angle: float = 1.1, region: str = "--", n: int 
         At = {k: A[("", k)] + A[("g", k)] for k in F}
         out["tubes"] = {"z^p": At["z^p"] / At["w1"], "Phi0": At["Phi0"] / At["w1"],
                         "Phi0_single_torus_max": max(abs(ends[k][(pre, "Phi0")] / ends[k][(pre, "w1")])
-                                                     for k in ends for pre in ("", "g"))}
+                                                     for k in ends for pre in ("", "g")),
+                        "Kg_single_torus_max": max(abs(ends[k][(pre, "Kg")] / ends[k][(pre, "w1")])
+                                                   for k in ends for pre in ("", "g")),
+                        "K_near": ends["N"][("", "Kz^p")] / ends["N"][("", "z^p")],
+                        "K_far": ends["F1"][("", "Kz^p")] / ends["F1"][("", "z^p")]}
     pm = mp.mpmathify(p)
     out["c_0"] = complex(mp.sin(mp.pi * pm) / (mp.pi * pm) / (mp.sin(mp.pi * (pm + 1)) / (mp.pi * (pm + 1))))
     if mb:

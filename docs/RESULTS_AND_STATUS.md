@@ -103,7 +103,10 @@ $`\mathcal F`$ over $`z=-1`$, and $`M[F]`$ is the difference of its two
 principal values there. At first order in $`\eta`$ (Proposition S′),
 $`u_q/\eta`$ is an explicit form, and the dependence found by the review
 reduces to the exactness of one form at $`\eta=0`$. Integration by parts
-certifies that exactness; no conceptual primitive was found. Every window
+certifies that exactness. It is explained up to one coefficient: every
+corner torus annihilates the form, by the residue mechanism, and what
+remains is its coordinate on the one window class no torus sees. That
+coordinate is tied to the open dimension at $`\eta=0`$. Every window
 form has at most a double pole at $`\eta=0`$ (a pinch count of its
 Mellin–Barnes form, transported by the box identity), so at the double pole
 the identities for $`z^{p\pm1}`$ follow from the one for $`z^p`$. The two

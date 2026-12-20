@@ -91,7 +91,8 @@ $`\eta^3`$ in such a frame. The class statement would then involve the
 subleading terms of the power periods; that is not done. At first order,
 Proposition S′ makes $`u_q/\eta`$ explicit and reduces the review's
 dependence to the exactness of one form at $`\eta=0`$ (certified by
-integration by parts, not explained). The window's torsion at $`\eta=0`$
+integration by parts, and explained up to one coefficient by the corner
+tori). The window's torsion at $`\eta=0`$
 comes from two classes of $`H^3`$ that exist there (Proposition J). It is
 genuine: compact cycles at $`\eta=0`$ pair nonzero with it, so $`H^4`$ has
 dimension at least 4 there. It is a jump: for $`2\eta\notin\mathbb Z`$ the

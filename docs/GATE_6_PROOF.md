@@ -931,8 +931,13 @@ each run).
       ```math
       v_q=-d\log G\wedge\Psi_q=K(z)\,\varphi_q(z)\,w,\qquad
       \varphi_q=\frac{f_q}{1+z},\qquad
-      K=\frac st\Big(\frac{z_2z_4(z_1+z_3)}{z_1z_3}-z_2-z_4\Big).
+      K=\frac{z_2+z_4}t-\frac{z(z_1+z_3)}s.
       ```
+
+      An earlier display, $`\frac st\big(\frac{z_2z_4(z_1+z_3)}{z_1z_3}-z_2-z_4\big)`$,
+      is $`-s`$ times this. The two agree at $`s=-1`$, where every window run
+      is done; the identity $`(1+z)Z(\log G)=-K`$ needs this form for general
+      $`s`$ (internal review 18).
 
       So the holomorphic extension of $`u_q/\eta`$ is an explicit form, not
       only a class found in the window.
@@ -989,6 +994,9 @@ each run).
      at $`\eta=0`$.
 
    *What it does not settle.* Why $`(K+z)\tilde gw`$ is exact at $`\eta=0`$.
+   Part 12 explains it up to one coefficient: every corner torus
+   annihilates it, and what remains is its coordinate on the one window
+   class that no torus sees.
    - Integration by parts certifies it in the window, modulo the window's
      relations themselves and not only modulo its torsion.
    - It is exact on position space too, not only on the Baikov space. It
@@ -1492,7 +1500,8 @@ each run).
    - *What it does not settle.*
      - The third direction. Its value at $`\eta=0`$ is
        $`F_3(0)=-d\log G\wedge\psi`$, with $`\psi`$ a primitive of $`Y`$ at
-       $`\eta=0`$. No conceptual primitive is known (part 5). The window
+       $`\eta=0`$. No conceptual primitive is known (part 5; part 12
+       explains the exactness up to one coefficient). The window
        gives an explicit one, but its periods on the tori are not computed.
        Its double pole needs none of them (part 10).
      - Concentration for $`\eta\ne0`$, and with it whether the dimension
@@ -1854,6 +1863,130 @@ each run).
         $`e_{13},e_{24}`$ the Legendre symbols of $`t(s+t)`$ and $`s(s+t)`$.
         This gives 3 at $`\ell=1`$, and is evidence, not proof.
       - critical-point counts at four random exponent vectors.
+
+12. *Why $`(K+z)\tilde gw`$ is exact: the corner tori, up to one direction.*
+    Part 5 reduced the first-order relation to the exactness of
+    $`(K+z)\tilde gw`$ at $`\eta=0`$, certified by integration by parts. This
+    part explains it up to one number.
+
+    1. *Every corner torus annihilates it, one by one.* By part 9's residue
+       mechanism, a torus period sees the weight restricted to its fibre:
+       $`K`$ is 1 on the near fibres and acts as $`-z`$ on the far ones. So:
+       - On the near tori $`N`$, $`gN`$: $`K+z`$ becomes $`1+z`$, and
+         $`(1+z)\tilde g=z\,h'(z)`$ with $`h=z^{p-1}(1+z)^2`$. Since $`h`$
+         vanishes at $`z=-1`$ on both sheets, $`M[z\,h']=0`$ (Proposition S).
+       - On the far tori $`F_1,F_2,gF_1,gF_2`$: $`K+z`$ becomes 0.
+       - The same holds for $`Y`$: at $`\eta=0`$ it is $`p(K+z)\tilde gw`$
+         modulo exact forms (part 5). This is why $`Y`$ is the null vector
+         of part 9's torus period matrix.
+    2. *What is left.* $`(K+z)\tilde gw`$ is an inner window form, and the
+       inner forms reduce into the five classes $`z^{p+1}w`$, $`v_p`$,
+       $`\tau_1`$, $`\tau_2`$, $`\Phi_0`$ (part 10).
+       - The torus pairing is nondegenerate on the first four (run 17) and
+         zero on $`\Phi_0`$.
+       - So, at $`\eta=0`$, $`(K+z)\tilde gw\equiv d\,\Phi_0`$ for one number
+         $`d`$. Exactness is $`d=0`$.
+       - The reduction into the five classes is the window's, at the sampled
+         points. The tori fix four of its five coordinates.
+       - The pairing is in fact exact. Each near torus gives the row
+         $`(1,-(1+p)/p^2,0,\mp1)`$ and each far torus $`(1,-1/p,\pm1,0)`$, in
+         units of the period of $`z^{p+1}w`$ (with $`\tau_1,\tau_2`$ last). A
+         $`4\times4`$ minor is $`\pm4/p^2`$, so the pairing is nondegenerate
+         for every $`p`$ (internal review 18).
+    3. *How $`d=0`$ is known.*
+       - The window certificate gives it directly.
+       - If $`\dim H^4=4`$ at $`\eta=0`$, then $`\Phi_0`$ is exact (it would
+         be a combination of the four with zero torus periods). Then 1 and 2
+         prove the exactness outright.
+       - Otherwise $`\Phi_0`$ is not exact. That needs
+         $`\dim H^4\ge5`$, and no upper bound is known.
+         - Then $`d=0`$ needs a cycle that sees $`\Phi_0`$. No corner torus
+           does, and neither does the double pole (part 10).
+         - Whether $`\Phi_0`$ is exact is open, like the dimension (part 11),
+           but the two questions are not equivalent: the window's
+           independence holds only modulo its own relations.
+    4. *Symmetry does not decide $`d`$.*
+       - The reflections $`z_1\leftrightarrow z_3`$ and
+         $`z_2\leftrightarrow z_4`$ preserve $`G`$, $`z`$, $`K`$, the twist
+         and the set of tori. As maps of forms they carry the sign of
+         $`d^4z`$.
+       - The fifth class is odd under both, as are $`z^{p+1}w`$, $`v_p`$ and
+         $`(K+z)\tilde gw`$ (runs 24 and 24b). It is even under their
+         product $`g`$.
+       - Two registered predictions that it has the opposite parity to
+         $`(K+z)\tilde gw`$ failed: run 24 predicted odd under $`g`$, and run
+         24b even under $`z_1\leftrightarrow z_3`$. Both are recorded.
+       - The other dihedral elements send $`z\to1/z`$, so they relate $`p`$ to
+         $`-p`$ and give no constraint. Complex conjugation, for real data,
+         only makes $`d`$ real (internal review 18).
+    5. *The equivariant primitives and the frame's degeneracy.* In the basis
+       $`z_i\partial_{z_i}`$,
+       $`Z=\frac{1-K}{2(1+z)}E-\tfrac12(z_1\partial_1+z_3\partial_3)`$, with $`E`$
+       the Euler field. So the pole of $`Z`$ at $`z=-1`$ lies along $`E`$.
+       - Hence $`\det[(1+z)Z,V_1,V_2,E]=-2(1+z)`$ for every $`s,t`$. The
+         natural frame degenerates exactly on $`z=-1`$, the light cones of
+         the two quadruple-cut points.
+       - Registered searches for a primitive in the frame failed:
+         - $`Z`$, $`V_1`$, $`V_2`$, with Laurent coefficients and one power
+           of $`1/G`$, up to exponent 2;
+         - the same with the odd generator, which acts on the Baikov space
+           as $`GE`$;
+         - the same with $`E`$, at exponent 1;
+         - the same with the regular companion
+           $`-\tfrac12(z_1\partial_1+z_3\partial_3)`$ of $`Z`$, with
+           coefficients $`z^{p+k}`$, $`|k|\le1`$, at exponent 1.
+       - Each failure excludes a primitive in that space, at one point,
+         modulo one prime: evidence, not proof.
+       - The spaces are not subspaces of the general one at the same
+         exponent bound, nor the reverse. So comparing with the general
+         search cannot identify the cause. The frame's degeneracy is
+         suggested, not proved, to be the obstruction.
+       - Supporting that: at exponent 2, the frame with $`E`$ fails, while the
+         frame with the regular companion and free coefficients succeeds
+         (internal review 18).
+       - A regular primitive does exist with exponents in $`[-1,1]^4`$ and no
+         $`1/G`$, from all four fields $`z_i\partial_i`$. This was verified
+         exactly at $`(p,s,t)=(3/10,-1,-17/10)`$. The smallest found has 82
+         terms.
+       - That search's registered control (the torsion relation) failed at
+         exponent 1, because $`\sigma_1`$ raises the exponents, and passed at
+         exponent 2. Recorded.
+    6. *What it settles.* Why no corner torus can distinguish
+       $`(K+z)\tilde gw`$ from 0, and that the unexplained part of its
+       exactness is one coefficient, tied to the open dimension at
+       $`\eta=0`$.
+    7. *What it does not settle.* $`d=0`$ without the certificate.
+
+    *Checks* (runs 22 to 24b, criteria fixed before each).
+    - Run 23: the six single-torus ratios are at most $`2.0\times10^{-11}`$
+      and $`1.2\times10^{-11}`$, at $`p=0.3`$ (angle 1.1) and
+      $`p=0.13+0.07i`$ (angle 2.1). Grid $`n=12`$, $`n_\xi=24`$.
+      - Control: $`Kz^pw`$ gives the period of $`z^pw`$ on the near tori. On
+        the far tori it gives the period of $`-z^{p+1}w`$: a ratio
+        $`p/(p+1)`$ to $`z^pw`$.
+    - Runs 24 and 24b: windows $`N=3`$ at $`(p,t)=(3/10,-17/10)`$ and
+      $`(1/7,-17/10)`$. $`(K+z)\tilde gw`$ reduces to zero in both.
+    - Run 22: the frame searches E1, E2, E4, E5 all failed. The general
+      search E3 succeeded, as predicted.
+    - The test checks the single-torus ratios on a coarse grid
+      (`third_direction_check`). It also checks the normalisation of $`K`$:
+      the ratio $`Kz^pw/z^pw`$ is 1 on the near tori and $`p/(p+1)`$ on the far
+      ones.
+    - Reviewed internally (review 18), with corrections:
+      - run 24's prediction was misdescribed;
+      - the logic of item 3 (no upper bound on the dimension);
+      - the normalisation of $`K`$ in part 5;
+      - the scope of the frame searches;
+      - the README's causal claim.
+    - The review's own checks:
+      - a third point ($`p=0.37-0.11i`$, angle 1.3), where the largest
+        single-torus ratio is $`2.4\times10^{-11}`$;
+      - a control with a wrong coefficient, which gives exactly
+        $`-\delta/p`$ on the near tori;
+      - larger torus radii, with no $`O(R)`$ term;
+      - a new window, $`(p,t)=(2/9,-13/7)`$, with the parities confirmed;
+      - the frame identities symbolically;
+      - the 82-term primitive, exactly.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 
