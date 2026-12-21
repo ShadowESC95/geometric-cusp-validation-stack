@@ -91,19 +91,24 @@ $`\eta^3`$ in such a frame. The class statement would then involve the
 subleading terms of the power periods; that is not done. At first order,
 Proposition S′ makes $`u_q/\eta`$ explicit and reduces the review's
 dependence to the exactness of one form at $`\eta=0`$ (certified by
-integration by parts, and explained up to one coefficient by the corner
-tori). The window's torsion at $`\eta=0`$
+integration by parts, and explained by cycles: the corner tori and the
+hard-region cycle). The window's torsion at $`\eta=0`$
 comes from two classes of $`H^3`$ that exist there (Proposition J). It is
-genuine: compact cycles at $`\eta=0`$ pair nonzero with it, so $`H^4`$ has
-dimension at least 4 there. It is a jump: for $`2\eta\notin\mathbb Z`$ the
+genuine: compact cycles at $`\eta=0`$ pair nonzero with it. It is a jump: for $`2\eta\notin\mathbb Z`$ the
 cohomology is concentrated in degree 4 with dimension 3 (Proposition K,
-from the non-resonance at infinity). The dimension at $`\eta=0`$ is at least
-4; its exact value is open. In the saturated frame, the necessary
+from the non-resonance at infinity). The holomorphic families of
+compact cycles form a free lattice of rank 3 that the torsion annihilates,
+so the dimension at $`\eta=0`$ is at least 5; its exact value is open. The
+part of each period analytic at $`t=0`$ is the period of one such family,
+which sees $`z_1z_2\,z^pw`$: that form is not exact at $`\eta=0`$. In the saturated frame, the necessary
 condition of the class identity at the double pole is satisfied in one of
 the two hidden directions (to a few $`10^{-9}`$ at two points). The other
 adds no condition there: modulo $`z^{p+1}w`$, $`v_p`$ and the torsion it
-is a nonzero multiple of a form on which both sides vanish. What remains beyond the double pole is the remainder's simple
-pole.
+is a nonzero multiple of a form on which both sides vanish. With the
+hard-region cycle as the third direction, these double poles imply the
+class identity of condition 2, under one hypothesis on the tube families
+(GATE_6_PROOF, part 13, Theorem C). That hypothesis, and the chain-level
+form, remain.
 
 Every new step is prototyped outside the repository first, with its pass
 criteria written down before it is run (see

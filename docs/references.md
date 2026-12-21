@@ -107,7 +107,11 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 67. A. A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982), section 4.1: Artin's vanishing theorem for perverse sheaves on affine varieties (Théorème 4.1.1) and the t-exactness of quasi-finite affine morphisms. Used in Proposition K (GATE_6_PROOF, part 11).
 
-68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10 and 11 of GATE_6_PROOF.
+68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10, 11 and 13 of GATE_6_PROOF.
+
+69. A. Andreotti, T. Frankel, *The Lefschetz theorem on hyperplane sections*, Ann. of Math. 69 (1959) 713–717: a smooth affine variety of complex dimension n has the homotopy type of a CW complex of dimension at most n. Used in Lemma L (GATE_6_PROOF, part 13).
+
+70. A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), section 3.A (Theorem 3A.3): the universal coefficient theorem for homology over a principal ideal domain. Used in Lemma L (GATE_6_PROOF, part 13), with the ring of germs of holomorphic functions of $`\eta`$ at 0.
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are

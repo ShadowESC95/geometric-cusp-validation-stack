@@ -298,3 +298,34 @@ def test_infinity_vanishing_data():
     assert d["chi"] == 3
     assert d["chi_strata"][()] == 1 and d["chi_strata"][(1, 3)] == 0 and d["chi_strata"][(1, 2, 3, 4)] == 0
 
+
+
+def test_hard_region_cycle():
+    """Part 13 (run 25, criteria fixed before it): the analytic part of each period at t = 0 (after a common factor)
+    is sigma_A times the period of one holomorphic family of compact cycles, and its eta^-1 coefficient l is a
+    functional on H^4 at eta = 0 that sees, among the window's five classes, only Phi0. The closed form: 0 for
+    |n| <= 1, -1 (times pi^2) for |n| = 2, invariant under g and the reflections; zero on (K+z) g~ w. The test that
+    could fail (run 25: 91 of 91 forms at three points, both primes): the Phi0-coordinate of each window form's
+    reduction equals l(F)/l(Phi0); here one point and one prime. The closed form is the Mellin-Barnes residue sum
+    (run 25, H2: 1e-9 or better; here 1e-8)."""
+    import itertools
+
+    ell = tb.hard_region_functional
+    for n in itertools.product((-1, 0, 1), repeat=4):
+        if sum(n) <= 1:
+            assert ell(n, "3/10", 1, "17/10") == 0
+        elif sum(n) == 2:
+            assert ell(n, "3/10", 1, "17/10") == -1
+    for n in ((1, 1, 1, 0), (1, 1, 1, 1), (2, 1, 0, 0), (3, 0, 0, 0)):
+        v = ell(n, "2/9", 1, "29/10")
+        assert v == ell((n[2], n[3], n[0], n[1]), "2/9", 1, "29/10") == ell((n[2], n[1], n[0], n[3]), "2/9", 1, "29/10")
+    kzg = tb.first_order_forms(p="3/10", s="-1", t="-17/10")["KzG"]
+    assert all(sum(m) <= 1 for m in kzg) and sum(c * ell(m, "3/10", 1, "17/10") for m, c in kzg.items()) == 0
+    r = tb.hard_region_check(p="1/7", t="-1/3")
+    assert r["agree"] == 91 and r["mismatch"] == [] and r["not_reducible"] == [(2, 1, 1, 1), (2, 2, 0, 0)]
+    assert r["l_on_classes"]["Phi0"] == -1 and all(v == 0 for k, v in r["l_on_classes"].items() if k != "Phi0")
+    with mp.workdps(25):
+        e1, e2 = mp.mpf("1e-6"), mp.mpf("2e-6")
+        a1 = e1 * tb.hard_region_part((1, 1, 0, 0), e1, "0.3", 1, "0.4", K=15)[0]
+        a2 = e2 * tb.hard_region_part((1, 1, 0, 0), e2, "0.3", 1, "0.4", K=15)[0]
+        assert abs((2 * a1 - a2) / (-mp.pi ** 2) - 1) < 1e-8

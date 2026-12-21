@@ -71,8 +71,19 @@ Why (Proposition S, `stabiliser_generators`, `stabiliser_checks`): at D = 4 the 
    with P constant, so F(z) w = d(P^-1 Fcal(z) dlog u1 ^ dlog u2 ^ dlog u3) off {z = -1}, Fcal' = F/z. A compact cycle
    on which Fcal is single-valued sees F only through Fcal over z = -1; M[F] = (Fcal(e^(i pi)) - Fcal(e^(-i pi)))/(2 pi i).
    ({z = -1} is the union of the light cones of the two points null-separated from the four corners.)
+
+The hard-region cycle (GATE_6_PROOF, part 13; `hard_region_functional`, `hard_region_part`, `hard_region_check`). The
+   holomorphic families of compact cycles form a free lattice of rank 3 whose reduction embeds in the cycles at
+   eta = 0 and is annihilated by the torsion, so H^4 at eta = 0 has dimension at least 5 (Lemma L). The part of each
+   period single-valued at t = 0 after a common factor (the residues at w = k) is sigma_A times the period of one such
+   family e_A, and has at most a simple pole for every form; its eta^-1 coefficient is a functional on H^4 at eta = 0 that, among the
+   window's classes, sees only Phi0 = z1 z2 z^p w (Lemma A). So Phi0 is not exact at eta = 0 (Proposition Phi), and the
+   class identity of condition 2 follows from one hypothesis on the tube families (Theorem C; weight z^p, spacelike
+   diagonals, in the Baikov space).
 """
 from __future__ import annotations
+
+import math
 
 import mpmath as mp
 import sympy as sp
@@ -1185,3 +1196,148 @@ def infinity_vanishing_data() -> dict:
         total -= (-1) ** len(S) * c
     out["chi_strata"], out["chi"] = chis, total
     return out
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The hard-region cycle (GATE_6_PROOF, "The Baikov frame", part 13): the analytic part of each period at t = 0.
+
+def hard_region_functional(n, p, S=1, T=1):
+    """l(n)/pi^2: the eta^-1 coefficient of the analytic part at T = 0 of `window_box`(n) (level 0), exactly.
+
+    Closing the one-fold Mellin-Barnes form to the right, the residues at w = k (the poles of Gamma(-w)) give the part
+    of the period single-valued at t = 0 after a factor common to all forms (the analytic part); it is sigma_A(eta) times
+    the period of the generator e_A of the mu_A summand of the local monodromy at t = 0, a holomorphic family of compact
+    cycles (Lemma A). Only Gamma(lambda + k),
+    lambda = 2 - |n| - eta, is singular, simply, so (nu = nu0 - n, (a)_k the rising factorial)
+
+        l(n) = -pi^2/(|n|-1)! sum_{k+j=|n|-2} (nu2)_k (nu4)_k (nu1)_j (nu3)_j / (k! j!) T^k S^j,
+
+    and l(n) = 0 for |n| <= 1. Every form with |n| = 2 has l = -pi^2. l vanishes on forms exact at eta = 0, so on the
+    window's classes it is the Phi0-coordinate times l(Phi0) (`hard_region_check`). It is a polynomial in T, so it
+    serves for T > S as well. p, S, T are rationals (Fraction or strings); returns a Fraction."""
+    from fractions import Fraction
+
+    p, S, T = Fraction(p), Fraction(S), Fraction(T)
+    N = sum(n)
+    if N <= 1:
+        return Fraction(0)
+    nu = [1 + p - n[0], 1 - p - n[1], 1 + p - n[2], 1 - p - n[3]]
+
+    def rising(a, k):
+        r = Fraction(1)
+        for i in range(k):
+            r *= a + i
+        return r
+
+    fact = lambda k: math.factorial(k)
+    total = Fraction(0)
+    for k in range(N - 1):
+        j = N - 2 - k
+        total += (rising(nu[1], k) * rising(nu[3], k) * rising(nu[0], j) * rising(nu[2], j)
+                  / (fact(k) * fact(j)) * T ** k * S ** j)
+    return -total / fact(N - 1)
+
+
+def hard_region_part(n, eta, p, S, T, K: int = 40):
+    """The analytic part of `window_box`(n) at T = 0 (residues at w = k) and the rest (the other right poles), for
+    T < S, with the prefactor and the sign (-1)^|n|. Their sum is `window_box`(n). Use at 25 digits or more."""
+    p = mp.mpmathify(p)
+    nu = [1 + p - n[0], 1 - p - n[1], 1 + p - n[2], 1 - p - n[3]]
+    D = 4 + 2 * mp.mpmathify(eta)
+    lam = sum(nu) - D / 2
+    S, T = mp.mpf(S), mp.mpf(T)
+
+    def f(w):
+        return (mp.gamma(-w) * mp.gamma(lam + w) * mp.gamma(nu[0] - lam - w) * mp.gamma(nu[2] - lam - w)
+                * mp.gamma(nu[1] + w) * mp.gamma(nu[3] + w) * T ** w * S ** (-lam - w))
+
+    right = [mp.mpf(k) for k in range(K)] + [nu[0] - lam + k for k in range(K)] + [nu[2] - lam + k for k in range(K)]
+    left = [-lam - k for k in range(K + 10)] + [-nu[1] - k for k in range(K + 10)] + [-nu[3] - k for k in range(K + 10)]
+    tiny = mp.mpf(10) ** (-(mp.mp.dps - 10))
+    clusters = []
+    for w0 in right:
+        if not any(abs(w0 - c) < tiny for c in clusters):
+            clusters.append(w0)
+    analytic = rest = mp.mpf(0)
+    for w0 in clusters:
+        r = min(abs(w0 - x) for x in right + left if abs(w0 - x) > tiny) / 4
+        v = -mp.quad(lambda th: f(w0 + r * mp.expj(th)) * r * mp.expj(th),
+                     [0, mp.pi / 2, mp.pi, 3 * mp.pi / 2, 2 * mp.pi]) / (2 * mp.pi)
+        if abs(w0 - mp.nint(mp.re(w0))) < tiny:
+            analytic += v
+        else:
+            rest += v
+    pref = mp.pi ** (D / 2) * mp.rgamma(D - sum(nu)) * (-1) ** sum(n)
+    for x in nu:
+        pref /= mp.gamma(x)
+    return pref * analytic, pref * rest
+
+
+def _solve_mod(cols, rhs, q):
+    """Solve sum_i c_i cols[i] = rhs over F_q (sparse dicts). Returns (rank of cols, consistent, solution or None)."""
+    keys = sorted(set().union(*[set(c) for c in cols], set(rhs)))
+    m = len(cols)
+    A = [[cols[i].get(k, 0) % q for i in range(m)] + [rhs.get(k, 0) % q] for k in keys]
+    piv, r = [], 0
+    for c in range(m + 1):
+        pr = next((i for i in range(r, len(A)) if A[i][c]), None)
+        if pr is None:
+            continue
+        A[r], A[pr] = A[pr], A[r]
+        inv = pow(A[r][c], -1, q)
+        A[r] = [v * inv % q for v in A[r]]
+        for i in range(len(A)):
+            if i != r and A[i][c]:
+                f = A[i][c]
+                A[i] = [(a - f * b) % q for a, b in zip(A[i], A[r])]
+        piv.append(c)
+        r += 1
+    if m in piv:
+        return sum(1 for c in piv if c < m), False, None
+    sol = [0] * m
+    for i, c in enumerate(piv):
+        sol[c] = A[i][m]
+    return len(piv), True, sol
+
+
+HARD_REGION_OUTER = ((2, 0, 0, 0), (0, 2, 0, 0), (0, 0, 2, 0), (0, 0, 0, 2), (2, 1, 0, 0), (1, 2, 0, 0), (2, 0, 1, 0),
+                     (2, 1, 1, 1), (2, 0, 0, -1), (3, 0, 0, 0), (2, 2, 0, 0), (0, 1, 2, 0))
+
+
+def hard_region_check(p="3/10", t="-17/10", N: int = 3, prime: int = IBP_PRIMES[1], outer=HARD_REGION_OUTER) -> dict:
+    """Run 25's test (GATE_6_PROOF, part 13): the hard-region functional is a functional on H^4 at eta = 0.
+
+    Reduce each level-0 window form (the 81 with n in [-1, 1]^4, and `outer`) at eta = 0, s = -1, into the five classes
+    z^(p+1) w, v_p, tau_1, tau_2, Phi0 = z1 z2 z^p w over F_prime, and compare its Phi0-coordinate with
+    l(F)/l(Phi0) (`hard_region_functional`, S = 1, T = -t). Prediction: equal for every form whose reduction lies in
+    the span of the five. Returns the number that agree, the mismatches (n, coordinate, prediction), the forms that do
+    not reduce into the five in this window, and l on the five classes and v_(p-1) (0 except on Phi0, where it is -1)."""
+    import itertools
+    from fractions import Fraction
+
+    fo, tf = first_order_forms(p=p, s="-1", t=t), torsion_forms(p=p, s="-1", t=t)
+    basis = {"w1": fo["omega1"], "v0": fo["v0"], "tau1": tf["tau1"], "tau2": tf["tau2"],
+             "Phi0": {(1, 1, 0, 0): Fraction(1)}}
+    tests = [tuple(n) for n in itertools.product((-1, 0, 1), repeat=4)] + [tuple(n) for n in outer]
+    forms = dict(basis, **{"v-1": fo["v-1"]}, **{str(n): {n: Fraction(1)} for n in tests})
+    S, T = Fraction(1), -Fraction(t)
+    ell = {k: sum(c * hard_region_functional(m, p, S, T) for m, c in f.items()) for k, f in forms.items()}
+    res = ibp_window(N=N, eta="0", p=p, s="-1", t=t, prime=prime, forms=forms)["form_residues"]
+    names = list(basis)
+    cols = [res[k] for k in names]
+    agree, mismatch, unreduced = 0, [], []
+    for n in tests:
+        rank, ok, sol = _solve_mod(cols, res[str(n)], prime)
+        if rank != 5:
+            raise RuntimeError("the five classes have rank %d in this window" % rank)
+        if not ok:
+            unreduced.append(n)
+            continue
+        r = ell[str(n)] / ell["Phi0"]
+        pred = r.numerator % prime * pow(r.denominator % prime, -1, prime) % prime
+        if sol[names.index("Phi0")] == pred:
+            agree += 1
+        else:
+            mismatch.append((n, sol[names.index("Phi0")], pred))
+    return {"agree": agree, "mismatch": mismatch, "not_reducible": unreduced,
+            "l_on_classes": {k: ell[k] for k in list(basis) + ["v-1"]}}

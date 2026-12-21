@@ -103,10 +103,9 @@ $`\mathcal F`$ over $`z=-1`$, and $`M[F]`$ is the difference of its two
 principal values there. At first order in $`\eta`$ (Proposition S′),
 $`u_q/\eta`$ is an explicit form, and the dependence found by the review
 reduces to the exactness of one form at $`\eta=0`$. Integration by parts
-certifies that exactness. It is explained up to one coefficient: every
-corner torus annihilates the form, by the residue mechanism, and what
-remains is its coordinate on the one window class no torus sees. That
-coordinate is tied to the open dimension at $`\eta=0`$. Every window
+certifies that exactness. It is explained by cycles: every corner torus
+annihilates the form, by the residue mechanism, and the hard-region cycle
+(below) fixes its coordinate on the one window class no torus sees. Every window
 form has at most a double pole at $`\eta=0`$ (a pinch count of its
 Mellin–Barnes form, transported by the box identity), so at the double pole
 the identities for $`z^{p\pm1}`$ follow from the one for $`z^p`$. The two
@@ -114,12 +113,16 @@ extra classes the window finds at $`\eta=0`$ are $`\sigma_az^{p+1}w`$, with
 $`\sigma_a`$ the conformal factors of the two scaling generators. They come
 from two classes of $`H^3`$ at $`\eta=0`$, shown by explicit 3-cycles
 (Proposition J). They are genuine classes: the corner tori are compact
-cycles at $`\eta=0`$ on which they have nonzero periods, so $`H^4`$ has
-dimension at least 4 there. For $`2\eta\notin\mathbb Z`$ and every $`p`$ the
+cycles at $`\eta=0`$ on which they have nonzero periods. For $`2\eta\notin\mathbb Z`$ and every $`p`$ the
 cohomology is concentrated in degree 4 with dimension 3 (Proposition K: the
 local system is acyclic near the hyperplane at infinity, whose monodromy is
-$`e^{-4\pi i\eta}`$; exact data). So $`H^4`$ jumps at $`\eta=0`$, to dimension
-at least 4; the exact dimension is open. In the saturated frame,
+$`e^{-4\pi i\eta}`$; exact data). So $`H^4`$ jumps at $`\eta=0`$. The holomorphic families
+of compact cycles form a free lattice of rank 3 that the torsion annihilates,
+so the dimension there is at least 5; the exact dimension is open. The part
+of each period analytic at $`t=0`$ is the period of one such family, and
+among the window's classes it sees only $`z_1z_2\,z^pw`$. So that form is not
+exact at $`\eta=0`$, and the five window classes are independent (a
+registered exact test on 91 forms passed). In the saturated frame,
 the necessary condition that the class identity of condition 2 imposes at
 the double pole, in one direction the power forms cannot see, is satisfied.
 The subleading Mellin–Barnes coefficients equal the corner tori's periods of
@@ -131,8 +134,14 @@ at $`\eta=0`$, and both sides vanish on the last. $`v_{p-1}`$ and $`v_p`$ are
 independent in the full cohomology at $`\eta=0`$. All parts were reviewed
 internally, with corrections. So no frame of cycles
 stays a basis against the three forms, and the double poles of their periods
-cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their full
-periods do determine the class).
+alone cannot replace the chain-level route (at each fixed $`\eta\ne0`$ their
+full periods do determine the class). With the hard-region cycle as the
+third direction, the double poles of $`v_{p-1}`$, $`v_p`$ and
+$`z_1z_2\,z^pw`$ do imply the class identity of condition 2, under one
+hypothesis on the tube families: that their near and far sums are
+holomorphic families of compact cycles whose values at $`\eta=0`$ are the
+corner-torus sums (GATE_6_PROOF, part 13, Theorem C; reviewed internally).
+That hypothesis is open, and the chain-level form is still missing.
 
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.
