@@ -96,7 +96,9 @@ hard-region cycle). The window's torsion at $`\eta=0`$
 comes from two classes of $`H^3`$ that exist there (Proposition J). It is
 genuine: compact cycles at $`\eta=0`$ pair nonzero with it. It is a jump: for $`2\eta\notin\mathbb Z`$ the
 cohomology is concentrated in degree 4 with dimension 3 (Proposition K,
-from the non-resonance at infinity). The holomorphic families of
+from the non-resonance at infinity), and so it is for $`\eta\in\tfrac12+\mathbb Z`$
+when $`p\notin\mathbb Z`$ (Proposition K′, where the twist of $`G`$ is
+trivial). So off the integers there is no jump. The holomorphic families of
 compact cycles form a free lattice of rank 3 that the torsion annihilates,
 so the dimension at $`\eta=0`$ is at least 5; its exact value is open. The
 part of each period analytic at $`t=0`$ is the period of one such family,

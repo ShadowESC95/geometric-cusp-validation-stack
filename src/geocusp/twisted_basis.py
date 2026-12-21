@@ -80,6 +80,14 @@ The hard-region cycle (GATE_6_PROOF, part 13; `hard_region_functional`, `hard_re
    window's classes, sees only Phi0 = z1 z2 z^p w (Lemma A). So Phi0 is not exact at eta = 0 (Proposition Phi), and the
    class identity of condition 2 follows from one hypothesis on the tube families (Theorem C; weight z^p, spacelike
    diagonals, in the Baikov space).
+
+The half-integers (GATE_6_PROOF, part 14; `half_integer_data`, `character_sum`, `reciprocal_l_function`,
+   `l_function_weights`). At eta in 1/2 + Z the twist of G is trivial. For p not in Z a Gysin sequence, the extension
+   of the local system across infinity, and the local analysis at the edges (tacnodes, mu nu = 1) and at the corners
+   (a quadratic cone tangent to two planes) show that the cohomology is concentrated in degree 4 with dimension 3
+   (Proposition K'); the three classes are residues at infinity. Checked over finite fields (Grothendieck-Lefschetz):
+   the character sums over Gbar minus the four planes vanish, and the reciprocal L-function of the cone at infinity
+   is a cubic of weight 2.
 """
 from __future__ import annotations
 
@@ -1341,3 +1349,351 @@ def hard_region_check(p="3/10", t="-17/10", N: int = 3, prime: int = IBP_PRIMES[
             mismatch.append((n, sol[names.index("Phi0")], pred))
     return {"agree": agree, "mismatch": mismatch, "not_reducible": unreduced,
             "l_on_classes": {k: ell[k] for k in list(basis) + ["v-1"]}}
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The half-integers (GATE_6_PROOF, "The Baikov frame", part 14): concentration for eta in 1/2 + Z and p not in Z.
+
+def _clean_factor(expr) -> bool:
+    """True if expr is a nonzero constant times powers of s, t and s + t (symbols named s, t)."""
+    s, t = sp.symbols("s t")
+    f = sp.factor(expr)
+    if f == 0:
+        return False
+    allowed = (s, t, s + t)
+    return all(any(sp.expand(b - a) == 0 or sp.expand(b + a) == 0 for a in allowed) for b, _ in sp.factor_list(f)[1])
+
+
+def _rank_certificate(M):
+    """Generic rank of a symmetric matrix over Q(s, t), with a certificate: (rank, a nonzero minor of that size,
+    whether that minor is clean and every larger minor vanishes identically)."""
+    import itertools
+
+    n = M.shape[0]
+    for r in range(n, 0, -1):
+        for rows in itertools.combinations(range(n), r):
+            for cols in itertools.combinations(range(n), r):
+                d = sp.factor(M.extract(list(rows), list(cols)).det())
+                if d != 0:
+                    larger = r == n or all(sp.expand(M.extract(list(R), list(C)).det()) == 0
+                                           for R in itertools.combinations(range(n), r + 1)
+                                           for C in itertools.combinations(range(n), r + 1))
+                    return r, d, _clean_factor(d) and larger
+    return 0, sp.Integer(0), True
+
+
+def half_integer_data() -> dict:
+    """The exact data behind Proposition K' (GATE_6_PROOF, "The Baikov frame", part 14), for symbolic s, t.
+
+    corners: for each middle index b (the corner z_(b-1) = z_b = z_(b+1) = 0, a point of Gbar), whether it is a single
+      point, dG/dz_b there (the other partials vanish), the quadratic form Q_c = G(z_b = 0) in coordinates
+      (z_(b-1), z_(b+1), w) centred at the corner (homogeneous of rank 3), its ranks on the two planes (1: each plane is
+      tangent to the cone), Q_c(0, 0, 1), and the discriminants of Q_c(1, x, y) and Q_c(x, 1, y) in y (multiples of x).
+    edges: for each adjacent pair (i, i+1), whether dG/dz_i on the edge line vanishes exactly at the corner with middle
+      z_(i+1), and dG/dz_(i+1) exactly at the corner with middle z_i (nonconstant affine functions).
+    opposite_conics, divisor_ranks: ranks of Gbar on {Z_1 = Z_3 = 0}, {Z_2 = Z_4 = 0} (3) and on {Z_i = 0} (3).
+    chi_Y, chi_H_Y: Euler characteristics of Y = Gbar minus the D_i and of the cone at infinity minus the four conics,
+      by inclusion-exclusion from exact ranks (0 and 3).
+    ok: every item as stated, with every determinant a nonzero constant times powers of s, t, s + t."""
+    import itertools
+
+    s, t = sp.symbols("s t")
+    G, z = baikov_gram(s, t)
+    w, x, y, u = sp.symbols("w x y u")
+
+    def qmat(expr, v):
+        return sp.Matrix(len(v), len(v), lambda i, j: sp.diff(expr, v[i], v[j]) / 2)
+
+    ok = True
+    corners, centre = {}, {}
+    for b in range(4):
+        a, c, d = (b - 1) % 4, (b + 1) % 4, (b + 2) % 4
+        A2, A1, A0 = sp.Poly(sp.expand(G.subs({z[a]: 0, z[b]: 0, z[c]: 0})), z[d]).all_coeffs()
+        r0 = sp.factor(-A1 / (2 * A2))
+        centre[b] = {z[a]: 0, z[b]: 0, z[c]: 0, z[d]: r0}
+        grad = [sp.factor(sp.diff(G, z[k]).subs(centre[b])) for k in range(4)]
+        Qc = sp.expand(G.subs(z[b], 0).subs(z[d], r0 + w))
+        rk = _rank_certificate(qmat(Qc, (z[a], z[c], w)))
+        ra = _rank_certificate(qmat(Qc.subs(z[a], 0), (z[c], w)))
+        rc = _rank_certificate(qmat(Qc.subs(z[c], 0), (z[a], w)))
+        top = sp.factor(Qc.subs({z[a]: 0, z[c]: 0, w: 1}))
+        discs = [sp.factor(sp.discriminant(sp.Poly(Qc.subs({z[a]: 1, z[c]: x, w: y}), y))),
+                 sp.factor(sp.discriminant(sp.Poly(Qc.subs({z[c]: 1, z[a]: x, w: y}), y)))]
+        good = (sp.factor(A1 ** 2 - 4 * A2 * A0) == 0 and _clean_factor(grad[b])
+                and all(grad[k] == 0 for k in range(4) if k != b)
+                and all(sum(m) == 2 for m in sp.Poly(Qc, z[a], z[c], w).monoms())
+                and rk[0] == 3 and rk[2] and ra[0] == 1 and ra[2] and rc[0] == 1 and rc[2] and _clean_factor(top)
+                and all(sp.Poly(dd, x).monoms() == [(1,)] and _clean_factor(sp.Poly(dd, x).coeffs()[0]) for dd in discs))
+        ok &= good
+        corners[b + 1] = {"point": centre[b], "dG": grad[b], "Q_c": sp.factor(Qc), "rank": rk[0],
+                          "plane_ranks": (ra[0], rc[0]), "Q_c(0,0,1)": top, "discriminants": discs, "ok": good}
+    edges = {}
+    for i in range(4):
+        j = (i + 1) % 4
+        k1, k2 = [k for k in range(4) if k not in (i, j)]
+        gp = sp.expand(G.subs({z[i]: 0, z[j]: 0}))
+        sol = sp.solve([sp.diff(gp, z[k1]), sp.diff(gp, z[k2])], [z[k1], z[k2]], dict=True)[0]
+        free = [v for v in (z[k1], z[k2]) if v not in sol][0]
+        line = {free: u, **{kk: vv.subs(free, u) for kk, vv in sol.items()}}
+        res = []
+        for var, mid in ((i, j), (j, i)):
+            f = sp.expand(sp.diff(G, z[var]).subs({z[i]: 0, z[j]: 0}).subs(line))
+            roots = sp.solve(f, u)
+            at = {kk: vv.subs(u, roots[0]) for kk, vv in line.items()} if len(roots) == 1 else {}
+            res.append(sp.Poly(f, u).degree() == 1 and bool(at)
+                       and all(sp.simplify(at[kk] - centre[mid][kk]) == 0 for kk in at))
+        good = sp.simplify(gp.subs(line)) == 0 and all(res)
+        ok &= good
+        edges[(i + 1, j + 1)] = {"restriction": sp.factor(gp), "line": line, "ok": good}
+
+    Z0, Z = sp.Symbol("Z0"), sp.symbols("Z1:5")
+    terms = sp.Poly(G, *z).terms()
+    G2 = sum(cf * sp.prod([v ** e for v, e in zip(Z, m)]) for m, cf in terms if sum(m) == 2)
+    Gbar = sp.expand(G2 + Z0 * sum(cf * sp.prod([v ** e for v, e in zip(Z, m)]) for m, cf in terms if sum(m) == 1)
+                     + Z0 ** 2 * sum(cf for m, cf in terms if sum(m) == 0))
+    conics = {}
+    for (i, j) in ((0, 2), (1, 3)):
+        rk = _rank_certificate(qmat(Gbar.subs({Z[i]: 0, Z[j]: 0}), [Z0] + [Z[k] for k in range(4) if k not in (i, j)]))
+        conics[(i + 1, j + 1)] = rk[0]
+        ok &= rk[0] == 3 and rk[2]
+    dranks = {}
+    for i in range(4):
+        rk = _rank_certificate(qmat(Gbar.subs(Z[i], 0), [Z0] + [Z[k] for k in range(4) if k != i]))
+        dranks[i + 1] = rk[0]
+        ok &= rk[0] == 3 and rk[2]
+
+    def chi_proj(r, n):
+        return 0 if n < 0 else (n + 1 if r == 0 else (n - r + 1) + ((r - 1) if (r - 1) % 2 == 0 else r))
+
+    def chi_minus_union(quadric, v):
+        """chi of {quadric = 0} in P(v) minus the coordinate hyperplanes v_1, ..., v_m (v_0 = Z0 excluded if present)."""
+        idx = [k for k in range(len(v)) if v[k] != Z0]
+        rk = _rank_certificate(qmat(quadric, v))
+        total = chi_proj(rk[0], len(v) - 1)
+        good = rk[2]
+        for m in range(1, len(idx) + 1):
+            for S in itertools.combinations(idx, m):
+                rest = [v[k] for k in range(len(v)) if k not in S]
+                if len(rest) == 0:
+                    continue
+                rs = _rank_certificate(qmat(sp.expand(quadric.subs({v[k]: 0 for k in S})), rest))
+                good &= rs[2]
+                total -= (-1) ** (m + 1) * chi_proj(rs[0], len(rest) - 1)
+        return total, good
+
+    chi_Y, gY = chi_minus_union(Gbar, [Z0] + list(Z))
+    chi_H, gH = chi_minus_union(G2, list(Z))
+    ok &= gY and gH and chi_Y == 0 and chi_H == 3
+    return {"corners": corners, "edges": edges, "opposite_conics": conics, "divisor_ranks": dranks,
+            "chi_Y": chi_Y, "chi_H_Y": chi_H, "ok": bool(ok)}
+
+
+class _FiniteField:
+    """F_(ell^r) by discrete logarithms to a primitive element (ZERO = Q - 1 marks 0); addition by Zech logarithms.
+    The character psi of F_ell^* of order N is psi(g) = exp(2 pi i/N), g the least primitive root mod ell, and on
+    F_(ell^r) it is psi o Norm; kchar gives the exponent of exp(2 pi i/N)."""
+
+    def __init__(self, ell: int, r: int):
+        import itertools
+        import numpy as np
+
+        self.ell, self.r, self.Q = ell, r, ell ** r
+        self.M = self.ZERO = self.Q - 1
+        g0 = next(g for g in range(2, ell) if all(pow(g, (ell - 1) // q, ell) != 1 for q in sp.primefactors(ell - 1)))
+        if r == 1:
+            exp = [pow(g0, k, ell) for k in range(self.M)]
+        else:
+            for cs in itertools.product(range(ell), repeat=r):  # x^r + sum cs_i x^i, primitive
+                if cs[0] == 0:
+                    continue
+                cur, exp, primitive = [1] + [0] * (r - 1), [], True
+                for k in range(self.M):
+                    code = sum(dg * ell ** i for i, dg in enumerate(cur))
+                    if k and code == 1:
+                        primitive = False
+                        break
+                    exp.append(code)
+                    top = cur[-1]
+                    cur = [0] + cur[:-1]
+                    cur = [(cur[i] - top * cs[i]) % ell for i in range(r)]
+                if primitive and sum(dg * ell ** i for i, dg in enumerate(cur)) == 1:
+                    break
+        self.exp = np.array(exp, dtype=np.int64)
+        self.log = np.full(self.Q, self.ZERO, dtype=np.int64)
+        self.log[self.exp] = np.arange(self.M)
+        pw = ell ** np.arange(r)
+        digits = (np.arange(self.Q)[:, None] // pw[None, :]) % ell
+        self.zech = self.log[((digits[self.exp] + digits[1][None, :]) % ell) @ pw]
+        gamma = int(self.exp[self.M // (ell - 1)])  # the norm of the primitive element, in F_ell
+        self.ind = next(j for j in range(ell - 1) if pow(g0, j, ell) == gamma)
+
+    def const(self, c: int) -> int:
+        c %= self.ell
+        return self.ZERO if c == 0 else int(self.log[c])
+
+    def add(self, a, b):
+        import numpy as np
+
+        zk = self.zech[(b - a) % self.M]
+        res = np.where(zk == self.ZERO, self.ZERO, (a + zk) % self.M)
+        return np.where(a == self.ZERO, b, np.where(b == self.ZERO, a, res))
+
+    def mul(self, a, b):
+        import numpy as np
+
+        return np.where((a == self.ZERO) | (b == self.ZERO), self.ZERO, (a + b) % self.M)
+
+    def kchar(self, a, N: int):
+        return (a * self.ind) % N
+
+    def evaluate(self, terms, logs):
+        import numpy as np
+
+        acc = None
+        for c, m in terms:
+            term = self.const(c) + sum(e * v for v, e in zip(logs, m) if e)
+            term = np.asarray(term) % self.M
+            zero = np.zeros(term.shape, dtype=bool)
+            for v, e in zip(logs, m):
+                if e:
+                    zero |= np.asarray(v) == self.ZERO
+            term = np.where(zero, self.ZERO, term)
+            acc = term if acc is None else self.add(acc, term)
+        return acc
+
+
+def _gram_mod(ell: int, s, t) -> dict:
+    """16 G with (s, t) reduced mod ell, split by degree: {d: [(coefficient, exponent)]}."""
+    from fractions import Fraction
+
+    S, T = sp.symbols("S T")
+    G, z = baikov_gram(S, T)
+    sv, tv = [Fraction(v).numerator * pow(Fraction(v).denominator, -1, ell) % ell for v in (s, t)]
+    if sv * tv * (sv + tv) % ell == 0:
+        raise ValueError("st(s+t) = 0 mod ell")
+    parts = {0: [], 1: [], 2: []}
+    for m, c in sp.Poly(sp.expand(16 * G), *z).terms():
+        cv = int(sp.sympify(c).subs({S: sv, T: tv})) % ell
+        if cv:
+            parts[sum(m)].append((cv, m))
+    return parts
+
+
+def character_sum(space: str, ell: int, r: int, s, t, exponents, N: int, eG: int = 0, method: str = "brute") -> list:
+    """S_r = sum over X(F_(ell^r)) of psi^e1(z1) psi^e2(z2) psi^e3(z3) psi^e4(z4) psi^eG(16 G), exactly, as a histogram h
+    (S_r = sum_k h[k] exp(2 pi i k/N)); N divides ell - 1 (part 14's checks; Grothendieck-Lefschetz).
+
+    space "Y": projective points of Gbar with Z_1..Z_4 != 0 (Z_0 free), eG = 0, sum of exponents 0 mod N.
+    space "H_Y": points of the cone at infinity G_2 = 0 in P^3 with Z_1..Z_4 != 0, eG = 0.
+    space "U_B": z in (F^*)^4 with G(z) != 0; method "brute" sums over all z, method "table" tabulates the z4 sum for
+      every (B, C) in G = A z4^2 + B z4 + C (cost Q^3 instead of Q^4)."""
+    import numpy as np
+
+    F = _FiniteField(ell, r)
+    parts = _gram_mod(ell, s, t)
+    e = [x % N for x in exponents]
+    h = np.zeros(N, dtype=np.int64)
+    nz = np.arange(F.M)
+    half = F.M // 2
+
+    def tally(k, wts):
+        h[:] += np.bincount(np.asarray(k).ravel() % N, weights=np.asarray(wts).ravel(), minlength=N).astype(np.int64)
+
+    if space == "Y":
+        if sum(e) % N or eG:
+            raise ValueError("Y needs exponents summing to 0 mod N and eG = 0")
+        m4G0 = (F.const(-4) + F.const(parts[0][0][0])) % F.M
+        Z3, Z4 = [a.ravel() for a in np.meshgrid(nz, nz, indexing="ij")]
+        one = np.zeros_like(Z3)
+        for z2 in range(F.M):
+            v = [one, np.full_like(Z3, z2), Z3, Z4]
+            g2, g1 = F.evaluate(parts[2], v), F.evaluate(parts[1], v)
+            disc = F.add(F.mul(g1, g1), F.mul(np.full_like(g2, m4G0), g2))  # Z0 roots: 1 + quadratic character
+            quad = np.where(disc == F.ZERO, 0, np.where(disc % 2 == 0, 1, -1))
+            tally(e[1] * F.kchar(z2, N) + e[2] * F.kchar(Z3, N) + e[3] * F.kchar(Z4, N), 1 + quad)
+        return h.tolist()
+    if space == "H_Y":
+        if sum(e) % N or eG:
+            raise ValueError("H_Y needs exponents summing to 0 mod N and eG = 0")
+        lA = F.const([c for c, m in parts[2] if m[3] == 2][0])
+        Bt = [(c, m) for c, m in parts[2] if m[3] == 1]
+        Ct = [(c, m) for c, m in parts[2] if m[3] == 0]
+        m4A, inv2A = (F.const(-4) + lA) % F.M, (-(F.const(2) + lA)) % F.M
+        rows = max(1, 2 ** 22 // F.M)
+        for start in range(0, F.M, rows):
+            Z2, Z3 = [a.ravel() for a in np.meshgrid(nz[start:start + rows], nz, indexing="ij")]
+            v = [np.zeros_like(Z2), Z2, Z3, np.zeros_like(Z2)]
+            B, C = F.evaluate(Bt, v), F.evaluate(Ct, v)
+            disc = F.add(F.mul(B, B), F.mul(np.full_like(C, m4A), C))
+            negB = np.where(B == F.ZERO, F.ZERO, (B + half) % F.M)
+            kb = e[1] * F.kchar(Z2, N) + e[2] * F.kchar(Z3, N)
+            m0 = disc == F.ZERO
+            root = F.mul(negB[m0], np.full(int(m0.sum()), inv2A))
+            keep = root != F.ZERO
+            tally((kb[m0] + e[3] * F.kchar(root, N))[keep], np.ones(int(keep.sum())))
+            m2 = (disc != F.ZERO) & (disc % 2 == 0)
+            for sign in (0, half):
+                root = F.mul(F.add(negB[m2], (disc[m2] // 2 + sign) % F.M), np.full(int(m2.sum()), inv2A))
+                keep = root != F.ZERO
+                tally((kb[m2] + e[3] * F.kchar(root, N))[keep], np.ones(int(keep.sum())))
+        return h.tolist()
+    if space != "U_B":
+        raise ValueError(space)
+    allterms = parts[0] + parts[1] + parts[2]
+    if method == "brute":
+        Z3, Z4 = [a.ravel() for a in np.meshgrid(nz, nz, indexing="ij")]
+        for z1 in range(F.M):
+            for z2 in range(F.M):
+                g = F.evaluate(allterms, [np.full_like(Z3, z1), np.full_like(Z3, z2), Z3, Z4])
+                keep = g != F.ZERO
+                k = (e[0] * F.kchar(z1, N) + e[1] * F.kchar(z2, N) + e[2] * F.kchar(Z3, N) + e[3] * F.kchar(Z4, N)
+                     + eG * F.kchar(g, N))
+                tally(k[keep], np.ones(int(keep.sum())))
+        return h.tolist()
+    lA = F.const([c for c, m in allterms if m[3] == 2][0])
+    Bt = [(c, (m[0], m[1], m[2], 0)) for c, m in allterms if m[3] == 1]
+    Ct = [(c, m) for c, m in allterms if m[3] == 0]
+    Q = F.Q
+    J = np.zeros(Q * Q * N, dtype=np.int64)
+    bb, cc = [a.ravel() for a in np.meshgrid(np.arange(Q), np.arange(Q), indexing="ij")]
+    for z4 in range(F.M):
+        val = F.add(F.add(np.full_like(bb, (lA + 2 * z4) % F.M), F.mul(bb, np.full_like(bb, z4))), cc)
+        keep = val != F.ZERO
+        k = (e[3] * F.kchar(z4, N) + eG * F.kchar(val, N)) % N
+        J += np.bincount(((bb * Q + cc) * N + k)[keep], minlength=Q * Q * N)
+    J = J.reshape(Q, Q, N)
+    Z2, Z3 = [a.ravel() for a in np.meshgrid(nz, nz, indexing="ij")]
+    for z1 in range(F.M):
+        v = [np.full_like(Z2, z1), Z2, Z3, np.zeros_like(Z2)]
+        B, C = F.evaluate(Bt, v), F.evaluate(Ct, v)
+        kz = e[0] * F.kchar(z1, N) + e[1] * F.kchar(Z2, N) + e[2] * F.kchar(Z3, N)
+        Jrows = J[B, C]
+        for kk in range(N):
+            tally(kz + kk, Jrows[:, kk])
+    return h.tolist()
+
+
+def reciprocal_l_function(hists, N: int) -> list:
+    """P(T) = exp(-sum_r S_r T^r / r) mod T^(R+1), exactly in Q(zeta_N) (polynomials in X modulo the cyclotomic
+    polynomial), from the histograms of S_1..S_R. If H_c is concentrated in one even degree with dimension d, P is the
+    characteristic polynomial det(1 - F T) there, of degree d."""
+    X = sp.Symbol("X")
+    Phi = sp.Poly(sp.cyclotomic_poly(N, X), X, domain="QQ")
+    S = [sp.Poly(sum(int(c) * X ** k for k, c in enumerate(hh)), X, domain="QQ").rem(Phi) for hh in hists]
+    P = [sp.Poly(1, X, domain="QQ")]
+    for n in range(1, len(S) + 1):
+        acc = sp.Poly(0, X, domain="QQ")
+        for k in range(1, n + 1):
+            acc = acc + S[k - 1] * P[n - k]
+        P.append((acc * sp.Rational(-1, n)).rem(Phi))
+    return P
+
+
+def l_function_weights(P, N: int, ell: int, degree: int = 3, dps: int = 50) -> list:
+    """|alpha| / ell for the reciprocal roots alpha of 1 + P_1 T + ... + P_degree T^degree (zeta_N = exp(2 pi i/N))."""
+    with mp.workdps(dps):
+        zeta = mp.exp(2j * mp.pi / N)
+        c = [sum(mp.mpf(sp.Rational(cf).p) / sp.Rational(cf).q * zeta ** k for (k,), cf in zip(Pk.monoms(), Pk.coeffs()))
+             if not Pk.is_zero else mp.mpc(0) for Pk in P[:degree + 1]]
+        roots = mp.polyroots(list(reversed(c)), maxsteps=200, extraprec=200)
+        return [float(abs(1 / rt) / ell) for rt in roots]

@@ -116,7 +116,11 @@ from two classes of $`H^3`$ at $`\eta=0`$, shown by explicit 3-cycles
 cycles at $`\eta=0`$ on which they have nonzero periods. For $`2\eta\notin\mathbb Z`$ and every $`p`$ the
 cohomology is concentrated in degree 4 with dimension 3 (Proposition K: the
 local system is acyclic near the hyperplane at infinity, whose monodromy is
-$`e^{-4\pi i\eta}`$; exact data). So $`H^4`$ jumps at $`\eta=0`$. The holomorphic families
+$`e^{-4\pi i\eta}`$; exact data), and so it is for $`\eta\in\tfrac12+\mathbb Z`$
+and $`p\notin\mathbb Z`$ (Proposition K′: there the twist of $`G`$ is trivial,
+and the three classes are residues at infinity; exact data and a registered
+finite-field test). So, for $`p\notin\mathbb Z`$, $`H^4`$ has dimension 3 off the
+integers, and jumps at $`\eta=0`$. The holomorphic families
 of compact cycles form a free lattice of rank 3 that the torsion annihilates,
 so the dimension there is at least 5; the exact dimension is open. The part
 of each period analytic at $`t=0`$ is the period of one such family, and

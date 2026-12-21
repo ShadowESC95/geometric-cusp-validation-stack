@@ -105,13 +105,19 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 65. R. Britto, F. Cachazo, B. Feng, *Generalized unitarity and one-loop amplitudes in N=4 super-Yang-Mills*, Nucl. Phys. B 725 (2005) 275, arXiv:hep-th/0412103. The quadruple-cut points, whose light cones are the set z = -1 of Proposition S.
 66. J. M. Drummond, J. Henn, V. A. Smirnov, E. Sokatchev, *Magic identities for conformal four-point integrals*, JHEP 01 (2007) 064, arXiv:hep-th/0607160. Dual conformal invariance of the box integrals.
 
-67. A. A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982), section 4.1: Artin's vanishing theorem for perverse sheaves on affine varieties (Théorème 4.1.1) and the t-exactness of quasi-finite affine morphisms. Used in Proposition K (GATE_6_PROOF, part 11).
+67. A. A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982), section 4.1: Artin's vanishing theorem for perverse sheaves on affine varieties (Théorème 4.1.1) and the t-exactness of quasi-finite affine morphisms. Used in Propositions K and K′ (GATE_6_PROOF, parts 11 and 14); its section 5 (purity of intersection complexes) gives the weight in the prediction of run 26.
 
-68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10, 11 and 13 of GATE_6_PROOF.
+68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10, 11, 13 and 14 of GATE_6_PROOF.
 
 69. A. Andreotti, T. Frankel, *The Lefschetz theorem on hyperplane sections*, Ann. of Math. 69 (1959) 713–717: a smooth affine variety of complex dimension n has the homotopy type of a CW complex of dimension at most n. Used in Lemma L (GATE_6_PROOF, part 13).
 
 70. A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), section 3.A (Theorem 3A.3): the universal coefficient theorem for homology over a principal ideal domain. Used in Lemma L (GATE_6_PROOF, part 13), with the ring of germs of holomorphic functions of $`\eta`$ at 0.
+
+71. R. C. Lyndon, *Cohomology theory of groups with a single defining relation*, Ann. of Math. 52 (1950) 650–665: the presentation complex of a one-relator group whose relator is not a proper power is aspherical; R. H. Fox, *Free differential calculus I*, Ann. of Math. 57 (1953) 547–560: the cochain complex with local coefficients. Used at the tacnodes in Proposition K′ (GATE_6_PROOF, part 14).
+
+72. J. Milnor, *Singular points of complex hypersurfaces*, Annals of Mathematics Studies 61, Princeton University Press (1968): the Milnor fibration and the local conic structure. Used at the vertex of the cone at infinity in Proposition K′ (GATE_6_PROOF, part 14).
+
+73. P. Deligne, *Cohomologie étale (SGA 4½)*, Lecture Notes in Math. 569, Springer (1977): the Grothendieck–Lefschetz trace formula ("Rapport sur la formule des traces") and Kummer sheaves ("Sommes trig."); P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980) 137–252: the weights of compactly supported cohomology. Used in the finite-field checks of run 26 (GATE_6_PROOF, part 14).
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are

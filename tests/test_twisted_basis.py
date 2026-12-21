@@ -329,3 +329,32 @@ def test_hard_region_cycle():
         a1 = e1 * tb.hard_region_part((1, 1, 0, 0), e1, "0.3", 1, "0.4", K=15)[0]
         a2 = e2 * tb.hard_region_part((1, 1, 0, 0), e2, "0.3", 1, "0.4", K=15)[0]
         assert abs((2 * a1 - a2) / (-mp.pi ** 2) - 1) < 1e-8
+
+
+def test_half_integer_concentration():
+    """Part 14 (run 26, criteria fixed before it): for eta in 1/2 + Z and p not in Z the cohomology is concentrated in
+    degree 4 with dimension 3 (Proposition K'). The exact data of the proof: the corners (two planes and a homogeneous
+    quadratic cone tangent to both), the edges, the opposite conics, chi(Y) = 0 and chi(H_Y) = 3. The tests that could
+    fail, over finite fields (Grothendieck-Lefschetz; run 26: 137 cases at r = 1 and a grid up to F_(3^6), F_(5^4)):
+    the character sum over Y vanishes, and the reciprocal L-function of the cone at infinity H_Y is a cubic whose
+    reciprocal roots have absolute value ell (weight 2). U_B gives the same sums as H_Y (an identity given the first;
+    it checks the code). Control: with the resonant exponents (1,1,1,1)/4 the sum over Y does not vanish."""
+    from fractions import Fraction as Fr
+
+    X = sp.Symbol("X")
+
+    def zero(h, N):
+        return sp.Poly(sum(c * X ** k for k, c in enumerate(h)), X).rem(sp.Poly(sp.cyclotomic_poly(N, X), X)).is_zero
+
+    assert tb.half_integer_data()["ok"]
+    for ell, N, a, (s, t) in ((7, 3, 1, (1, 1)), (13, 4, 1, (Fr(-1), Fr(-17, 10))), (11, 5, 2, (1, 1)), (13, 6, 1, (1, 1))):
+        assert zero(tb.character_sum("Y", ell, 1, s, t, (-a, a, -a, a), N), N)
+    assert zero(tb.character_sum("Y", 3, 2, 1, 1, (1, 1, 1, 1), 2), 2)
+    hs = [tb.character_sum("H_Y", 3, r, 1, 1, (1, 1, 1, 1), 2) for r in range(1, 7)]
+    P = tb.reciprocal_l_function(hs, 2)
+    assert all(P[k].is_zero for k in (4, 5, 6)) and not P[3].is_zero
+    assert all(abs(w - 1) < 1e-9 for w in tb.l_function_weights(P, 2, 3))
+    for r in (1, 2):
+        hu = tb.character_sum("U_B", 3, r, 1, 1, (1, 1, 1, 1), 2)
+        assert zero([u - v for u, v in zip(hu, hs[r - 1])], 2)
+    assert not zero(tb.character_sum("Y", 5, 1, 1, 2, (1, 1, 1, 1), 4), 4)

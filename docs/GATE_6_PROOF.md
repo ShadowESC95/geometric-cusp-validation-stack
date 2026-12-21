@@ -1234,7 +1234,8 @@ each run).
        upper bound.
      - None of these three conditions is proved in this part.
        - Part 9 makes two of them unnecessary.
-       - Part 11 proves the first for $`2\eta\notin\mathbb Z`$. It fails at
+       - Part 11 proves the first for $`2\eta\notin\mathbb Z`$, and part 14
+         for $`\eta\in\tfrac12+\mathbb Z`$ when $`p\notin\mathbb Z`$. It fails at
          integer $`\eta\ne0`$, because multiplication by $`G`$ identifies
          the cohomology at $`\eta`$ and $`\eta+1`$.
        - Generic vanishing would not have been enough. The family
@@ -1513,7 +1514,8 @@ each run).
        gives an explicit one, but its periods on the tori are not computed.
        Its double pole needs none of them (part 10).
      - Concentration for $`\eta\ne0`$, and with it whether the dimension
-       there is exactly 3. Part 11 proves both for $`2\eta\notin\mathbb Z`$.
+       there is exactly 3. Part 11 proves both for $`2\eta\notin\mathbb Z`$,
+       and part 14 for $`\eta\in\tfrac12+\mathbb Z`$ ($`p\notin\mathbb Z`$).
      - That the corner sums lie in the cycle lattice.
    - *Checks* (criteria fixed before each run; `corner_torus_period_matrix`).
      - Run 16: on $`N`$ and $`F`$ the ratios match closed forms, to
@@ -1808,8 +1810,9 @@ each run).
       $`\nabla_{\eta+1}`$ to $`\nabla_\eta`$ (internal review).
       - So at every integer $`\eta`$, $`H^3\ne0`$ and $`\dim H^4\ge4`$, as at
         $`\eta=0`$.
-      - The proposition covers $`\eta\notin\tfrac12\mathbb Z`$. The case
-        $`\eta\in\tfrac12+\mathbb Z`$ is open.
+      - The proposition covers $`\eta\notin\tfrac12\mathbb Z`$. Part 14
+        covers $`\eta\in\tfrac12+\mathbb Z`$ for $`p\notin\mathbb Z`$
+        (Proposition K′).
     - At $`\eta=0`$, $`\lambda_H=1`$, and the stalks at infinity need not
       vanish. By part 9 they do not all vanish: otherwise the dimension
       would be 3.
@@ -1850,6 +1853,10 @@ each run).
       - The cause: the window takes primitives only at levels 0 and 1, so
         it misses the relations needed there. Its spans at
         $`2\eta\in\mathbb Z`$ are upper bounds only.
+      - Part 14 shows that the true span is 0 at both $`\eta=1/2`$ and
+        $`\eta=3/2`$: those forms are exact there. The 3 is the window's.
+        The failure stays recorded, as a failed prediction of the window's
+        output.
     - The test runs `infinity_vanishing_data`. It also checks that every
       determinant is a constant times powers of $`s`$, $`t`$ and $`s+t`$, and
       that $`\bar G`$ is a perfect square on the four adjacent planes.
@@ -2373,6 +2380,328 @@ each run).
         $`[-3,3]^4`$ (the derivative relations written at level 0), exactly
         over $`\mathbb Q`$, at two points: zero on every one. The control was
         nonzero on 2140.
+
+14. *The half-integers: concentration for $`\eta\in\tfrac12+\mathbb Z`$.*
+    Proposition K needs the monodromy $`e^{-4\pi i\eta}`$ at infinity to
+    differ from 1, which fails at the half-integers. There the twist of $`G`$
+    is trivial instead, and that gives a different proof.
+
+    **Proposition K′.** For every $`p\notin\mathbb Z`$ and every
+    $`\eta\in\tfrac12+\mathbb Z`$, with $`st(s+t)\ne0`$, the twisted cohomology
+    of $`U_B`$ is concentrated in degree 4, and $`\dim H^4=3`$.
+
+    *Corollary.* For $`p\notin\mathbb Z`$, $`\dim H^4=3`$ and $`H^3=0`$ for every
+    $`\eta\notin\mathbb Z`$ (Propositions K and K′). At every integer, in part
+    13's scope (both diagonals spacelike), $`H^3\ne0`$ (Proposition J) and
+    $`\dim H^4\ge5`$ (Lemma L), by the periodicity of part 11. So, there, the
+    cohomology jumps exactly at the integers.
+
+    *Proof.* By Deligne's comparison theorem it is enough to work with the
+    local system $`L`$ of $`u`$. As in part 11, the flat sections have the
+    inverse monodromies, and every condition used below is invariant under
+    inversion. At $`\eta\in\tfrac12+\mathbb Z`$,
+    $`\lambda_G=e^{2\pi i(\eta-1/2)}=1`$. So $`L`$ is the restriction to $`U_B`$
+    of the rank-one local system $`L_z`$ on the torus
+    $`T=(\mathbb C^*)^4`$ with monodromy $`e^{2\pi i\beta_i}`$ about
+    $`z_i=0`$.
+
+    1. *Gysin.* $`Q=\{G=0\}\cap T`$ is a smooth hypersurface of $`T`$, since
+       $`\bar G`$ is smooth (part 11). The residue sequence
+       $`\cdots\to H^k(T,L_z)\to H^k(U_B,L)\to H^{k-1}(Q,L_z)\to H^{k+1}(T,L_z)\to\cdots`$
+       and $`H^*(T,L_z)=0`$ (Künneth; $`e^{2\pi i\beta_1}=e^{-2\pi ip}\ne1`$)
+       give $`H^k(U_B,L)\cong H^{k-1}(Q,L_z)`$. It remains to show that
+       $`H^*(Q,L_z)`$ is concentrated in degree 3, with dimension 3.
+    2. *Moving infinity.* $`\sum\beta_i=-4`$, so in projective coordinates
+       $`\prod z_i^{\beta_i}=Z_0^4\prod Z_i^{\beta_i}`$, and $`L_z`$ is
+       unramified along the hyperplane at infinity $`H`$.
+       - So $`L_z`$ extends to $`Y=\bar G\setminus(D_1\cup\dots\cup D_4)`$,
+         with $`D_i=\bar G\cap\{Z_i=0\}`$. $`Y`$ is smooth and of dimension 3.
+         It is affine, being closed in the affine
+         $`\{Z_1Z_2Z_3Z_4\ne0\}\subset\mathbb P^4`$.
+       - $`Q=Y\setminus H_Y`$, with $`H_Y=(\bar G\cap H)\setminus\bigcup D_i`$.
+    3. *$`Y`$ is acyclic.* Let $`\iota:Y\to\bar G`$ be the inclusion. The stalks
+       of $`R\iota_*L_z`$ vanish at every point of $`D=\bigcup D_i`$:
+       - *Smooth points of one $`D_i`$*: a punctured disc times a polydisc,
+         with monodromy $`e^{2\pi i\beta_i}\ne1`$.
+       - *Normal crossings*: Künneth, with a nontrivial factor. These are the
+         points of $`D_1\cap D_3`$ and $`D_2\cap D_4`$ other than the corners,
+         including those at infinity.
+         - The conics $`\bar G\cap\{Z_1=Z_3=0\}`$ and
+           $`\bar G\cap\{Z_2=Z_4=0\}`$ are smooth (run 26, E3).
+         - Each $`D_i`$ has rank 3 (E4), so it has one singular point. By E1
+           (the tangent hyperplane there is $`z_i=0`$) that point is the
+           corner with middle index $`i`$.
+       - *The adjacent edges.* On $`\{z_i=z_{i+1}=0\}`$, $`G`$ is the square
+         of an affine function $`\lambda`$, so
+         $`G=\lambda^2+z_iA+z_{i+1}B`$ with $`A`$, $`B`$ affine. On the edge
+         line $`z_i=z_{i+1}=\lambda=0`$, $`A`$ and $`B`$ vanish only at the two
+         corners on it (E2), and at its point at infinity they do not vanish
+         (part 11).
+         - Elsewhere on it, $`(v,\lambda,y)`$, with $`v=z_iA`$ and $`y`$ any
+           coordinate along the edge, are coordinates on $`\bar G`$. In them
+           the pair is $`\{v=0\}\cup\{v+\lambda^2=0\}`$ times a disc: two
+           smooth surfaces with a simple tangency.
+         - The complement of the tacnode $`v(v+\lambda^2)=0`$ in a small ball
+           retracts onto the complement of its link, the torus link
+           $`T(2,4)`$, which is aspherical, with fundamental group
+           $`\langle g_1,g_2\mid(g_1g_2)^2=(g_2g_1)^2\rangle`$. Here $`g_1,g_2`$ are
+           the meridians of the two branches, oriented as complex curves.
+         - The presentation complex of this group is aspherical too (one
+           relator, not a proper power; Lyndon), so it computes the cohomology
+           with local coefficients.
+         - For monodromies $`\mu,\nu`$ about the two branches the twisted
+           cochain complex is $`\mathbb C\to\mathbb C^2\to\mathbb C`$, with
+           $`d^0=(\mu-1,\nu-1)`$ and $`d^1=(1+\mu\nu)\,(1-\nu,\;\mu-1)`$ (Fox
+           calculus). It is acyclic iff $`(\mu,\nu)\ne(1,1)`$ and
+           $`\mu\nu\ne-1`$.
+         - With one meridian reversed (the mirror presentation) the condition
+           would read $`\mu\nu^{-1}\ne-1`$, so the orientation matters.
+           Review 20 confirmed the complex one independently.
+         - Here $`\mu\nu=e^{2\pi i(\beta_i+\beta_{i+1})}=e^{-4\pi i}=1`$.
+       - *The corners.* At the corner $`z_a=z_b=z_c=0`$ ($`b`$ the middle
+         index), $`\partial G/\partial z_b\ne0`$ and the other partials vanish
+         (E1).
+         - So $`(z_a,z_c,w)`$, with $`w`$ the fourth coordinate minus its
+           value at the corner, are coordinates on $`\bar G`$ there.
+         - Since $`G|_{z_b=0}=Q_c(z_a,z_c,w)`$ is a homogeneous quadratic form
+           of rank 3 (E1), the implicit function theorem gives
+           $`z_b=\text{unit}\cdot Q_c`$ on $`\bar G`$ near the corner.
+         - So $`D_a`$ and $`D_c`$ are coordinate planes, and $`D_b`$ is exactly
+           the cone $`Q_c=0`$. $`Q_c`$ has rank 1 on each plane, so each plane is
+           tangent to the cone along an edge; and $`Q_c(0,0,1)\ne0`$ (E1).
+         - The configuration is invariant under scaling. A ball about the
+           corner minus $`D`$ retracts onto the complement in $`\mathbb C^3`$,
+           a $`\mathbb C^*`$-bundle over $`\mathbb P^2\setminus C`$, where $`C`$
+           consists of two lines and a conic tangent to both.
+         - The orbit circle winds once about $`D_a`$ and $`D_c`$ and twice
+           about $`D_b`$, so its monodromy is
+           $`e^{2\pi i(\beta_a+\beta_c+2\beta_b)}=e^{-8\pi i}=1`$.
+         - The bundle is trivial over $`\mathbb P^2\setminus C`$, which lies in
+           $`\{z_a\ne0\}\cong\mathbb C^2`$. Since the orbit monodromy is 1,
+           $`L_z`$ is pulled back from it. So the stalk is
+           $`H^*(\mathbb P^2\setminus C,L')\otimes H^*(\mathbb C^*)`$.
+         - In the chart $`z_a=1`$, with $`x=z_c`$ and $`y=w`$,
+           $`\mathbb P^2\setminus C=\{x\ne0,\ Q_c(1,x,y)\ne0\}`$.
+         - $`Q_c(1,x,y)=A\,(y-y_c(x))^2-kx`$, with $`A=Q_c(0,0,1)\ne0`$,
+           $`y_c`$ affine and $`k\ne0`$ (E1: the discriminant in $`y`$ is a
+           nonzero multiple of $`x`$). In the 16$`G`$ normalisation,
+           $`(A,k)=(t^2,4s(s+t))`$ for the middle indices 1, 3 and
+           $`(s^2,4t(s+t))`$ for 2, 4.
+         - In the coordinates $`(x,\,y-y_c(x))`$, $`\mathbb P^2\setminus C`$ is
+           therefore the complement of a line and a parabola with a simple
+           tangency. That curve is weighted homogeneous, so the complement
+           retracts onto the complement of a tacnode's link.
+         - The monodromies are $`\mu=e^{2\pi i\beta_c}`$ about the line and
+           $`\nu=e^{2\pi i\beta_b}`$ about the parabola. So
+           $`\mu\nu=e^{2\pi i(\beta_b+\beta_c)}=e^{-4\pi i}=1`$, and
+           $`H^*(\mathbb P^2\setminus C,L')=0`$ by the tacnode computation.
+         - Equivalently, project to $`x`$: the fibre is $`\mathbb C`$ minus
+           two points, which are exchanged about $`x=0`$, and $`H^1`$ of the
+           fibre is one-dimensional. By homogeneity its period is proportional
+           to $`x^{\beta_b+\beta_c+1/2}`$, so its monodromy is
+           $`-e^{2\pi i(\beta_b+\beta_c)}=-1`$.
+       - No other points: the triple intersections are the four corners,
+         the quadruple one is empty, and none of these is at infinity (part 11:
+         the coordinate points are not on $`\bar G`$).
+       - So $`H^*(Y,L_z)=H^*_c(Y,L_z)`$. Artin's vanishing theorem, both ways as
+         in part 11, concentrates it in degree 3. Its dimension is
+         $`-\chi(Y)=0`$ (E5: $`\chi(\bar G)=4`$ and $`\chi(D)=4`$). So
+         $`H^*(Y,L_z)=0`$.
+    4. *The cone at infinity.* $`\bar G\cap H=\{G_2=0\}`$ is the cone of rank 3
+       with vertex $`P`$ (part 11). $`H_Y=Y\cap H`$ is affine, of dimension 2,
+       and smooth except at $`P`$, where it has an $`A_1`$ point. It is a
+       Cartier divisor in the smooth $`Y`$, hence a local complete
+       intersection, so $`L_z[2]`$ is perverse on it.
+       - The boundary is the four conics $`\{G_2=0,\ Z_i=0\}`$, which are
+         smooth and miss $`P`$ (part 11). Opposite ones meet in two simple
+         points. Adjacent ones meet only at $`h_{i,i+1}`$, where part 11's
+         coordinates give the tacnode $`\{v'=0\}\cup\{v'+\lambda^2=0\}`$ on
+         the cone. No three meet.
+       - The stalks vanish as in step 3 ($`\mu\nu=1`$ at the tacnodes). So
+         $`H^*(H_Y,L_z)`$ is concentrated in degree 2, with dimension
+         $`\chi(H_Y)=3`$ (E5: $`\chi=3`$ for the cone and 0 for the union of the
+         conics).
+    5. *Assembling.* $`L_z`$ is unramified near $`H_Y`$.
+       - The local cohomology sheaf $`\mathcal H^j_{H_Y}(L_z)`$ is
+         $`L_z|_{H_Y}`$ for $`j=2`$ and 0 otherwise. At smooth points this is
+         purity.
+       - At $`P`$, $`H_Y=\{f=0\}`$ with $`f=x_1^2+x_2^2+x_3^2`$ in coordinates
+         on $`\bar G`$ (part 11). Its Milnor fibre is a 2-sphere with monodromy
+         $`-1`$ on $`H^2`$, so the complement in a ball has the cohomology of
+         $`\mathbb C^*`$, and the stalk of $`\mathcal H^2`$ is one-dimensional.
+         It is generated by the class of $`d\log f`$, which restricts to the
+         generator at nearby points. So the sheaf is $`L_z|_{H_Y}`$ there too.
+         (Equivalently: an $`A_1`$ point is $`\mathbb C^2/\pm1`$, a rational
+         homology manifold, where purity holds.)
+       - The sequence of the pair then reads
+         $`\cdots\to H^{k-2}(H_Y,L_z)\to H^k(Y,L_z)\to H^k(Q,L_z)\to H^{k-1}(H_Y,L_z)\to\cdots`$.
+         With step 3, $`H^k(Q,L_z)\cong H^{k-1}(H_Y,L_z)`$: concentrated in degree
+         3, with dimension 3.
+       - With step 1, $`H^k(U_B,L)\cong H^{k-2}(H_Y,L_z)`$, which is
+         concentrated in degree 4, with dimension 3. $`\blacksquare`$
+
+    *Remarks.*
+    - *The classes come from infinity.* At $`\eta\in\tfrac12+\mathbb Z`$ the
+      composite of the residue along $`G=0`$ and the residue along the
+      hyperplane at infinity, $`H^4(U_B)\to H^2(H_Y)`$, is an isomorphism.
+      - A form $`z^nG^m\,d^4z`$ with $`m+\eta-\tfrac12\ge0`$ extends to the
+        torus with its twist: multiply by $`G^{\eta-1/2}`$. So it is exact,
+        since $`H^4(T,L_z)=0`$.
+      - The window's unknowns have $`m=0`$ and $`m=-1`$. (Part 11 calls the
+        levels of its relations 0 and 1.) So the forms with $`m=0`$ are exact
+        at $`\eta=\tfrac12`$, and those with $`m=0`$ and $`m=-1`$ are exact at
+        $`\eta=\tfrac32`$.
+      - In part 11's exploratory window spans (0 at $`\eta=\tfrac12`$, 3 at
+        $`\eta=\tfrac32`$), the true span is therefore 0 at both. The 3 is
+        the window's, as part 11 records, and the failed prediction stays
+        recorded.
+    - *$`p\in\mathbb Z`$.* Then $`L`$ is trivial at $`\eta\in\tfrac12+\mathbb Z`$, and
+      $`H^0\ne0`$. The condition cannot be dropped, whereas Proposition K
+      needs none on $`p`$.
+    - *Why not at $`\eta=0`$.* Step 1 needs the twist of $`G`$ to be trivial;
+      at the integers it is $`-1`$.
+      - The corners are resonant at both. In $`\mathbb C^4`$, the weighted
+        blow-up of a corner (weights 1, 1, 1, 2 on $`z_a,z_c,w,z_b`$, so that
+        $`G`$ has order 2) has exceptional divisor with monodromy
+        $`e^{2\pi i(\beta_a+\beta_c+2\beta_b+2\eta-1)}=e^{4\pi i\eta}`$.
+      - At the half-integers, the stalks of step 3 at the corners (on
+        $`\bar G`$, a different space) vanish only because the two points of
+        the fibre are exchanged, which gives the $`-1`$.
+    - *What it settles.* For $`p\notin\mathbb Z`$, the dimension is 3 at every
+      non-integer $`\eta`$.
+      - At a half-integer $`\eta_0`$, $`H_3(U_B,L_{\eta_0})=0`$ by K′ and
+        duality. So the localised $`H_3`$ of part 13's complex vanishes
+        (Nakayama), and $`\Lambda/(\eta-\eta_0)\Lambda\to H_4(\eta_0)`$ is an
+        isomorphism.
+      - So every compact cycle at $`\eta_0`$ is the value of a holomorphic
+        family. This does not need part 13's spacelike hypothesis.
+    - *What it does not settle.* The dimension at the integers: at least 5
+      in part 13's scope, and no upper bound is known.
+
+    *Checks* (run 26, criteria fixed before it; `half_integer_data`,
+    `character_sum`, `reciprocal_l_function`, `l_function_weights`).
+    - *E, the exact data* (symbolic $`s,t`$; every determinant a nonzero
+      constant times powers of $`s`$, $`t`$ and $`s+t`$). All hold:
+      - E1: at each corner, $`\partial G/\partial z_b=-st(s+t)/4`$ and the
+        other partials vanish. $`Q_c`$ is homogeneous of rank 3 (determinant
+        $`-s^2t^2(s+t)^2/1024`$), of rank 1 on both planes, with
+        $`Q_c(0,0,1)=s^2/16`$ or $`t^2/16`$, and discriminants
+        $`s^2t(s+t)x/16`$ or $`st^2(s+t)x/16`$;
+      - E2: on each edge, $`\partial G/\partial z_i`$ and
+        $`\partial G/\partial z_{i+1}`$ vanish exactly at the expected corners;
+      - E3, E4: the opposite conics and the four $`D_i`$ have rank 3;
+      - E5: $`\chi(Y)=0`$, $`\chi(H_Y)=3`$, and $`\chi(Q)=-3=-\chi(U_B)`$.
+    - *F, the tests that could fail: finite fields.* By the
+      Grothendieck–Lefschetz trace formula, the sum of a Kummer character
+      over the $`\mathbb F_{\ell^r}`$-points is the alternating trace of
+      Frobenius on $`H^*_c`$. (Here $`\ell`$ is the characteristic, not the
+      prime of the $`\ell`$-adic coefficients.)
+      - The characters: $`\psi^{\mp a}`$ on $`z_1,z_3`$ and $`\psi^{\pm a}`$ on
+        $`z_2,z_4`$ ($`p=a/N`$, with $`\psi`$ of order $`N\mid\ell-1`$), and the
+        trivial character on $`G`$. The sums are exact in
+        $`\mathbb Z[\zeta_N]`$.
+      - What the proposition predicts, given good reduction:
+        - $`H^*_c(Y)=0`$;
+        - $`H^*_c(H_Y)`$ is concentrated in degree 2, with dimension 3. It is
+          pure of weight 2: $`L_z[2]`$ is the intersection complex of $`H_Y`$
+          ($`P`$ is rationally smooth), and $`H^2_c=H^2`$ because the boundary
+          stalks vanish;
+        - $`H^4_c(U_B)\cong H^2_c(H_Y)`$.
+      - F1: the sum over $`Y`$ vanishes. It does, exactly, in all 137 cases
+        at $`r=1`$ (every odd $`\ell\le61`$ and every $`N\in\{2,3,4,5,6,8\}`$
+        dividing $`\ell-1`$, two exponents and two $`(s,t)`$) and in all 25 at
+        $`r\ge2`$, up to $`\mathbb F_{3^6}`$ and $`\mathbb F_{5^4}`$.
+      - F2: the reciprocal $`L`$-function of $`H_Y`$ is a cubic whose
+        reciprocal roots have absolute value $`\ell`$.
+        - It is, at all seven points: $`\ell=3,5,7,13`$ and $`N=2,3,4,6,12`$,
+          computed to $`T^8`$ at $`\ell=3`$, $`T^6`$ at $`\ell=5`$, $`T^5`$ at
+          $`\ell=7`$ and $`T^3`$ at $`\ell=13`$.
+        - For example, $`1-T+3T^2-27T^3=(1-3T)(1+2T+9T^2)`$ at $`\ell=3`$, and
+          $`1-T-5T^2+125T^3=(1+5T)(1-6T+25T^2)`$ at $`\ell=5`$, $`N=2`$.
+      - F3 (consistency: an identity given F1, so it checks the code): the
+        sum over $`U_B`$, by brute force, equals that over $`H_Y`$, in all 14
+        cases.
+      - F4 (control in Proposition K's range, which tests the method): a
+        character of order 4 on $`G`$ ($`\eta\equiv\tfrac14,\tfrac34`$) at
+        $`\ell=5`$.
+        - Computed to $`T^4`$: the reciprocal $`L`$-function of $`U_B`$ has
+          zero $`T^4`$ coefficient and nonzero $`T^3`$, in all four cases.
+        - Recorded, not predicted: its reciprocal roots have absolute value
+          $`\ell^2`$ (weight 4), against $`\ell`$ at the half-integers.
+      - F5 (exploratory, at $`\eta=0`$, with the character on $`G`$
+        quadratic): the reciprocal $`L`$-function of $`U_B`$ is not a cubic.
+        - Its coefficients are nonzero up to $`T^6`$ at $`\ell=3`$ and up to
+          $`T^4`$ at $`\ell=5`$, as far as computed. That is incompatible with
+          a three-dimensional $`H^4_c`$ alone.
+        - So the test sees the known jump at $`\eta=0`$, which makes F1 and
+          F2 more telling.
+        - The first run of F5 was cut off when a session ended; it was rerun
+          unchanged.
+      - F6 (controls):
+        - with trivial characters, the sum over $`Y`$ is its point count (64
+          at $`\ell=5`$);
+        - with the resonant exponents $`(1,1,1,1)/4`$ (corners and edges
+          resonant, $`\mu\nu=-1`$), the sum over $`Y`$ is $`32-16i`$,
+          $`-1728+2304i`$ and $`30752-169136i`$ for $`r=1,2,3`$, and the
+          reciprocal $`L`$-function of $`H_Y`$ is not a cubic (nonzero to
+          $`T^6`$).
+        - So F1 and F2 can fail.
+      - Good reduction:
+        - The exact data persist for every odd $`\ell`$ with
+          $`st(s+t)\not\equiv0`$: the determinants are powers of 2 times
+          powers of $`s`$, $`t`$ and $`s+t`$.
+        - What is assumed is that the tame local analysis of steps 3 to 5
+          holds in characteristic $`\ell`$. So F is evidence, not proof.
+        - It is independent of the local analysis.
+    - The test runs the exact data, F1 at five points, F2 at
+      $`\ell=3`$ ($`R=6`$), F3 for $`r\le2`$, and the resonant control.
+    - Reviewed internally (review 20), with corrections:
+      - why the local cohomology sheaf at $`P`$ is $`L_z|_{H_Y}`$ (the
+        generator $`d\log f`$);
+      - the orientation of the meridians at the tacnodes;
+      - the scope of the Corollary at the integers;
+      - why $`Y`$ is affine (it is not a hyperplane section that is
+        removed);
+      - the inverse monodromies;
+      - the corner reduced to the tacnode, by completing the square;
+      - the levels, the purity statement, what good reduction assumes, and
+        notation.
+    - The review found no error. Its own checks, with criteria fixed before
+      them and its own code (only `baikov_gram` imported):
+      - the exact data again, with every boundary stratum classified (15 in
+        $`\mathbb P^4`$ and 15 at infinity): none is missed;
+      - the corner fibre period continued numerically: monodromy $`-1`$ in
+        8 of 8 cases, to $`3.4\times10^{-10}`$, with controls giving $`+1`$ and
+        $`-e^{2\pi i(-0.24)}`$ as predicted. Twisted integration by parts
+        gives the exponent $`\beta_b+\beta_c+\tfrac12`$ exactly at all four
+        corners;
+      - the sum over $`Y`$ is zero in 321 cases at $`r=1`$ (12 new primes,
+        67 to 113, and three new $`(s,t)`$). Of these, 78 use general
+        non-resonant exponents, a class run 26 did not try (every
+        $`e_i\not\equiv0`$, $`e_i+e_{i+1}\not\equiv N/2`$), for which the same
+        local analysis applies;
+      - the sum over $`Y`$ is zero in 11 cases with $`r\ge2`$;
+      - the reciprocal $`L`$-function of $`H_Y`$ is a cubic with all
+        reciprocal roots of absolute value $`\ell`$ (in every embedding) at
+        six points, four of them with general exponents;
+      - the sum over $`U_B`$, by another route, equals that over $`H_Y`$ in 5
+        cases;
+      - with trivial characters, in 46 cases ($`3\le\ell\le43`$),
+        $`\#Y=(\ell-1)^3`$, $`\#H_Y=\ell^2-3\ell+3+e_{13}+e_{24}`$, and
+        $`\#U_B`$ fits part 11's formula. At $`\ell=1`$ these give 0, 3, 3:
+        evidence for the Euler characteristics, not proof.
+    - One of the review's criteria failed. It required the Fox complex from
+      two presentations of the tacnode group to agree. They disagree at 6
+      of 40 points, because one presentation is the mirror image. The
+      criterion was mis-specified, and the failure stays recorded. It led
+      to the orientation correction above.
+    - Two of the review's listed cases were not valid and were dropped, by
+      its own error:
+      - one exponent vector that was resonant (skipped by its pre-check);
+      - one control at $`s+t\equiv0`$.
+    - Its other resonant controls gave zero. Only their edges were
+      resonant, not their corners, so they were weak controls; run 26's F6
+      remains the meaningful one.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 
