@@ -98,7 +98,8 @@ genuine: compact cycles at $`\eta=0`$ pair nonzero with it. It is a jump: for $`
 cohomology is concentrated in degree 4 with dimension 3 (Proposition K,
 from the non-resonance at infinity), and so it is for $`\eta\in\tfrac12+\mathbb Z`$
 when $`p\notin\mathbb Z`$ (Proposition K′, where the twist of $`G`$ is
-trivial). So off the integers there is no jump. The holomorphic families of
+trivial). So off the integers there is no jump. At $`\eta=0`$ the dimension is
+between 5 and 20 (part 15), and the finite fields suggest 5. The holomorphic families of
 compact cycles form a free lattice of rank 3 that the torsion annihilates,
 so the dimension at $`\eta=0`$ is at least 5; its exact value is open. The
 part of each period analytic at $`t=0`$ is the period of one such family,

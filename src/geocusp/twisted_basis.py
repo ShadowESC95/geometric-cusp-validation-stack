@@ -88,6 +88,12 @@ The half-integers (GATE_6_PROOF, part 14; `half_integer_data`, `character_sum`, 
    (Proposition K'); the three classes are residues at infinity. Checked over finite fields (Grothendieck-Lefschetz):
    the character sums over Gbar minus the four planes vanish, and the reciprocal L-function of the cone at infinity
    is a cubic of weight 2.
+
+The integers (GATE_6_PROOF, part 15; `integer_eta_data`, `integer_eta_fit`). At eta in Z the twist of G is -1, and
+   the double cover w^2 = 16 G removes it. Its closure is a smooth quadric in P^5 whose boundary fails to have normal
+   crossings only at the edges, the corners and the vertex at infinity. The local analysis there gives H^1 = 0,
+   dim H^2 <= 1 and 5 <= dim H^4 <= 20 (Proposition M). Over finite fields the sums take the form of
+   (h^2, h^3, h^4) = (1, 3, 5) at every registered point, which is conjectured.
 """
 from __future__ import annotations
 
@@ -1697,3 +1703,95 @@ def l_function_weights(P, N: int, ell: int, degree: int = 3, dps: int = 50) -> l
              if not Pk.is_zero else mp.mpc(0) for Pk in P[:degree + 1]]
         roots = mp.polyroots(list(reversed(c)), maxsteps=200, extraprec=200)
         return [float(abs(1 / rt) / ell) for rt in roots]
+
+
+# The integers (GATE_6_PROOF, "The Baikov frame", part 15): at eta in Z the twist of G is -1, and the double cover
+# w^2 = 16 G removes it. The functions below give the exact data used there and the registered finite-field fit.
+
+def integer_eta_data() -> dict:
+    """Part 15, run 27, E (symbolic s, t): the double cover w^2 = 16 Gbar of P^4 is a smooth quadric; 16 G is a
+    paraboloid in affine coordinates; Z_0 restricted to the quadric has a nondegenerate critical point at the vertex
+    (w = 0, Z = P); and the kernels of the Gram form restricted to the coordinate subspaces {Z_i = 0, i in I} are
+    exactly: P (I = {0}), the corners (I = {i} and the consecutive triples), the adjacent edge lines (dimension 2)
+    and their points at infinity (I = {0, i, i+1}). These are the only places where the boundary of the quadric
+    fails to have normal crossings."""
+    import itertools
+
+    s, t = sp.symbols("s t")
+    G, z = baikov_gram(s, t)
+    Z = sp.symbols("Z0:5")
+    G16 = sp.expand(16 * G)
+    Gbar = sp.expand(Z[0] ** 2 * G16.subs({z[i]: Z[i + 1] / Z[0] for i in range(4)}))
+    Mat = sp.Matrix(5, 5, lambda i, j: sp.Rational(1, 2) * sp.diff(Gbar, Z[i], Z[j]))
+    det6 = sp.factor(-Mat.det())
+    d1, d2 = z[0] - z[2], z[1] - z[3]
+    cp = (z[0] + z[2]) - (z[1] + z[3]) + (t - s) / 2
+    mp_ = (z[0] + z[1] + z[2] + z[3]) / 2 - (s + t) / 8
+    paraboloid = sp.expand(G16 - (t * (s + t) * d1 ** 2 + s * (s + t) * d2 ** 2 - s * t * cp ** 2
+                                  - 2 * s * t * (s + t) * mp_)) == 0
+    w, y2, y3, y4 = sp.symbols("w y2 y3 y4")
+    G2 = sp.expand(Gbar.subs(Z[0], 0))
+    loc = sp.expand(w ** 2 - G2.subs({Z[1]: 1, Z[2]: 1 + y2, Z[3]: 1 + y3, Z[4]: 1 + y4}))
+    hess = sp.factor(sp.hessian(loc, (w, y2, y3, y4)).subs({w: 0, y2: 0, y3: 0, y4: 0}).det())
+    g1P = sp.factor(sp.diff(Gbar, Z[0]).subs({Z[0]: 0, Z[1]: 1, Z[2]: 1, Z[3]: 1, Z[4]: 1}))
+    kernels = {}
+    for k in range(1, 5):
+        for I in itertools.combinations(range(5), k):
+            J = [j for j in range(5) if j not in I]
+            kernels[I] = len(Mat.extract(J, J).nullspace())
+
+    def expected(I):
+        nz = sorted(i for i in I if i)
+        adj = len(nz) == 2 and (nz[1] - nz[0]) % 4 in (1, 3)
+        if I == (0,) or (0 not in I and len(I) in (1, 3)) or (0 in I and len(I) == 3 and adj):
+            return 1
+        return 2 if (0 not in I and len(I) == 2 and adj) else 0
+
+    ok = (_clean_factor(det6) and paraboloid and _clean_factor(hess) and _clean_factor(g1P)
+          and all(kernels[I] == expected(I) for I in kernels))
+    return {"det": det6, "paraboloid": paraboloid, "vertex_hessian": hess, "G1_at_P": g1P,
+            "kernels": {I: v for I, v in kernels.items() if v}, "ok": ok}
+
+
+def integer_eta_fit(hists, ell: int, N: int) -> list:
+    """Part 15, run 27, F: all (eps, {d}, {g}), exponents in mu_M (M = lcm(4, 2N)), with
+    S_r = (eps q^3)^r - sum_{k<=3} (d_k q^2)^r + sum_{j<=5} (g_j q)^r for every r (q = ell^r), exactly.
+    hists[r-1] is the histogram of S_r at eta = 0 in character_sum's convention (index mod N)."""
+    import itertools
+
+    M = math.lcm(4, 2 * N)
+    phi = int(sp.totient(M))
+    x = sp.Symbol("x")
+    Phi = sp.Poly(sp.cyclotomic_poly(M, x), x, domain="ZZ")
+    red = []
+    for a in range(M):
+        v = [int(c) for c in reversed(sp.Poly(x ** a, x, domain="ZZ").rem(Phi).all_coeffs())]
+        red.append(v + [0] * (phi - len(v)))
+
+    def vec(pairs):
+        out = [0] * phi
+        for a, c in pairs:
+            for i, u in enumerate(red[a % M]):
+                out[i] += c * u
+        return out
+
+    R = len(hists)
+    S = [vec([((M // N) * k, int(c)) for k, c in enumerate(h)]) for h in hists]
+    table = {}
+    for g in itertools.combinations_with_replacement(range(M), 5):
+        key = tuple(tuple(vec([(gi * r, 1) for gi in g])) for r in range(1, R + 1))
+        table.setdefault(key, []).append(g)
+    found = []
+    for eps in range(M):
+        for d in itertools.combinations_with_replacement(range(M), 3):
+            key = []
+            for r in range(1, R + 1):
+                q = ell ** r
+                res = [a - q ** 3 * b + q ** 2 * c for a, b, c in zip(S[r - 1], vec([(eps * r, 1)]),
+                                                                      vec([(di * r, 1) for di in d]))]
+                if any(v % q for v in res):
+                    break
+                key.append(tuple(v // q for v in res))
+            else:
+                found.extend((eps, d, g) for g in table.get(tuple(key), []))
+    return found

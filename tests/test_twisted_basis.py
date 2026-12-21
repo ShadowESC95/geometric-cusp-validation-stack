@@ -358,3 +358,17 @@ def test_half_integer_concentration():
         hu = tb.character_sum("U_B", 3, r, 1, 1, (1, 1, 1, 1), 2)
         assert zero([u - v for u, v in zip(hu, hs[r - 1])], 2)
     assert not zero(tb.character_sum("Y", 5, 1, 1, 2, (1, 1, 1, 1), 4), 4)
+
+
+def test_integer_eta_structure():
+    """Part 15 (run 27, criteria fixed before it): the exact data for the double cover at eta = 0, and the
+    finite-field form S_r = (eps q^3)^r - sum_3 (d q^2)^r + sum_5 (g q)^r, recovered uniquely at ell = 3 (p = 1/2,
+    r <= 4) and ell = 5 (p = 1/4, r <= 3). Control: changing one count by 1 leaves no fit."""
+    from fractions import Fraction as Fr
+    assert tb.integer_eta_data()["ok"]
+    hs = [tb.character_sum("U_B", 3, r, Fr(1), Fr(1), (1, 1, 1, 1), 2, 1, method="table") for r in (1, 2, 3, 4)]
+    assert tb.integer_eta_fit(hs, 3, 2) == [(2, (2, 2, 2), (0, 2, 2, 2, 2))]
+    hs = [tb.character_sum("U_B", 5, r, Fr(1), Fr(2), (3, 1, 3, 1), 4, 2, method="table") for r in (1, 2, 3)]
+    assert tb.integer_eta_fit(hs, 5, 4) == [(6, (6, 6, 6), (0, 6, 6, 6, 6))]
+    hs[2] = [hs[2][0] + 1] + list(hs[2][1:])
+    assert tb.integer_eta_fit(hs, 5, 4) == []

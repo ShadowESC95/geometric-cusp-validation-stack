@@ -115,9 +115,9 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 71. R. C. Lyndon, *Cohomology theory of groups with a single defining relation*, Ann. of Math. 52 (1950) 650–665: the presentation complex of a one-relator group whose relator is not a proper power is aspherical; R. H. Fox, *Free differential calculus I*, Ann. of Math. 57 (1953) 547–560: the cochain complex with local coefficients. Used at the tacnodes in Proposition K′ (GATE_6_PROOF, part 14).
 
-72. J. Milnor, *Singular points of complex hypersurfaces*, Annals of Mathematics Studies 61, Princeton University Press (1968): the Milnor fibration and the local conic structure. Used at the vertex of the cone at infinity in Proposition K′ (GATE_6_PROOF, part 14).
+72. J. Milnor, *Singular points of complex hypersurfaces*, Annals of Mathematics Studies 61, Princeton University Press (1968): the Milnor fibration and the local conic structure. Used at the vertex of the cone at infinity in Proposition K′ and Proposition M (GATE_6_PROOF, parts 14 and 15).
 
-73. P. Deligne, *Cohomologie étale (SGA 4½)*, Lecture Notes in Math. 569, Springer (1977): the Grothendieck–Lefschetz trace formula ("Rapport sur la formule des traces") and Kummer sheaves ("Sommes trig."); P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980) 137–252: the weights of compactly supported cohomology. Used in the finite-field checks of run 26 (GATE_6_PROOF, part 14).
+73. P. Deligne, *Cohomologie étale (SGA 4½)*, Lecture Notes in Math. 569, Springer (1977): the Grothendieck–Lefschetz trace formula ("Rapport sur la formule des traces") and Kummer sheaves ("Sommes trig."); P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980) 137–252: the weights of compactly supported cohomology. Used in the finite-field checks of runs 26 and 27 (GATE_6_PROOF, parts 14 and 15).
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are

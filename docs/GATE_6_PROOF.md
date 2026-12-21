@@ -1827,8 +1827,10 @@ each run).
         least 4.
       - Nothing here bounds it above. The window's 5 bounds only the span
         of the window forms.
-      - Part 13 (Lemma L) proves at least 5 without $`H^2=0`$.
-    - Whether the window forms span $`H^4`$ at $`\eta=0`$.
+      - Part 13 (Lemma L) proves at least 5 without $`H^2=0`$, and part 15
+        (Proposition M) at most 20, with $`H^1=0`$ and $`\dim H^2\le1`$.
+    - Whether the window forms span $`H^4`$ at $`\eta=0`$ (they do if the
+      dimension is 5, as part 15's finite-field test suggests).
 
     *Checks* (run 21, criteria fixed before it).
     - The exact data above hold for symbolic $`s,t`$ with $`st(s+t)\ne0`$:
@@ -1917,7 +1919,7 @@ each run).
          be a combination of the four with zero torus periods). Then 1 and 2
          prove the exactness outright.
        - Otherwise $`\Phi_0`$ is not exact. That needs
-         $`\dim H^4\ge5`$, and no upper bound is known.
+         $`\dim H^4\ge5`$ (part 15: at most 20).
          - Then $`d=0`$ needs a cycle that sees $`\Phi_0`$. No corner torus
            does, and neither does the double pole (part 10).
          - Whether $`\Phi_0`$ is exact is open, like the dimension (part 11),
@@ -2576,7 +2578,7 @@ each run).
       - So every compact cycle at $`\eta_0`$ is the value of a holomorphic
         family. This does not need part 13's spacelike hypothesis.
     - *What it does not settle.* The dimension at the integers: at least 5
-      in part 13's scope, and no upper bound is known.
+      in part 13's scope, and at most 20 (part 15).
 
     *Checks* (run 26, criteria fixed before it; `half_integer_data`,
     `character_sum`, `reciprocal_l_function`, `l_function_weights`).
@@ -2702,6 +2704,226 @@ each run).
     - Its other resonant controls gave zero. Only their edges were
       resonant, not their corners, so they were weak controls; run 26's F6
       remains the meaningful one.
+
+15. *The integers: an upper bound at $`\eta=0`$, and the structure the finite fields show.*
+    At $`\eta\in\mathbb Z`$ the twist of $`G`$ is $`-1`$. A double cover removes it.
+
+    **Proposition M.** For $`p\notin\mathbb Z`$, $`\eta\in\mathbb Z`$ and $`st(s+t)\ne0`$:
+    $`H^0=H^1=0`$, $`\dim H^2\le1`$, $`\dim H^3\le17`$, and so
+    $`5\le\dim H^4\le20`$ (the lower bound in part 13's scope, Lemma L).
+
+    *Proof.* By periodicity take $`\eta=0`$; then $`L=L_z\otimes L_G`$ with
+    monodromy $`-1`$ about $`G=0`$.
+    1. *The double cover.* Let $`X=\{w^2=16G(z)\}\subset\mathbb C\times T`$,
+       with $`\pi(w,z)=z`$. It is smooth (part 11: $`Q`$ is smooth) and
+       affine. $`\pi_*\mathbb C=\mathbb C\oplus j_!L_G`$, with
+       $`j:T\setminus Q\to T`$, and $`j_!L_G=Rj_*L_G`$ because the
+       monodromy about the smooth $`Q`$ is $`-1`$. Since $`\pi`$ is finite,
+       the projection formula gives
+       $`H^*(X,\pi^*L_z)=H^*(T,L_z\otimes\pi_*\mathbb C)=H^*(T,L_z)\oplus H^*(U_B,L)`$,
+       and $`H^*(T,L_z)=0`$. So $`H^*(X,\pi^*L_z)\cong H^*(U_B,L)`$; below,
+       $`L_z`$ means $`\pi^*L_z`$.
+    2. *The compactification.* $`\bar X=\{w^2=16\bar G(Z)\}\subset\mathbb P^5`$
+       is a smooth quadric (E1), and $`X=\bar X\setminus(E_0\cup\dots\cup E_4)`$,
+       with $`E_i=\bar X\cap\{Z_i=0\}`$. $`L_z`$ has monodromy
+       $`e^{2\pi i\beta_i}\ne1`$ about $`E_i`$ for $`i\ge1`$, and none about
+       $`E_0`$ ($`\sum\beta_i=-4`$).
+       - Let $`x\in\bar X`$ and $`I=I(x)=\{i:Z_i(x)=0\}`$. The tangent
+         hyperplane of $`\bar X`$ at $`x`$ is given by the bilinear form, so
+         the $`E_i`$, $`i\in I`$, meet transversally at $`x`$ unless
+         $`x=(w=0,v)`$ with $`v`$ in the kernel of the form restricted to
+         $`\{Z_I=0\}`$.
+       - By E7 the kernels, over all 31 sets $`I`$, give only: the vertex
+         $`\tilde P`$ (at infinity), the four corners (each from both
+         $`I=\{b\}`$ and $`I=\{a,b,c\}`$), the four adjacent edge lines, and
+         their points at infinity $`\tilde h_{i,i+1}`$.
+       - So the boundary has normal crossings everywhere else.
+    3. *The local models* (all exact).
+       - *Edges.* Near the edge line, $`16\bar G=\lambda^2+Z_iA+Z_{i+1}B`$ with
+         $`A,B`$ units (parts 11 and 14), so on $`\bar X`$ there are
+         coordinates $`(u,a,b,y)`$, with $`u=Z_iA`$ and $`a,b=w\mp\lambda`$, in
+         which $`E_i=\{u=0\}`$ and $`E_{i+1}=\{u=ab\}`$. At $`\tilde h_{i,i+1}`$
+         one may take $`y=Z_0`$, so $`E_0=\{y=0\}`$ is a further transversal
+         coordinate hyperplane.
+       - *Corners.* $`\partial G/\partial z_b\ne0`$ and $`G|_{z_b=0}=Q_c`$, so
+         $`z_b=\text{unit}\cdot(w^2-Q_c(z_a,z_c,y))`$ on $`\bar X`$. By E4,
+         $`Q_c=AY^2-kz_az_c`$ with $`Y`$ linear and $`Ak\ne0`$. So in the
+         coordinates $`(z_a,z_c,a,b)`$, with $`a,b=\sqrt AY\mp w`$, the three
+         divisors are $`z_a=0`$, $`z_c=0`$ and $`kz_az_c=ab`$.
+       - *The vertex.* $`\tilde P=(w=0,Z=P)`$ lies on no $`E_i`$ with $`i\ge1`$,
+         and $`Z_0|_{\bar X}`$ has a nondegenerate critical point there (E3):
+         $`E_0`$ has an ordinary double point.
+    4. *The boundary stalks* of $`R\iota_*L_z`$, $`\iota:X\to\bar X`$.
+       - Normal crossings with some $`E_i`$, $`i\ge1`$: $`0`$ (Künneth).
+       - $`E_0`$ alone: $`\mathbb C\oplus\mathbb C[-1]`$.
+       - $`\tilde P`$: the complement of $`\{x_1^2+\dots+x_4^2=0\}`$ in a ball
+         fibres over $`\mathbb C^*`$ with fibre $`\simeq S^3`$ and trivial
+         monodromy on $`H^3`$, so $`\mathbb C\oplus\mathbb C[-1]\oplus\mathbb C[-3]\oplus\mathbb C[-4]`$.
+       - *Edges.* $`\Omega_e=\{u\ne0,\ u\ne ab\}\cong\mathbb C^*_u\times F'`$ by
+         $`a'=a/u`$, with $`F'=\{a'b\ne1\}\subset\mathbb C^2`$, and
+         $`L=u^{\beta_i+\beta_{i+1}}(1-a'b)^{\beta_{i+1}}`$, trivial along
+         $`u`$ since $`\beta_i+\beta_{i+1}=-2`$.
+         - $`F'\cap\{a'\ne0\}\cong\mathbb C^*\times(\mathbb C\setminus\{1\})`$
+           (by $`c=a'b`$) is acyclic for $`L`$, so the Gysin sequence of the
+           divisor $`\{a'=0\}\cong\mathbb C`$ gives $`H^*(F',L)=\mathbb C[-2]`$.
+         - So the stalk on the open edge is $`\mathbb C[-2]\oplus\mathbb C[-3]`$,
+           and at $`\tilde h`$ it is that times $`H^*(\mathbb C^*)`$.
+       - *Corners.* The configuration is homogeneous, and
+         $`\Omega_c\cong\mathbb C^*_{z_c}\times\Omega_e`$ by $`u=z_az_c`$, with $`L`$
+         trivial along $`z_c`$ ($`\beta_a=\beta_c`$). So the stalk is
+         $`\mathbb C[-2]\oplus\mathbb C^2[-3]\oplus\mathbb C[-4]`$, and its
+         degree-2 class restricts to the generator on both adjacent edges.
+    5. *The bound.* Let $`K=R\iota_*L_z|_\partial`$. The triangle
+       $`\iota_!L_z\to R\iota_*L_z\to K`$ gives
+       $`H^k_c(X)\to H^k(X)\to H^k(\partial,K)\to H^{k+1}_c(X)`$, and
+       $`H^k_c(X)=0`$ for $`k<4`$ (Artin; $`X`$ is affine). So
+       $`\dim H^k(X)\le\dim H^k(\partial,K)\le\sum_{a+b=k}\dim H^a(\partial,\mathcal H^b K)`$
+       for $`k\le3`$.
+       - $`\mathcal H^0K`$ and $`\mathcal H^1K`$ are rank-one local systems on
+         $`X_H=E_0\setminus\bigcup_{i\ge1}E_i`$, extended by zero. $`X_H`$ is a
+         divisor in a smooth variety, so $`L[3]`$ is perverse on it and
+         $`H^a_c(X_H,L)=0`$ for $`a<3`$.
+       - $`\mathcal H^2K`$ lives on $`\Gamma`$, the four closed edge lines:
+         four $`\mathbb P^1`$'s, each meeting its two neighbours only at the
+         corners, so $`\Gamma`$ is a cycle with $`\pi_1=\mathbb Z`$. By the
+         product structures, $`\mathcal H^2K`$ is locally constant of rank
+         one at the corners and at the $`\tilde h`$ as well. So
+         $`h^0(\Gamma,\mathcal H^2)=h^1(\Gamma,\mathcal H^2)=1`$ if its
+         monodromy around the cycle is 1, and both are 0 otherwise.
+       - $`\mathcal H^3K`$ lives on $`\Gamma\cup\{\tilde P\}`$; its sections
+         are at most one on each line, one more at each $`\tilde h`$
+         (the class $`\omega\,d\log y`$), and one at $`\tilde P`$: at most 9.
+         A corner adds none, though its stalk has dimension 2: the basis
+         $`\{d\log u\wedge\omega,\ \omega\wedge d\log z_c\}`$ restricts to
+         the two adjacent edges by $`\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)`$,
+         which is injective, so a section is fixed by its values on the
+         edges. (Without this the count would be 13 and $`h^3\le21`$.)
+       - $`H^*_c(X_H,L)`$: the only boundary points of $`X_H`$ in $`E_0`$
+         without normal crossings are the four $`\tilde h`$ (E7); $`\tilde P`$
+         lies in $`X_H`$, not on its boundary. At $`\tilde h`$ the stalk of
+         the boundary complex of $`X_H`$ (the slice $`y=0`$ of the edge
+         model, not a stalk of $`K`$) is $`\mathbb C[-2]\oplus\mathbb C[-3]`$. So
+         $`\dim H^4_c(X_H)\le4`$, and $`\chi(X_H)=-3`$ (part 14's E5 and
+         the double cover; see E6) gives
+         $`\dim H^3_c(X_H)=3+\dim H^4_c(X_H)\le7`$.
+       - Hence $`h^1\le0`$, $`h^2\le1`$, and $`h^3\le7+1+9=17`$. With
+         $`\chi=3`$, $`h^4=3+h^3-h^2+h^1\le20`$. $`\blacksquare`$
+
+    *What the finite fields show* (run 27).
+    - $`S_r`$, the sum of the characters over $`U_B(\mathbb F_{\ell^r})`$ with
+      the quadratic character on $`16G`$, is the alternating trace of
+      Frobenius on $`H^*_c`$ (Grothendieck–Lefschetz, as in part 14).
+    - *Exploratory.* Run 26's data at $`\eta=0`$ fit exactly
+      $`S_r=(\zeta q^3)^r-3(\zeta q^2)^r+q^r+4(\zeta q)^r`$, with $`q=\ell^r`$:
+      $`\zeta=-1`$ at $`\ell=3`$ ($`p=\tfrac12`$), $`\zeta=-i`$ at $`\ell=5`$
+      ($`p=\tfrac14`$). The form was found on those data, so they are not a
+      test.
+    - *Registered.* The prediction:
+      $`S_r=(\varepsilon q^3)^r-\sum_{k\le3}(d_kq^2)^r+\sum_{j\le5}(g_jq)^r`$
+      for one root of unity $`\varepsilon`$ and multisets $`d`$, $`g`$ of roots of
+      unity, decided by exhaustive search.
+      - It passed at all eight points: $`(\ell,p)=(7,\tfrac13)`$,
+        $`(7,\tfrac16)`$, $`(13,\tfrac13)`$, $`(13,\tfrac14)`$, $`(11,\tfrac25)`$,
+        $`(13,\tfrac5{12})`$, up to $`\mathbb F_{7^4}`$, $`\mathbb F_{11^3}`$ and
+        $`\mathbb F_{13^3}`$; and the two exploratory points extended to
+        $`\mathbb F_{5^5}`$ and $`\mathbb F_{3^7}`$, where the new term continues
+        the fit with the same $`\zeta`$.
+      - Each time exactly one combination matched, of the same shape:
+        $`\varepsilon=\zeta`$, $`d=(\zeta,\zeta,\zeta)`$, $`g=(1,\zeta,\zeta,\zeta,\zeta)`$.
+        So the reciprocal $`L`$-function is
+        $`(1-\zeta\ell^3T)(1-\ell T)(1-\zeta\ell T)^4/(1-\zeta\ell^2T)^3`$.
+    - *What it gives*, given good reduction (as in part 14):
+      - on a smooth variety of dimension 4, $`H^k_c`$ has weights in
+        $`[2k-8,k]`$;
+      - so the weight-6 eigenvalue lies in $`H^6_c`$, dual to $`H^2`$; the
+        three weight-4 eigenvalues with sign $`-`$ lie in $`H^5_c`$, dual to
+        $`H^3`$; and the five of weight 2 lie in $`H^4_c`$;
+      - this placement uses Proposition M itself: the weight-6 and
+        weight-4 eigenvalues are in $`H^6_c`$ and $`H^5_c`$ because
+        $`H^7_c=0`$ (dual to $`H^1=0`$), and the weight-2 ones are in
+        $`H^4_c`$ because $`h^2\le1`$;
+      - cancellation can only hide pairs. So $`h^2\ge1`$, $`h^3\ge3`$ and
+        $`h^4\ge5`$, and with Proposition M, $`h^2=1`$ exactly and
+        $`h^4=h^3+2`$.
+      - $`h^3=3`$ does not follow: pairs of equal eigenvalues in adjacent
+        degrees could cancel.
+    - *Conjecture.* $`(h^2,h^3,h^4)=(1,3,5)`$, the least values the data
+      allow. Then the window's five classes (part 13, Lemma A) span
+      $`H^4(0)`$, and Lemma L's bound is sharp.
+    - At $`\eta=0`$, $`H^4_c`$ has weight 2, as at the half-integers (part 14,
+      F2) and unlike generic $`\eta`$ (weight 4, part 14, F4).
+
+    *Remarks.*
+    - The upper bound is crude: it ignores every differential and every
+      connecting map. The finite fields suggest $`(h^2,h^3,h^4)=(1,3,5)`$,
+      so that Lemma L's bound would be sharp.
+    - The resonance comes from four places, all visible on $`\bar X`$: the
+      edges with their points $`\tilde h`$, and the corners (the relation
+      $`\beta_i+\beta_{i+1}=-2`$ that made them harmless at the
+      half-integers now leaves a class); the cone at infinity $`E_0`$, all
+      of $`X_H`$, since the monodromy about $`E_0`$ is trivial at
+      $`\eta=0`$ (the largest term of the bound, 7); and its vertex
+      $`\tilde P`$.
+    - Exploratory (review 21, F4): the sums over $`X_H`$ fit
+      $`(\zeta q^2)^r-3(\zeta q)^r-q^r`$ at three points, which suggests
+      $`h^3_c(X_H)=4`$ and $`h^4_c(X_H)=1`$. That would give
+      $`h^3\le14`$ and $`h^4\le17`$. Not proved.
+
+    *Checks* (run 27, criteria fixed before it).
+    - *E, exact* (symbolic $`s,t`$; `integer_eta_data`):
+      - E1: $`\det(w^2-16\bar G)=-16s^4t^4(s+t)^4`$;
+      - E2: in affine coordinates,
+        $`16G=t(s+t)d_1^2+s(s+t)d_2^2-st\,c^2-2st(s+t)m`$, with $`d_1=z_1-z_3`$,
+        $`d_2=z_2-z_4`$, $`c=z_1+z_3-z_2-z_4+\tfrac{t-s}2`$ and
+        $`m=\tfrac12\sum z_i-\tfrac{s+t}8`$;
+      - E3: $`\ker G_2=(1,1,1,1)`$, $`G_1(P)=-4st(s+t)`$, and the Hessian of
+        $`w^2-G_2`$ at $`\tilde P`$ has determinant $`64s^2t^2(s+t)^2`$;
+      - E4: the corner normal form $`AY^2-kz_az_c`$, $`Ak\ne0`$, at all four
+        corners;
+      - E7: the kernels of the form restricted to all 31 coordinate
+        subspaces are exactly those listed in step 2;
+      - E5 (for the remarks): the critical values of $`G`$ on the coordinate
+        strata are 0 (corners, edges), $`s^2t(s+t)/16`$ on $`z_1=z_3=0`$,
+        $`st^2(s+t)/16`$ on $`z_2=z_4=0`$, and $`s^2t^2/16`$ at the origin.
+        The script printed a failure: its own table of expected values listed
+        the one-dimensional strata as critical lines, where they have a
+        critical point with value 0, as the criterion states. Recorded as a
+        failed check (a coding error);
+      - E6: $`\chi(X_Y)=0`$, $`\chi(X_H)=-3`$, $`\chi(X)=3`$. The script
+        takes these from part 14's values, so it is not an independent
+        check; $`\chi(X_H)=-3`$ rests on part 14's E5 and the double cover,
+        and review 21 confirmed it by its own count. The registered
+        generic-fibre value $`\chi(Q_t)=-7`$ was not computed, since the
+        fibration it served is not used.
+    - *Code checks:* the sum (a C program tabulating the $`z_4`$ sum through
+      $`\kappa=AC/B^2`$) reproduces run 26's eight histograms at
+      $`\eta=0`$ and one of F4, and agrees with brute force at
+      $`\ell=5,7`$.
+    - The test runs `integer_eta_data` and `integer_eta_fit` at $`\ell=3`$
+      ($`r\le4`$) and $`\ell=5`$ ($`r\le3`$), with a control that one changed
+      count leaves no fit.
+    - *Reviewed internally (review 21):* Proposition M stands, with no
+      error. Corrections, all made above: why a corner adds no section of
+      $`\mathcal H^3K`$; the topology of $`\Gamma`$ and the local
+      constancy of $`\mathcal H^2K`$; the projection formula in step 1;
+      the criterion stated on $`\bar X`$; which stalk is meant at
+      $`\tilde h`$; that E6 is not a check; the remarks; and that reading
+      the finite fields uses M.
+    - The review's own checks, criteria fixed before them: the determinant
+      and all 31 ranks and kernels (R1, R2), the edge, corner and vertex
+      models (R3a–c), $`\chi(X)=3`$ and $`\chi(X_H)=-3`$ by its own count
+      (R4), the cause of E5's failure (R5) and the corner injectivity, by
+      hand (R6); the histograms of run 27 (F1); the same form at six new
+      points (F2: $`(\ell,p)=(5,\tfrac14)`$, $`(7,\tfrac13)`$,
+      $`(7,\tfrac16)`$, $`(3,\tfrac12)`$, $`(13,\tfrac14)`$,
+      $`(13,\tfrac16)`$, with other characters), each with exactly one
+      weight-6 eigenvalue (F3); and the $`X_H`$ sums inside the bound (F4).
+      All passed except two first runs, both kept:
+      - R3a failed first on the review's own coding error (a square root
+        sympy did not simplify) and passed on rerun;
+      - F1 failed as registered: the criterion did not fix the character
+        convention (primitive root, composition with the norm). With the
+        convention of run 27 all five histograms agree.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

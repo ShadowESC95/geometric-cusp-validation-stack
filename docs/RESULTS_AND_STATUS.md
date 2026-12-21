@@ -120,7 +120,11 @@ $`e^{-4\pi i\eta}`$; exact data), and so it is for $`\eta\in\tfrac12+\mathbb Z`$
 and $`p\notin\mathbb Z`$ (Proposition K′: there the twist of $`G`$ is trivial,
 and the three classes are residues at infinity; exact data and a registered
 finite-field test). So, for $`p\notin\mathbb Z`$, $`H^4`$ has dimension 3 off the
-integers, and jumps at $`\eta=0`$. The holomorphic families
+integers, and jumps at $`\eta=0`$. There, after the double cover
+$`w^2=16G`$, $`H^1=0`$, $`\dim H^2\le1`$ and $`5\le\dim H^4\le20`$
+(Proposition M, part 15); a registered finite-field test at eight points
+gives, given good reduction, $`h^2=1`$ and $`h^4=h^3+2\ge5`$;
+$`(h^2,h^3,h^4)=(1,3,5)`$ is conjectured. The holomorphic families
 of compact cycles form a free lattice of rank 3 that the torsion annihilates,
 so the dimension there is at least 5; the exact dimension is open. The part
 of each period analytic at $`t=0`$ is the period of one such family, and
