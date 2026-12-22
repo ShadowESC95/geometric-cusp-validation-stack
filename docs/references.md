@@ -119,6 +119,18 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 73. P. Deligne, *Cohomologie étale (SGA 4½)*, Lecture Notes in Math. 569, Springer (1977): the Grothendieck–Lefschetz trace formula ("Rapport sur la formule des traces") and Kummer sheaves ("Sommes trig."); P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980) 137–252: the weights of compactly supported cohomology. Used in the finite-field checks of runs 26 and 27 (GATE_6_PROOF, parts 14 and 15).
 
+74. N. Beisert, B. Eden, M. Staudacher, *Transcendentality and crossing*, J. Stat. Mech. (2007) P01021, arXiv:hep-th/0610251; B. Basso, G. P. Korchemsky, J. Kotański, *Cusp anomalous dimension in maximally supersymmetric Yang-Mills theory at strong coupling*, Phys. Rev. Lett. 100 (2008) 091601, arXiv:0708.3933; L. F. Alday, J. Maldacena, *Gluon scattering amplitudes at strong coupling*, JHEP 06 (2007) 064, arXiv:0705.0303. The cusp anomalous dimension at all couplings and its strong-coupling end (PHYSICAL_SCALE section 2).
+
+75. G. P. Korchemsky, A. V. Radyushkin, *Renormalization of the Wilson loops beyond the leading order*, Nucl. Phys. B 283 (1987) 342; S. Moch, J. A. M. Vermaseren, A. Vogt, *The three-loop splitting functions in QCD: the non-singlet case*, Nucl. Phys. B 688 (2004) 101, arXiv:hep-ph/0403192; A. Grozin, J. M. Henn, G. P. Korchemsky, P. Marquard, *The three-loop cusp anomalous dimension in QCD*, Phys. Rev. Lett. 114 (2015) 062006, arXiv:1409.0023. The QCD cusp through three loops (PHYSICAL_SCALE section 3).
+
+76. A. V. Kotikov, L. N. Lipatov, A. I. Onishchenko, V. N. Velizhanin, *Three-loop universal anomalous dimension of the Wilson operators in N=4 SUSY Yang-Mills model*, Phys. Lett. B 595 (2004) 521, arXiv:hep-th/0404092. The principle of maximal transcendentality (PHYSICAL_SCALE, check P1).
+
+77. A. Denner, S. Pozzorini, *One-loop leading logarithms in electroweak radiative corrections. I. Results*, Eur. Phys. J. C 18 (2001) 461, arXiv:hep-ph/0010201, eqs. (2.7), (2.8), (3.7), (B.10), (B.16). The leading soft-collinear factor with a massive gauge boson (PHYSICAL_SCALE section 4).
+
+78. Particle Data Group, S. Navas et al., *Review of Particle Physics*, Phys. Rev. D 110 (2024) 030001; review 10, *Electroweak model and constraints on new physics* (J. Erler, A. Freitas): the MS-bar couplings at M_Z and eq. (10.62) for M_W. The inputs of the electroweak example (PHYSICAL_SCALE section 4).
+
+79. D. Carney, L. Chaurette, D. Neuenfeld, G. W. Semenoff, *Infrared quantum information*, Phys. Rev. Lett. 119 (2017) 180502, arXiv:1706.03782. The entropy of soft radiation (PHYSICAL_SCALE section 5, exploratory, not used).
+
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are
 capability mappings, not tools used for the cusp calculation.

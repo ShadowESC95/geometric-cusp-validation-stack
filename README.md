@@ -37,7 +37,7 @@ polar divisor.
 
 At a glance:
 
-- **710 tests** and **63 worked example groups**, all passing
+- **714 tests** and **63 worked example groups**, all passing
 - Python 3.10 or later; core dependencies NumPy, SciPy, SymPy, mpmath, Matplotlib, pandas; optional JAX, python-flint, pySecDec, VTK, Pillow, Plotly, and the programs Singular and Sage for the algebraic checks
 - A desktop window, **Cusp Studio**: solver pages, a 1D-to-nD explorer, and renders through matplotlib, VTK, ParaView, Blender, SALOME and FreeCAD, and interactive Plotly pages ([docs/STUDIO.md](docs/STUDIO.md))
 - MIT licensed. No review by a specialist yet: "reviewed" in this repository means internal reviews
@@ -177,7 +177,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'          # add ,render for VTK, Pillow and Plotly; ,rigorous for python-flint
 
-make test        # 710 tests, about forty-five minutes
+make test        # 714 tests, about forty-five minutes
 make examples    # 63 example groups, about three minutes
 make studio      # Cusp Studio, the desktop window
 make figures     # the figures of the Gate 6 documents, and their interactive versions
@@ -492,6 +492,7 @@ identity.
 | [GATE_6_PROOF](docs/GATE_6_PROOF.md) | The gate's conditions, the adopted amendment, and the ledger of what is open for the chain-level identity (section 6); the earlier regulated-cap approach and its obstruction (sections 2 to 5) |
 | [GATE_6_FUNCTIONAL](docs/GATE_6_FUNCTIONAL.md) | The functionals on the Mellin family, and the solver |
 | [THREE_LOOP_WEIGHT](docs/THREE_LOOP_WEIGHT.md) | The published three-loop function: its circle mean against the four-loop coefficient, and whether the theorem applies to it |
+| [PHYSICAL_SCALE](docs/PHYSICAL_SCALE.md) | How the dimensionless results become physical: units, the coupling, the QCD cusp with its colour factors, an electroweak Sudakov example at TeV energies; entropy as an exploratory item outside Gate 6 |
 | [FROM_GEOMETRY](docs/FROM_GEOMETRY.md) | The two-loop form from its inequalities; the membership test for the sampler |
 | [MATHEMATICAL_MODEL](docs/MATHEMATICAL_MODEL.md) | Charts, forms and integrands used by the code |
 | [STUDIO](docs/STUDIO.md) | Cusp Studio, the n-dimensional explorer and the render command |
@@ -523,13 +524,14 @@ src/geocusp/                 implementation
   singular_checks.py                        runs the Singular scripts of Lemma C
   pinch_regions.py                          the collinear pinch, the weights of its blow-up, the global octahedral resolution (exact)
   coulomb.py                                a uniform (Coulomb-branch) mass as the regulator
+  physical_scale.py                         the QCD cusp with colour factors; the Sudakov factor with a massive boson
   hpl.py, hpl_exact.py                      harmonic polylogarithms; exact expansion at z = -1
   solver.py, solver_gui.py                  command line and the original window
   render/                                   scenes and their backends: matplotlib, VTK, Plotly, ParaView, Blender, SALOME, FreeCAD
   studio/                                   Cusp Studio: pages, the n-dimensional explorer, the job runner and worker
   (others)                                  the wider campaign: matrix model, continuum, amplituhedron sampler, bridges
 examples/                    63 worked example groups (python -m examples.run_suite)
-tests/                       710 tests
+tests/                       714 tests
 docs/                        derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/                     runners for the wider campaign; make_gate6_figures.py; install_desktop_entry.py
 external/                    pysecdec, arb, sage and singular: working checks with outside packages; the rest are untested templates
@@ -573,6 +575,10 @@ external/                    pysecdec, arb, sage and singular: working checks wi
 
   With a
   timelike diagonal one edge piece is not treated as a chain at all.
+- **The numbers are dimensionless.** They become physical through a coupling
+  and an energy scale: N=4 super-Yang–Mills is not QCD, and the bridge is the
+  part of highest transcendental weight and the colour factors. See
+  [PHYSICAL_SCALE](docs/PHYSICAL_SCALE.md), which is not part of Gate 6.
 - **No specialist review.**
 
 ## Other components

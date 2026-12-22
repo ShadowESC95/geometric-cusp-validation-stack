@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **710 pytest tests and 63 example groups**. This page says how
+The suite has **714 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -59,6 +59,7 @@ dependencies and outputs.
 | Regulated complex cap | The fixed auxiliary lift has regulated poles in the lower region. The diagonal cap with $`R=0.06`$ has a uniform denominator gap for $`x\ge2500\epsilon`$ when $`0<\epsilon\le10^{-4}`$. | The bound applies to the diagonal product cap. The transverse rim has additional degeneracies. |
 | Integrated one-meridian band | At $`t=y/x=1`$, the lower band has a nonzero counterclockwise coefficient per unit $`t`$, approximately $`-11.2420175678-7.4161239685i`$ times $`\epsilon`$. | Example 60 integrates over the auxiliary triangle and the full band in the scaled $`x`$ direction on this slice. |
 | Lorentzian edge chain | On the edge segment the Lorentzian contour in the $`\log z`$ plane deforms to the unit circle; off the segment it is contractible. | Local statement: exact identities plus numerics at $`10^{-7}`$. See [GATE_6_CLOSURE](GATE_6_CLOSURE.md) for what is argued and what is proved. |
+| Physical scale (PHYSICAL_SCALE) | The parts of highest transcendental weight of the QCD cusp through three loops, in $`g^2=N\alpha_s/(4\pi)`$, equal $`4,-4\pi^2/3,44\pi^4/45`$ exactly; the quark values for SU(3), $`n_f=5`$, are $`(5.333,36.84,239.2)`$; the electroweak Casimir of a lepton doublet agrees between two equations of Denner and Pozzorini; the massive-exchange triangle has $`\tfrac12\ln^2`$, half the double pole (its constant failed a registered tolerance). | Transcriptions of known results, checked against the known coefficients; the electroweak example is leading-log only and is not a check |
 
 These checks compare numbers. The double pole $`4M[F]`$ is proved in
 [GATE_6_CONTOUR](GATE_6_CONTOUR.md), [GATE_6_BOUNDS](GATE_6_BOUNDS.md) and

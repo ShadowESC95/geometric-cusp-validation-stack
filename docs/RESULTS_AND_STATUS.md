@@ -159,3 +159,11 @@ ledger is in GATE_6_PROOF section 6.
 A numerical integral over the contour itself; the regulated box from
 pySecDec; Arb enclosures of the reference values; a uniform mass as a second
 regulator.
+
+The physical scale ([PHYSICAL_SCALE](PHYSICAL_SCALE.md)) is positioning,
+not a result: the parts of highest transcendental weight of the QCD cusp
+through three loops equal the known N=4 coefficients exactly, and an
+electroweak example gives the leading Sudakov suppression of the amplitude
+at 250 GeV, 1 TeV and 3 TeV (1.1 %, 5.5 %, 11 %; about twice that in the
+cross-section; leading log only). One registered tolerance failed (the
+constant of the massive-exchange triangle, P5′).
