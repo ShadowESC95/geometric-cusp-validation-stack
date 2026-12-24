@@ -117,7 +117,7 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 72. J. Milnor, *Singular points of complex hypersurfaces*, Annals of Mathematics Studies 61, Princeton University Press (1968): the Milnor fibration and the local conic structure. Used at the vertex of the cone at infinity in Proposition K′ and Proposition M (GATE_6_PROOF, parts 14 and 15).
 
-73. P. Deligne, *Cohomologie étale (SGA 4½)*, Lecture Notes in Math. 569, Springer (1977): the Grothendieck–Lefschetz trace formula ("Rapport sur la formule des traces") and Kummer sheaves ("Sommes trig."); P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980) 137–252: the weights of compactly supported cohomology. Used in the finite-field checks of runs 26 and 27 (GATE_6_PROOF, parts 14 and 15).
+73. P. Deligne, *Cohomologie étale (SGA 4½)*, Lecture Notes in Math. 569, Springer (1977): the Grothendieck–Lefschetz trace formula ("Rapport sur la formule des traces") and Kummer sheaves ("Sommes trig."); P. Deligne, *La conjecture de Weil. II*, Publ. Math. IHÉS 52 (1980) 137–252: the weights of compactly supported cohomology (3.3.1). Used in the finite-field checks of runs 26 and 27 (GATE_6_PROOF, parts 14 and 15). Also, in SGA 4½, L. Illusie's Appendice to "Th. finitude": Appendice 1.3.3 (i), that $`Rj_*`$ of a locally constant sheaf tamely ramified along a divisor with normal crossings relative to the base commutes with base change, and Appendice 2.4, that the specialisation maps are isomorphisms when $`Rf_*`$ commutes with base change and $`f`$ is locally acyclic (in the re-typeset edition these are 5.1.3, example 3 (i), and 5.2.4); relative normal crossings as in SGA 1, Exposé XIII 2.1, which the Appendice cites. Used in Proposition GR (part 17).
 
 74. N. Beisert, B. Eden, M. Staudacher, *Transcendentality and crossing*, J. Stat. Mech. (2007) P01021, arXiv:hep-th/0610251; B. Basso, G. P. Korchemsky, J. Kotański, *Cusp anomalous dimension in maximally supersymmetric Yang-Mills theory at strong coupling*, Phys. Rev. Lett. 100 (2008) 091601, arXiv:0708.3933; L. F. Alday, J. Maldacena, *Gluon scattering amplitudes at strong coupling*, JHEP 06 (2007) 064, arXiv:0705.0303. The cusp anomalous dimension at all couplings and its strong-coupling end (PHYSICAL_SCALE section 2).
 
@@ -142,6 +142,8 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 84. Risa/Asir and the OpenXM `asir-contrib` package `nk_restriction` (http://www.openxm.org): a third implementation of the integration, used on the controls and the point of part 16.
 
 85. P. S. Wang, M. J. T. Guy, J. H. Davenport, *P-adic reconstruction of rational numbers*, ACM SIGSAM Bull. 16(2) (1982) 2–3, doi:10.1145/1089292.1089293. The rational reconstruction used to lift part 16's kernel from three primes; the lift is then checked exactly, so the reconstruction needs no error bound.
+
+86. M. Artin, A. Grothendieck, J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas (SGA 4)*, tome 3, Lecture Notes in Math. 305, Springer (1973): proper base change (XII 5.1), the cohomological dimension of affine schemes (XIV 3.2), the local acyclicity of smooth morphisms (XV 2.1), invariance under extension of separably closed fields (XVI 1.6), the comparison with classical cohomology (XVI 4.1) and Poincaré duality (XVIII 3.2.5). Used in Proposition GR and Lemma E (GATE_6_PROOF, part 17).
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are

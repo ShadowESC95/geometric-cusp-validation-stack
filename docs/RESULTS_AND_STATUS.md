@@ -122,15 +122,17 @@ and the three classes are residues at infinity; exact data and a registered
 finite-field test). So, for $`p\notin\mathbb Z`$, $`H^4`$ has dimension 3 off the
 integers, and jumps at $`\eta=0`$. There, after the double cover
 $`w^2=16G`$, $`H^1=0`$, $`\dim H^2\le1`$ and $`5\le\dim H^4\le20`$
-(Proposition M, part 15); a registered finite-field test at eight points
-gives, given good reduction, $`h^2=1`$ and $`h^4=h^3+2\ge5`$;
+(Proposition M, part 15); a registered finite-field test at eight points,
+with the good reduction that part 17 proves at the integers (Proposition GR),
+gives $`h^2=1`$ and $`h^4=h^3+2`$ there (Lemma E);
 $`(h^2,h^3,h^4)=(1,3,5)`$ is conjectured. The holomorphic families
 of compact cycles form a free lattice of rank 3 that the torsion annihilates,
 so the dimension there is at least 5. At $`(s,t,p)=(-1,-3,\tfrac14)`$ it is
 exactly 5 (Proposition N, part 16): Singular's localisation and Gröbner basis,
 then the last step of the Oaku–Takayama integration as exact linear algebra
 (ranks at three primes, the kernel lifted to $`\mathbb Q`$ and checked against
-all 421 353 relations; four controls of dimension 3 passed). By
+all 421 353 relations; four controls of dimension 3 passed). With one
+finite-field sum, part 17 then gives $`(h^2,h^3,h^4)=(1,3,5)`$ there (Theorem P). By
 semicontinuity in the monodromy and Lemma L, it is then 5 at $`t/s=3`$ for all
 but finitely many $`p`$ modulo 1; at other $`t/s`$ that needs a local triviality not
 proved here. The part

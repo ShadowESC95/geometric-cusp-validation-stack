@@ -2670,6 +2670,9 @@ each run).
         - What is assumed is that the tame local analysis of steps 3 to 5
           holds in characteristic $`\ell`$. So F is evidence, not proof.
         - It is independent of the local analysis.
+        - At the integers, part 17 proves good reduction for part 15's
+          double cover (Proposition GR). The half-integers are not covered
+          there, so here it remains an assumption.
     - The test runs the exact data, F1 at five points, F2 at
       $`\ell=3`$ ($`R=6`$), F3 for $`r\le2`$, and the resonant control.
     - Reviewed internally (review 20), with corrections:
@@ -2847,27 +2850,24 @@ each run).
         $`\varepsilon=\zeta`$, $`d=(\zeta,\zeta,\zeta)`$, $`g=(1,\zeta,\zeta,\zeta,\zeta)`$.
         So the reciprocal $`L`$-function is
         $`(1-\zeta\ell^3T)(1-\ell T)(1-\zeta\ell T)^4/(1-\zeta\ell^2T)^3`$.
-    - *What it gives*, given good reduction (as in part 14):
-      - on a smooth variety of dimension 4, $`H^k_c`$ has weights in
-        $`[2k-8,k]`$;
-      - so the weight-6 eigenvalue lies in $`H^6_c`$, dual to $`H^2`$; the
-        three weight-4 eigenvalues with sign $`-`$ lie in $`H^5_c`$, dual to
-        $`H^3`$; and the five of weight 2 lie in $`H^4_c`$;
-      - this placement uses Proposition M itself: the weight-6 and
-        weight-4 eigenvalues are in $`H^6_c`$ and $`H^5_c`$ because
-        $`H^7_c=0`$ (dual to $`H^1=0`$), and the weight-2 ones are in
-        $`H^4_c`$ because $`h^2\le1`$;
-      - cancellation can only hide pairs. So $`h^2\ge1`$, $`h^3\ge3`$ and
-        $`h^4\ge5`$, and with Proposition M, $`h^2=1`$ exactly and
-        $`h^4=h^3+2`$.
-      - $`h^3=3`$ does not follow: pairs of equal eigenvalues in adjacent
-        degrees could cancel.
-    - *Conjecture.* $`(h^2,h^3,h^4)=(1,3,5)`$, the least values the data
-      allow. Then the window's five classes (part 13, Lemma A) span
-      $`H^4(0)`$, and Lemma L's bound is sharp. Part 16 proves
-      $`h^4=5`$ at $`(s,t,p)=(-1,-3,\tfrac14)`$, by another method.
-    - At $`\eta=0`$, $`H^4_c`$ has weight 2, as at the half-integers (part 14,
-      F2) and unlike generic $`\eta`$ (weight 4, part 14, F4).
+    - *What it gives* (corrected in part 17):
+      - The fit describes the sums; it does not determine the eigenvalues,
+        since finitely many sums do not. An earlier version of this part
+        placed the fitted eigenvalues in $`H^6_c`$, $`H^5_c`$ and $`H^4_c`$
+        and read off $`h^2\ge1`$, $`h^3\ge3`$ and $`h^4\ge5`$. That does not
+        follow, even given good reduction.
+      - What does follow is weaker: part 17 proves good reduction here
+        (Proposition GR), and one sum at each point exceeds the bound that
+        $`h^2=0`$ would impose (Lemma E). So $`h^2=1`$ and $`h^4=h^3+2`$ at
+        the eight points. $`h^4\ge5`$ is Lemma L's.
+    - *Conjecture.* $`(h^2,h^3,h^4)=(1,3,5)`$, the values the fit suggests.
+      Then the window's five classes (part 13, Lemma A) span $`H^4(0)`$,
+      and Lemma L's bound is sharp. Part 16 proves $`h^4=5`$ at
+      $`(s,t,p)=(-1,-3,\tfrac14)`$, by another method, and part 17 then
+      proves the conjecture there (Theorem P).
+    - The fit suggests that at $`\eta=0`$ the eigenvalues on $`H^4_c`$ have
+      weight 2, as at the half-integers (part 14, F2) and unlike generic
+      $`\eta`$ (weight 4, part 14, F4).
 
     *Remarks.*
     - The upper bound is crude: it ignores every differential and every
@@ -3066,9 +3066,9 @@ each run).
     - Lemma L's bound is sharp there: its torsion module has exactly two
       cyclic summands, and $`h^3=h^2+2`$
       ($`\chi=3`$, $`H^0=H^1=0`$). With $`h^2\le1`$ (Proposition M),
-      $`(h^2,h^3)`$ is $`(0,2)`$ or $`(1,3)`$. Part 15's finite fields
-      indicate $`(1,3)`$, given good reduction; they were taken at other
-      $`(s,t)`$.
+      $`(h^2,h^3)`$ is $`(0,2)`$ or $`(1,3)`$. It is $`(1,3)`$ (part 17,
+      Theorem P): one finite-field sum at this point excludes $`h^2=0`$,
+      with the good reduction that Proposition GR proves.
     - Not settled: (T) itself, that is, that the tube sums are such
       families; and the chain-level form.
 
@@ -3154,6 +3154,377 @@ each run).
         and saved ranks not tied to their basis), which did not affect the
         run;
       - wording.
+
+17. *Good reduction at the integers, and the dimensions at one point.*
+    Part 15 reads its finite-field sums "given good reduction". This part
+    proves good reduction for part 15's double cover at every odd prime
+    $`\ell`$ not dividing $`st(s+t)`$. It also corrects how the sums were
+    read: finitely many sums do not determine the Frobenius eigenvalues,
+    but one sum can exclude $`h^2=0`$.
+
+    **Proposition GR.** Let $`s,t`$ be integers with $`st(s+t)\ne0`$, let
+    $`\ell`$ be an odd prime not dividing $`st(s+t)`$, let $`N\ge2`$ be prime
+    to $`\ell`$ and $`a`$ prime to $`N`$, and let $`\eta\in\mathbb Z`$. Let
+    $`L_\chi`$ be part 15's Kummer sheaf on $`U_B\otimes\bar{\mathbb F}_\ell`$:
+    $`\psi^{\mp a}`$ on $`z_1,z_3`$ and $`\psi^{\pm a}`$ on $`z_2,z_4`$, with
+    $`\psi`$ of order $`N`$, and the quadratic character on $`16G`$, with
+    coefficients in $`\bar{\mathbb Q}_\lambda`$ for a prime $`\lambda\ne\ell`$.
+    Then for every $`k`$,
+    $`\dim H^k(U_B\otimes\bar{\mathbb F}_\ell,L_\chi)=\dim H^k(U_B(\mathbb C),L)`$,
+    and the same holds with compact supports. Here $`L`$ is part 13's local
+    system at the same $`(s,t)`$, at $`\eta`$ and $`p=a/N`$.
+
+    *Proof.*
+    1. *The double cover.* As in Proposition M, step 1, which holds in
+       étale cohomology with $`\bar{\mathbb Q}_\lambda`$ coefficients for
+       $`\ell`$ odd: $`H^*(U_B,L)\cong H^*(X,L_z)`$ over $`\bar{\mathbb F}_\ell`$
+       and over $`\mathbb C`$, and likewise with compact supports. Here
+       $`X=\{w^2=16G\}`$, and $`L`$ depends on $`\eta`$ only through
+       $`e^{2\pi i\eta}=1`$.
+    2. *The base.* Let $`R`$ be the strict henselisation of
+       $`\mathbb Z[\zeta_N]`$ at a prime over $`\ell`$. It is a strictly
+       henselian discrete valuation ring with residue field
+       $`\bar{\mathbb F}_\ell`$, and its fraction field $`K`$ has
+       characteristic 0. The quadric $`\bar X=\{w^2=\bar G\}\subset\mathbb P^5`$
+       is smooth over $`\mathbb Z[1/(2st(s+t))]`$, since its determinant is
+       $`16s^4t^4(s+t)^4`$. So $`\bar X_R`$ is smooth and projective over
+       $`R`$, and $`X=\bar X\setminus(E_0\cup\dots\cup E_4)`$.
+    3. *The resolution.* Let $`\tilde X\to\bar X_R`$ blow up the vertex
+       $`\tilde P`$ (an $`R`$-point), and then the strict transforms of the
+       planes $`\Pi_{12},\Pi_{23},\Pi_{34},\Pi_{41}`$, in this order.
+       - *The planes.* On $`\{Z_i=Z_{i+1}=0\}`$ the form has rank one:
+         $`\bar G=\varphi_{i,i+1}^2`$, with
+         $`\varphi_{i,i+1}=st\,Z_0-t\,Z_o-s\,Z_e`$, where $`Z_o`$ and $`Z_e`$
+         are the other two coordinates of odd and of even index. So
+         $`E_i\cap E_{i+1}`$ is the two planes $`w=\pm\varphi_{i,i+1}`$, which
+         meet along the edge line $`\{Z_i=Z_{i+1}=w=\varphi_{i,i+1}=0\}`$.
+         $`\Pi_{i,i+1}`$ is the plane $`w=+\varphi_{i,i+1}`$, defined over
+         $`\mathbb Z`$.
+       - *Claim:* the total transform $`D`$ of the $`E_i`$ has normal
+         crossings relative to $`R`$ (SGA 1 XIII 2.1, ref. 73). That is,
+         étale-locally on $`\tilde X`$, $`D`$ is a union of coordinate
+         hyperplanes of a smooth $`R`$-scheme.
+       - *Only the special fibre needs checking.* The set where the claim
+         fails is closed, and so is its image in $`\operatorname{Spec}R`$,
+         because $`\tilde X`$ is proper. A nonempty closed set contains the
+         closed point. At a point of the special fibre the claim says that
+         the local equations of the components through it have independent
+         differentials on $`\tilde X\otimes\bar{\mathbb F}_\ell`$. That
+         $`\tilde X`$ is smooth over $`R`$ is shown below with the models:
+         each centre is, étale-locally over $`R`$, a coordinate subspace of
+         a chart that is étale over affine space. So the special fibre of
+         $`\tilde X`$ is the iterated blow-up of that of $`\bar X`$.
+       - *Away from the centres.* In characteristic $`\ne2`$, the $`E_i`$
+         with $`i\in I`$ fail to meet transversally at $`x\in\bar X`$ exactly
+         when $`x`$ lies in the kernel of the form restricted to
+         $`\{Z_I=0\}`$, with $`w=0`$. The reason is that the tangent
+         hyperplane at $`x`$ is given by the form (Proposition M, step 2).
+         - For all 31 sets $`I`$, run 33 (GR-E) gives the rank of the
+           restricted form a maximal minor of the shape
+           $`\pm2^as^bt^c(s+t)^d`$. It also gives the kernel a basis with
+           such a minor.
+         - So the kernels modulo $`\ell`$ are the reductions of the
+           rational ones: the vertex, the four corners, the four edge lines,
+           and the four points $`\tilde h`$ on them. All but the vertex lie
+           in the centres, and the vertex lies in none of them.
+       - *The vertex.* Near $`\tilde P`$ take $`Z_1=1`$ and $`y_j=Z_j-1`$.
+         - Since $`\partial\bar G/\partial Z_0(\tilde P)=-4st(s+t)\ne0`$,
+           the functions $`(w,y_2,y_3,y_4)`$ are coordinates on $`\bar X`$.
+         - $`E_0`$ is exactly $`\{w^2=\bar G_2(0,y)\}`$, because $`P`$ is in
+           the kernel of $`\bar G_2`$. This cone has Hessian
+           $`64s^2t^2(s+t)^2`$, nondegenerate modulo $`\ell`$.
+         - Over $`R`$, which is strictly henselian with 2 invertible, the
+           form diagonalises to $`x_1^2+\dots+x_4^2`$. Blowing up the origin
+           gives normal crossings over $`\mathbb Z[1/2]`$ (GR-M).
+       - *The open edge lines, and $`\tilde h`$.* Write
+         $`x_\pm=w\mp\varphi_{i,i+1}`$, so that
+         $`w^2-\varphi_{i,i+1}^2=x_+x_-`$. The difference
+         $`\bar G-\varphi_{i,i+1}^2`$ equals $`Z_iA+Z_{i+1}B`$, with $`A,B`$
+         linear.
+         - On the edge line, $`A=\partial\bar G/\partial Z_i`$ and
+           $`B=\partial\bar G/\partial Z_{i+1}`$. Each vanishes at exactly
+           one of the line's two corners and equals $`-4st(s+t)`$ at the
+           other (GR-E).
+         - So off the corners, with $`u=Z_iA`$: $`E_i=\{u=0\}`$,
+           $`E_{i+1}=\{u=x_+x_-\}`$ and $`\Pi_{i,i+1}=\{u=x_+=0\}`$.
+         - The functions $`(u,x_+,x_-,\vartheta)`$ are coordinates on
+           $`\bar X`$. Along the affine part of the line, with $`\vartheta`$
+           the remaining coordinate of lower index, the Jacobian of the
+           equation and these four functions is $`2s\,AB`$ (and $`-2t\,AB`$
+           on the edge 41). At $`\tilde h`$, with
+           $`\vartheta=Z_0`$, it is $`-32st^2(s+t)^2`$ or $`-32s^2t(s+t)^2`$
+           (GR-E).
+         - $`\tilde h`$ is the line's only point at infinity, and it has the
+           other two coordinates nonzero; on the affine part they vanish only
+           at the corners. So no other $`E_j`$ meets the open edge line, and
+           $`E_0=\{\vartheta=0\}`$ at $`\tilde h`$.
+         - The blow-up of $`\{u=x_+=0\}`$ has normal crossings over
+           $`\mathbb Z`$, with or without $`E_0`$ (GR-M).
+       - *The corners.* Take the corner $`c_i`$, at
+         $`z_{i-1}=z_i=z_{i+1}=0`$ and $`z_{i+2}=r_0`$, in the affine chart
+         and the normalisation $`16G`$, with indices modulo 4.
+         - There $`\partial(16G)/\partial z_i=-4st(s+t)`$ and the other
+           partials vanish.
+         - Write $`16G=Q_c+z_iH`$ with $`Q_c=16G|_{z_i=0}`$; then
+           $`H(c_i)=-4st(s+t)`$, and $`z_i=(w^2-Q_c)/H`$ on $`\bar X`$.
+         - $`Q_c=AY^2+k\,z_{i-1}z_{i+1}`$, with
+           $`Y=z_{i+2}-r_0+\alpha z_{i+1}+\gamma z_{i-1}`$ and
+           $`\alpha,\gamma`$ $`\ell`$-integral. For $`i`$ odd,
+           $`(A,r_0,k)=(t^2,s,-4s(s+t))`$; for $`i`$ even,
+           $`(s^2,t,-4t(s+t))`$ (GR-E).
+         - With $`x_\pm=\sqrt A\,Y\mp w`$, where $`\sqrt A=t`$ or $`s`$:
+           $`w^2-Q_c=-(x_+x_-+k\,z_{i-1}z_{i+1})`$. So
+           $`E_i=\{k\,z_{i-1}z_{i+1}=-x_+x_-\}`$,
+           $`E_{i-1}=\{z_{i-1}=0\}`$ and $`E_{i+1}=\{z_{i+1}=0\}`$.
+         - The Jacobian of the equation and $`(z_{i-1},z_{i+1},x_+,x_-)`$
+           is $`\pm8st^2(s+t)`$ or $`\pm8s^2t(s+t)`$ (GR-E). So these are
+           coordinates on $`\bar X`$.
+         - No other $`E_j`$ passes, since $`r_0`$ is a unit. After rescaling
+           $`x_+`$ the model is $`z_{i-1}z_{i+1}(z_{i-1}z_{i+1}-x_+x_-)=0`$.
+         - The planes of the two edges at $`c_i`$ are
+           $`\{z_{i-1}=0,x_\pm=0\}`$ and $`\{z_{i+1}=0,x_\pm=0\}`$, for some
+           choice of signs. All four choices, blown up in either order, have
+           normal crossings over $`\mathbb Z`$ (GR-M).
+       - *Elsewhere on the centres.* Off the edge lines a centre has
+         $`w\ne0`$. There the $`E_i`$ meet transversally, and each centre
+         through the point is, locally, the intersection of two of them.
+         - In coordinates in which the $`E_i`$ are coordinate hyperplanes,
+           the centres are coordinate subspaces. Blowing up strict
+           transforms of such subspaces, one after another, keeps normal
+           crossings and smoothness, since these are star subdivisions of a
+           smooth fan.
+         - The configurations that occur:
+           - all four planes pass through the point $`(w,z)=(st,0)`$, and
+             none through $`(-st,0)`$;
+           - adjacent planes $`\Pi_{i-1,i}`$ and $`\Pi_{i,i+1}`$ meet along a
+             line through $`c_i`$ and that point;
+           - an edge line meets the other planes only at its own corners.
+         - GR-M checks the configurations "12 then 23" and "all four", with
+           the chart counts of the fan.
+    4. *Specialisation* (refs. 73, 86). Let $`j:X_R\to\tilde X`$,
+       $`g:\tilde X\to\operatorname{Spec}R`$ and $`f=gj`$. The Kummer sheaf
+       $`L_z`$ on $`X_R`$ has order prime to $`\ell`$, so it is tamely
+       ramified along $`D`$. Take coefficients $`\Lambda=\mathcal O/\pi^n`$,
+       where $`\mathcal O`$ is a complete discrete valuation ring containing
+       $`\mathbb Z_\lambda[\zeta_N]`$, with uniformiser $`\pi`$.
+       - By Illusie's Appendice to Th. finitude, 1.3.3 (i) (5.1.3, example
+         3 (i), in the re-typeset edition), the formation of $`Rj_*L_z`$
+         commutes with every base change.
+       - By proper base change (SGA 4 XII 5.1), so does that of
+         $`Rf_*L_z=Rg_*Rj_*L_z`$.
+       - $`f`$ is smooth, hence locally acyclic (SGA 4 XV 2.1). The same
+         holds relative to $`L_z`$, which is constant on a strict
+         localisation.
+       - By the Appendice, 2.4 (5.2.4), the specialisation map
+         $`R\Gamma(X\otimes\bar{\mathbb F}_\ell,L_z)\to R\Gamma(X\otimes\bar K,L_z)`$
+         is an isomorphism. Take the limit over $`n`$ and invert $`\pi`$.
+       - Compact supports follow by Poincaré duality on the two smooth
+         fibres (SGA 4 XVIII 3.2.5), applied to the dual Kummer sheaf.
+    5. *To $`\mathbb C`$.*
+       - Fix an embedding $`\bar K\to\mathbb C`$. Then
+         $`H^*(X\otimes\bar K,L_z)\cong H^*(X\otimes\mathbb C,L_z)`$
+         (SGA 4 XVI 1.6), which is $`\cong H^*(X(\mathbb C),L_z^{\rm an})`$
+         (SGA 4 XVI 4.1). With compact supports, apply Poincaré duality once
+         more, on $`X(\mathbb C)`$.
+       - $`L_z^{\rm an}`$ is $`\mathcal O\otimes`$ a local system of
+         $`\mathbb Z[\zeta_N]`$-modules with monodromies $`\zeta_N^{\pm a}`$.
+         So the rank of its cohomology is the dimension over
+         $`\mathbb Q(\zeta_N)`$, which equals the complex dimension for
+         every embedding $`\zeta_N\mapsto e^{2\pi ik/N}`$. That is part 13's
+         $`L`$ at $`p=ka/N`$, for every $`k`$ prime to $`N`$, and in
+         particular at $`p=a/N`$. $`\blacksquare`$
+
+    *Remarks.*
+    - The only primes the proof excludes are 2 and those of $`st(s+t)`$.
+      Every condition the models use factors as $`\pm2^as^bt^c(s+t)^d`$
+      (GR-E), and the models need only 2 inverted (GR-M).
+    - The proof uses computer algebra: sympy for the exact conditions, and
+      Singular's standard bases over $`\mathbb Z`$ for the models.
+    - The proposition covers part 15's spaces. Part 14's statements at the
+      half-integers are proved over $`\mathbb C`$ (Proposition K′), so its
+      finite fields remain evidence for them. Its compactification, which
+      includes the branch divisor, is not treated here.
+    - *Which sheaf a sum computes.* Suppose $`N\mid\ell-1`$. Every character
+      of $`\mathbb F_{\ell^r}^\times`$ of order dividing $`N`$ is
+      $`\psi\circ\mathrm{Norm}`$ for a character $`\psi`$ of
+      $`\mathbb F_\ell^\times`$. So each sum $`S_r`$ is a Frobenius trace for
+      one of the proposition's sheaves, whatever generator the code chooses
+      at level $`r`$.
+
+    **Lemma E.** Let $`(s,t,\ell)`$ be as in Proposition GR, with
+    $`N\mid\ell-1`$, $`\eta\in\mathbb Z`$ and $`p=a/N\notin\mathbb Z`$. Write
+    $`h^k=\dim H^k(U_B(\mathbb C),L)`$, let $`S_r`$ be part 15's sum over
+    $`U_B(\mathbb F_q)`$, and let $`q=\ell^r`$. If $`h^2=0`$, then
+    $`|\iota(S_r)|\le h^4q^2+h^3q^{5/2}`$ for every $`r`$ and every
+    embedding $`\iota:\mathbb Q(\zeta_N)\to\mathbb C`$.
+
+    *Proof.*
+    - $`S_r=\sum_k(-1)^k\operatorname{Tr}(F^r\mid H^k_c(U_B\otimes\bar{\mathbb F}_\ell,L_\chi))`$
+      (Grothendieck–Lefschetz, ref. 73).
+    - $`H^k_c=0`$ for $`k<4`$. This follows from SGA 4 XIV 3.2 for the
+      affine $`U_B`$ of dimension 4, with duality.
+    - $`H^k_c=0`$ for $`k=7,8`$, being dual to $`H^1`$ and $`H^0`$. These
+      vanish by Proposition M and Proposition GR.
+    - $`H^4_c,H^5_c,H^6_c`$ have dimensions $`h^4,h^3,h^2`$, by duality and
+      Proposition GR. The dual local system has the same dimensions, being
+      the complex conjugate.
+    - $`L_\chi`$ is pure of weight 0 for every $`\iota`$, since its traces
+      are roots of unity. So $`H^k_c`$ has weights at most $`k`$ (Weil II,
+      3.3.1), and every eigenvalue of $`F^r`$ on it has
+      $`|\iota(\alpha)|\le q^{k/2}`$.
+    - If $`h^2=0`$, then
+      $`S_r=\operatorname{Tr}(F^r\mid H^4_c)-\operatorname{Tr}(F^r\mid H^5_c)`$,
+      and the bound follows. $`\blacksquare`$
+
+    *Corollary.* Suppose some $`|\iota(S_r)|`$ exceeds $`20q^2+17q^{5/2}`$.
+    Then $`h^2=1`$ and $`h^4=h^3+2`$.
+    - The bound applies because $`h^4\le20`$ and $`h^3\le17`$
+      (Proposition M).
+    - So $`h^2\ge1`$, and Proposition M gives $`h^2\le1`$.
+    - Then $`\chi=3`$ and $`H^0=H^1=0`$ give $`h^4=h^3+2`$.
+
+    **Theorem P.** At $`(s,t,p)=(-1,-3,\tfrac14)`$ and every
+    $`\eta\in\mathbb Z`$: $`H^0=H^1=0`$, $`\dim H^2=1`$, $`\dim H^3=3`$ and
+    $`\dim H^4=5`$.
+
+    *Proof.*
+    - The map $`z\mapsto-z`$ identifies $`(U_B,L)`$ at $`(-1,-3)`$ with that
+      at $`(1,3)`$. Indeed $`G(-z;-s,-t)=G(z;s,t)`$, and the local systems of
+      $`z_i`$ and $`-z_i`$ are isomorphic.
+    - Proposition N gives $`h^4=5`$.
+    - Take $`\ell=13`$ or $`\ell=5`$ (neither divides $`2st(s+t)=24`$),
+      $`N=4`$ and $`a=1`$.
+    - If $`h^2`$ were 0, then $`h^3=h^4-3=2`$ ($`\chi=3`$, Proposition M),
+      and Lemma E would give $`|S_2|\le5q^2+2q^{5/2}`$.
+    - Run 33 computed $`S_2`$ exactly at both primes. In both embeddings
+      (Arb), $`|S_2|`$ exceeds that bound by a factor 5.36 at
+      $`\ell=13`$ and 1.47 at $`\ell=5`$. Review 25 recomputed both sums
+      with its own code.
+    - So $`h^2=1`$ and $`h^3=h^4+h^2-3=3`$. $`\blacksquare`$
+
+    The proof inherits Proposition N's computations.
+
+    *What it gives.*
+    - Part 15's conjecture holds at the point of Proposition N, and Lemma
+      L's bound is sharp there with $`(h^2,h^3)=(1,3)`$. Part 16's other
+      alternative, $`(0,2)`$, is excluded there.
+    - At run 27's eight points, $`h^2=1`$ and $`h^4=h^3+2`$, by the
+      Corollary.
+      - The points, as $`(s,t;p)`$, are $`(1,1;\tfrac13)`$,
+        $`(1,2;\tfrac16)`$, $`(1,3;\tfrac13)`$, $`(2,1;\tfrac14)`$,
+        $`(1,1;\tfrac25)`$, $`(1,4;\tfrac5{12})`$, $`(1,2;\tfrac14)`$ and
+        $`(1,1;\tfrac12)`$, each also at $`kp`$ for $`k`$ prime to $`N`$.
+      - Up to the sign of $`(s,t)`$ they are spacelike.
+      - The sums used are run 27's at the first $`r`$ that passes. There
+        $`|S_r|/(20q^2+17q^{5/2})`$ is 1.015 at the two points with
+        $`\ell=7`$ ($`r=3`$), and between 1.39 and 2.69 at the others, in
+        every embedding (Arb).
+      - Those sums are being recomputed with the repository's code. At
+        $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$ and $`(1,2;\tfrac14)`$ they
+        agree exactly with run 27's. At the other five the recomputation is
+        still running, and until it finishes the claim there rests on run
+        27's saved sums.
+    - One of them, $`(1,3;\tfrac13)`$, is part 16's second registered point
+      $`(-1,-3,\tfrac13)`$. There $`h^2=1`$ and $`h^4=h^3+2`$, so the
+      computation registered there gives $`h^3`$ as well, when it finishes.
+    - Not settled: $`h^3`$ at the other points, and the dimensions at other
+      $`t/s`$.
+
+    *Checks* (run 33; criteria fixed before it).
+    - *GR-E* (exact, symbolic $`s,t`$; `unit_conditions`).
+      - Run 33 had 143 items. The module has 163: 101 values, each of the
+        shape $`\pm2^as^bt^c(s+t)^d`$, and 62 identities.
+      - The values include:
+        - the determinant $`16s^4t^4(s+t)^4`$;
+        - all 31 ranks and kernels, with the dimensions of part 15's E7;
+        - the edge forms $`\varphi`$;
+        - $`\partial\bar G/\partial Z`$ at the corners, $`-4st(s+t)`$;
+        - the corner data $`(A,r_0,k)`$;
+        - the vertex Hessian $`64s^2t^2(s+t)^2`$;
+        - the Jacobians of the coordinates at the corners, along the
+          edges and at $`\tilde h`$.
+    - *GR-M* (Singular's standard bases over $`\mathbb Z`$;
+      `model_resolutions`). Every chart of every model has normal crossings
+      after inverting nothing, or 2 at the vertex.
+      - The models: the edge, with and without $`E_0`$; the corner, with
+        four plane choices and both orders; and the three strata
+        configurations ("12, 34" is not needed).
+      - The controls fail, as they must: the unresolved edge, corner and
+        vertex.
+    - *GR-F* (a check that can fail: over $`\mathbb F_\ell`$, from
+      Jacobians, without the kernel criterion; `nc_locus_mod_l`).
+      - At nine points it gives the predicted locus in all 32 sets
+        (including the singular locus of $`\bar X`$): the eight of run 27 and
+        $`(1,3)`$ modulo 5.
+      - At the control $`(1,4)`$ modulo 5, where $`s+t\equiv0`$, 14 of the
+        32 disagree.
+    - *F1* (registered). All eight points pass in every embedding. The
+      first $`r`$ that passes is 3, 3, 3, 3, 3, 3, 4 and 6.
+      - At each point, the $`r=1`$ histogram, recomputed with the
+        repository's `character_sum`, equals run 27's.
+      - Registered after review 25: the histogram at the first passing
+        $`r`$, recomputed, must equal run 27's. It does at three points
+        ($`\ell=7`$ twice, $`\ell=5`$); the other five are running.
+    - *F2* (registered, the new point).
+      - (a) passes at both primes.
+      - (b) passes at $`\ell=5`$ ($`r=4`$, factor 1.40 in both
+        embeddings). So $`h^2=1`$ and $`h^4=h^3+2`$ hold at this point
+        without Proposition N. At $`\ell=13`$, $`r=3`$, the sum is still
+        being computed.
+      - (c), exploratory: at $`\ell=5`$, $`r=1`$ to 4, part 15's fit finds
+        exactly one combination, of part 15's shape with $`\zeta=i`$. At
+        $`\ell=13`$ it needs $`r=3`$.
+    - *Control:* at $`\eta=\tfrac12`$, $`|S_r|\le3q^2`$ ($`\ell=13`$,
+      $`r=1,2`$), so the inequality does not hold there. This is expected
+      from part 14's fits; good reduction at $`\eta=\tfrac12`$ is not proved
+      here.
+    - *Review 25* (internal) found no error in the proofs. Its own checks:
+      - an independent blow-up program over $`\mathbb Z`$ for the models;
+      - a global blow-up in the coordinates of $`\bar X`$ over
+        $`\mathbb F_{13}`$ and $`\mathbb F_5`$, which has normal crossings on
+        the chart $`Z_0=1`$ with all four planes, and on the chart at
+        infinity away from the vertex;
+      - the sums at $`\ell=5`$ and 13, $`r=1,2`$, by brute force.
+
+      It found the following, all corrected here:
+      - a bug in the models (below);
+      - a wrong description of where the centres meet;
+      - slips in the corner normalisation, with one sign;
+      - the étale-coordinate Jacobians, which were registered for run 33
+        but not computed (now in GR-E);
+      - missing citations;
+      - overstatements.
+    - *Recorded.*
+      - Part 15's "What it gives" read $`h^3\ge3`$ and $`h^4\ge5`$ off the
+        fitted multiplicities. A fit to finitely many sums does not
+        determine the eigenvalues, so those two bounds did not follow from
+        the finite fields, even given good reduction. What the sums do give
+        is $`h^2=1`$ (Lemma E), and $`h^4\ge5`$ is Lemma L's. Part 15 is
+        corrected.
+      - A bug in the models, found by review 25. Strict transforms were
+        saturated in the ring of the final chart, which treated the
+        variables of earlier charts as constants and dropped centres.
+        - As run, GR-M gave the four-plane configuration 4 charts instead
+          of 6, so it did not check that configuration fully.
+        - Fixed. After the fix every model has normal crossings with the
+          same primes, and the chart counts agree with the fan's.
+      - Three errors in run 33's scripts, each fixed before any result
+        was read:
+        - Singular's `sat` returns the ideal, and GR-F's script first took
+          its first generator only;
+        - python-flint crashed on a mistaken call;
+        - one script crashed while saving, after its checks had printed;
+          after the saving step was fixed, the rerun printed the same
+          output.
+    - The test runs:
+      - GR-E;
+      - the chart counts against the fan's;
+      - GR-M with its controls, and GR-F at two good points and the
+        control (both with Singular);
+      - Lemma E on sums computed in the test, at the point of Proposition N
+        ($`\ell=5`$) and at one of run 27's ($`\ell=7`$, $`r=3`$), with the
+        $`\eta=\tfrac12`$ control and a smaller $`r`$ at which the
+        inequality does not hold.
 
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 

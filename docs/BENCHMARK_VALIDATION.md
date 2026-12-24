@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **724 pytest tests and 63 example groups**. This page says how
+The suite has **731 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -30,13 +30,13 @@ for a stated reason (`pytest -rs` lists them):
 | Skipped | Needs |
 | --- | --- |
 | 3 | the files of arXiv:1911.10174 (`HKM_ANC`) |
-| 12 | python-flint (`pip install -e '.[rigorous]'`): Arb enclosures of the Mellin–Barnes values (2), and the exact linear algebra of the $`D`$-module integration (10) |
+| 14 | python-flint (`pip install -e '.[rigorous]'`): Arb enclosures of the Mellin–Barnes values (2), the exact linear algebra of the $`D`$-module integration (10), and part 17's inequality in every embedding (2) |
 | 1 | JAX (`pip install -e '.[accel]'`): the Jacobian of the contour map against automatic differentiation |
 | 1 | an extended `long double` (x86-64 Linux has one) |
 | 1 | a display: building every page of Cusp Studio |
 | 1 | Plotly (`pip install -e '.[render]'`): the interactive HTML version of every scene |
 | up to 4 | ParaView, Blender, SALOME or FreeCAD: each draws or exports a small scene where it is installed |
-| 3 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary, and the Gröbner-basis step of the $`D`$-module integration on a calibration (`external/singular`) |
+| 5 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary, part 17's models over $`\mathbb Z`$ and its locus over $`\mathbb F_\ell`$, and the Gröbner-basis step of the $`D`$-module integration on a calibration (`external/singular`) |
 
 The run recorded above used Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, SymPy
 1.14.0, mpmath 1.3.0, Matplotlib 3.11.2 and pytest 9.2.0
