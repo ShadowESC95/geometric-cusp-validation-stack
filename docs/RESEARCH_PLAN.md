@@ -50,8 +50,12 @@ section 6. The open steps, roughly in the order they depend on each other:
    in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
    (reviewed internally, with corrections). Lemma V and Proposition W′
    give the faces, $`C_{\rm tube}`$, $`F_0`$ and the faces at $`\beta=0`$
-   (reviewed internally, with corrections). What remains is the rows of
-   W′ that are argued rather than checked: six, the J2 faces among them.
+   (reviewed internally, with corrections). Six rows of W′ are argued
+   rather than checked, the J2 faces among them. Corollary D
+   (GATE_6_GLOBAL) now gives the tameness of $`K`$ without them, by
+   deforming the exponents (Proposition D; reviewed internally, with
+   corrections). What remains is Aomoto and Kita's construction of the
+   regularising cycle, in the relative form it uses.
    $`F_0`$'s terms at $`I`$ are counted. Proposition F carries the
    decomposition, as an identity of periods over the same chains, to
    weights holomorphic on a strip wider than $`2\pi+4e`$ plus Proposition

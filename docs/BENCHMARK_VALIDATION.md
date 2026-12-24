@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **731 pytest tests and 63 example groups**. This page says how
+The suite has **742 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-728 passed, 3 skipped          (2 h 40 min with other long jobs on the same four cores)
+739 passed, 3 skipped          (2 h 20 min with other long jobs on the same four cores)
 PASS: all 63 example groups    (about three minutes)
 ```
 
@@ -36,7 +36,7 @@ for a stated reason (`pytest -rs` lists them):
 | 1 | a display: building every page of Cusp Studio |
 | 1 | Plotly (`pip install -e '.[render]'`): the interactive HTML version of every scene |
 | up to 4 | ParaView, Blender, SALOME or FreeCAD: each draws or exports a small scene where it is installed |
-| 5 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary, part 17's models over $`\mathbb Z`$ and its locus over $`\mathbb F_\ell`$, and the Gröbner-basis step of the $`D`$-module integration on a calibration (`external/singular`) |
+| 8 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary, part 17's models over $`\mathbb Z`$ and its locus over $`\mathbb F_\ell`$, the Gröbner-basis step of the $`D`$-module integration on a calibration (`external/singular`), and the normal crossings of $`\beta=0`$ with the boundary for Corollary D (three tests, `chain_tameness`) |
 
 The run recorded above used Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, SymPy
 1.14.0, mpmath 1.3.0, Matplotlib 3.11.2 and pytest 9.2.0

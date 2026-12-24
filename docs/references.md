@@ -145,6 +145,8 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 86. M. Artin, A. Grothendieck, J.-L. Verdier, *Théorie des topos et cohomologie étale des schémas (SGA 4)*, tome 3, Lecture Notes in Math. 305, Springer (1973): proper base change (XII 5.1), the cohomological dimension of affine schemes (XIV 3.2), the local acyclicity of smooth morphisms (XV 2.1), invariance under extension of separably closed fields (XVI 1.6), the comparison with classical cohomology (XVI 4.1) and Poincaré duality (XVIII 3.2.5). Used in Proposition GR and Lemma E (GATE_6_PROOF, part 17).
 
+87. Y. Yomdin, G. Comte, *Tame Geometry with Application in Smooth Analysis*, Lecture Notes in Math. 1834, Springer (2004). The Cauchy–Crofton formula and the uniform bound on the number of points cut out by affine planes in a globally subanalytic family, which give the uniform volume bound in step 5 of Proposition D (GATE_6_GLOBAL section 7).
+
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are
 capability mappings, not tools used for the cusp calculation.

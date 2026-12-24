@@ -58,9 +58,14 @@ settle that.** What it proves:
   - Lemma P's two hypotheses: the passage to the later keyholes as one
     chain, and chain-level versions of the steps proved as identities of
     integrals;
-  - the tameness of the remainder: Lemma W and Propositions W and W′ give
-    every torus term as 0 or a positive power of $`\varepsilon`$. Six rows
-    of W′ are argued rather than checked (the J2 faces among them);
+  - the tameness of $`K`$. Corollary D (section 7) gives
+    $`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$ on
+    Lemma S′'s range ($`p\notin\mathbb Z`$) by deforming the exponents, so
+    the six rows of W′ that are argued are no longer needed for it. What is
+    left is the construction of the regularising cycle (Aomoto and Kita),
+    as in Lemma W, here in a relative form. Reviewed internally, with
+    corrections; a registered corner test of the review failed its ratio
+    rule and is kept;
   - the identification at $`\eta\ne0`$, where the tori are not twisted
     cycles.
 
@@ -4499,7 +4504,9 @@ the weight $`F=z^p`$.
     Proposition W gives it for the solid chains of $`\tilde R`$ for
     $`-1<p<0`$, continued in $`p`$ as
     $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$. Proposition
-    W′ gives the faces, $`C_{\rm tube}`$ and $`F_0`$, with six rows argued;
+    W′ gives the faces, $`C_{\rm tube}`$ and $`F_0`$, with six rows argued.
+    Corollary D (after Proposition F) gives the tameness of $`K`$ directly,
+    without the reduction or W′'s table, on Lemma S′'s range;
   - the chain-level completion of the reduced-space propositions. Lemma
     P's hypotheses (i) and (ii) are now given by Proposition P′, Lemma A‴
     and Lemma O for both edge pieces, with the quarter claim of part 2 of
@@ -4678,7 +4685,8 @@ items 1 to 4.
 - The tameness of $`\tilde R`$ at $`K`$'s ends, and the part played by
   $`F_0`$ and the faces at $`\beta=0`$: Propositions W (solid chains) and W′
   (faces, $`C_{\rm tube}`$, $`F_0`$). Six rows of W′ are argued rather than
-  checked.
+  checked. Corollary D, after Proposition F, gives the tameness of $`K`$,
+  and of $`\tilde R`$ as a sum, without them.
 - Proposition H (a) in $`D`$ dimensions: now written out, after Theorem L.
 - Item 7 at $`\eta\ne0`$:
   - for weights holomorphic on a strip, stated for the $`\tilde A_c`$ in
@@ -5389,8 +5397,9 @@ Assume $`r_\alpha/r_t<1/3`$. This holds with room:
      - its tubes are around $`(4,1)`$ and $`(3,4)`$;
      - an earlier version of this item put its far corners at $`x_1`$.
    - The tameness of $`\tilde R`$: Proposition W for the solid chains,
-     Proposition W′ for its faces, with some rows argued. Still open: the
-     absolute integrability of the downstream keyholes.
+     Proposition W′ for its faces, with some rows argued; Corollary D gives
+     the tameness of $`K`$ without W′'s table. Still open: the absolute
+     integrability of the downstream keyholes.
 
 *Checks* (criteria fixed before each run). At each base point the joined
 fibre is integrated in the $`\alpha`$-line: the lips with the branch of
@@ -5837,7 +5846,9 @@ and $`B=-(x_0^2-\mu)/\alpha=\beta+\rho/\alpha=1-u_3/\alpha`$.
 - that the torus terms of $`\tilde R`$'s faces, of Lemma A‴'s
   $`C_{\rm tube}`$ and of $`F_0`$ (with the faces at $`\beta=0`$) tend to 0.
   Proposition W′ (after this corollary's record) gives this, with six
-  rows argued rather than checked.
+  rows argued rather than checked. Corollary D, after Proposition F,
+  gives $`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$
+  on Lemma S′'s range without this assumption.
 
 Then, for $`-1<p<0`$,
 $`\langle\operatorname{reg}K,\Omega\rangle=\sum_cP(\tilde A_c)+\int_{\tilde R}\Omega=\int_{K'}\Omega`$.
@@ -5876,7 +5887,7 @@ of the regularising cycle.
 *What it does not settle.*
 - The faces of $`\tilde R`$, Lemma A‴'s $`C_{\rm tube}`$, $`F_0`$ and the
   faces at $`\beta=0`$ are treated in Proposition W′. Six rows of it are
-  argued rather than checked.
+  argued rather than checked. Corollary D does not use them.
 - Lemma P's hypotheses at complex base points beyond Lemma Q.
 - The identity with $`\int_K\Omega`$ beyond Lemma S′'s range. On
   $`-1<\operatorname{Re}p<1-\eta`$, what continues is
@@ -6324,6 +6335,12 @@ a positive power of $`\varepsilon`$.
    - $`F_0`$ spans both edge pieces: $`D_{0+}`$ comes from $`\beta>0`$,
      $`D_{0-}`$ from $`\beta<0`$. It meets neither $`T_3`$ nor $`T_4`$, so its
      rows do not depend on the sign of $`p`$.
+   - *Correction (run 34).* Part 1's list of $`F_0`$'s ends omits
+     $`E_{34}`$. $`L_{34}`$ crosses $`\beta=0`$ at $`\kappa=C/(1+T)`$,
+     $`\nu=m=0`$, where both keyholes shrink, so $`\bar F_0`$ meets
+     $`E_{34}`$ there. It still meets neither strict transform: the removed
+     discs keep $`|X_3|,|X_4|\gtrsim N^2`$. The table has no row for it, and
+     Corollary D does not need one.
 
 *Proof of the rows marked "proved".*
 - Part 1 is the radii of Lemma S′, R and R′, and the inequalities written
@@ -6345,10 +6362,12 @@ assumptions on the faces, on $`C_{\rm tube}`$ and on $`F_0`$ are discharged
 up to the six rows still marked "argued".
 
 *What it does not settle.*
+- $`F_0`$'s row at $`E_{34}`$ (part 3's correction).
 - Six rows are argued rather than checked: the J1 annuli at infinity; the
   J2 faces at the corner over $`x_3`$ and at $`E_{12}`$; part 1's lips at
   $`T_\infty`$ near $`P_0`$; $`H\times E_{0+}`$ in $`Y`$'s zone; and
   $`H\times E_{0-}`$ at $`T_4`$. The checks have no models of the J2 faces.
+  Corollary D, after Proposition F, does not need these rows.
 - The count for $`F_0`$ at $`\{I,Y\}`$ where $`|\alpha|`$ is the larger
   was made after the count registered for it failed. It agrees with run
   5 and with the internal review's own code; no run tested it blind.
@@ -6722,7 +6741,8 @@ and the three-loop weight.
   part 2). Exchanging the regulator limit with the $`p`$-integral needs a
   bound uniform in $`\operatorname{Im}p`$, which is not given.
 - Timelike diagonals.
-- The six rows of W′ that are argued rather than checked.
+- The six rows of W′ that are argued rather than checked. For $`z^p`$ on
+  Lemma S′'s range, Corollary D (below) does not need them.
 
 *Checks.* Run 8, with criteria fixed before the run; the internal review,
 with its own code; `twisted_cycle.im_L_ranges`.
@@ -6797,6 +6817,418 @@ with its own code; `twisted_cycle.im_L_ranges`.
   - Two of 180 sign checks failed, at the box off the chain.
   - It found $`\delta_1=0.393`$ against R′'s 0.39, with its own choice of
     $`\tilde R`$.
+
+**The compactification $`\bar X^\infty`$.**
+- $`\bar X^\infty`$ is Lemma C's $`\bar X`$ with the strict transform of $`C_\infty`$ blown up, with weights
+  $`(2;1,1,1)`$: 2 across $`T_\infty`$, and 1 on the three directions transverse to $`C_\infty`$ inside
+  $`T_\infty`$. It is not Lemma C's $`\bar X'=\bar X/\iota`$.
+- The new divisor is $`E_\infty`$. Strict transforms in $`\bar X^\infty`$ are written $`\hat T_k`$,
+  $`\hat T_\infty`$, $`\hat I`$, and $`\hat Z`$ for the closure of $`Z=\{\beta=0\}`$.
+- *Why it is needed.* In $`\bar X`$, $`\bar Z`$ is tangent to $`T_\infty`$ along $`C_\infty`$ (Proposition
+  W′: $`Bw=c^2+d^2+u^2`$), and $`\beta=B-q/w`$ is indeterminate there. So no circle action at $`T_\infty`$
+  preserves $`Z`$. In $`\bar X^\infty`$ the boundary and $`\hat Z`$ cross normally wherever the chains below need
+  it (checks D5, D10, D13).
+- $`E_\infty`$ has exponent $`\lambda=4-2\eta`$: along it $`X_i`$ has order $`-2`$, $`m`$ order $`-1`$, and the
+  Jacobian order $`-6`$, in all twelve charts that contain it (D6).
+- In the charts of $`\hat I`$ (the $`\kappa`$-, $`\nu`$- and $`m`$-charts of $`I`$'s blow-up, and one chart over
+  $`C_\infty`$), $`\beta=-b/(L\cdot\text{unit})`$. So $`\beta`$ is indeterminate on $`\hat Z\cap\hat I`$, and a
+  chain with bounded $`\beta`$ can reach $`\hat I`$ there.
+
+**Proposition D (a relative cycle is tame if a deformation of its exponents is).**
+Let $`\bar X^\infty`$ be a compact complex orbifold with boundary divisors $`D_j`$ and a hypersurface
+$`\hat Z`$. Work on the smooth covers of its charts, as in Lemma W. Let $`\mathcal L`$ be the rank-one local
+system of a holomorphic 5-form $`\Omega`$ on $`X=\bar X^\infty\setminus\bigcup D_j`$, with exponents
+$`\lambda_j`$, and put $`Z=\hat Z\cap X`$.
+
+Let $`C`$ be a locally finite 5-chain in $`X`$ with $`\partial C\subset Z`$, made of finitely many pieces that
+are globally subanalytic in $`\bar X^\infty`$. Let $`\mathcal M`$ be the set of divisors that $`\bar C`$ meets.
+Let $`f_1,\dots,f_n`$ be rational functions on $`\bar X^\infty`$ whose divisors lie in $`\bigcup D_j`$. Put
+$`M_s=\prod f_i^{s_i}`$ and $`\Delta\lambda_j(s)=\sum_is_i\operatorname{ord}_{D_j}f_i`$. Assume:
+1. $`C`$ is a chain with coefficients in $`\mathcal L\otimes\mathcal L_s`$ for every $`s\in\mathbb C^n`$, where
+   $`\mathcal L_s`$ is the local system of $`M_s`$. Its boundary does not depend on the monodromies: it is natural
+   in the local system.
+2. $`\int_C|\Omega|<\infty`$.
+3. $`e^{2\pi i\lambda_j}\ne1`$ for $`D_j\in\mathcal M`$.
+4. At every boundary point in the closure of $`\partial C`$, $`\hat Z`$ and the divisors through that point have
+   normal crossings. Near those points, the circle actions of the regularisation are coordinate rotations in
+   coordinates where $`\hat Z`$ is a coordinate hyperplane, so they preserve $`Z`$.
+5. Some $`s^*\in\mathbb R^n`$ has $`\Delta\lambda_j(s^*)>0`$ for every $`D_j\in\mathcal M`$.
+
+Then, for every small $`\varepsilon`$, $`\langle\operatorname{reg}_\varepsilon C,\Omega\rangle=\int_C\Omega`$.
+In particular the sum of the torus terms, weighted by their factors $`\prod c_\lambda`$, tends to 0. Nothing is
+claimed for an individual torus term.
+
+*Proof.*
+1. *The period is defined and does not depend on $`\varepsilon`$.*
+   - Lemma W's construction applies to $`C`$, and to $`\partial C`$ with the same actions. By hypothesis 4, the
+     regularisation of $`\partial C`$ stays in $`Z`$.
+   - For $`\varepsilon'<\varepsilon`$, $`\operatorname{reg}_\varepsilon C-\operatorname{reg}_{\varepsilon'}C`$ is a
+     compact chain in the punctured $`\varepsilon`$-tubes, with boundary in $`Z`$. Every boundary point near
+     $`\bar C`$ lies on a divisor in $`\mathcal M`$, which is non-resonant (hypothesis 3).
+   - Near a point of the closure of $`\partial C`$, with $`\hat Z=\{z_0=0\}`$ and divisors
+     $`\{z_1\cdots z_r=0\}`$, the pair is $`(\Delta^*)^r\times(\Delta^{5-r},\{z_0=0\})`$. Its compact homology
+     with coefficients in $`\mathcal L`$ vanishes by Künneth, since some circle factor has nontrivial monodromy.
+     Away from that closure the absolute statement of Lemma W applies.
+   - Mayer–Vietoris over the strata then shows that the difference is a boundary modulo chains in $`Z`$. It is
+     taken over a cover by such polydiscs and by a neighbourhood $`W`$ of the closure of $`\partial C`$, with
+     $`Z\cap W`$ as the relative part (excision).
+   - The period is well defined on $`H_5(X,Z;\mathcal L)`$: $`d\Omega=0`$, and $`\Omega|_Z=0`$ because $`Z`$ is a
+     complex 4-fold and $`\Omega`$ a holomorphic 5-form.
+   - All of this holds for $`M_s\Omega`$ off the resonance set $`\mathcal R`$, the set of $`s`$ with
+     $`e^{2\pi i(\lambda_j+\Delta\lambda_j(s))}=1`$ for some $`D_j\in\mathcal M`$. Hypothesis 1 is used here.
+2. *Bounds on $`M_s`$.* Let $`U=\{s:\operatorname{Re}\Delta\lambda_j(s)>0\ \forall D_j\in\mathcal M\}`$. It is an
+   open convex cone, it contains $`s^*`$, and $`0\in\bar U`$.
+   - Cover $`\bar C\cap\bigcup D_j`$ by finitely many small polydiscs $`P`$. In each,
+     $`M_s=\prod_iu_i^{s_i}\prod_{j\ni x}z_j^{\Delta\lambda_j(s)}`$, with units $`u_i`$. Only divisors through the
+     centre enter, and they are in $`\mathcal M`$.
+   - On each connected component of a piece of $`C`$ inside $`P`$ (there are finitely many, all subanalytic), the
+     continuous branch of $`\arg z_j`$ is bounded. If its range contained an interval of length $`2\pi n`$, the
+     set $`\{z_j\in e^{i\theta}\mathbb R_{>0}\}`$ would have at least $`n`$ components there. The same holds for
+     $`\arg u_i`$, and for $`\arg f_i`$ on the rest of $`C`$.
+   - So $`|M_s|\le c(S)`$ on $`C`$ for $`s`$ in any bounded set $`S\subset\bar U`$.
+3. *The integral.* $`F(s)=\int_CM_s\Omega`$ is continuous on bounded subsets of $`\bar U`$ (dominated convergence,
+   with step 2 and hypothesis 2). It is holomorphic on $`U`$ (Morera).
+4. *The regularised period.* Fix $`\varepsilon`$. $`G(s)=\langle\operatorname{reg}_\varepsilon C,M_s\Omega\rangle`$
+   is holomorphic off $`\mathcal R`$:
+   - the chains $`C_\varepsilon`$ and $`T^J\ltimes\Gamma^J_\varepsilon`$ are compact and do not depend on $`s`$;
+   - the integrands are holomorphic in $`s`$;
+   - the products $`\prod c_{\lambda_j+\Delta\lambda_j(s)}`$ are meromorphic, with poles on $`\mathcal R`$.
+
+   By step 1, $`G`$ does not depend on $`\varepsilon`$.
+5. *Far out in $`U`$ the torus terms vanish.* Take $`s\notin\mathcal R`$ with
+   $`\operatorname{Re}(\lambda_j+\Delta\lambda_j(s))\ge1`$ for every $`D_j\in\mathcal M`$. Such $`s`$ fill an
+   open set, $`cs^*`$ plus a small ball for $`c`$ large, minus $`\mathcal R`$.
+   - In Lemma W's bound for one torus term, the orbit integral gains at most
+     $`e^{2\pi|J|\max|\operatorname{Im}\lambda|}`$ for complex exponents.
+   - The factor $`H`$ is bounded near $`\bar C`$: divisors outside $`J`$ enter with exponent
+     $`\operatorname{Re}\lambda-1\ge0`$, divisors not met are units, and the branches are bounded as in step 2.
+   - $`|dg|_\Gamma|`$ is at most a constant times the $`(5-|J|)`$-volume, since the chart coordinates are bounded.
+   - The family $`\{\Gamma^J_\varepsilon\}_\varepsilon`$ is globally subanalytic in $`(\varepsilon,x)`$, and
+     $`\dim\Gamma^J_\varepsilon\le5-|J|`$ outside a finite set of $`\varepsilon`$. Take
+     $`\varepsilon_n\to0`$ outside that set. The uniform volume bound for such a family gives
+     $`\operatorname{vol}_{5-|J|}(\Gamma^J_{\varepsilon_n})\le c`$: Cauchy–Crofton, with the uniform bound on the
+     number of points cut out by affine planes (Yomdin and Comte).
+   - So each torus term is $`O(\varepsilon_n^{|J|})`$. Since $`\int_{C_{\varepsilon_n}}M_s\Omega\to F(s)`$ and
+     $`G`$ does not depend on $`\varepsilon`$, $`G(s)=F(s)`$ there.
+6. *Continuation.* $`\mathcal R\cap U`$ is a locally finite union of complex affine hyperplanes in a convex open
+   set, so $`U\setminus\mathcal R`$ is connected. Hence $`G=F`$ on all of $`U\setminus\mathcal R`$.
+7. *Return to $`s=0`$.* By hypothesis 3, $`0\notin\mathcal R`$. So $`ts^*\in U\setminus\mathcal R`$ for small
+   $`t>0`$, and $`G`$ is holomorphic near 0. Hence
+   $`G(0)=\lim_{t\to0}G(ts^*)=\lim_{t\to0}F(ts^*)=F(0)=\int_C\Omega`$. $`\blacksquare`$
+
+*Remarks.*
+- Hypothesis 1 is essential. A chain built with factors $`c_\lambda`$ (Lemma T2's circles, the corner chains
+  $`\tilde A_c`$, $`\tilde R`$) is closed only for its own exponents, and stops being a cycle when $`\Omega`$ is
+  deformed. So the proposition is applied to $`K`$, not to Lemma P's pieces.
+- Hypothesis 5 cannot be weakened to $`\ge0`$ in this proof: a met divisor with $`\Delta\lambda=0`$ keeps its
+  exponent at $`cs^*`$.
+
+**Lemma B (the ends of $`K`$'s first edge piece).** Spacelike diagonals, $`0<\eta<\tfrac12`$, $`T>0`$. Let $`K_1`$
+be $`K`$ restricted to $`0<\beta<1`$, over real base points $`(\beta,\kappa,\nu,m)`$ with $`m>0`$, with the
+keyholes of Lemma S′ fixed as follows:
+- the circle $`|\alpha-\alpha_3|=r_b`$ with $`r_b=D_b/2`$ (so $`\theta_1=\theta_2=\tfrac12`$);
+- the lips of the real ray $`\alpha\ge\alpha_3+r_b`$.
+
+$`K_1`$ is then semialgebraic, hence globally subanalytic in $`\bar X^\infty`$. The bounds below hold as
+written for any $`r_b\in[\theta_1D_b,(1-\theta_2)D_b]`$, and for any ray in $`\{\operatorname{Re}(\alpha-\alpha_3)\ge0,\ \operatorname{Im}(\alpha-\alpha_3)\ge0\}`$
+or its mirror.
+
+Then:
+1. $`\bar K_1`$ meets the boundary of $`\bar X^\infty`$ only in $`Y`$, $`E_\infty`$, $`\hat I`$, $`T_3`$,
+   $`E_{12}`$, $`E_{x_2}`$, $`E_{x_3}`$, $`E_{23}`$ and $`E_{34}`$. In particular it meets none of $`\hat T_1`$,
+   $`\hat T_2`$, $`\hat T_4`$, $`\hat T_\infty`$, $`E_{14}`$, $`E_{x_1}`$, $`E_{x_4}`$.
+2. The closure of $`\partial K_1`$ (the slice $`\beta=0^+`$) meets only:
+   - $`Y`$;
+   - $`E_\infty`$;
+   - $`\hat I`$, at points of $`\hat Z`$;
+   - $`E_{12}`$, along $`L_{12}`$ at finite $`\alpha\notin\{0,-1\}`$ and at $`P_0`$;
+   - $`E_{34}`$, over the point where $`L_{34}`$ crosses $`\beta=0`$.
+3. Every boundary point of $`\bar K_1`$ has real type: the base is real and only $`\alpha`$ is complex.
+
+The second piece is the first piece of the square relabelled by Lemma O. Its list is the mirror one: $`Y`$,
+$`E_\infty`$, $`\hat I`$, $`T_4`$, $`E_{12}`$, $`E_{x_1}`$, $`E_{x_4}`$, $`E_{14}`$, $`E_{34}`$.
+
+*Proof.* Write $`X_k=a_k(\alpha-\alpha_k)`$, with $`a=(-\beta,-\beta,1-\beta,-(\beta+T))`$. Write
+$`Q_{34}=(\kappa-\kappa_*)^2+\nu^2+m^2`$, with $`\kappa_*=C(1-\beta)/(1+T)`$. The following identities are exact
+(D11):
+
+```math
+\alpha_3-\alpha_2=\frac{\rho}{\beta(1-\beta)},\qquad \alpha_3-\alpha_1=\alpha_3-\alpha_2+1,\qquad
+\alpha_3-\alpha_4=\frac{(1+T)\,Q_{34}}{(1-\beta)(\beta+T)} .
+```
+
+So at real base points $`\alpha_3`$ is the largest zero, and $`D_b=\min(\alpha_3-\alpha_2,\alpha_3-\alpha_4)`$.
+$`D_b`$ vanishes only on the projections of the edges $`(2,3)`$ ($`\rho=0`$) and $`(3,4)`$ ($`Q_{34}=0`$), both in
+$`\{m=0\}`$: Theorem L's strict separation for $`m>0`$.
+
+1. *Lower bounds on $`K_1`$.* For $`k\ne3`$:
+   - on the circle, $`|\alpha-\alpha_k|\ge(\alpha_3-\alpha_k)-r_b\ge\theta_2(\alpha_3-\alpha_k)`$;
+   - on the lips, $`|\alpha-\alpha_k|\ge\operatorname{Re}(\alpha-\alpha_k)\ge\alpha_3-\alpha_k`$.
+
+   So $`|X_k|\ge\theta_2|X_k(\alpha_3)|`$, with
+
+   ```math
+   |X_1(\alpha_3)|=\beta+\frac{\rho}{1-\beta},\qquad|X_2(\alpha_3)|=\frac{\rho}{1-\beta},\qquad
+   |X_4(\alpha_3)|=\frac{(1+T)\,Q_{34}}{1-\beta} .
+   ```
+
+   Also $`|X_3|\ge\theta_1(1-\beta)D_b`$ on $`K_1`$, and $`|\alpha-\alpha_3|\le D_b`$ on the circle.
+   Consequences:
+   - $`|X_2|\ge c\,(\beta|\alpha|+\rho)`$ on $`K_1`$, with $`c=\min(\theta_2/2,1/\sqrt2)`$:
+     - on the circle, $`\beta|\alpha|\le\beta(\alpha_3+D_b)\le\rho(1+\beta)/(1-\beta)`$;
+     - on the lips, $`\beta\alpha`$ and $`\rho`$ lie in the closed first quadrant.
+   - $`|X_4|\ge c'\,(|b|+Q_{34})`$ on $`K_1`$, where $`b=X_3-X_4=(1+T)(\alpha-\alpha_3)+(\beta+T)(\alpha_3-\alpha_4)`$
+     (D11):
+     - on the circle, $`|b|\le(2+2T)D_b\le C\,Q_{34}/(1-\beta)`$;
+     - on the lips, $`\alpha-\alpha_3`$ and $`\alpha_3-\alpha_4`$ lie in the closed first quadrant, so
+       $`|X_4|=(\beta+T)|(\alpha-\alpha_3)+(\alpha_3-\alpha_4)|\ge c|b|`$.
+   - Near $`x_2`$ one has $`D_b=\alpha_3-\alpha_2`$. If instead $`D_b=\alpha_3-\alpha_4`$, then
+     $`D_b\to1`$ as $`\beta,\rho\to0`$, and $`|\alpha|\ge\theta_1D_b-\alpha_3`$ stays bounded below.
+     Hence $`|\alpha|\ge\theta_1D_b-\alpha_3\ge\tfrac12\theta_1\rho/\beta`$ near $`x_2`$ once $`\beta\le\theta_1/2`$.
+     In general $`|\alpha|\ge c\min(\rho/\beta,1)`$.
+2. *The divisors that can be reached.* $`X_1`$, $`X_2`$, $`X_4`$ tend to 0 on $`K_1`$ only where their values at
+   $`\alpha_3`$ do:
+   - near $`L_{12}`$ and at $`x_1`$, $`x_2`$ ($`\beta\to0`$ and $`\rho\to0`$);
+   - on the edge $`(2,3)`$ ($`\rho\to0`$);
+   - on the edge $`(3,4)`$ ($`Q_{34}\to0`$).
+
+   $`X_3`$ tends to 0 where $`D_b`$ or $`1-\beta`$ does. In each region, the strict transform of $`T_k`$
+   ($`k=1,2,4`$) is $`X_k`$ divided by the local monomial of the exceptional divisors, and the bounds of item 1
+   keep it away from 0:
+
+   | Region of $`\bar K_1`$ | Local monomial | Bound used |
+   | --- | --- | --- |
+   | $`E_{34}`$, $`0\le\beta\le1-\delta`$ (D10's charts) | $`N^2\asymp\lvert b\rvert+Q_{34}`$, for $`X_3`$ and $`X_4`$ | $`\lvert X_4\rvert\ge c'(\lvert b\rvert+Q_{34})`$ |
+   | $`E_{23}`$, $`\beta\in[\delta,1-\delta]`$ | $`\lvert\alpha\rvert+\rho`$, for $`X_2`$ and $`X_3`$ | $`\lvert X_2\rvert\ge c(\beta\lvert\alpha\rvert+\rho)`$ |
+   | $`E_{x_2}`$, generic, and its corners with $`E_{12}`$ and $`E_{23}`$ | $`X_2`$: $`\beta\lvert\alpha\rvert+\rho`$ in all three regions (corner charts: D11 for $`E_{23}`$, the same algebra for $`E_{12}`$). $`X_1`$: $`\beta+\rho/\lvert\alpha\rvert`$ at the $`E_{12}`$ corner, $`\beta`$ at the $`E_{23}`$ corner, $`t`$ at the generic point | $`\lvert X_2\rvert\ge c(\beta\lvert\alpha\rvert+\rho)`$; $`\lvert X_1\rvert\ge\theta_2\beta`$ and $`\rho/\lvert\alpha\rvert\le2\beta/\theta_1`$ (item 1) |
+   | $`E_{x_3}`$, $`t\asymp\lvert\alpha\rvert+(1-\beta)+\sqrt\rho`$, and its corners with $`E_{23}`$ and $`E_{34}`$ | $`X_4`$: $`t`$, and $`t\tau_{34}^2\asymp(\lvert b\rvert+Q_{34})/t`$ at the $`E_{34}`$ corner. $`X_2`$: $`t`$, and $`\lvert\alpha\rvert+\rho/(1-\beta)`$ at the $`E_{23}`$ corner | $`\lvert X_4\rvert\ge c'(\lvert b\rvert+Q_{34})`$ and $`\ge\theta_2(1+T)Q_{34}/(1-\beta)`$. At the generic point of $`E_{x_3}`$, either $`\lvert b\rvert\asymp t`$ or $`Q_{34}\asymp t^2`$ with $`1-\beta\lesssim t`$, so $`\lvert X_4\rvert\gtrsim t`$. $`\lvert X_2\rvert\ge c\max(\lvert\alpha\rvert,\rho/(1-\beta))`$ |
+   | $`E_{12}`$ along $`L_{12}`$ (finite $`\alpha`$, $`\lvert\alpha\rvert`$ and $`\lvert\alpha+1\rvert`$ bounded below) | $`N^2\asymp\lvert B\rvert+\rho`$, $`B=-X_2/\alpha`$ | $`\lvert B\rvert\ge\theta_2\rho/\lvert\alpha\rvert`$; $`\lvert X_1\rvert\ge\theta_2(\beta+\rho)\gtrsim N^2`$ |
+   | $`E_\infty`$, generic $`B`$ | — | $`\lvert B\rvert=\lvert X_2\rvert/\lvert\alpha\rvert\ge\theta_2\beta/(1+\beta)`$ on circles and $`\ge\beta`$ on lips. $`\lvert B+T\rvert\ge T`$ on lips. On circles at large $`\rho`$, $`B+T=(-X_4+T\beta-T+2\kappa C)/\alpha`$ with $`\lvert X_4\rvert\ge\theta_2(1+T)Q_{34}/(1-\beta)`$ and $`Q_{34}\asymp\rho\gtrsim\lvert\alpha\rvert`$; where $`\lvert\alpha\rvert\ll\rho`$, $`\lvert B\rvert`$ is large (the $`\hat I`$ region) |
+   | $`P_0=E_{12}\cap E_\infty`$ ($`\beta\to0`$) | D5's $`P`$ charts | The chain lands at $`N=M=0`$ with $`\lvert v_2\rvert^2=\rho/\lvert X_2\rvert\le(1-\beta)/\theta_2`$. There $`\hat T_1\to-1`$ and the $`X_4`$ factor is a unit |
+   | $`\hat T_\infty`$ | — | not met: at real type $`\beta`$ has a pole there (D7), and $`\beta\in(0,1)`$ |
+   | $`\hat I`$ | the charts where $`\beta=-b/(L\cdot\text{unit})`$ | bounded $`\beta`$ reaches $`\hat I`$ only on $`\hat Z`$; in the other charts the numerator is a unit and $`\hat I`$ is not reached |
+   | $`E_{14}`$ and $`L_{14}`$ | — | $`L_{14}`$ crosses $`0<\beta<1`$ (at $`m=0`$), but on $`K_1`$, $`\lvert X_1\rvert\ge\theta_2(\beta+\rho/(1-\beta))>0`$, and $`Q_{34}>0`$ on $`L_{14}`$. So neither $`X_1`$ nor $`X_4`$ tends to 0 there |
+
+   The cusps $`x_1`$ and $`x_4`$ lie in $`\beta\le0`$. Near $`\beta=0`$, the bounds keep $`|\alpha+1|`$ and
+   $`D_b`$ bounded below ($`\alpha_4\to-1`$, $`D_b\to1`$).
+3. *The slice $`\beta=0^+`$.*
+   - $`\alpha_1,\alpha_2\to-\infty`$, and $`D_b=\alpha_3-\alpha_4`$.
+   - As $`\rho\to0`$, $`D_b\to1`$, so the circle keeps $`|\alpha|`$ and $`|\alpha+1|`$ bounded below: the slice
+     keeps away from the cusps.
+   - It pinches only at $`Q_{34}=0`$, the crossing with $`L_{34}`$.
+   - It reaches infinity at $`B=\rho/\alpha`$: at $`P_0`$, at generic $`B`$, and on $`\hat I`$ (when the circle
+     passes near $`\alpha=0`$ at large $`\rho`$).
+
+   This gives part 2. $`\blacksquare`$
+
+**Corollary D (tameness of $`K+F_0`$, without the face table).** Spacelike diagonals, $`0<\eta<\tfrac12`$, $`T>0`$,
+the weight $`z^p`$ with $`p\notin\mathbb Z`$ and $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$ (Lemma S′'s
+range), and $`K`$ with the keyholes of Lemma B. Then
+
+```math
+\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega .
+```
+
+*Proof.*
+1. $`\operatorname{reg}_\varepsilon(K+F_0)=\operatorname{reg}_\varepsilon K_1+\operatorname{reg}_\varepsilon K_2+\operatorname{reg}_\varepsilon F_0`$.
+   The actions are chosen once near each boundary point, and preserve $`\hat Z`$ near the closures of
+   $`\partial K_1`$, $`\partial K_2`$ and $`F_0`$. This is possible, because those closures meet the boundary only
+   at points where $`\hat Z`$ and the divisors through them have normal crossings:
+   - $`\partial K_i`$: Lemma B, part 2.
+   - $`F_0`$: Proposition W′, part 1, lists its ends, and no face meets the strict transforms of $`T_1`$, $`T_2`$,
+     $`T_4`$; this lifts to $`\bar X^\infty`$. $`\bar F_0`$ keeps away from the cusps (discs of radius at least
+     $`\theta_1`$ about $`\alpha_3\to0`$ and $`\alpha_4\to-1`$ are removed), from $`\hat T_\infty`$ (by real type,
+     $`1+d_1^2+u_1^2\ge1`$) and from $`B=-T`$ (the disc about $`\alpha_4`$ is removed).
+   - Normal crossings there: D5 at $`E_\infty`$, $`E_{12}`$ and $`\hat I`$; D10 at $`E_{34}`$.
+   - For every $`T>0`$: D13 (the arrangement without $`X_4`$, which does not involve $`T`$, has its bad locus on
+     $`\hat T_1\cap\hat T_2`$ or at $`\alpha\in\{0,-1\}`$), together with the form of $`E_{34}`$ for general $`T`$:
+     $`X_3=(1-\beta)\tilde b-Q`$, $`X_4=-(T+\beta)\tilde b-Q`$ with $`\tilde b=b/(1+T)`$.
+
+   $`F_0`$ lies in $`Z`$, so $`\operatorname{reg}_\varepsilon F_0`$ does too, and its period is 0.
+2. Proposition D applies to $`K_1`$ with $`M_s=X_1^{s_1}X_2^{s_2}X_3^{s_3}X_4^{s_4}m^{s_m}`$:
+   - $`K_1`$ is natural in the local system (Theorem L), globally subanalytic (Lemma B), and has
+     $`\partial K_1\subset Z`$;
+   - it is absolutely integrable (Lemma S′);
+   - its met divisors (Lemma B) have $`\lambda\in\{2\eta,4-2\eta,-p\}`$, none an integer;
+   - $`s^*=(-3,0,4,-7,8)`$ raises them all by at least 2 (D9).
+
+   The poles of $`M_{s^*}`$ lie only on divisors that $`\bar K_1`$ does not meet: $`\hat T_1`$, $`\hat T_4`$,
+   $`\hat T_\infty`$, $`E_{x_1}`$, $`E_{x_4}`$, $`E_{14}`$. So $`\langle\operatorname{reg}K_1,\Omega\rangle=\int_{K_1}\Omega`$.
+3. The second piece follows by Lemma O, with $`s^{*\prime}=(0,-3,-7,4,8)`$ and $`\lambda(T_4)=p`$. Summing the two
+   pieces gives the corollary. $`\blacksquare`$
+
+*What it settles.*
+- The tameness of $`K`$ on Lemma S′'s range ($`p\ne0`$), which the status list gave as "reduced by Lemma P to that
+  of $`\tilde R`$".
+  - It needs neither that reduction, nor Proposition W′'s table (six rows argued), nor Proposition W's torus
+    estimates.
+  - Nothing in it needs a torus term to be small on its own.
+- With Lemma P's decomposition and Proposition F's region-by-region identity
+  ($`\int_K\Omega=\int_{K'}\Omega=\sum_cP(\tilde A_c)+\int_{\tilde R}\Omega`$ on Lemma S′'s range), the period of
+  $`\operatorname{reg}\tilde R`$ is $`\int_{\tilde R}\Omega`$ there. So $`\tilde R`$ is tame as a sum, again
+  without the face table. The existing corollary's continuation in $`p`$ then applies unchanged.
+
+*What it does not settle.*
+- Lemma W's construction of the regularising cycle (Aomoto and Kita), used here in the relative form of step 1. It
+  is on the same footing as in Lemma W.
+- Lemma B is proved by inequalities and exact identities. The numerical checks are consistency checks:
+  - D12 sampled $`E_{34}`$, $`E_{23}`$ and $`E_\infty`$.
+  - The internal review sampled the corners at $`x_2`$ and $`x_3`$ (R3), and $`E_{12}`$, $`P_0`$, $`x_1`$ (R5).
+  - The registered corner test R3 failed its ratio rule on 3 of 18 entries at $`T=1.7`$ and 2 of 18 at $`T'`$,
+    with every minimum at least 0.0063. A post hoc rerun in the weighted charts (R3b) passes 18 of 18 and 17 of 18,
+    the last a tail event with no trend.
+- Weights other than $`z^p`$; the class identity of condition 2 itself; Lemma P's hypotheses at complex base points
+  beyond Lemma Q.
+- Proposition W′'s list of $`F_0`$'s ends omits $`E_{34}`$. $`L_{34}`$ crosses $`\beta=0`$ at
+  $`\kappa=C/(1+T)`$, $`\nu=m=0`$, where both keyholes shrink, so $`\bar F_0`$ meets $`E_{34}`$ there.
+  - Its strict-transform statement is still right: the removed discs keep $`|X_3|,|X_4|\gtrsim N^2`$.
+  - Corollary D is unaffected ($`F_0\subset Z`$, D10). W′'s count for $`F_0`$ has no $`E_{34}`$ row.
+
+*Checks* (run 34; criteria fixed before each run, failures kept;
+`geocusp.chain_tameness` and `tests/test_chain_tameness.py` repeat the exact
+ones).
+- *D1, D6, D7 (sympy, exact).*
+  - The orders of $`X_1,\dots,X_4`$ and $`m`$ along each divisor, at $`T=1.7`$
+    and at $`T'=10/17`$ (the second piece, by Lemma O), were as registered.
+  - Along $`E_\infty`$, in all twelve charts that contain it: $`X_i`$ order
+    $`-2`$, $`m`$ order $`-1`$, Jacobian order $`-6`$.
+  - $`\beta`$ is regular at the real-type points of $`E_\infty`$ away from
+    $`\hat I`$ and $`\hat T_\infty`$.
+- *D5 (Singular, exact).* The locus where $`\hat Z`$ and the boundary fail to
+  cross normally, in 26 charts of $`\bar X^\infty`$: three controls in
+  $`\bar X`$, $`E_\infty`$ generic, at $`P_0`$ and at $`I`$, $`E_{12}`$ near
+  $`P_0`$ and along $`L_{12}`$.
+  - The method: for every subset of the factors, the subset together with its
+    maximal Jacobian minors; the union of these loci; its minimal associated
+    primes; and the factors that contain each. A failure of normal crossings
+    can only add components, so the test is conservative.
+  - The registered rule passed at $`T=1.7`$ and $`T'`$, with a deviation. 23
+    components lie on the finite edges $`(3,4)`$ and $`(4,1)`$ and on $`T_4`$ with
+    $`T_1`$ or $`T_3`$ and $`Y`$. $`\hat Z`$ is not involved in any of them, and
+    Lemma C blows those edges up.
+  - The three controls fail, as they must: $`\bar Z`$ is tangent to
+    $`T_\infty`$ along $`C_\infty`$.
+  - A classification added after the run: each of the 47 components lies on
+    the strict transform of $`T_1`$, $`T_2`$ or $`T_4`$. Eight of them are
+    artefacts of the $`F`$ charts at $`\alpha=0`$, which are not charts of
+    $`\bar X^\infty`$ there (the internal review). So there are 39 genuine
+    components and 8 artefacts.
+- *D13 (Singular, exact; registered after the internal review).* The same 26
+  charts without $`X_4`$. Then no factor involves $`T`$, so the result holds for
+  every $`T>0`$. Pass: each bad component lies on both $`\hat T_1`$ and
+  $`\hat T_2`$, or at $`\alpha\in\{0,-1\}`$ of an $`F`$ chart.
+  - It passed: 14 components on $`\hat T_1\cap\hat T_2`$, and 4 at
+    $`\alpha=0`$.
+  - The three controls fail, as they must.
+- *D10 (Singular, exact).* The weighted blow-up of the edge $`(3,4)`$ over
+  the point where it crosses $`\beta=0`$, in the coordinates
+  $`(\beta,\,b=X_3-X_4,\,\kappa-C(1-\beta)/(1+T),\,\nu,\,m)`$.
+  - No bad component of the four blown-up charts meets $`E_{34}`$ over
+    $`\beta=0`$. The unblown control contains the crossing point, as it must.
+  - It passed at $`T=1.7`$ and $`T'`$, and at $`T=1`$ and 5 (rerun by the
+    internal review, and by the module).
+  - The closed forms of $`X_3`$ and $`X_4`$ in these coordinates are exact.
+- *D8 (exact linear programme)* used three exponents, $`(X_3,X_4,m)`$, on
+  $`\tilde R`$. It passed as registered, but it does not apply. $`\tilde R`$ is
+  not natural in the local system (Proposition D, remarks). Moreover the rows
+  of $`E_\infty`$ and $`E_{34}`$ are opposite on $`(X_3,X_4,m)`$, so no such
+  deformation exists for $`K`$.
+- *D9 (exact linear programme).* Five exponents. $`s^*=(-3,0,4,-7,8)`$ raises
+  $`(Y,E_\infty,\hat I,T_3,E_{12},E_{x_2},E_{x_3},E_{23},E_{34})`$ by
+  $`(8,4,4,4,2,9,9,16,2)`$. The mirror $`s^{*\prime}=(0,-3,-7,4,8)`$ does the
+  same for the second piece.
+  - With $`\hat T_1`$ and $`\hat T_2`$ added to the met list the programme is
+    infeasible: $`\hat I+E_{34}+2\hat T_1+2\hat T_2=0`$. So Lemma B's
+    avoidance of them is needed.
+  - The internal review recomputed all the orders at $`T=1.7`$ and 3 with its
+    own code, and they agreed.
+- *D11 (sympy, exact).* The identities of Lemma B and of the corner charts at
+  $`x_2`$ hold symbolically in $`T`$.
+  - The first run failed on a malformed check line; it was rerun with that line
+    removed.
+  - Its registered rule also named the lower bounds on the keyhole, which it
+    did not test. The bounds are sampled below.
+- *D12 (consistency check).* 50 digits, 500 points per shell, scales
+  $`10^{-2}`$ to $`10^{-8}`$, at $`E_{34}`$, $`E_{23}`$ and $`E_\infty`$ (with
+  $`\beta\in[0.1,0.9]`$ there). Every strict-transform function stays bounded
+  below:
+  - $`|X_4|/N^2`$: 0.67 to 0.69 at $`E_{34}`$;
+  - $`|X_2|/N^2`$: 0.11 to 0.15 at $`E_{23}`$;
+  - $`|B|`$, $`|B+T|`$: 0.10 to 0.12 and 1.80 to 1.82 at $`E_\infty`$.
+
+  The control near $`L_3`$ decays, as it must.
+- *The internal review, with its own code and registered criteria.*
+  - R2: Lemma B's inequalities, on 20 000 keyhole points at 40 digits. They
+    hold, apart from the first draft's bound near $`x_2`$ (see the record).
+  - R5 passed at both $`T`$: $`E_{12}`$ at finite $`\alpha`$, $`P_0`$, and the
+    distance from $`x_1`$.
+  - R6 passed: $`K_1`$ at the crossing of $`L_{34}`$ with $`\beta=0`$.
+  - R3, the corners at $`x_2`$ and $`x_3`$, **failed its ratio rule**: on 3 of 18
+    entries at $`T=1.7`$ (ratios 0.48, 0.40, 0.446), and on 2 of 18 at $`T'`$.
+    - Every shell minimum was at least 0.0063. Both controls failed, as they
+      must.
+    - Its diagnosis, made after the failure: the dips come from evaluating the
+      generic-chart formula just outside the corner threshold. There the value
+      is the corner strict transform times $`N^2`$, not a decay.
+    - A rerun after the failure, in the weighted charts throughout, down to
+      $`10^{-12}`$: it passed 18 of 18 at $`T=1.7`$, with minima at least 0.080.
+      At $`T'`$ it passed 17 of 18; the last, $`\hat T_4`$ on the long lips at
+      $`x_3`$, had minima 0.078 to 0.27 with no trend.
+- *In the repository*, `chain_tameness.keyhole_bounds` samples the bounds of
+  Lemma B, item 1, with $`r_b=D_b/2`$ and the real ray, at $`T=1.7`$ and
+  $`10/17`$. The smallest ratios are:
+  - 1 for $`X_2`$, $`X_3`$, $`X_4`$ (equality, at the point facing the nearest
+    zero);
+  - $`1+10^{-6}`$ for $`X_1`$;
+  - $`4/3`$ for the monomial bound on $`X_2`$.
+
+*Record.*
+- *The route first registered fails.* Run 34 was registered to prove the six
+  rows of W′ that are argued, by two lemmas on J2 faces and on polar
+  integrability. Before any computation, it also recorded that a deformation of
+  the exponents was infeasible on $`\bar X`$. The exact programme confirmed this
+  (certificate $`2T_3+2T_4+E_{12}+I=0`$).
+  - Proposition D was then registered for one edge piece at a time.
+  - The two lemmas' tests were not run, and the lemmas are not claimed.
+- *D must be applied to $`K`$.* The first application was to $`\tilde R`$
+  (D8). $`\tilde R`$'s factors $`c_\lambda`$ make it a cycle only for its own
+  exponents, so the deformed identity fails.
+  - The switch to $`K`$ brought in $`E_{34}`$ (the keyhole pinches at the edge
+    $`(3,4)`$), $`E_{x_2}`$ and $`E_{23}`$. It needed five exponents.
+  - It was registered before D9 to D12 were computed.
+- *Corrections made before the review.*
+  - The first list said that $`\bar K_1`$ avoids $`\hat I`$. Bounded $`\beta`$
+    reaches $`\hat I`$ on $`\hat Z`$. $`\hat I`$ is in the list now, and the
+    programme is unchanged, since $`\hat I`$ has $`E_\infty`$'s row.
+  - D5's parser read a variable as sympy's function $`N`$. It was fixed before
+    the classification was read.
+  - One component at $`P_0`$ fitted no registered category: it passes through
+    $`x_1`$, off $`E_\infty`$. A category for it was added after the output.
+- *The internal review corrected the first draft of this section.* The draft:
+  - had a false bound near $`x_2`$. As written it fails where
+    $`D_b=\alpha_3-\alpha_4`$ (290 of 427 such points), and it holds near
+    $`x_2`$, where $`D_b=\alpha_3-\alpha_2`$;
+  - said that the edge $`(1,4)`$ lies in $`\beta\le0`$. $`L_{14}`$ crosses
+    $`0<\beta<1`$. $`E_{14}`$ is still not met, by the bounds on $`X_1`$ and
+    $`Q_{34}`$;
+  - gave a two-sided estimate of $`X_4`$ at $`E_{x_3}`$ that fails along the
+    weight-2 direction. The lips' bound and a case analysis replace it;
+  - did not state, in step 1, which homology vanishes, or the excision near
+    the closure of $`\partial C`$;
+  - did not state, in step 5, the subanalyticity of the family and the
+    exceptional radii;
+  - left the keyholes' radii and rays free, so the chain was not fixed as a
+    semialgebraic set;
+  - cited Lemma B for $`F_0`$'s ends, which are Proposition W′'s, part 1;
+  - claimed every $`T>0`$ on runs at two values of $`T`$. D13 was registered
+    for this;
+  - said that the torus terms tend to 0, where only their weighted sum does.
+
+  It also found that `d10check` printed its control without testing it. It now
+  tests it.
+- *The module's first run* failed one of its twelve identities. The check had
+  the wrong sign: $`X_4(\alpha_3)=-(1+T)Q_{34}/(1-\beta)`$, and only its modulus
+  is used.
 
 **How the null lines meet the cusp resolutions** (`line_junctions`).
 
@@ -7824,7 +8256,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). It rests on Aomoto and Kita's construction, in a relative form. Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
@@ -7955,6 +8387,8 @@ PYTHONPATH=src python -m geocusp.solver branches --end far --corner 1  # weights
 PYTHONPATH=src python -m geocusp.solver margins                        # Lemmas H5'' and S'
 PYTHONPATH=src python -m geocusp.solver lift                           # Lemma P
 PYTHONPATH=src python -m geocusp.solver boundary                       # Lemma C (needs Singular)
+PYTHONPATH=src python -m geocusp.chain_tameness all                    # Lemma B, Proposition D, Corollary D (Singular for D10, D13)
+PYTHONPATH=src pytest -q tests/test_chain_tameness.py                  # about half a minute
 PYTHONPATH=src python -m geocusp.solver basis                          # the twisted cohomology in Baikov variables
 PYTHONPATH=src python -m geocusp.solver basis --fast --frame          # the Baikov frame (GATE_6_PROOF)
 PYTHONPATH=src python scripts/make_gate6_figures.py --html             # the figures, with interactive versions

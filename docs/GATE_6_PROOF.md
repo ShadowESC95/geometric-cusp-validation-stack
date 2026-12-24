@@ -3420,9 +3420,10 @@ each run).
         $`\ell=7`$ ($`r=3`$), and between 1.39 and 2.69 at the others, in
         every embedding (Arb).
       - Those sums are being recomputed with the repository's code. At
-        $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$, $`(1,2;\tfrac14)`$ and
-        $`(1,1;\tfrac12)`$ they agree exactly with run 27's. At the other
-        four the recomputation is still running, and
+        $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$, $`(1,2;\tfrac14)`$,
+        $`(1,1;\tfrac12)`$ and $`(1,1;\tfrac25)`$ they agree exactly with
+        run 27's. At the other three (all at $`\ell=13`$) the recomputation
+        is still running, and
         until it finishes the claim there rests on run 27's saved sums.
     - One of them, $`(1,3;\tfrac13)`$, is part 16's second registered point
       $`(-1,-3,\tfrac13)`$. There $`h^2=1`$ and $`h^4=h^3+2`$, so the
@@ -3463,9 +3464,9 @@ each run).
       - At each point, the $`r=1`$ histogram, recomputed with the
         repository's `character_sum`, equals run 27's.
       - Registered after review 25: the histogram at the first passing
-        $`r`$, recomputed, must equal run 27's. It does at four points
-        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$); the other four are
-        running.
+        $`r`$, recomputed, must equal run 27's. It does at five points
+        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$, $`\ell=11`$); the other
+        three, at $`\ell=13`$, are running.
     - *F2* (registered, the new point).
       - (a) passes at both primes.
       - (b) passes at $`\ell=5`$ ($`r=4`$, factor 1.40 in both
@@ -3662,8 +3663,12 @@ chain-level form.
        Proposition W (solid chains), and Lemma V and Proposition W′
        (faces, $`C_{\rm tube}`$, $`F_0`$), for $`-1<p<0`$, continued in $`p`$
        as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$
-       (reviewed internally, with corrections). Still needed: six rows of
-       W′ that are argued rather than checked (the J2 faces among them).
+       (reviewed internally, with corrections). Six rows of W′ are argued
+       rather than checked (the J2 faces among them). Corollary D
+       (GATE_6_GLOBAL) gives the tameness of $`K`$ without them, on Lemma
+       S′'s range, by deforming the exponents; it rests on Aomoto and Kita's
+       construction in a relative form (reviewed internally, with
+       corrections).
        $`F_0`$'s terms at $`I`$ are counted, and its corners with $`Y`$ near
        $`P_0`$, missing at first, are added. W′ also corrects Proposition
        W's action at $`Y`$ and gives the tube functions at $`I`$.
@@ -3730,7 +3735,10 @@ chain-level form.
    - The tameness of $`K`$ (for its period), reduced to that of
      $`\tilde R`$ (item 4), is Proposition W for $`\tilde R`$'s solid
      chains and Proposition W′ for its faces, $`C_{\rm tube}`$ and $`F_0`$
-     (six rows argued).
+     (six rows argued). Corollary D (GATE_6_GLOBAL) gives it directly,
+     without the reduction:
+     $`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$ on
+     Lemma S′'s range.
    - The earlier note on this item: The global resolved space of
    GATE_6_CLOSURE omits the radial coordinate and the blow-ups along
    $`L_3`$, $`L_4`$, where the exponents include $`2\eta\mp2p`$. The exponents are
@@ -3815,7 +3823,10 @@ of *The Baikov frame*, Theorem C). In place:
   4's chain-level completion use (Lemma A‴, Lemma O).
 
 Remaining:
-- in the tameness of $`\tilde R`$, six rows of Proposition W′ that are
+- for the tameness of $`K`$, Aomoto and Kita's construction of the
+  regularising cycle in the relative form of Proposition D (GATE_6_GLOBAL).
+  Corollary D no longer needs the rows below;
+- by the earlier route, in the tameness of $`\tilde R`$, six rows of Proposition W′ that are
   argued rather than checked: the J2 faces at the corner over $`x_3`$ and
   at $`E_{12}`$, part 1's lips at $`T_\infty`$, the J1 annuli at infinity,
   $`H\times E_{0+}`$ in $`Y`$'s zone and $`H\times E_{0-}`$ at $`T_4`$ (the
