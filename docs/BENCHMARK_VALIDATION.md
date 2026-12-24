@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-687 passed, 3 skipped          (about forty-five minutes)
+728 passed, 3 skipped          (2 h 40 min with other long jobs on the same four cores)
 PASS: all 63 example groups    (about three minutes)
 ```
 

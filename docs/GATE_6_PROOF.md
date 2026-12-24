@@ -3420,10 +3420,10 @@ each run).
         $`\ell=7`$ ($`r=3`$), and between 1.39 and 2.69 at the others, in
         every embedding (Arb).
       - Those sums are being recomputed with the repository's code. At
-        $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$ and $`(1,2;\tfrac14)`$ they
-        agree exactly with run 27's. At the other five the recomputation is
-        still running, and until it finishes the claim there rests on run
-        27's saved sums.
+        $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$, $`(1,2;\tfrac14)`$ and
+        $`(1,1;\tfrac12)`$ they agree exactly with run 27's. At the other
+        four the recomputation is still running, and
+        until it finishes the claim there rests on run 27's saved sums.
     - One of them, $`(1,3;\tfrac13)`$, is part 16's second registered point
       $`(-1,-3,\tfrac13)`$. There $`h^2=1`$ and $`h^4=h^3+2`$, so the
       computation registered there gives $`h^3`$ as well, when it finishes.
@@ -3463,8 +3463,9 @@ each run).
       - At each point, the $`r=1`$ histogram, recomputed with the
         repository's `character_sum`, equals run 27's.
       - Registered after review 25: the histogram at the first passing
-        $`r`$, recomputed, must equal run 27's. It does at three points
-        ($`\ell=7`$ twice, $`\ell=5`$); the other five are running.
+        $`r`$, recomputed, must equal run 27's. It does at four points
+        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$); the other four are
+        running.
     - *F2* (registered, the new point).
       - (a) passes at both primes.
       - (b) passes at $`\ell=5`$ ($`r=4`$, factor 1.40 in both
