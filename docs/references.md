@@ -107,9 +107,9 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 67. A. A. Beilinson, J. Bernstein, P. Deligne, *Faisceaux pervers*, Astérisque 100 (1982), section 4.1: Artin's vanishing theorem for perverse sheaves on affine varieties (Théorème 4.1.1) and the t-exactness of quasi-finite affine morphisms. Used in Propositions K and K′ (GATE_6_PROOF, parts 11 and 14); its section 5 (purity of intersection complexes) gives the weight in the prediction of run 26.
 
-68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10, 11, 13 and 14 of GATE_6_PROOF.
+68. P. Deligne, *Équations différentielles à points singuliers réguliers*, Lecture Notes in Math. 163, Springer (1970), chapter II: the comparison between algebraic de Rham cohomology with a regular singular connection and the cohomology of its local system. Used in parts 10, 11, 13, 14 and 16 of GATE_6_PROOF.
 
-69. A. Andreotti, T. Frankel, *The Lefschetz theorem on hyperplane sections*, Ann. of Math. 69 (1959) 713–717: a smooth affine variety of complex dimension n has the homotopy type of a CW complex of dimension at most n. Used in Lemma L (GATE_6_PROOF, part 13).
+69. A. Andreotti, T. Frankel, *The Lefschetz theorem on hyperplane sections*, Ann. of Math. 69 (1959) 713–717: a smooth affine variety of complex dimension n has the homotopy type of a CW complex of dimension at most n. Used in Lemma L (GATE_6_PROOF, part 13) and in part 16.
 
 70. A. Hatcher, *Algebraic Topology*, Cambridge University Press (2002), section 3.A (Theorem 3A.3): the universal coefficient theorem for homology over a principal ideal domain. Used in Lemma L (GATE_6_PROOF, part 13), with the ring of germs of holomorphic functions of $`\eta`$ at 0.
 
@@ -130,6 +130,18 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 78. Particle Data Group, S. Navas et al., *Review of Particle Physics*, Phys. Rev. D 110 (2024) 030001; review 10, *Electroweak model and constraints on new physics* (J. Erler, A. Freitas): the MS-bar couplings at M_Z and eq. (10.62) for M_W. The inputs of the electroweak example (PHYSICAL_SCALE section 4).
 
 79. D. Carney, L. Chaurette, D. Neuenfeld, G. W. Semenoff, *Infrared quantum information*, Phys. Rev. Lett. 119 (2017) 180502, arXiv:1706.03782. The entropy of soft radiation (PHYSICAL_SCALE section 5, exploratory, not used).
+
+80. T. Oaku, N. Takayama, *An algorithm for de Rham cohomology groups of the complement of an affine variety via D-module computation*, J. Pure Appl. Algebra 139 (1999) 201–233, doi:10.1016/S0022-4049(99)00012-2, arXiv:math/9801114. The de Rham cohomology of a localised module as its integration; used in GATE_6_PROOF part 16.
+
+81. T. Oaku, N. Takayama, *Algorithms for D-modules — restriction, tensor product, localization, and local cohomology groups*, J. Pure Appl. Algebra 156 (2001) 267–308, doi:10.1016/S0022-4049(00)00004-9, arXiv:math/9805006. The integration algorithm (the $`b`$-function along the weight $`(-w,w)`$ and the truncation at its largest integer root) that part 16 follows to its last step.
+
+82. V. Levandovskyy, D. Andres, `dmodapp.lib` (version 4.1.3.0) and D. Andres, `dmodloc.lib` (version 4.1.2.0), libraries of Singular 4.4 (https://www.singular.uni-kl.de): `integralModule`, `Dlocalization`; with T. Oaku, N. Takayama, U. Walther, *A localization algorithm for D-modules*, J. Symbolic Comput. 29 (2000) 721–728, doi:10.1006/jsco.1999.0398. Used in part 16 (steps 1 and 2) and run 28.
+
+83. A. Leykin, H. Tsai, the `Dmodules` package of Macaulay2 (version 1.4.1.1, with Macaulay2 1.25.11; https://macaulay2.com). The independent integration at $`\eta=0`$ of part 16's checks.
+
+84. Risa/Asir and the OpenXM `asir-contrib` package `nk_restriction` (http://www.openxm.org): a third implementation of the integration, used on the controls and the point of part 16.
+
+85. P. S. Wang, M. J. T. Guy, J. H. Davenport, *P-adic reconstruction of rational numbers*, ACM SIGSAM Bull. 16(2) (1982) 2–3, doi:10.1145/1089292.1089293. The rational reconstruction used to lift part 16's kernel from three primes; the lift is then checked exactly, so the reconstruction needs no error bound.
 
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are

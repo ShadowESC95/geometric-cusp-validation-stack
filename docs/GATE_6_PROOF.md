@@ -67,7 +67,9 @@ diagonals"). In short:
 - in twisted homology of the Baikov space the target of section 6 holds
   as a statement about classes, for the weight $`z^p`$, under one
   hypothesis on the tube families (section 6, *The Baikov frame*, part 13,
-  Theorem C); the hypothesis is open.
+  Theorem C); the hypothesis is open. Without it the leading coefficient
+  is fixed where $`\dim H^4(0)=5`$, which part 16 proves at one point and,
+  at the same $`t/s`$, for all but finitely many $`p`$ modulo 1.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -1248,7 +1250,8 @@ each run).
      - Part 11 proves that, for $`2\eta\notin\mathbb Z`$ and every $`p`$
        (Proposition K). So $`H^4`$ jumps at $`\eta=0`$. The other two
        conditions are not needed for that. $`H^2=0`$ at $`\eta=0`$ would
-       give dimension at least 5 there. No upper bound is proved.
+       give dimension at least 5 there. No upper bound is proved here;
+       part 15 gives at most 20, and part 16 exactly 5 at one point.
    - *The diagnostic runs.* With the perturbed exponents of the diagnostic
      runs the forms are not invariant under the stabiliser. The
      construction of $`\xi_a`$ fails there, and the drop in rank is 0. This
@@ -1492,7 +1495,7 @@ each run).
           $`r+2`$. That is 5, the window's count, if the generic dimension $`r`$
           is 3.
         - Part 13 (Lemma L) proves at least 5 on the Betti side, where
-          finiteness is automatic.
+          finiteness is automatic, and part 16 exactly 5 at one point.
      4. For the frame of part 8:
         - $`v_{p-1}(0)`$ and $`v_p(0)`$ are independent in the full cohomology
           at $`\eta=0`$, and independent of the torsion.
@@ -1829,8 +1832,12 @@ each run).
         of the window forms.
       - Part 13 (Lemma L) proves at least 5 without $`H^2=0`$, and part 15
         (Proposition M) at most 20, with $`H^1=0`$ and $`\dim H^2\le1`$.
+        Part 16 (Proposition N) computes exactly 5 at
+        $`(s,t,p)=(-1,-3,\tfrac14)`$, and so, at $`t/s=3`$, for all but
+        finitely many $`p`$ modulo 1.
     - Whether the window forms span $`H^4`$ at $`\eta=0`$ (they do if the
-      dimension is 5, as part 15's finite-field test suggests).
+      dimension is 5, as part 15's finite-field test suggests, and so they
+      do at the points of part 16).
 
     *Checks* (run 21, criteria fixed before it).
     - The exact data above hold for symbolic $`s,t`$ with $`st(s+t)\ne0`$:
@@ -2211,7 +2218,9 @@ each run).
          $`(K+z)\tilde gw`$ lies in the span of the five classes in
          $`H^4(0)`$, it is exact. The tori see it as zero (part 12, item 1),
          and so does $`e_A(0)`$, because all its monomials have $`|n|\le1`$.
-         If $`\dim H^4(0)=5`$, that holds everywhere.
+         If $`\dim H^4(0)=5`$, that holds everywhere. It is 5 at the point
+         of part 16 (Proposition N), and at its $`t/s`$ for all but finitely
+         many $`p`$ modulo 1.
        - The exactness of $`Y`$, and with it that $`F_3`$ is a holomorphic
          family, is still certified by the window, at the sampled points.
 
@@ -2313,6 +2322,9 @@ each run).
            $`H_4(0)`$.
          - So $`[\Sigma]\in\eta^{-2}c+\eta^{-1}\Lambda`$ for every holomorphic
            family $`c\in\Lambda`$ with that value.
+         - The hypothesis holds at $`(s,t,p)=(-1,-3,\tfrac14)`$, and at
+           $`t/s=3`$ for all but finitely many $`p`$ modulo 1 (part 16,
+           Proposition N and its extension in $`p`$).
        - Under (T), part 8's frame is dual to the lattice. Its third
          direction has a nonzero $`\Phi_0`$ coefficient at $`p=3/10`$ and
          $`p=1/7`$ (part 10). So $`e_A(0)`$ sees it, and the same matrix
@@ -2323,8 +2335,10 @@ each run).
        - *What it does not settle.*
          - (T).
          - The chain-level form of condition 2 (the ledger below).
-         - The exact dimension at $`\eta=0`$: at least 5, and no upper
-           bound is known.
+         - The exact dimension at $`\eta=0`$ in general: at least 5 and at
+           most 20 (part 15). It is 5 at one point and, at the same $`t/s`$,
+           for all but finitely many $`p`$ modulo 1 (part 16); at other $`t/s`$ that
+           needs a local triviality not proved here.
          - Weights other than $`z^p`$, as classes. Proposition F gives
            identities of periods only.
 
@@ -2578,7 +2592,8 @@ each run).
       - So every compact cycle at $`\eta_0`$ is the value of a holomorphic
         family. This does not need part 13's spacelike hypothesis.
     - *What it does not settle.* The dimension at the integers: at least 5
-      in part 13's scope, and at most 20 (part 15).
+      in part 13's scope, and at most 20 (part 15); exactly 5 at one point
+      (part 16).
 
     *Checks* (run 26, criteria fixed before it; `half_integer_data`,
     `character_sum`, `reciprocal_l_function`, `l_function_weights`).
@@ -2849,7 +2864,8 @@ each run).
         degrees could cancel.
     - *Conjecture.* $`(h^2,h^3,h^4)=(1,3,5)`$, the least values the data
       allow. Then the window's five classes (part 13, Lemma A) span
-      $`H^4(0)`$, and Lemma L's bound is sharp.
+      $`H^4(0)`$, and Lemma L's bound is sharp. Part 16 proves
+      $`h^4=5`$ at $`(s,t,p)=(-1,-3,\tfrac14)`$, by another method.
     - At $`\eta=0`$, $`H^4_c`$ has weight 2, as at the half-integers (part 14,
       F2) and unlike generic $`\eta`$ (weight 4, part 14, F4).
 
@@ -2925,6 +2941,220 @@ each run).
         convention (primitive root, composition with the norm). With the
         convention of run 27 all five histograms agree.
 
+16. *The exact dimension at $`\eta=0`$ at one point, by $`D`$-module integration, and what it gives.*
+
+    **Proposition N.** At $`(s,t)=(-1,-3)`$, $`p=\tfrac14`$ and $`\eta=0`$,
+    $`\dim H^4(0)=5`$.
+
+    The proof is a computation in exact arithmetic. It assumes that
+    Singular's localisation, Gröbner basis and $`b`$-function over
+    $`\mathbb Q`$ are correct, that FLINT's (python-flint, ref. 19) row
+    reduction modulo $`p`$ and integer matrix products are correct, and the
+    theorem of Oaku and Takayama (refs. 80, 81) that $`D`$-module integration
+    computes de Rham cohomology. It does not use Lemma L: Lemma L's lower
+    bound is checked by it.
+
+    *Proof (the computation: run 32's scripts, and again
+    `geocusp.dmodule_integration`, their code in the repository; see the
+    checks).*
+    1. *The module.* Ten first-order operators annihilate
+       $`u=G^{-1/2}\prod_iz_i^{\beta_i}`$:
+       $`A_i=z_iG\partial_i-(az_iG_i+\beta_iG)`$ and
+       $`P_{ij}=z_iz_j(G_j\partial_i-G_i\partial_j)-(\beta_iz_jG_j-\beta_jz_iG_i)`$,
+       with $`a=\eta-\tfrac12`$ and $`G_i=\partial_iG`$. Off $`G=0`$ they
+       generate a holonomic module. Singular's `Dlocalization`
+       (dmodloc.lib; ref. 82), at $`G`$ and then at $`z_1z_2z_3z_4`$, returns
+       an ideal $`J`$ with $`D/J\cong\mathcal O_{U_B}u`$. Its de Rham complex
+       is $`(\Omega^\bullet,d+d\log u)`$, so its top integration is part 13's
+       $`H^4(0)`$ itself.
+    2. *Up to the last step,* the calls of Singular's `integralModule`
+       (dmodapp.lib; refs. 81, 82):
+       - the Fourier transform;
+       - a Gröbner basis $`\{G_i\}`$ (101 elements) for the weight
+         $`(-w,w)`$, $`w=(1,1,1,1)`$, with weighted degrees $`m_i`$ from 3
+         down to $`-9`$;
+       - the $`b`$-function, with roots 13, 12, 1, 0, so $`l_0=13`$.
+    3. *The last step.* After the Fourier transform the roles of the
+       $`z_i`$ and the $`\partial_i`$ are exchanged, and integration becomes
+       restriction to $`x=0`$ in the new variables $`x`$, with new
+       derivations $`\partial`$. $`H^4(0)`$ is the space of polynomials in
+       the new $`\partial`$ of degree at most $`l_0`$, 2 380 monomials, modulo
+       the relations $`(\partial^aG_i)|_{x=0}`$, $`|a|\le l_0-m_i`$: 421 353
+       of them. Since $`\partial^ax^b\partial^c|_{x=0}=[a\ge b]\prod_k\frac{a_k!}{(a_k-b_k)!}\,\partial^{a-b+c}`$,
+       each relation comes directly from the terms of $`G_i`$.
+       - *At most 5.* The relation matrix has rank 2 375 modulo each of
+         three primes ($`2^{61}-1`$ and the two largest primes below
+         $`2^{62}`$), which divide no denominator. A rank modulo such a prime
+         is at most the rank over $`\mathbb Q`$, so the quotient has dimension
+         at most 5.
+       - *At least 5.* The kernel modulo the three primes, five vectors
+         normalised on the same five free columns (so independent), lifts to $`\mathbb Q`$ by
+         the Chinese remainder theorem and rational reconstruction (ref. 85; entries
+         of at most 80 bits). Every one of the 421 353 relations vanishes on
+         all five lifted vectors, exactly over $`\mathbb Z`$ after clearing
+         denominators. So the rank over $`\mathbb Q`$ is at most 2 375.
+       $`\blacksquare`$
+
+    *Why not Singular's own last step.* It forms the same 421 353 vectors as
+    products in the Weyl algebra and then a module Gröbner basis over
+    $`\mathbb Q`$. On this machine (run 28), at the point of Proposition N
+    and the same ideal, it reached that step 39 minutes after the
+    localisation ($`l_0=13`$) and was still in it almost seven hours later
+    (24 December, 10:51). At $`p=\tfrac13`$, $`t=-2`$ and $`-3`$,
+    `integralModule` had by then run for 50 and 55 hours after the
+    localisation without finishing; those runs do not record their step.
+    The controls took 1.4 to 3.5 hours. The roots explain the difference:
+    $`\eta=\tfrac13`$ gives $`l_0=1`$ at both points tried (5 columns,
+    10 114 relations), $`\eta=\tfrac12`$ gives $`l_0=12`$ and $`\eta=0`$ gives
+    $`l_0=13`$. The rank computation took about 1.7 hours per prime and the
+    exact check 15 minutes.
+
+    *Extension in $`p`$, at the same $`t/s`$.*
+    - $`G(\lambda z;\lambda s,\lambda t)=\lambda^4G(z;s,t)`$, so $`z\to\lambda z`$
+      identifies $`(U_B,u)`$ at $`(s,t)`$ and at $`(\lambda s,\lambda t)`$ up
+      to a constant factor of $`u`$: only $`x=t/s`$ matters.
+    - At $`\eta\in\mathbb Z`$ the local system of $`u`$ is
+      $`L_G\otimes f^*C_\mu`$: $`L_G`$ has monodromy $`-1`$ about $`G=0`$,
+      $`f=z_2z_4/(z_1z_3)`$ maps $`U_B`$ to $`\mathbb C^*`$, and $`C_\mu`$ is
+      the rank-one system on $`\mathbb C^*`$ with monodromy
+      $`\mu=e^{2\pi ip}`$. The flat sections of $`d+d\log u`$ are
+      $`u^{-1}\mathbb C`$, so $`H^4(0)\cong H^4(U_B,L_G\otimes f^*C_{\mu^{-1}})`$
+      (Deligne's comparison, ref. 68). Write $`h^4(\mu)`$ for its dimension.
+    - $`U_B`$ has the homotopy type of a finite CW complex of dimension at
+      most 4 (ref. 69; finite by the proof of Lemma L). On the cyclic cover defined by $`f`$, its cellular
+      cochains with coefficients in $`L_G`$ form a bounded complex of free
+      $`\mathbb C[\mu^{\pm1}]`$-modules of finite rank, and specialising
+      gives the cochains at each $`\mu`$; the top degree is 4. So
+      $`h^4(\mu)=c_4-\operatorname{rank}d^3(\mu)`$, and $`h^4`$ equals its
+      generic value except at finitely many $`\mu`$, where it is larger.
+    - At $`\mu=i`$ ($`p=\tfrac14`$) it is 5, so the generic value is at most
+      5. Lemma L gives at least 5 for every $`p\notin\mathbb Z`$. So, for
+      spacelike $`(s,t)`$ with $`t/s=3`$, $`\dim H^4(0)=5`$ for all
+      $`p\notin\mathbb Z`$ outside a finite set modulo 1, and so is
+      $`\dim H^4`$ at every $`\eta\in\mathbb Z`$ (multiplication by $`G^k`$
+      identifies the cohomology at $`\eta`$ and $`\eta+k`$). Which values of
+      $`p`$ are exceptional is not settled.
+
+    *Extension in $`x=t/s`$.* Constancy in
+    $`x`$ would follow if the family $`(U_B,L)`$ were topologically locally
+    trivial over the spacelike values of $`x`$. Lemma A states the same
+    property on a punctured disc around $`t=0`$; over the whole spacelike
+    range it is not proved here. A route: the compactified pairs
+    $`(\bar X;E_0,\dots,E_4)`$ of part 15 have the same local models at every
+    $`x`$ with $`st(s+t)\ne0`$ (the exact data E1, E3, E4 and E7 are symbolic
+    in $`s,t`$), so Thom–Mather would give it once a Whitney stratification
+    of the total space, with the projection submersive on the strata, is
+    written down.
+
+    *What it gives* (part 13, Theorem C, the remark "Without (T), if
+    $`\dim H^4(0)=5`$").
+    - Where $`\dim H^4(0)=5`$, $`\Lambda/\eta\Lambda`$ is the common kernel
+      of $`\tau_1`$ and $`\tau_2`$, and the leading coefficient
+      $`(\eta^2[\Sigma])(0)`$ is $`\kappa`$ times the torus class
+      $`(2\pi i)^{-2}\big(N+gN+\tfrac12(F_1+F_2+gF_1+gF_2)\big)`$. So
+      $`[\Sigma]\in\eta^{-2}c+\eta^{-1}\Lambda`$ for every holomorphic family
+      $`c\in\Lambda`$ with that value.
+    - This holds at $`(s,t,p)=(-1,-3,\tfrac14)`$, and at $`t/s=3`$ for all
+      but finitely many $`p`$ modulo 1. If the family were locally trivial
+      over the whole spacelike range of $`t/s`$ (not proved; Lemma A has it
+      only near $`t=0`$), it would hold for all spacelike $`(s,t)`$ and all
+      but finitely many $`p`$ modulo 1.
+    - Proposition Φ's five classes $`v_{p-1}`$, $`v_p`$, $`\tau_1`$,
+      $`\tau_2`$, $`\Phi_0`$ are then a basis of $`H^4(0)`$, so the
+      exactness of $`(K+z)\tilde gw`$ (the remark after Proposition Φ)
+      holds there without the window.
+    - Lemma L's bound is sharp there: its torsion module has exactly two
+      cyclic summands, and $`h^3=h^2+2`$
+      ($`\chi=3`$, $`H^0=H^1=0`$). With $`h^2\le1`$ (Proposition M),
+      $`(h^2,h^3)`$ is $`(0,2)`$ or $`(1,3)`$. Part 15's finite fields
+      indicate $`(1,3)`$, given good reduction; they were taken at other
+      $`(s,t)`$.
+    - Not settled: (T) itself, that is, that the tube sums are such
+      families; and the chain-level form.
+
+    *Checks* (run 32; criteria fixed before it, with additions recorded as
+    made after registration; run 28 for the localisations).
+    - *Calibrations:* four Singular-localised examples with known
+      dimensions 1, 2, 1, 3. For each, the exact rank over $`\mathbb Q`$
+      equals the rank modulo the primes. Two of them (dimensions 1 and 1)
+      have no relations at all, so for them this comparison cannot fail.
+    - *Controls:* the same ideals' pipeline at four points where the
+      dimension is known to be 3.
+      - $`\eta=\tfrac13`$ at $`(t,p)=(-2,\tfrac13)`$ and $`(-3,\tfrac14)`$,
+        with $`l_0=1`$ (Proposition K). Both give 3, exactly over
+        $`\mathbb Q`$. Singular's `integralModule` and Risa/Asir's
+        `nk_restriction.integration` (ref. 84) give 3 on the first, and
+        Singular gives 3 on the second.
+      - $`\eta=\tfrac12`$ at $`(-3,\tfrac14)`$ and $`(-2,\tfrac13)`$, with
+        $`l_0=12`$, 337 628 relations in 1 820 coordinates
+        (Proposition K′). Both give 3, exactly over $`\mathbb Q`$ (the kernel
+        lifted from the three primes and checked against every relation).
+    - *Consistency checks* on every ideal:
+      - $`l_0`$ equals the one Singular's `integralModule` printed for the
+        same ideal;
+      - the weighted degrees equal its printed ones (101 entries; the
+        vectors are the same at all five points, so this catches parsing
+        and file errors but cannot tell the ideals apart);
+      - Singular reads every Gröbner basis element back unchanged from the
+        parsed form;
+      - the rank modulo each prime never exceeded $`N-5`$ at $`\eta=0`$ or
+        $`N-3`$ at $`\eta=\tfrac12`$.
+    - *A check that can fail:* with one entry of a kernel vector changed,
+      the exact check finds nonzero products. (The review's first version of
+      this control changed an entry in a column that its sample of rows did
+      not reach and found none; that failure of the control is recorded,
+      and the replacement found 28.)
+    - *The module in the repository* (registered after review 24, before
+      running). The numbers above came from run 32's scripts; the same
+      computation was then run with `geocusp.dmodule_integration` alone,
+      from the shipped ideal
+      `external/singular/dmodule/localised_s-1_t-3_p1_4_eta0.txt`. Its
+      Gröbner basis files were byte-identical to run 32's (101 elements,
+      roots 13, 12, 1, 0); the rank was 2 375 at each of the three primes,
+      with the lower bound 5 checked after every batch; and the exact check
+      printed `dim_p [5, 5, 5], nonzero_products 0, dim 5`. In all it took
+      2.1 hours (the basis 11 minutes, the three ranks 1.6 hours in
+      parallel, the exact check 15 minutes). Passed.
+    - *Recorded:*
+      - Step 2 of the registration listed all four controls before the
+        $`\eta=0`$ result was read; it was read after two. The other two
+        passed afterwards.
+      - A first draft of this part said all four controls had passed while
+        the last was still running (review 24). It passed later, at all
+        three primes and exactly over $`\mathbb Q`$; the record states when.
+      - Still running, and required to agree: Singular's `integralModule`
+        and Risa/Asir's integration on the same ideal, and Singular's and
+        Macaulay2's (ref. 83) at $`(s,t,p)=(-1,-3,\tfrac13)`$, $`\eta=0`$.
+      - Registered before computing, and running: the same computation at
+        $`(-1,-3,\tfrac13)`$, a test of the extension in $`p`$ at another
+        $`\mu`$, and at $`(-1,-2,\tfrac13)`$, a test of the extension in
+        $`x`$. The prediction is 5 at both.
+    - The test runs the calibrations (with a 3-variable one that carries the
+      basis through many batches), the relation formula against the action
+      on exponentials, the operators on $`u`$ with a control at a wrong
+      $`p`$, the corrupted-kernel control, the refusal of a rank above the
+      lower bound (also when only the last batch reaches it) and of saved
+      ranks or kernels that belong to another basis, and, with Singular,
+      the Gröbner-basis script on a calibration (the localisation script is
+      not run there).
+    - *Reviewed internally (review 23)* before any $`\eta=0`$ result:
+      sound, with optional additions, all adopted. One correction: the
+      first criteria said the integration computes the dual local system.
+      It computes $`H^4(0)`$ itself (step 1).
+    - *Reviewed internally (review 24)* after the result: no mathematical
+      error. The review reproduced both bounds with its own code: its own
+      parser, a recursive relation builder in place of the closed formula,
+      its own lift, and a rank of 2 375 from every 20th relation modulo a
+      prime the run did not use. Corrections, all made above:
+      - the overclaim for other $`t/s`$;
+      - "modulo 1";
+      - the record of the last control;
+      - which code produced the numbers;
+      - two gaps in the module (the lower-bound check at the last batch,
+        and saved ranks not tied to their basis), which did not affect the
+        run;
+      - wording.
+
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 
 | Step | Where | Relative faces and their control | Status |
@@ -2941,8 +3171,11 @@ each run).
 internal review):
 
 As a statement about classes, condition 2 is reduced to one hypothesis on
-the tube families, (T) (part 13 of *The Baikov frame*, Theorem C). The
-items below are for the chain-level form.
+the tube families, (T) (part 13 of *The Baikov frame*, Theorem C). Without
+(T), the leading coefficient of $`[\Sigma]`$ is fixed wherever
+$`\dim H^4(0)=5`$; part 16 proves that at one point and, at the same
+$`t/s`$, for all but finitely many $`p`$ modulo 1. The items below are for the
+chain-level form.
 
 1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S).
    - What is done: an identity of iterated integrals over one chain

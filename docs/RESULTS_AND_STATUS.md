@@ -126,7 +126,14 @@ $`w^2=16G`$, $`H^1=0`$, $`\dim H^2\le1`$ and $`5\le\dim H^4\le20`$
 gives, given good reduction, $`h^2=1`$ and $`h^4=h^3+2\ge5`$;
 $`(h^2,h^3,h^4)=(1,3,5)`$ is conjectured. The holomorphic families
 of compact cycles form a free lattice of rank 3 that the torsion annihilates,
-so the dimension there is at least 5; the exact dimension is open. The part
+so the dimension there is at least 5. At $`(s,t,p)=(-1,-3,\tfrac14)`$ it is
+exactly 5 (Proposition N, part 16): Singular's localisation and Gröbner basis,
+then the last step of the Oaku–Takayama integration as exact linear algebra
+(ranks at three primes, the kernel lifted to $`\mathbb Q`$ and checked against
+all 421 353 relations; four controls of dimension 3 passed). By
+semicontinuity in the monodromy and Lemma L, it is then 5 at $`t/s=3`$ for all
+but finitely many $`p`$ modulo 1; at other $`t/s`$ that needs a local triviality not
+proved here. The part
 of each period analytic at $`t=0`$ is the period of one such family, and
 among the window's classes it sees only $`z_1z_2\,z^pw`$. So that form is not
 exact at $`\eta=0`$, and the five window classes are independent (a
@@ -149,7 +156,9 @@ $`z_1z_2\,z^pw`$ do imply the class identity of condition 2, under one
 hypothesis on the tube families: that their near and far sums are
 holomorphic families of compact cycles whose values at $`\eta=0`$ are the
 corner-torus sums (GATE_6_PROOF, part 13, Theorem C; reviewed internally).
-That hypothesis is open, and the chain-level form is still missing.
+That hypothesis is open, and the chain-level form is still missing. Without
+it, the leading coefficient of the class is still fixed wherever
+$`\dim H^4(0)=5`$, so at the points of part 16.
 
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.
