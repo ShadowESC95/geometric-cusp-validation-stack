@@ -21,7 +21,9 @@ homology. Two facts about the Baikov form of the integral are computed here.
    the quadric is tangent to those planes along the images of the edges. For the Baikov space itself the dimension
    is proved directly (GATE_6_PROOF, part 11, Proposition K): for 2 eta not an integer and every p, the cohomology
    is concentrated in degree 4 and has dimension chi = 3, because the local system is acyclic near the hyperplane at
-   infinity, whose monodromy is exp(-4 pi i eta) (`infinity_vanishing_data`).
+   infinity, whose monodromy is exp(-4 pi i eta) (`infinity_vanishing_data`). The fibres {G = c} of the torus have
+   chi = -7, and -6 at each nonzero critical value of G on the coordinate subspaces (`fibre_critical_count`; part 15,
+   E6).
 
 2. The double pole for every power. With the Euclidean one-fold Mellin-Barnes representation of the box with
    indices nu = (1+q, 1-q, 1+q, 1-q) (x13^2 = S, x24^2 = T, |nu| = 4),
@@ -130,6 +132,39 @@ def critical_point_count(gamma, beta, s=sp.Rational(-11, 10), t=sp.Rational(-29,
         return 0
     uni = [g for g in lex.exprs if g.free_symbols <= {z[3]}]
     return int(sp.degree(uni[0], z[3]))
+
+
+def fibre_critical_count(u, c, s=sp.Rational(-11, 10), t=sp.Rational(-29, 10)) -> int:
+    """Number of critical points of sum u_i log z_i on the fibre Q_c = {G = c} cap (C*)^4 (exact rationals).
+
+    Q_c is smooth for every c (G has no critical point on C^4) and very affine, so for generic u the count is
+    -chi(Q_c) (Huh 2013); for a particular u it is at most that (GATE_6_PROOF part 15, E6). The Lagrange equations
+    u_i = lam z_i dG/dz_i, G = c are saturated by w lam z1 z2 z3 z4 = 1. The count is the degree of the univariate
+    polynomial in z4 of a lex Groebner basis, returned only if the basis is in shape position (each other generator
+    linear in its own variable with constant leading coefficient) and that polynomial is squarefree, so that it is
+    the number of distinct points. ValueError means only that this certificate is not available, not that the
+    count is wrong."""
+    u = [sp.Rational(x) for x in u]
+    c, s, t = sp.Rational(c), sp.Rational(s), sp.Rational(t)
+    G, z = baikov_gram(s, t)
+    lam, w = sp.symbols("lam w")
+    eqs = [sp.expand(u[i] - lam * z[i] * sp.diff(G, z[i])) for i in range(4)] + [sp.expand(G - c)]
+    eqs.append(sp.expand(w * lam * z[0] * z[1] * z[2] * z[3] - 1))
+    gens = (w, lam, *z)
+    exprs = list(sp.groebner(eqs, *gens, order="lex").exprs)
+    if exprs == [1]:
+        return 0
+    uni = [g for g in exprs if g.free_symbols <= {z[3]}]
+    if len(uni) != 1 or len(exprs) != len(gens):
+        raise ValueError("not in shape position")
+    for k, v in enumerate(gens[:-1]):
+        lead = [g for g in exprs if v in g.free_symbols and not (g.free_symbols & set(gens[:k]))]
+        if len(lead) != 1 or sp.degree(lead[0], v) != 1 or sp.Poly(lead[0], v).LC().free_symbols:
+            raise ValueError(f"not in shape position at {v}")
+    p = sp.Poly(uni[0], z[3])
+    if sp.degree(sp.gcd(p, p.diff(z[3]))) != 0:
+        raise ValueError("eliminant not squarefree")
+    return int(p.degree())
 
 
 def _gammas(q, eta):

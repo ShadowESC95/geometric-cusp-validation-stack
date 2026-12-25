@@ -4,6 +4,7 @@
 | --- | --- |
 | `boundary_nonsnc.sing` | Where the boundary of the complement $`X`$ (GATE_6_GLOBAL, Theorem L) fails to have normal crossings, on the quadric that compactifies the $`D`$-dimensional space, for two light-like squares with rational vertices |
 | `boundary_resolution.sing` | A resolution of that boundary, chart by chart: normal crossings in every chart, the exponent of each exceptional divisor, and three controls that must fail |
+| `fibre_ml_degree.sing` | Maximum-likelihood degrees of the fibres $`\{G=t\}`$ of the torus and of $`U_B`$ (GATE_6_PROOF part 15, E6): the Euler characteristics $`-7`$, $`-6`$ at the critical values and $`-3`$ at $`t=0`$, at four points |
 | `cusp_ideal.sing` | An early placeholder from the wider campaign |
 
 GATE_6_GLOBAL, Lemma C, has the statements and the results.

@@ -2822,7 +2822,7 @@ each run).
          the boundary complex of $`X_H`$ (the slice $`y=0`$ of the edge
          model, not a stalk of $`K`$) is $`\mathbb C[-2]\oplus\mathbb C[-3]`$. So
          $`\dim H^4_c(X_H)\le4`$, and $`\chi(X_H)=-3`$ (part 14's E5 and
-         the double cover; see E6) gives
+         the double cover; computed in run 35, see E6) gives
          $`\dim H^3_c(X_H)=3+\dim H^4_c(X_H)\le7`$.
        - Hence $`h^1\le0`$, $`h^2\le1`$, and $`h^3\le7+1+9=17`$. With
          $`\chi=3`$, $`h^4=3+h^3-h^2+h^1\le20`$. $`\blacksquare`$
@@ -2905,12 +2905,111 @@ each run).
         the one-dimensional strata as critical lines, where they have a
         critical point with value 0, as the criterion states. Recorded as a
         failed check (a coding error);
-      - E6: $`\chi(X_Y)=0`$, $`\chi(X_H)=-3`$, $`\chi(X)=3`$. The script
-        takes these from part 14's values, so it is not an independent
-        check; $`\chi(X_H)=-3`$ rests on part 14's E5 and the double cover,
-        and review 21 confirmed it by its own count. The registered
-        generic-fibre value $`\chi(Q_t)=-7`$ was not computed, since the
-        fibration it served is not used.
+      - E6: $`\chi(X_Y)=0`$, $`\chi(X_H)=-3`$, $`\chi(X)=3`$, with
+        $`X_Y=\bar X\setminus(E_1\cup\dots\cup E_4)=X\cup X_H`$. Run 27's
+        script took these from part 14's values, so it was not an
+        independent check; review 21 confirmed $`\chi(X)=3`$ and
+        $`\chi(X_H)=-3`$ by its own count. *Run 35* checks them, with
+        $`\chi(\bar X)`$, $`\chi(Y)`$, $`\chi(H_Y)`$, $`\chi(Q)`$,
+        $`\chi(U_B)`$ and the generic-fibre value $`\chi(Q_t)=-7`$ that run
+        27 registered but did not compute, by two methods that share no code
+        with part 14 or run 27 beyond `baikov_gram`. Criteria were fixed
+        before running, at
+        $`(s,t)=(1,3),(-1,-3),(-\tfrac{11}{10},-\tfrac{29}{10}),(2,5)`$,
+        with $`Q_t=\{G=t\}\cap(\mathbb C^*)^4`$ and $`\bar X`$, $`Y`$,
+        $`H_Y`$, $`Q`$, $`U_B`$ as above and in part 14:
+        - A (all of them): Euler characteristics of projective schemes from
+          their CSM classes (Macaulay2, `CharacteristicClasses`), each open
+          set as the closure minus its boundary. Over $`\mathbb F_{32749}`$,
+          with three random seeds giving identical output (run 35b), at all
+          four points: $`\chi(\bar X)=6`$, $`\chi(X)=3`$, $`\chi(X_Y)=0`$,
+          $`\chi(X_H)=-3`$; $`\chi(Y)=0`$, $`\chi(H_Y)=3`$, $`\chi(Q)=-3`$;
+          $`\chi(Q_t)=-7`$ at two generic $`t`$, $`-6`$ at each of the three
+          nonzero critical values of E5, and $`-3`$ at $`t=0`$. This assumes
+          that 32749 is a prime of good reduction for these schemes; review
+          26 got the same output over $`\mathbb F_{32003}`$ and
+          $`\mathbb F_{30011}`$ with other seeds.
+        - B ($`\chi(Q_t)`$, $`\chi(Q)`$, $`\chi(U_B)`$): maximum-likelihood
+          degrees. $`Q_t`$ is smooth for every $`t`$ ($`G`$ has no critical
+          point on $`\mathbb C^4`$) and very affine, so for generic $`u`$ the
+          number of critical points of $`\prod z_i^{u_i}`$ on it is
+          $`-\chi(Q_t)`$ (Huh), and that of $`\prod z_i^{u_i}G^v`$ on $`U_B`$
+          is $`\chi(U_B)`$. For a single $`u`$ the count, with multiplicity,
+          is at most the generic one, so it bounds $`|\chi|`$ from below;
+          equality needs $`u`$ generic. With exact saturated ideals in
+          Singular and the registered vector $`u_1`$: 7, 6 and 3 on $`Q_t`$
+          and 3 on $`U_B`$, at all four points. Post hoc, twelve further
+          random vectors gave 7 at $`t=\tfrac73`$ and 6 at $`t=\tfrac34`$ at
+          $`(1,3)`$, and review 26 got every count again with three more
+          vectors at all four points and all six $`t`$, from the
+          $`2\times2`$ minors instead of a multiplier.
+          `twisted_basis.fibre_critical_count` reproduces 7, 6 and 3 at
+          $`(1,3)`$ with sympy, checking that the lex basis is in shape
+          position with a squarefree eliminant, so the points are distinct.
+        - Exactly, for every $`st(s+t)\ne0`$ (review 26). On each coordinate
+          subspace $`L_J=\{z_j=0,\ j\in J\}`$, $`G`$ is a quadratic
+          polynomial of one of three kinds, fixed by determinants that are
+          monomials in $`s`$, $`t`$, $`s+t`$: linear along the kernel of its
+          quadratic part ($`J=\emptyset`$, every fibre $`\mathbb C^3`$);
+          nondegenerate, with critical value 0 on the four hyperplanes and
+          the four lines, $`s^2t(s+t)/16`$ and $`st^2(s+t)/16`$ on the
+          opposite planes, and $`s^2t^2/16`$ at the origin; or the square of
+          an affine function on the four adjacent planes. Every fibre is an
+          affine quadric times an affine space, with Euler characteristic
+          $`1+(-1)^{r-1}`$ off the critical value (rank $`r`$) and 1 on it,
+          and $`\chi(Q_t)=\sum_J(-1)^{|J|}\chi(\{G|_{L_J}=t\})`$ is $`-7`$ off
+          the critical values, $`-6`$ at each nonzero one (if they are
+          distinct) and $`-3`$ at $`t=0`$. The same count for the cone
+          $`G_2`$ on the projective coordinate subspaces gives
+          $`\chi(H_Y)=3`$. Point counts over $`\mathbb F_{p^2}`$ ($`p\le13`$)
+          agree with the polynomials this predicts.
+        - So the value at a critical value $`c\ne0`$ is a Morse count: each
+          critical point of $`G`$ on a coordinate subspace with value $`c`$
+          raises $`\chi(Q_c)`$ by one over the generic value. There are no
+          critical values at infinity, since a quadratic polynomial is a
+          linear coordinate after an affine change or $`q(y)+c'`$ with $`q`$
+          homogeneous, whose fibres off $`c'`$ are isomorphic by scaling. At
+          $`c=0`$ the critical set contains the four edge lines: the eight
+          Morse points (+1 each) and the four lines (−1 each) give
+          $`-7+8-4=-3=\chi(Q)`$.
+        - Two failures, recorded. (i) The registered run of A worked over
+          $`\mathbb Q`$, where the package's random choices are small
+          rationals. It was not reproducible: at $`(-1,-3)`$ it gave
+          $`\chi(Q)=-4`$ and, for the same set as $`Q_0`$, $`-3`$; five seeds
+          gave $`-4,-3,-3,-3,-3`$. It missed a prediction at three of the
+          four points, so the registered rule failed. The rerun over
+          $`\mathbb F_{32749}`$, where the package documents its failure
+          rate, was registered after this diagnosis. (ii) One of B's two
+          registered exponent vectors, $`u_0=(21,-8,47,-34)`$, gave 5 at the
+          generic $`t`$ and 4 at the nonzero critical values (3, the full
+          count, at $`t=0`$ and on $`U_B`$), at every point; sympy also gives
+          5. Adding 1 to any one entry gives 7 and 6 at $`(1,3)`$. A
+          hypothesis tying it to adjacent pairs of exponents failed. Review 26
+          found, post hoc, that $`u_0`$ kills two adjacent corner exponents
+          (part 14), $`2u_1+u_2+u_4=u_1+u_3+2u_4=0`$. On 16 new vectors, all
+          eight with two adjacent corner exponents zero gave 5, and all with
+          only one of them zero, or only their sum zero, gave 7. Not proved.
+        - Incidents: B's first run did not parse (Singular reads
+          `9*z1^2/16` as `z1^(2/16)`); $`G`$ and $`t`$ were scaled to integers
+          and nothing else changed. A's first run was stopped by a memory
+          limit before it printed, and was rerun unchanged with its output
+          flushed.
+        - So the Euler characteristics that Proposition M uses are checked at
+          four points by two methods, and follow for every $`st(s+t)\ne0`$
+          from the classification above. The values of $`X`$ also follow from
+          $`\chi(Q)=-3`$, $`\chi(U_B)=3`$ and $`\chi(H_Y)=3`$ by the double
+          cover, projecting from $`(w{:}Z)=(1{:}0{:}\dots{:}0)`$, which is
+          not on $`\bar X`$: $`\chi(X)=2\chi(U_B)+\chi(Q)`$, and
+          $`\chi(X_H)=-\chi(H_Y)`$, since the complement of the coordinate
+          planes in $`\mathbb P^3`$ is $`(\mathbb C^*)^3`$. Reviewed internally
+          (review 26), with corrections: what each method computes, the scope
+          (four points; all $`s,t`$ by the classification), why there are no
+          critical values at infinity, what one exponent vector proves, the
+          perturbations of $`u_0`$, and the incidents. Commands:
+          `M2 --script external/macaulay2/euler_strata.m2`,
+          `Singular -q external/singular/fibre_ml_degree.sing`,
+          `pytest -q tests/test_euler_strata.py` (about five minutes, mostly
+          the sympy count).
     - *Code checks:* the sum (a C program tabulating the $`z_4`$ sum through
       $`\kappa=AC/B^2`$) reproduces run 26's eight histograms at
       $`\eta=0`$ and one of F4, and agrees with brute force at
