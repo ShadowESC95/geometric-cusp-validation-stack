@@ -68,8 +68,8 @@ diagonals"). In short:
   as a statement about classes, for the weight $`z^p`$, under one
   hypothesis on the tube families (section 6, *The Baikov frame*, part 13,
   Theorem C); the hypothesis is open. Without it the leading coefficient
-  is fixed where $`\dim H^4(0)=5`$, which part 16 proves at one point and,
-  at the same $`t/s`$, for all but finitely many $`p`$ modulo 1.
+  is fixed where $`\dim H^4(0)=5`$, which part 16 proves at three points
+  and, at $`t/s=3`$ and $`2`$, for all but finitely many $`p`$ modulo 1.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -1251,7 +1251,7 @@ each run).
        (Proposition K). So $`H^4`$ jumps at $`\eta=0`$. The other two
        conditions are not needed for that. $`H^2=0`$ at $`\eta=0`$ would
        give dimension at least 5 there. No upper bound is proved here;
-       part 15 gives at most 20, and part 16 exactly 5 at one point.
+       part 15 gives at most 20, and part 16 exactly 5 at three points, at two values of $`t/s`$.
    - *The diagnostic runs.* With the perturbed exponents of the diagnostic
      runs the forms are not invariant under the stabiliser. The
      construction of $`\xi_a`$ fails there, and the drop in rank is 0. This
@@ -1495,7 +1495,7 @@ each run).
           $`r+2`$. That is 5, the window's count, if the generic dimension $`r`$
           is 3.
         - Part 13 (Lemma L) proves at least 5 on the Betti side, where
-          finiteness is automatic, and part 16 exactly 5 at one point.
+          finiteness is automatic, and part 16 exactly 5 at three points, at two values of $`t/s`$.
      4. For the frame of part 8:
         - $`v_{p-1}(0)`$ and $`v_p(0)`$ are independent in the full cohomology
           at $`\eta=0`$, and independent of the torsion.
@@ -2323,7 +2323,7 @@ each run).
          - So $`[\Sigma]\in\eta^{-2}c+\eta^{-1}\Lambda`$ for every holomorphic
            family $`c\in\Lambda`$ with that value.
          - The hypothesis holds at $`(s,t,p)=(-1,-3,\tfrac14)`$, and at
-           $`t/s=3`$ for all but finitely many $`p`$ modulo 1 (part 16,
+           $`t/s=3`$ and $`2`$ for all but finitely many $`p`$ modulo 1 (part 16,
            Proposition N and its extension in $`p`$).
        - Under (T), part 8's frame is dual to the lattice. Its third
          direction has a nonzero $`\Phi_0`$ coefficient at $`p=3/10`$ and
@@ -2336,8 +2336,8 @@ each run).
          - (T).
          - The chain-level form of condition 2 (the ledger below).
          - The exact dimension at $`\eta=0`$ in general: at least 5 and at
-           most 20 (part 15). It is 5 at one point and, at the same $`t/s`$,
-           for all but finitely many $`p`$ modulo 1 (part 16); at other $`t/s`$ that
+           most 20 (part 15). It is 5 at three points and, at $`t/s=3`$ and
+           $`2`$, for all but finitely many $`p`$ modulo 1 (part 16); at other $`t/s`$ that
            needs a local triviality not proved here.
          - Weights other than $`z^p`$, as classes. Proposition F gives
            identities of periods only.
@@ -2592,8 +2592,8 @@ each run).
       - So every compact cycle at $`\eta_0`$ is the value of a holomorphic
         family. This does not need part 13's spacelike hypothesis.
     - *What it does not settle.* The dimension at the integers: at least 5
-      in part 13's scope, and at most 20 (part 15); exactly 5 at one point
-      (part 16).
+      in part 13's scope, and at most 20 (part 15); exactly 5 at three
+      points, at two values of $`t/s`$ (part 16).
 
     *Checks* (run 26, criteria fixed before it; `half_integer_data`,
     `character_sum`, `reciprocal_l_function`, `l_function_weights`).
@@ -2880,10 +2880,54 @@ each run).
       of $`X_H`$, since the monodromy about $`E_0`$ is trivial at
       $`\eta=0`$ (the largest term of the bound, 7); and its vertex
       $`\tilde P`$.
-    - Exploratory (review 21, F4): the sums over $`X_H`$ fit
-      $`(\zeta q^2)^r-3(\zeta q)^r-q^r`$ at three points, which suggests
-      $`h^3_c(X_H)=4`$ and $`h^4_c(X_H)=1`$. That would give
-      $`h^3\le14`$ and $`h^4\le17`$. Not proved.
+    - *$`h^*_c(X_H)`$ at two points (run 36).* Review 21's F4 (exploratory) fitted the
+      sums over $`X_H`$ with $`(\zeta q^2)^r-3(\zeta q)^r-q^r`$ at three points, which
+      suggests $`h^3_c(X_H)=4`$ and $`h^4_c(X_H)=1`$. *Run 36* computes it at two
+      points, with criteria fixed before running.
+      - At $`\eta=0`$, projection from $`(w{:}Z)=(1{:}0{:}\dots{:}0)`$, which is not on
+        $`\bar X`$, makes $`X_H`$ the double cover of the torus
+        $`(\mathbb C^*)^3\subset\mathbb P^3`$ branched along $`H_Y`$, and $`L|_{X_H}`$ is
+        the pull-back of the system $`L_\beta`$ of $`\prod Z_i^{\beta_i}`$ (no
+        monodromy about $`E_0`$). The part invariant under the covering involution
+        has no compactly supported cohomology, since $`\beta_i\notin\mathbb Z`$
+        (Künneth). So $`H^*_c(X_H,L)\cong H^*_c(U',L')`$, where $`U'\subset\mathbb P^3`$
+        is the complement of the coordinate planes and the cone $`G_2=0`$, and $`L'`$
+        is $`L_\beta`$ twisted by the sign of $`G_2`$: the system of
+        $`u'=x_1^{\beta_1}x_2^{\beta_2}x_3^{\beta_3}g^{-1/2}`$ in the chart $`Z_4=1`$,
+        with $`g=16G_2(x,1)`$ (the monodromy about $`Z_4=0`$ is then forced).
+      - Step 5's argument also gives $`h^k_c(X_H)=0`$ for $`k\ge5`$: $`X_H`$ is
+        affine, so $`H^k(X_H,L)=0`$ for $`k>3`$, and for $`k\ge5`$ $`H^k_c(X_H)`$ is
+        $`H^{k-1}`$ of its boundary complex, which is supported at the four points
+        $`\tilde h`$, in degrees 2 and 3. With $`h^k_c=0`$ for $`k<3`$ and
+        $`\chi(X_H)=-3`$ (E6), $`h^4_c=h^3_c-3`$. Of this document, the
+        reduction uses Proposition M's proof (steps 2 to 5, in step 1's
+        notation) and E6.
+      - The top integration module of $`\mathcal O_{U'}u'`$ is $`H^3(U',L'^\vee)`$
+        (its flat sections are $`u'^{-1}\mathbb C`$), dual to $`H^3_c(U',L')`$. It is
+        computed as in part 16, in three variables: with run 32's scripts, and again
+        from the operators with `geocusp.dmodule_integration` (`cone`, then `gb`
+        and `dim` with `--nvars 3`; the controls through the same functions, in
+        `tests/test_cone_integration.py`), with the same numbers. It is 4 at
+        $`(s,t,p)=(-1,-3,\tfrac14)`$ and $`(-1,-2,\tfrac14)`$, exactly over
+        $`\mathbb Q`$ (the kernel lifted and checked against every relation), and 4
+        for $`1/u'`$ at the first point, as it must be: $`L'^\vee`$ is the complex
+        conjugate of $`L'`$. A control with exponents chosen to be non-resonant (not
+        certified) and $`G_2^{-1/3}`$ gives $`3=-\chi(U')`$, and one with no $`G_2`$
+        factor gives 3, the value that excision and part 14, step 4, prove.
+      - So $`h^3_c(X_H)=4`$ and $`h^4_c(X_H)=1`$ at those points (only $`t/s`$ and
+        $`p`$ matter), and there the bound improves to $`h^3\le4+1+9=14`$ and
+        $`h^4\le17`$. At the first point part 17 already gives
+        $`(h^2,h^3,h^4)=(1,3,5)`$, so the bound adds nothing there; what is new is
+        $`h^*_c(X_H)`$ itself, which agrees with F4's reading. The assumptions are
+        those of part 16 (Singular's localisation, Gröbner basis and $`b`$-function;
+        FLINT's ranks and products; the Oaku–Takayama theorem). Reviewed internally
+        (review 27), with its own checks, criteria fixed before them: the operators
+        and the localised ideals against $`u'`$; $`\chi(H_Y)=3`$ three ways; 4 again
+        at $`(2,5,\tfrac14)`$ and $`(-1,-3,\tfrac13)`$ and in the chart $`Z_1=1`$;
+        Singular's own `integralModule` (4); and Macaulay2's `Dintegration` for
+        $`1/u'`$, which gives every degree, $`(h^0,h^1,h^2,h^3)=(0,0,1,4)`$, so
+        $`h^4_c=1`$ and $`h^5_c=h^6_c=0`$ directly (the dimensions are those of $`u'`$,
+        by conjugation).
 
     *Checks* (run 27, criteria fixed before it).
     - *E, exact* (symbolic $`s,t`$; `integer_eta_data`):
@@ -3040,7 +3084,7 @@ each run).
         convention (primitive root, composition with the norm). With the
         convention of run 27 all five histograms agree.
 
-16. *The exact dimension at $`\eta=0`$ at one point, by $`D`$-module integration, and what it gives.*
+16. *The exact dimension at $`\eta=0`$ at three points, by $`D`$-module integration, and what it gives.*
 
     **Proposition N.** At $`(s,t)=(-1,-3)`$, $`p=\tfrac14`$ and $`\eta=0`$,
     $`\dim H^4(0)=5`$.
@@ -3153,8 +3197,9 @@ each run).
       $`(2\pi i)^{-2}\big(N+gN+\tfrac12(F_1+F_2+gF_1+gF_2)\big)`$. So
       $`[\Sigma]\in\eta^{-2}c+\eta^{-1}\Lambda`$ for every holomorphic family
       $`c\in\Lambda`$ with that value.
-    - This holds at $`(s,t,p)=(-1,-3,\tfrac14)`$, and at $`t/s=3`$ for all
-      but finitely many $`p`$ modulo 1. If the family were locally trivial
+    - This holds at $`(s,t,p)=(-1,-3,\tfrac14)`$, $`(-1,-3,\tfrac13)`$ and
+      $`(-1,-2,\tfrac13)`$, and at $`t/s=3`$ and $`t/s=2`$ for all but
+      finitely many $`p`$ modulo 1. If the family were locally trivial
       over the whole spacelike range of $`t/s`$ (not proved; Lemma A has it
       only near $`t=0`$), it would hold for all spacelike $`(s,t)`$ and all
       but finitely many $`p`$ modulo 1.
@@ -3221,13 +3266,30 @@ each run).
       - A first draft of this part said all four controls had passed while
         the last was still running (review 24). It passed later, at all
         three primes and exactly over $`\mathbb Q`$; the record states when.
-      - Still running, and required to agree: Singular's `integralModule`
-        and Risa/Asir's integration on the same ideal, and Singular's and
-        Macaulay2's (ref. 83) at $`(s,t,p)=(-1,-3,\tfrac13)`$, $`\eta=0`$.
-      - Registered before computing, and running: the same computation at
-        $`(-1,-3,\tfrac13)`$, a test of the extension in $`p`$ at another
-        $`\mu`$, and at $`(-1,-2,\tfrac13)`$, a test of the extension in
-        $`x`$. The prediction is 5 at both.
+      - Not done, though registered as required to agree: Singular's
+        `integralModule` and Risa/Asir's integration on the same ideal, and
+        Singular's and Macaulay2's (ref. 83) at $`(s,t,p)=(-1,-3,\tfrac13)`$,
+        $`\eta=0`$. All were ended unfinished on 25 December, after 22 hours
+        (Asir) to three days (Singular at $`p=\tfrac13`$), when the system's
+        out-of-memory daemon stopped the session that held them. None has
+        been rerun, so the value 5 at $`\eta=0`$ rests on this pipeline alone.
+      - Registered before computing: the same computation, with run 32's
+        scripts from a new Singular localisation at each point (these ideals
+        are not shipped), at $`(-1,-3,\tfrac13)`$, a test of the extension in
+        $`p`$ at another $`\mu`$, and at $`(-1,-2,\tfrac13)`$, a test of the
+        extension in $`x`$. The prediction was 5 at both, and both gave 5. At each, the
+        basis has 101 elements with roots 13, 12, 1, 0; the rank is 2 375 at
+        the three primes; and the five kernel vectors, lifted to
+        $`\mathbb Q`$, annihilate all 421 353 relations. So
+        $`\dim H^4(0)=5`$ at $`(-1,-3,\tfrac13)`$ and $`(-1,-2,\tfrac13)`$,
+        under the same assumptions: no exceptional $`p`$ and no dependence on
+        $`x`$ showed up there. The comparison with run 28's printed $`l_0`$
+        and degree vector was not available at these points, since run 28's
+        jobs there printed neither. By the extension in $`p`$ above, the
+        value at $`(-1,-2,\tfrac13)`$ gives $`\dim H^4(0)=5`$ at $`t/s=2`$ too,
+        for all $`p\notin\mathbb Z`$ outside a finite set modulo 1. Step 5
+        used the reviewed pipeline unchanged; its results were not reviewed
+        separately before review 28 checked the record.
     - The test runs the calibrations (with a 3-variable one that carries the
       basis through many batches), the relation formula against the action
       on exponentials, the operators on $`u`$ with a control at a wrong
@@ -3254,7 +3316,7 @@ each run).
         run;
       - wording.
 
-17. *Good reduction at the integers, and the dimensions at one point.*
+17. *Good reduction at the integers, and the dimensions at two points.*
     Part 15 reads its finite-field sums "given good reduction". This part
     proves good reduction for part 15's double cover at every odd prime
     $`\ell`$ not dividing $`st(s+t)`$. It also corrects how the sums were
@@ -3518,15 +3580,17 @@ each run).
         $`|S_r|/(20q^2+17q^{5/2})`$ is 1.015 at the two points with
         $`\ell=7`$ ($`r=3`$), and between 1.39 and 2.69 at the others, in
         every embedding (Arb).
-      - Those sums are being recomputed with the repository's code. At
+      - Those sums were recomputed with the repository's code. At
         $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$, $`(1,2;\tfrac14)`$,
         $`(1,1;\tfrac12)`$ and $`(1,1;\tfrac25)`$ they agree exactly with
         run 27's. At the other three (all at $`\ell=13`$) the recomputation
-        is still running, and
-        until it finishes the claim there rests on run 27's saved sums.
+        was ended unfinished after 12.7 hours, with part 16's cross-checks,
+        so the claim there rests on run 27's saved sums.
     - One of them, $`(1,3;\tfrac13)`$, is part 16's second registered point
-      $`(-1,-3,\tfrac13)`$. There $`h^2=1`$ and $`h^4=h^3+2`$, so the
-      computation registered there gives $`h^3`$ as well, when it finishes.
+      $`(-1,-3,\tfrac13)`$. There $`h^2=1`$ and $`h^4=h^3+2`$, and part 16
+      now gives $`h^4=5`$ there, so $`(h^2,h^3,h^4)=(1,3,5)`$ at
+      $`(-1,-3,\tfrac13)`$ as well. The $`h^2`$ and $`h^4-h^3`$ there rest on
+      run 27's saved sum at that point.
     - Not settled: $`h^3`$ at the other points, and the dimensions at other
       $`t/s`$.
 
@@ -3564,14 +3628,14 @@ each run).
         repository's `character_sum`, equals run 27's.
       - Registered after review 25: the histogram at the first passing
         $`r`$, recomputed, must equal run 27's. It does at five points
-        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$, $`\ell=11`$); the other
-        three, at $`\ell=13`$, are running.
+        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$, $`\ell=11`$). At the other
+        three, at $`\ell=13`$, it was ended unfinished (see above): not done.
     - *F2* (registered, the new point).
       - (a) passes at both primes.
       - (b) passes at $`\ell=5`$ ($`r=4`$, factor 1.40 in both
         embeddings). So $`h^2=1`$ and $`h^4=h^3+2`$ hold at this point
-        without Proposition N. At $`\ell=13`$, $`r=3`$, the sum is still
-        being computed.
+        without Proposition N. At $`\ell=13`$, $`r=3`$, the computation was
+        ended unfinished after 13.7 hours: not done.
       - (c), exploratory: at $`\ell=5`$, $`r=1`$ to 4, part 15's fit finds
         exactly one combination, of part 15's shape with $`\zeta=i`$. At
         $`\ell=13`$ it needs $`r=3`$.
@@ -3645,8 +3709,8 @@ internal review):
 As a statement about classes, condition 2 is reduced to one hypothesis on
 the tube families, (T) (part 13 of *The Baikov frame*, Theorem C). Without
 (T), the leading coefficient of $`[\Sigma]`$ is fixed wherever
-$`\dim H^4(0)=5`$; part 16 proves that at one point and, at the same
-$`t/s`$, for all but finitely many $`p`$ modulo 1. The items below are for the
+$`\dim H^4(0)=5`$; part 16 proves that at three points and, at
+$`t/s=3`$ and $`2`$, for all but finitely many $`p`$ modulo 1. The items below are for the
 chain-level form.
 
 1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S).

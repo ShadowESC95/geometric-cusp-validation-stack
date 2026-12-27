@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **745 pytest tests and 63 example groups**. This page says how
+The suite has **751 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-742 passed, 3 skipped          (1 h 54 min with other long jobs on the same four cores)
+748 passed, 3 skipped          (49 min on four cores)
 PASS: all 63 example groups    (about three minutes)
 ```
 
@@ -30,13 +30,13 @@ for a stated reason (`pytest -rs` lists them):
 | Skipped | Needs |
 | --- | --- |
 | 3 | the files of arXiv:1911.10174 (`HKM_ANC`) |
-| 14 | python-flint (`pip install -e '.[rigorous]'`): Arb enclosures of the Mellin–Barnes values (2), the exact linear algebra of the $`D`$-module integration (10), and part 17's inequality in every embedding (2) |
+| 20 | python-flint (`pip install -e '.[rigorous]'`): Arb enclosures of the Mellin–Barnes values (2), the exact linear algebra of the $`D`$-module integration (15), part 17's inequality in every embedding (2), and integration by parts over a finite field at $`\eta=0`$ (1) |
 | 1 | JAX (`pip install -e '.[accel]'`): the Jacobian of the contour map against automatic differentiation |
 | 1 | an extended `long double` (x86-64 Linux has one) |
 | 1 | a display: building every page of Cusp Studio |
 | 1 | Plotly (`pip install -e '.[render]'`): the interactive HTML version of every scene |
 | up to 4 | ParaView, Blender, SALOME or FreeCAD: each draws or exports a small scene where it is installed |
-| 9 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary, part 17's models over $`\mathbb Z`$ and its locus over $`\mathbb F_\ell`$, the Gröbner-basis step of the $`D`$-module integration on a calibration (`external/singular`), the normal crossings of $`\beta=0`$ with the boundary for Corollary D (three tests, `chain_tameness`), and the maximum-likelihood degrees of part 15's E6 (`fibre_ml_degree.sing`) |
+| 14 | Singular (on the `PATH` or in `GEOCUSP_SINGULAR`): the normal-crossings resolution of the boundary, part 17's models over $`\mathbb Z`$ and its locus over $`\mathbb F_\ell`$, the Gröbner-basis step of the $`D`$-module integration on a calibration (`external/singular`), the normal crossings of $`\beta=0`$ with the boundary for Corollary D (three tests, `chain_tameness`), the maximum-likelihood degrees of part 15's E6 (`fibre_ml_degree.sing`), and $`h^3_c(X_H)`$ by $`D`$-module integration on the cone complement at five cases (`test_cone_integration.py`, also python-flint) |
 | 1 | Macaulay2 with `CharacteristicClasses` (`M2` on the `PATH`): the Euler characteristics of part 15's E6 (`external/macaulay2/euler_strata.m2`) |
 
 The run recorded above used Python 3.14.4, NumPy 2.5.4, SciPy 1.18.1, SymPy

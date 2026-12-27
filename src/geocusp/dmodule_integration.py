@@ -23,6 +23,11 @@ dim H^4(U_B, nabla) is computed by Oaku-Takayama integration, in four steps:
 Singular's own final step (products in the Weyl algebra, then a module Groebner basis over Q) builds the same
 vectors; at eta = 0 there are 421 353 of them in 2 380 coordinates, and it did not finish in days. Steps 1 to 3
 need Singular (``singular_checks.find_singular``); step 4 needs python-flint.
+
+The same steps in three variables give h^3_c(X_H) (GATE_6_PROOF part 15, run 36): ``cone_operators`` annihilate
+u' = x1^b1 x2^b2 x3^b3 g^a on U' = {x1 x2 x3 g != 0} in C^3, g = 16 G_2(x1, x2, x3, 1) with G_2 the quadratic
+part of G (the chart Z4 = 1 of P^3 minus the coordinate planes and the cone G_2 = 0). With b = -(1+p, 1-p, 1+p)
+and a = -1/2, the top integration module has dimension h^3_c(X_H, L) at eta = 0.
 """
 from __future__ import annotations
 
@@ -37,9 +42,26 @@ from pathlib import Path
 
 PRIMES = (2**61 - 1, 4611686018427387847, 4611686018427387817)  # 2^61 - 1 and the two largest primes below 2^62
 VARS4 = ("x1", "x2", "x3", "x4"), ("D1", "D2", "D3", "D4")
+VARS3 = ("x1", "x2", "x3"), ("D1", "D2", "D3")
 
 
 # ---------------------------------------------------------------- step 1: the operators
+
+def _integral(g, x):
+    """g times the least common multiple of its coefficients' denominators (Singular reads x^2/121 as x^(2/121));
+    for integer s, t it is g itself."""
+    import sympy as sp
+    return sp.expand(sp.ilcm(*([sp.fraction(c)[1] for c in sp.Poly(g, *x).coeffs()] or [1])) * g)
+
+
+def _clear(x, pairs, const):
+    """The operator sum c D - const, scaled to integer coefficients, as a Singular string."""
+    import sympy as sp
+    polys = [c for c, _ in pairs] + [const]
+    den = sp.ilcm(*([sp.fraction(co)[1] for q in polys for co in sp.Poly(q, *x).coeffs()] or [1]))
+    terms = [f"({sp.sstr(sp.expand(den * c))})*{d}" for c, d in pairs if sp.expand(c) != 0]
+    return (" + ".join(terms) + f" - ({sp.sstr(sp.expand(den * const))})").replace("**", "^")
+
 
 def annihilator(s, t, p, eta):
     """(g, ops): g = 16 G(z; s, t) and ten operators annihilating u, as Singular strings in x1..x4, D1..D4.
@@ -52,42 +74,69 @@ def annihilator(s, t, p, eta):
     S, T = sp.symbols("s t")
     G0, z = baikov_gram(S, T)
     x = sp.symbols("x1:5")
-    G = sp.expand(16 * G0.subs({S: sp.nsimplify(s), T: sp.nsimplify(t)}).subs({z[i]: x[i] for i in range(4)}))
+    G = _integral(16 * G0.subs({S: sp.nsimplify(s), T: sp.nsimplify(t)}).subs({z[i]: x[i] for i in range(4)}), x)
     a = sp.nsimplify(eta) - sp.Rational(1, 2)
     P = sp.nsimplify(p)
     b = [-(1 + P), -(1 - P), -(1 + P), -(1 - P)]
     D = sp.symbols("D1:5")
     Gd = [sp.diff(G, xi) for xi in x]
 
-    def clear(pairs, const):
-        polys = [c for c, _ in pairs] + [const]
-        den = sp.ilcm(*([sp.fraction(co)[1] for q in polys for co in sp.Poly(q, *x).coeffs()] or [1]))
-        terms = [f"({sp.sstr(sp.expand(den * c))})*{d}" for c, d in pairs if sp.expand(c) != 0]
-        return (" + ".join(terms) + f" - ({sp.sstr(sp.expand(den * const))})").replace("**", "^")
-
-    ops = [clear([(x[i] * G, D[i])], a * x[i] * Gd[i] + b[i] * G) for i in range(4)]
+    ops = [_clear(x, [(x[i] * G, D[i])], a * x[i] * Gd[i] + b[i] * G) for i in range(4)]
     for i in range(4):
         for j in range(i + 1, 4):
-            ops.append(clear([(x[i] * x[j] * Gd[j], D[i]), (-x[i] * x[j] * Gd[i], D[j])],
+            ops.append(_clear(x, [(x[i] * x[j] * Gd[j], D[i]), (-x[i] * x[j] * Gd[i], D[j])],
                              b[i] * x[j] * Gd[j] - b[j] * x[i] * Gd[i]))
     return sp.sstr(G).replace("**", "^"), ops
 
 
+def cone_operators(s, t, b, a):
+    """(g, ops): g = 16 G_2(x1, x2, x3, 1), G_2 the quadratic part of G(z; s, t), and six operators annihilating
+    u' = x1^b1 x2^b2 x3^b3 g^a, as Singular strings in x1..x3, D1..D3 (the A_i and P_ij of ``annihilator``).
+    For non-integer s, t, g is scaled to integer coefficients (only t/s matters)."""
+    import sympy as sp
+    from .twisted_basis import baikov_gram
+
+    G0, z = baikov_gram(sp.nsimplify(s), sp.nsimplify(t))
+    G2 = sum(c * sp.prod([zi ** e for zi, e in zip(z, m)]) for m, c in sp.Poly(G0, *z).terms() if sum(m) == 2)
+    x = sp.symbols("x1:4")
+    g = _integral(16 * G2.subs({z[0]: x[0], z[1]: x[1], z[2]: x[2], z[3]: 1}), x)
+    a = sp.nsimplify(a)
+    b = [sp.nsimplify(v) for v in b]
+    D = sp.symbols("D1:4")
+    gd = [sp.diff(g, xi) for xi in x]
+
+    ops = [_clear(x, [(x[i] * g, D[i])], a * x[i] * gd[i] + b[i] * g) for i in range(3)]
+    for i in range(3):
+        for j in range(i + 1, 3):
+            ops.append(_clear(x, [(x[i] * x[j] * gd[j], D[i]), (-x[i] * x[j] * gd[i], D[j])],
+                             b[i] * x[j] * gd[j] - b[j] * x[i] * gd[i]))
+    return sp.sstr(g).replace("**", "^"), ops
+
+
+def cone_exponents(p, inverse: bool = False):
+    """(b, a) of u' at eta = 0 for the weight z^p: b = -(1+p, 1-p, 1+p), a = -1/2; inverse gives 1/u'."""
+    from fractions import Fraction as Fr
+    p = Fr(str(p))
+    b, a = [-(1 + p), -(1 - p), -(1 + p)], Fr(-1, 2)
+    return ([-v for v in b], -a) if inverse else (b, a)
+
+
 # ---------------------------------------------------------------- steps 2 and 3: Singular scripts
 
-def localise_script(g: str, ops: list, out_ideal: str, log: str) -> str:
-    """Singular script: Dlocalization of <ops> at g, then at x1x2x3x4; writes the ideal to out_ideal."""
+def localise_script(g: str, ops: list, out_ideal: str, log: str, xs=VARS4[0], ds=VARS4[1]) -> str:
+    """Singular script: Dlocalization of <ops> at g, then at the product of the xs; writes the ideal to out_ideal."""
+    label = "".join(f"z{i + 1}" for i in range(len(xs)))
     return f"""LIB "dmodapp.lib"; LIB "dmodloc.lib";
-ring r = 0,(x1,x2,x3,x4,D1,D2,D3,D4),dp; def W = Weyl(); setring W;
+ring r = 0,({",".join(list(xs) + list(ds))}),dp; def W = Weyl(); setring W;
 poly g = {g};
-poly m = x1*x2*x3*x4;
+poly m = {"*".join(xs)};
 ideal J1 = {", ".join(ops)};
 int t0 = timer;
 write(":a {log}", "start");
 ideal Jg = Dlocalization(J1, g);
 write(":a {log}", "localised at G, seconds " + string(timer - t0) + ", generators " + string(size(Jg)));
 ideal Jl = Dlocalization(Jg, m);
-write(":a {log}", "localised at z1z2z3z4, seconds " + string(timer - t0) + ", generators " + string(size(Jl)));
+write(":a {log}", "localised at {label}, seconds " + string(timer - t0) + ", generators " + string(size(Jl)));
 write(":w {out_ideal}", Jl);
 write(":a {log}", "saved localised ideal, seconds " + string(timer - t0));
 quit;
@@ -403,6 +452,10 @@ def main(argv=None):
     a = sub.add_parser("operators", help="write the localisation script for (s, t, p, eta)")
     a.add_argument("s"); a.add_argument("t"); a.add_argument("p"); a.add_argument("eta")
     a.add_argument("out", help="prefix: writes <out>.loc.sing; running it writes <out>.Jl.txt and <out>.loc.log")
+    e = sub.add_parser("cone", help="the localisation script for u' on the cone complement (three variables, eta = 0)")
+    e.add_argument("s"); e.add_argument("t"); e.add_argument("p")
+    e.add_argument("out", help="prefix: writes <out>.loc.sing (seconds to run)")
+    e.add_argument("--inverse", action="store_true", help="1/u' instead of u'")
     b = sub.add_parser("gb", help="write and run the Groebner basis script on a localised ideal")
     b.add_argument("ideal"); b.add_argument("out", help="prefix for <out>.G, .m, .l0, .log")
     c = sub.add_parser("dim", help="the final step: dim_p at the primes (each saved), then the exact kernel check")
@@ -411,6 +464,8 @@ def main(argv=None):
                    help="only these primes (saved to <prefix>.modp.<p>.json; then run 'lift')")
     d = sub.add_parser("lift", help="the exact kernel check from the three saved results")
     d.add_argument("prefix")
+    for q in (b, c, d):
+        q.add_argument("--nvars", type=int, choices=(3, 4), default=4, help="3 for the cone complement (run 36)")
     args = ap.parse_args(argv)
     if args.cmd == "operators":
         g, ops = annihilator(args.s, args.t, args.p, args.eta)
@@ -419,11 +474,23 @@ def main(argv=None):
         Path(f"{out}.loc.sing").write_text(localise_script(g, ops, f"{out}.Jl.txt", f"{out}.loc.log"))
         print(f"wrote {out}.loc.sing; run it with Singular -q (hours)")
         return
+    if args.cmd == "cone":
+        b_, a_ = cone_exponents(args.p, args.inverse)
+        g, ops = cone_operators(args.s, args.t, b_, a_)
+        out = Path(args.out).resolve()
+        out.parent.mkdir(parents=True, exist_ok=True)
+        Path(f"{out}.loc.sing").write_text(localise_script(g, ops, f"{out}.Jl.txt", f"{out}.loc.log", *VARS3))
+        print(f"wrote {out}.loc.sing; run it with Singular -q (seconds), then gb/dim with --nvars 3")
+        return
+    xs, ds = VARS3 if args.nvars == 3 else VARS4
     if args.cmd == "gb":
-        run_gb(args.ideal, args.out)
+        run_gb(args.ideal, args.out, ",".join(xs + ds))
         print(Path(f"{Path(args.out).resolve()}.log").read_text())
         return
-    gb = GB.load(args.prefix)
+    gb = GB.load(args.prefix, xs, ds)
+    unused = [k + 1 for k in range(gb.n) if all(b[k] == 0 == g[k] for t in gb.terms for _, b, g in t)]
+    if unused:   # a holonomic ideal involves every variable: a basis read with the wrong --nvars fails here
+        raise SystemExit(f"x/D {unused} occur in no element of the basis: is --nvars right?")
     print(f"{len(gb.terms)} GB elements, l0 = {gb.l0}, columns {len(gb.columns())}, "
           f"relations {gb.relation_count()}", flush=True)
     if args.cmd == "dim":

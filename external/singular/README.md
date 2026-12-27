@@ -70,3 +70,21 @@ replaced, because at $`\eta=0`$ it builds 421 353 products in the Weyl algebra
 and a module Gröbner basis over $`\mathbb Q`$, and did not finish in two days.
 `tests/test_dmodule_integration.py` checks the final step on three
 calibrations and, with Singular, step 3 on one of them.
+
+### Three variables: $`h^3_c(X_H)`$ (part 15, run 36)
+
+The same steps on $`U'=\{x_1x_2x_3g\ne0\}\subset\mathbb C^3`$, with
+$`g=16G_2(x_1,x_2,x_3,1)`$, give $`h^3_c(X_H)`$. Each takes seconds, so no ideal
+is shipped:
+
+```bash
+PYTHONPATH=src python -m geocusp.dmodule_integration cone -1 -3 1/4 run/xh   # --inverse for 1/u'
+$SING -q run/xh.loc.sing                                                     # writes run/xh.Jl.txt
+PYTHONPATH=src python -m geocusp.dmodule_integration gb run/xh.Jl.txt run/xh --nvars 3
+PYTHONPATH=src python -m geocusp.dmodule_integration dim run/xh --nvars 3 --lower 3
+```
+
+The last prints `dim_p [4, 4, 4], nonzero_products 0, dim 4`.
+`tests/test_cone_integration.py` runs it at $`(s,t,p)=(-1,-3,\tfrac14)`$, for
+$`1/u'`$ there and at $`(-1,-2,\tfrac14)`$ (4 each), and at two controls (3
+each).
