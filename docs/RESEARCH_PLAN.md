@@ -23,7 +23,23 @@ were not pursued beyond sandboxes.
 The aim is the chain-level identity between the Lorentzian integration cycle
 and four copies of the geometric cycle (Gate 6, condition 2). What is in
 place and what is open is the ledger of [GATE_6_PROOF](GATE_6_PROOF.md)
-section 6. The open steps, roughly in the order they depend on each other:
+section 6.
+
+**The main line.** Four results are where the work may be new, and they come first:
+- **A.** The explicit Lorentzian contour, with its interval-arithmetic certificate
+  ([GATE_6_CONTOUR](GATE_6_CONTOUR.md)).
+- **B.** The chain-level homology from the Feynman cycle to the tube over the weighted-blow-up cycle, for
+  spacelike diagonals, the weights $`z^p`$ and dimensional regularisation: items 1 to 5 below. The review of
+  the assembled argument (run 41) names the three pieces still missing.
+- **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
+  suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)).
+- **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good
+  reduction (GATE_6_PROOF, *The Baikov frame*, parts 15 to 17).
+
+The physics numbers ($`\Gamma^{(1)}`$ to $`\Gamma^{(3)}`$, the double pole $`4M[F]`$, the box) reproduce known
+results and serve as checks. None of A to D has been read by a specialist (item 8).
+
+The open steps, roughly in the order they depend on each other:
 
 1. **The lifts.** Done for what is needed: Theorem L makes the lifts of the
    contour and its homotopies unnecessary, and Lemma P lifts the reduced
@@ -35,14 +51,17 @@ section 6. The open steps, roughly in the order they depend on each other:
    of the relabelled square (Lemma O). The quarter claim of Proposition R
    is proved at real base points (it needs $`R_y\ge R_xR_Y`$) and, with
    $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$, at complex
-   ones (Lemma Q; reviewed internally, with corrections).
+   ones (Lemma Q; reviewed internally, with corrections). Still open (run 41): the decomposition must use
+   Proposition A″'s tube-local corner chains, since at the near ends the corner chains with tails meet
+   $`x_{04}^2=0`$; and the complex base points in Lemma M's chart next to $`(3,4)`$ need explicit bounds, as in
+   Lemma Q.
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a
    homotopy at each base point (Proposition P′), and one chain for each
    edge piece (Lemma A‴, Lemma O); the rest is item 1.
 3. **The cusp-cap estimate** of Proposition H at zero Feynman regulator:
    written out (Lemmas H5″, H7), with the side of the line tube now checked
-   numerically; a specialist check remains.
+   numerically at $`x_2`$; a specialist check remains.
 4. **The tameness of the remainder** at the keyhole chain's ends (at
    infinity, along the cone of $`x_3`$, at $`\rho\to0`$). The twisted local
    system and non-resonance are done (Lemmas C and P). Lemma W and
@@ -72,10 +91,12 @@ section 6. The open steps, roughly in the order they depend on each other:
    weights holomorphic only near the segment, the compact identity at
    each corner is Lemma T4 (reviewed internally, with corrections). An
    explicit bound on $`R_r`$ is not needed: the conclusion is a statement
-   about classes, and any $`R_r`$ below the $`R_0`$ of part 6 serves.
-6. **A timelike diagonal** as chains: a continuous end field, the Stokes
-   step, integrability; or the uniform-mass route with its limit
-   $`M\to0`$.
+   about classes, and any $`R_r`$ below the $`R_0`$ of part 6 serves. Run 41: since the tori are not twisted
+   cycles for $`\eta\ne0`$, the conclusion must be stated as an identity of chains,
+   $`\pi_*\Sigma=\sum_cc_cT_c+R+\partial W`$, with $`R`$'s period at most a simple pole.
+6. **A timelike diagonal** as chains: the Stokes step, integrability, and Lemma H6's conditions with
+   constants; or the uniform-mass route with its limit $`M\to0`$. The continuous end field is done (Lemma
+   H6′, with Lemma C′; reviewed internally twice). The region $`(-,+)`$ reduces to $`(+,-)`$ (Lemma MP).
 7. **Five points**: the edge statement and the cusp units should carry over
    cusp by cusp. A first test that could fail: the edge jump of the two-loop
    pentagon function (Chicherin and Henn, arXiv:2204.00329) against

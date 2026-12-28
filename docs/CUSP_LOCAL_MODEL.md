@@ -3099,6 +3099,8 @@ term in the Feynman logarithms. Read $`I_\varepsilon`$ either as the
 integral over $`\mathbb R^D`$ where that converges absolutely (see the
 remark above) or as the iterated integral in the coordinates adapted to
 the relabelled edge; then $`I_\varepsilon[z^p;s,t]=I_\varepsilon[z^{-p};t,s]`$.
+(GATE_6_GLOBAL section 7, Lemma MP, carries the same relabelling to the explicit contour and to the timelike
+chains: the contour of one region at $`y+q`$ is that of the other at $`y`$, with $`q=p_4`$.)
 Rescaling $`x\to\sqrt{\tau_0}\,x`$ gives a factor $`\tau_0^{\eta}`$ and the
 square $`(-1,1/\tau_0)`$, which is the region of Theorem 14.T. So for
 $`|\operatorname{Re}p|<1-\eta`$

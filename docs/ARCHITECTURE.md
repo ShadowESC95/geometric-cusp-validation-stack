@@ -29,7 +29,9 @@ separate processes and never imported.
                      v
   the two integration cycles                         contour_homology.py, twisted_cycle.py,
   (contour -> keyhole chain -> tubes over the         twisted_basis.py, pinch_regions.py,
-  geometric cycle; resolutions; the global space)     singular_checks.py
+  geometric cycle; resolutions; the global space;     singular_checks.py, chain_tameness.py,
+  the timelike end field; the cohomology at           blowup_regularisation.py, timelike_end_field.py,
+  eta = 0)                                            dmodule_integration.py, good_reduction.py
 ```
 
 Every arrow is an import: a module of the core uses only modules above it (checked with a script over

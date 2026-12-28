@@ -74,7 +74,12 @@ diagonals"). In short:
   three points and, at $`t/s=3`$ and $`2`$, for all but finitely many $`p`$
   modulo 1.
 
-With a timelike diagonal it is not supplied. So condition 2 remains
+An internal review of the whole assembled argument (run 41, end of section 6) finds three pieces missing,
+none known to fail: the decomposition with tube-local corner chains, the target as an identity of chains, and
+complex base points in one chart.
+
+With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
+reduces to $`(+,-)`$ (GATE_6_GLOBAL section 7, Lemmas H6′ and MP). So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
 which the position-space route does not use, and nothing has been done
 on it. Under the amendment adopted at the end of section 6, the gate can
@@ -3507,8 +3512,12 @@ each run).
         Singular's and Macaulay2's (ref. 83) at $`(s,t,p)=(-1,-3,\tfrac13)`$,
         $`\eta=0`$. All were ended unfinished on 25 December, after 22 hours
         (Asir) to three days (Singular at $`p=\tfrac13`$), when the system's
-        out-of-memory daemon stopped the session that held them. None has
-        been rerun, so the value 5 at $`\eta=0`$ rests on this pipeline alone.
+        out-of-memory daemon stopped the session that held them. Three were
+        relaunched unchanged on 27 and 28 December: Singular's and Asir's at
+        $`p=\tfrac14`$, and Macaulay2's at $`p=\tfrac13`$. The first attempts
+        were lost to a memory kill and a machine restart. All three are
+        still running, so the value 5 at $`\eta=0`$ still rests on this
+        pipeline alone.
       - Registered before computing: the same computation, with run 32's
         scripts from a new Singular localisation at each point (these ideals
         are not shipped), at $`(-1,-3,\tfrac13)`$, a test of the extension in
@@ -3816,17 +3825,18 @@ each run).
         $`|S_r|/(20q^2+17q^{5/2})`$ is 1.015 at the two points with
         $`\ell=7`$ ($`r=3`$), and between 1.39 and 2.69 at the others, in
         every embedding (Arb).
-      - Those sums were recomputed with the repository's code. At
-        $`(1,1;\tfrac13)`$, $`(1,2;\tfrac16)`$, $`(1,2;\tfrac14)`$,
-        $`(1,1;\tfrac12)`$ and $`(1,1;\tfrac25)`$ they agree exactly with
-        run 27's. At the other three (all at $`\ell=13`$) the recomputation
-        was ended unfinished after 12.7 hours, with part 16's cross-checks,
-        so the claim there rests on run 27's saved sums.
+      - Those sums were recomputed with the repository's code. They agree
+        exactly with run 27's at all eight points: $`(1,1;\tfrac13)`$,
+        $`(1,2;\tfrac16)`$, $`(1,2;\tfrac14)`$, $`(1,1;\tfrac12)`$,
+        $`(1,1;\tfrac25)`$, and at $`\ell=13`$ $`(1,3;\tfrac13)`$,
+        $`(2,1;\tfrac14)`$ and $`(1,4;\tfrac5{12})`$. The last three took six
+        to seven hours each; earlier attempts were lost to a memory kill and
+        a machine restart.
     - One of them, $`(1,3;\tfrac13)`$, is part 16's second registered point
       $`(-1,-3,\tfrac13)`$. There $`h^2=1`$ and $`h^4=h^3+2`$, and part 16
       now gives $`h^4=5`$ there, so $`(h^2,h^3,h^4)=(1,3,5)`$ at
       $`(-1,-3,\tfrac13)`$ as well. The $`h^2`$ and $`h^4-h^3`$ there rest on
-      run 27's saved sum at that point.
+      a recomputed sum, which equals run 27's exactly.
     - Not settled: $`h^3`$ at the other points, and the dimensions at other
       $`t/s`$.
 
@@ -3863,18 +3873,18 @@ each run).
       - At each point, the $`r=1`$ histogram, recomputed with the
         repository's `character_sum`, equals run 27's.
       - Registered after review 25: the histogram at the first passing
-        $`r`$, recomputed, must equal run 27's. It does at five points
-        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$, $`\ell=11`$). At the other
-        three, at $`\ell=13`$, it was ended unfinished (see above): not done.
+        $`r`$, recomputed, must equal run 27's. It does at all eight points
+        ($`\ell=7`$ twice, $`\ell=5`$, $`\ell=3`$, $`\ell=11`$, and three at
+        $`\ell=13`$).
     - *F2* (registered, the new point).
       - (a) passes at both primes.
-      - (b) passes at $`\ell=5`$ ($`r=4`$, factor 1.40 in both
-        embeddings). So $`h^2=1`$ and $`h^4=h^3+2`$ hold at this point
-        without Proposition N. At $`\ell=13`$, $`r=3`$, the computation was
-        ended unfinished after 13.7 hours: not done.
-      - (c), exploratory: at $`\ell=5`$, $`r=1`$ to 4, part 15's fit finds
-        exactly one combination, of part 15's shape with $`\zeta=i`$. At
-        $`\ell=13`$ it needs $`r=3`$.
+      - (b) passes at $`\ell=5`$ ($`r=4`$, factor 1.40) and at $`\ell=13`$
+        ($`r=3`$, factor 2.69; about six hours, after earlier attempts were
+        lost), in both embeddings (Arb). So $`h^2=1`$ and $`h^4=h^3+2`$
+        hold at this point without Proposition N, at both primes.
+      - (c), exploratory: part 15's fit finds exactly one combination of
+        part 15's shape at each prime: $`\zeta=i`$ at $`\ell=5`$
+        ($`r=1`$ to 4), and $`\zeta=-1`$ at $`\ell=13`$ ($`r=1`$ to 3).
     - *Control:* at $`\eta=\tfrac12`$, $`|S_r|\le3q^2`$ ($`\ell=13`$,
       $`r=1,2`$), so the inequality does not hold there. This is expected
       from part 14's fits; good reduction at $`\eta=\tfrac12`$ is not proved
@@ -3949,7 +3959,9 @@ $`\dim H^4(0)=5`$; part 16 proves that at three points and, at
 $`t/s=3`$ and $`2`$, for all but finitely many $`p`$ modulo 1. The items below are for the
 chain-level form.
 
-1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S).
+1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S). Run 41's review finds this covered, with
+   $`K`$ built with Lemma B's keyholes throughout; what remains of this item is the complex base points of
+   run 41's piece 3.
    - What is done: an identity of iterated integrals over one chain
      $`D_\delta`$. Its vertical faces carry the form identically zero, and
      the arcs are controlled after an exhaustion in $`|\alpha|`$. The arc
@@ -3973,8 +3985,9 @@ chain-level form.
      meet no cone for any $`t`$ (GATE_6_GLOBAL, after Theorem L; reviewed
      internally, with corrections; checked at 1 983 wrong-side points at
      60 digits, largest ratio $`2.8\times10^{-9}`$ against the bound 1).
-   - Still missing:
-     - the passage from this $`K`$ to the keyholes of A″, R and R′ as one
+   - Done since (run 41's review): the passage from this $`K`$ to the keyholes of A″, R and R′, and the
+     quarter claim, as follows. Still missing: complex base points in Lemma M's chart next to $`(3,4)`$.
+     - The passage from this $`K`$ to the keyholes of A″, R and R′ as one
        chain. At each real base point Lemma S′'s keyhole is homotopic to
        the fibre used downstream, away from the zeros (GATE_6_GLOBAL,
        Proposition P′; reviewed internally, with corrections). That fibre
@@ -3993,10 +4006,8 @@ chain-level form.
        $`(4,1)`$; the other chain-level statements are inherited at
        $`T'=1/T`$, not checked there. Reviewed internally, with
        corrections;
-     - the absolute integrability of those keyholes. It comes from their
-       own dominating functions where the circle is small relative to the
-       distance to the other zeros, inside the tubes, and for
-       $`\operatorname{Re}p`$ outside the range of Proposition H.
+     - The absolute integrability of those keyholes. It comes from their
+       own dominating functions (Proposition F, step 3: R part 3 with the circle kept, R′, the T2 regions).
 2. *A resolved space containing every row.* There is now one global
    space (GATE_6_CLOSURE section 3, "One global resolved space").
    - It is the blow-up of $`G(2,4)`$ along the strata of the octahedral
@@ -4227,13 +4238,95 @@ stated is not well posed at the near ends (part 13, item 5). In place:
   (Proposition P′'s checks, Lemma Q), which item 1's passage and item
   4's chain-level completion use (Lemma A‴, Lemma O).
 
-Remaining:
+Remaining, after the review of the assembled argument (run 41, below):
+- the three pieces listed there;
 - by the earlier route, in the tameness of $`\tilde R`$, six rows of Proposition W′ that are
-  argued rather than checked: the J2 faces at the corner over $`x_3`$ and
+  argued rather than checked. The periods do not need them (run 41, point A). They are: the J2 faces at the
+  corner over $`x_3`$ and
   at $`E_{12}`$, part 1's lips at $`T_\infty`$, the J1 annuli at infinity,
   $`H\times E_{0+}`$ in $`Y`$'s zone and $`H\times E_{0-}`$ at $`T_4`$ (the
-  solid chains are Proposition W);
-- then a review of the whole assembled argument.
+  solid chains are Proposition W).
+
+**The assembled argument and its review (run 41).** The pieces above were put into one statement for $`z^p`$,
+with the kind of each step (chain, class, identity of integrals), its range and the hypotheses that must match.
+The setting:
+- both diagonals spacelike, for squares with the certificate of GATE_6_CONTOUR;
+- $`0<\eta<\tfrac12`$, $`p\notin\mathbb Z`$;
+- the constants of Proposition H, and the radii of Lemmas A‴, M and Q.
+
+The steps:
+1. $`\Sigma`$, $`\Sigma_\sigma`$, $`\Sigma_1`$ and $`K+F_0`$ are one class in locally finite twisted homology
+   (Theorem L). It has a unique regularisation (Lemma C). Its period $`P_\Sigma`$ is the meromorphic
+   continuation of the dimensionally regularised Lorentzian integral: $`\int_\Sigma=\int_{\Sigma_1}`$ at
+   $`\varepsilon=0`$ (Proposition H), $`=\int_K`$ (Lemma S, one chain; Lemma S′), and
+   $`=\langle\operatorname{reg}(K+F_0),\Omega_p\rangle`$ (Corollary D, Propositions D′ and RB). This holds
+   where Proposition H applies.
+2. $`\int_K=\int_{K'}`$ (Proposition P′'s slice homotopies; $`K'`$ is integrable by Proposition F, step 3),
+   $`=\sum_cP(\tilde A_c)+\int_{\tilde R}`$ (the reduced identities), with $`\int_{\tilde R}`$ at most a simple
+   pole (Propositions R, R′, Lemma M).
+3. Each corner chain is $`c_c`$ times a tube over the geometric cycle, modulo boundaries and chains with
+   simple poles at most. Here $`c_c=c_{\lambda_1}c_{\lambda_2}`$ and $`c_\lambda=(e^{2\pi i\lambda}-1)^{-1}`$,
+   with $`(\lambda_1,\lambda_2)=(\eta,\eta)`$ at the near ends and $`(2\eta,\eta)`$ at the far corners (Lemma
+   T3). The tube is joined to example 36's own at all three ends of an edge piece, with degree times residue
+   sign $`+1`$ (Lemma T3 part 5, Propositions T‴ and T⁗).
+4. So the double pole of $`P_\Sigma`$ is the tubes'. In this normalisation it is $`-\pi^2i\cdot4M[F]/\eta^2`$
+   (CUSP_LOCAL_MODEL Theorem 13.2), with weights $`1,\tfrac12,\tfrac12`$ for the near end and the two far
+   corners (checked by the review's own script).
+
+An internal review of the whole (run 41) decided six questions:
+- *Corollary D replaces Proposition W′ for the periods.* Yes: W′ is used nowhere in the chain of equalities.
+  W′ is still needed only for the formal hypotheses of the corollary after Proposition W and of Proposition F,
+  and for a regularised period of each face of $`\tilde R`$, $`C_{\rm tube}`$ and $`F_0`$ separately, which
+  condition 2 does not ask for.
+- *The ranges.* They are compatible, with the order stated:
+  - fix $`p\notin\mathbb Z`$;
+  - at each real $`\eta`$, continue in $`p`$ alone, from Lemma S′'s range to
+    $`-(1-\eta)<\operatorname{Re}p<1-\eta`$, which needs $`\eta<1+p`$ at fixed $`p\in(-1,0)`$;
+  - then continue in $`\eta`$ on the punctured disc. The left side is holomorphic there (Proposition RB,
+    property 4), the right side meromorphic at 0.
+- *Complex base points outside Lemma Q.* They are needed, in Lemma M's chart next to $`(3,4)`$.
+- *The step from $`\Sigma_1`$ to $`K`$.* Covered: Lemma S gives one chain, with the order of limits stated,
+  provided $`K`$ is the same chain throughout, with Lemma B's keyholes. Three sentences of GATE_6_GLOBAL that
+  still said "slice by slice" were stale, and are corrected.
+- *The far ends and $`\eta\ne0`$.* Lemma T3 and item 7 are current. The amendment's (c), which said they were
+  not done, was stale, and is corrected below. For the full integrand, Lemma T3 part 3 must be read with
+  Proposition T′, not Theorem T.
+- *The class statement on every form.* Condition 2 does not ask for it; Theorem C and Proposition T\* are
+  another route.
+
+**Verdict: not closed for $`z^p`$.** Three pieces are missing. None is known to fail:
+1. Lemma P's decomposition uses closed corner chains with tails. At the near ends these do not exist for the
+   full integrand: their tails meet $`x_{04}^2=0`$ (part 13 of *The Baikov frame*, item 5; run 37). The
+   decomposition must be restated with Proposition A″'s tube-local corner chains (Proposition T′'s square,
+   T″'s rectangles, the rows with one circle), which are closed only together with the remainder, and
+   Proposition F's step 2 re-derived from them.
+2. The target must be stated as an identity of locally finite chains,
+   $`\pi_*\Sigma=\sum_cc_c\,T_c+R+\partial W`$, with $`\int_R\Omega_p`$ having at most a simple pole. The
+   tori are not twisted cycles for $`\eta\ne0`$, so $`[\Sigma]-\sum_cc_c[T_c]`$ is not defined there.
+3. Avoidance at complex base points in Lemma M's chart next to $`(3,4)`$ ($`c\le c_1`$, $`|b|<R_x`$, a Lemma
+   T2 sweep in complex $`b`$ that carries Lemma A‴'s joins) is stated only qualitatively. Lemma Q excludes
+   that chart. Explicit bounds, proved as in Lemma Q, are needed; shrinking $`R_x`$ conflicts with no other
+   condition.
+
+With them the scope would be:
+- both diagonals spacelike, with the certificate;
+- $`0<\eta<\tfrac12`$, $`p\notin\mathbb Z`$, $`-(1-\eta)<\operatorname{Re}p<1-\eta`$;
+- the pole statement at fixed $`p\in(-1,0)`$ as $`\eta\to0`$;
+- resting on the certificate and on Singular's chart coverage for $`D_5`$, $`D_{10}`$ and $`D_{13}`$.
+
+Proposition F's weights are not closed either. In addition, its hypothesis cites the corollary's assumption,
+which its proof does not use. For those weights the remainder's simple pole comes from subtracting GATE_6_BOUNDS
+Theorem M, so the double pole is an input there. Its scope needs $`h_0/w\le0.33`$ for $`\bar F^{(2)}`$ and the
+three-loop weight.
+
+The review also asked for further changes:
+- fix $`\Omega_p`$ explicitly, with Lemma P's measure and the factor $`\tfrac12`$ from $`\operatorname{Re}m>0`$;
+- rename one of the two constants called $`c_\eta`$;
+- cite CUSP_LOCAL_MODEL 13.3 and 13.4 for the step from $`-i0`$ to $`\Sigma`$;
+- give one complete admissible set of radii, or the order in which they are chosen.
+
+These go with the restatement of piece 1.
+
 
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
@@ -4313,13 +4406,18 @@ particular construction, the capped lift, becomes one of two routes.
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
-- (b) is the ledger above. Of it remain six argued rows of Proposition
-  W′. Item 1 holds only for iterated integrals;
+- (b) is the ledger above. Item 1 holds as integrals over one chain (Lemmas S and S′). Proposition W′'s six
+  argued rows are not needed for the periods (Corollary D, Proposition F; run 41). The three pieces of run 41
+  remain;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's
   oriented tube in $`H_4(U;\mathbb Z)`$ at $`\eta=0`$ for single-valued $`F`$
   (GATE_6_GLOBAL, "The sign relative to example 36"), and for weights
   with branches as classes on the cover where $`\log z`$ is single-valued
-  ("Weights with branches"). So (c) is met at the near end, at
-  $`\eta=0`$; the far-end corner tori and $`\eta\ne0`$ are not done.
+  ("Weights with branches"). So (c) is met at all four cusps at $`\eta=0`$: at the near ends in
+  $`H_4(U;\mathbb Z)`$, at the far corners by Proposition T⁗ and the review's direct checks, and for weights
+  with branches on the cover. At $`\eta\ne0`$, for weights holomorphic on a strip, it is met by Lemma T3,
+  parts 1 to 6, with the second edge piece by Lemma O (run 41; an earlier version of this sentence said the
+  far ends and $`\eta\ne0`$ were not done). The normalisation is $`-\pi^2i\cdot4M[F]/\eta^2`$, fixed by
+  $`F=1`$.

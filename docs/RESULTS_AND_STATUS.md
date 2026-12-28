@@ -68,7 +68,14 @@ form this needs, through the real oriented blow-up (Proposition RB), and
 the continuation in $`p`$ uses its holomorphy in the exponents. Both were
 reviewed internally, with corrections (RB twice); one registered test of
 the first review failed its ratio rule, and is kept. None of this needs
-the rows below. Still missing:
+the rows below. An internal review of the whole assembled argument (run 41) finds three pieces missing,
+none known to fail:
+- the decomposition with Proposition A″'s tube-local corner chains, since at the near ends the corner chains
+  with tails meet a cone for the full integrand;
+- the target as an identity of chains, since the tori are not twisted cycles for $`\eta\ne0`$;
+- avoidance at complex base points in Lemma M's chart next to $`(3,4)`$, with explicit bounds.
+
+Also still missing:
 - by the earlier route, in the tameness of the remainder, six rows of Proposition W′ that are
   argued rather than checked, the J2 faces among them ($`F_0`$'s terms at
   $`I`$ are counted, and its corners with $`Y`$ near $`P_0`$ added). The
@@ -177,7 +184,9 @@ Without the hypothesis, the leading coefficient of the class is fixed
 wherever $`\dim H^4(0)=5`$, so at the points of part 16 (Proposition T\*,
 reviewed internally).
 
-With a timelike diagonal, one edge piece is not treated as a chain. The
+With a timelike diagonal, one edge piece is not treated as a chain. Its end field is now continuous (Lemma
+H6′, with Lemma C′), and the region $`s<0<t`$ is the relabelled $`s>0>t`$ (Lemma MP); both were reviewed
+internally twice. The Stokes step, integrability and Lemma H6's conditions with constants are not done. The
 ledger is in GATE_6_PROOF section 6.
 
 ## Checks that do not go through the argument
