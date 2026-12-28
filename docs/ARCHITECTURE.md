@@ -23,7 +23,7 @@ separate processes and never imported.
   cusp_local.py                                certificate_iv.py, scaled_limit.py,
         |                                      phase_bound.py, phase_bound_iv.py,
         |                                      contour_mp.py, contour_integral.py,
-        |                                      rigorous.py, coulomb.py
+        |                                      rigorous.py, coulomb.py, arb_interval.py
         +------------+-------------------------------+
                      |
                      v

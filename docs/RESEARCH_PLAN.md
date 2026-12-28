@@ -27,12 +27,15 @@ section 6.
 
 **The main line.** Four results are where the work may be new, and they come first:
 - **A.** The explicit Lorentzian contour, with its interval-arithmetic certificate
-  ([GATE_6_CONTOUR](GATE_6_CONTOUR.md)).
+  ([GATE_6_CONTOUR](GATE_6_CONTOUR.md)). Rechecked box by box with a second interval engine, Arb (run 42).
 - **B.** The chain-level homology from the Feynman cycle to the tube over the weighted-blow-up cycle, for
   spacelike diagonals, the weights $`z^p`$ and dimensional regularisation: items 1 to 5 below. The review of
-  the assembled argument (run 41) names the three pieces still missing.
+  the assembled argument (run 41) names three pieces still missing. The third is closed (Lemma Q′, run 43).
+  The first two have a reviewed draft with four errors to correct, and two more charts need explicit bounds
+  (review 44). Next: run 45, the corrected Proposition K, explicit bounds in the $`\alpha`$-chart and in part 1 of
+  R and R′, and a test at fixed $`\eta`$ that computes every piece of the remainder.
 - **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
-  suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)).
+  suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)). Rechecked with Arb (run 42).
 - **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good
   reduction (GATE_6_PROOF, *The Baikov frame*, parts 15 to 17).
 
@@ -53,8 +56,8 @@ The open steps, roughly in the order they depend on each other:
    $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$, at complex
    ones (Lemma Q; reviewed internally, with corrections). Still open (run 41): the decomposition must use
    Proposition A″'s tube-local corner chains, since at the near ends the corner chains with tails meet
-   $`x_{04}^2=0`$; and the complex base points in Lemma M's chart next to $`(3,4)`$ need explicit bounds, as in
-   Lemma Q.
+   $`x_{04}^2=0`$. The complex base points in Lemma M's chart next to $`(3,4)`$ now have explicit bounds (Lemma Q′,
+   run 43). Those in the $`\alpha`$-chart and in part 1 of R and R′ do not yet (review 44).
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a
    homotopy at each base point (Proposition P′), and one chain for each

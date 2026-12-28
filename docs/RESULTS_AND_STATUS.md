@@ -75,6 +75,13 @@ none known to fail:
 - the target as an identity of chains, since the tori are not twisted cycles for $`\eta\ne0`$;
 - avoidance at complex base points in Lemma M's chart next to $`(3,4)`$, with explicit bounds.
 
+Since then (runs 43 and 44): the third is closed by Lemma Q′ (reviewed internally). A restatement of the first two
+was drafted (Proposition K). Its internal review found the form right and the proof not yet valid: Lemma T2 must
+be applied chart by chart, the remainder must be listed once, and the radii need explicit conditions. It also
+found that the $`\alpha`$-chart and part 1 of R and R′ need explicit bounds, as piece 3 did. Run 44 confirms the known
+double-pole coefficient on 20 new cases; it is a consistency check and cannot see pieces 1 and 2. Every box of
+the interval covers was rechecked with a second engine (Arb), with the same decisions (run 42).
+
 Also still missing:
 - by the earlier route, in the tameness of the remainder, six rows of Proposition W′ that are
   argued rather than checked, the J2 faces among them ($`F_0`$'s terms at

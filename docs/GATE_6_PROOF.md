@@ -76,7 +76,9 @@ diagonals"). In short:
 
 An internal review of the whole assembled argument (run 41, end of section 6) finds three pieces missing,
 none known to fail: the decomposition with tube-local corner chains, the target as an identity of chains, and
-complex base points in one chart.
+complex base points in one chart. The third is now closed (Lemma Q′, run 43, reviewed internally). For the
+first two a restatement was drafted. Its internal review (review 44) found the form right and the proof not yet
+valid, and found two more charts that need explicit bounds. See *Runs 43 and 44* at the end of section 6.
 
 With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
 reduces to $`(+,-)`$ (GATE_6_GLOBAL section 7, Lemmas H6′ and MP). So condition 2 remains
@@ -3961,7 +3963,8 @@ chain-level form.
 
 1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S). Run 41's review finds this covered, with
    $`K`$ built with Lemma B's keyholes throughout; what remains of this item is the complex base points of
-   run 41's piece 3.
+   run 41's piece 3. In Lemma M's chart these are now Lemma Q′ (run 43). The $`\alpha`$-chart and part 1 of R
+   and R′ still lack explicit bounds (review 44).
    - What is done: an identity of iterated integrals over one chain
      $`D_\delta`$. Its vertical faces carry the form identically zero, and
      the arcs are controlled after an exhaustion in $`|\alpha|`$. The arc
@@ -3986,7 +3989,8 @@ chain-level form.
      internally, with corrections; checked at 1 983 wrong-side points at
      60 digits, largest ratio $`2.8\times10^{-9}`$ against the bound 1).
    - Done since (run 41's review): the passage from this $`K`$ to the keyholes of A″, R and R′, and the
-     quarter claim, as follows. Still missing: complex base points in Lemma M's chart next to $`(3,4)`$.
+     quarter claim, as follows. Done since (run 43): complex base points in Lemma M's chart next to $`(3,4)`$, by Lemma Q′. Still missing:
+     explicit bounds in the $`\alpha`$-chart and in part 1 of R and R′ (review 44).
      - The passage from this $`K`$ to the keyholes of A″, R and R′ as one
        chain. At each real base point Lemma S′'s keyhole is homotopic to
        the fibre used downstream, away from the zeros (GATE_6_GLOBAL,
@@ -4328,6 +4332,77 @@ The review also asked for further changes:
 These go with the restatement of piece 1.
 
 
+**Runs 43 and 44, and reviews 44 and 42 (28 December 2026).** The three pieces of run 41, worked in order 3, 2, 1,
+with criteria registered before each run and failures kept.
+
+*Piece 3, closed at the admissible set.* Lemma Q′ (GATE_6_GLOBAL, after Lemma Q) gives explicit bounds in Lemma
+M's chart next to $`(3,4)`$ at complex $`b`$. The part inside the tube rests on Lemma T4 part 1, corner 2. The checks:
+- the identities, exactly;
+- the conditions, in Arb (margins 0.155, $`q=0.346`$, 1.132);
+- 200 000 sampled points;
+- the end-to-end identity segment = circle$`/(e^{4\pi i\eta}-1)`$, with the moved lips included, to
+  $`1.1\times10^{-15}`$.
+
+Of the registered controls:
+- one ($`R_x=0.4`$) did not fail, and so tests nothing;
+- one ($`c_1=0.3`$) fails already at real $`b`$;
+- one stopped on a guard instead of returning a number.
+
+The internal review (review 44) found one error, the domination on the moved segment, now corrected. It found no
+counterexample in $`2.4\times10^6`$ samples, and accepted the lemma.
+
+*Pieces 1 and 2, not closed.* A restatement was drafted:
+- Proposition K, $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$ as locally finite chains;
+- T′'s compact square and T″'s rectangles in place of the corner chains with tails;
+- Lemma T2 written as the chain identity $`(0,R]=c_\lambda S_R-\partial(c_\lambda D_R)`$;
+- Proposition F's step 2 re-derived from these.
+
+Review 44 found the form right, and four errors in the proof:
+1. The outer use of Lemma T2 was applied to one joined fibre. The fibre is local to each chart (the $`b`$-,
+   $`\lambda`$-, $`\alpha`$- and $`c`$-charts at a far end; the $`\beta`$- and $`\rho`$-regions at a near end), and must be
+   regularised chart by chart, with the side faces at the interfaces kept as chains of Lemma J. At the near end
+   this holds only with the angle averaged.
+2. The list of chains in $`R^\sharp`$ counted the regions outside the tubes at the ends twice, and quoted Lemma P's
+   $`\tilde R`$, which was defined relative to the corner chains with tails.
+3. A rule for the far radii ($`R_b\le0.3`$, $`R_Y\le0.05\min(1,T)`$) had been taken from a guard in
+   `far_end_corner`. At its extreme the proved bounds exceed 1, and Lemma T4's corner-2 bound is infinite. It is
+   not a counterexample, but the rule is unproved, and explicit conditions are needed.
+4. The holomorphy of the outer sweep needs, besides Lemmas Q and Q′, the bounds of T′ and of Lemma T4 part 1
+   inside the tubes (explicit, and valid for $`|x|\le1`$), and explicit bounds in the $`\alpha`$-chart at complex
+   $`\alpha`$ and in part 1 of R and R′. Those two are stated only qualitatively in the text, which is the same kind of
+   gap as piece 3. Numerically they have room.
+
+One admissible set of radii at $`T=1.7`$ was checked against every condition the code evaluates:
+$`R=0.05`$, $`R_b=0.1`$, $`R_Y=0.02`$, $`\tilde R=0.02`$, $`R_y=R_bR_Y`$, $`c_1=0.05`$, $`Y_{\max}=0.5`$, $`A_1=1.2`$,
+$`A_3=2.2`$, $`R_x=0.1`$. The largest bound is 0.61 < 1. Two of the conditions hold with equality, and a constant
+$`R_y=0.02`$ along the edge fails (2.39).
+
+*Run 44, a consistency check.* For 21 cases ($`p\in\{-0.7,-0.3,0.2,0.45,0.8,0.3+0.4i,-0.5-0.3i\}$,
+$`T\in\{0.6,1.7,4\}`$, $`\eta`$ from 0.1 to 0.005), the edge piece minus the three tube-local corner terms has
+at most a simple pole: the registered statistic is 0.50 to 0.54, against 0.5 predicted. Negative controls with the
+far corners weighted 1, with one far corner dropped, or with the near end weighted $`\tfrac12`$ all fail as
+required (statistic 1.98 to 2.02). Review 44 points out what this means:
+- the test is equivalent to the double-pole coefficient already proved (CUSP_LOCAL_MODEL Theorem 13.2, with T′,
+  T″ and T4);
+- it uses no chain of $`R^\sharp`$, so it is no evidence for pieces 1 and 2;
+- it confirms that coefficient on 20 new cases, to about $`10^{-7}`$ by the review's fits;
+- one registered criterion, F3, was vacuous: its statistic ignores constant shifts. That is a design error, and is
+  kept.
+
+A test that could see pieces 1 and 2 is the identity at fixed $`\eta`$, the edge piece against the corner tori plus
+every piece of $`R^\sharp`$ computed separately.
+
+*So, for spacelike diagonals and $`z^p`$, the chain-level homology is still not closed.* Piece 3 is done. Pieces 1
+and 2 have a reviewed draft with four errors to correct, and two further charts need explicit bounds. Nothing found
+so far fails.
+
+*The certificates in a second interval engine (items A and C of the research plan; review 42).* Every box of the
+contour certificate, of the phase bound and of the scaled and graded covers was evaluated again with Arb in place of
+`mpmath.iv` (`arb_interval`). Every condition holds, the decisions agree, and the reported numbers agree to the last
+place of a double. This checks the interval arithmetic, not the formulas, which the two engines share
+(GATE_6_CONTOUR section 9, GATE_6_PHASE section 7).
+
+
 A check that can fail was added at the push-forward level. For a weight
 with poles, the Lorentzian collinear coefficient differs from the
 unit-circle mean by the residues in two quarter strips (CUSP_LOCAL_MODEL
@@ -4407,8 +4482,8 @@ particular construction, the capped lift, becomes one of two routes.
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
 - (b) is the ledger above. Item 1 holds as integrals over one chain (Lemmas S and S′). Proposition W′'s six
-  argued rows are not needed for the periods (Corollary D, Proposition F; run 41). The three pieces of run 41
-  remain;
+  argued rows are not needed for the periods (Corollary D, Proposition F; run 41). Of the three pieces of run 41,
+  the third is closed (Lemma Q′) and the first two remain (review 44);
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

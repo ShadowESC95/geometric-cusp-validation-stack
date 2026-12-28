@@ -789,6 +789,32 @@ regular there. Towards the degenerate squares the graded cover stops
 near a distance of $`10^{-8}`$, in (H1), because (H1) is checked there
 unscaled against a float64 gap.
 
+**A second interval engine (run 42).** Every box of the three covers in the first table, and of the graded covers
+in the second, was evaluated again with an engine computed by Arb (`arb_interval`, through python-flint) in place
+of `mpmath.iv`. Its intervals have exact endpoints, each the lower or upper end of an Arb ball operation at 128
+bits, and its sin and cos are exact images.
+- Every condition holds on every box: 12 128 and 2 x 12 268 boxes, and the graded covers (3 298 and 3 296 boxes
+  in $`(-,-)`$, 3 296 in each of the other regions).
+- Every boolean agrees with mpmath's.
+- The reported floats agree with mpmath's to $`10^{-12}`$, and on the graded covers, where they reach
+  $`4\times10^{14}`$, to one unit in the last place of a double.
+
+Two agreement rules registered before the runs failed as registered, and are kept:
+- With Arb's own sin and cos of a wide ball, the enclosures were valid but wider, by up to $`8\times10^{-7}`$
+  relative.
+- On the graded covers, an absolute tolerance of $`10^{-12}`$ is finer than double resolution.
+
+The two engines share the cover code: formulas, conditions, box edges and control flow. So this checks the interval
+arithmetic (rounding, the elementary functions, the decimal constants), not the formulas; it is not a second proof.
+- Near the degenerate ends the Arb result rests on the module's exact-image sin and cos. With Arb's own sin and
+  cos, the graded boxes fail (H1) from about $`1.5\times10^{-3}`$ from the end.
+- An internal review re-ran every box and limit with the landed module (74 954 in all). There was no failure in
+  either engine and no boolean differed. Every float agreed to within one unit in the last place of a double, and
+  the interval intermediates to $`3\times10^{-27}`$ relative. The review also found and corrected two defects that
+  no cover reaches (a sign lost in converting mpmath numbers, and sin and cos at arguments above $`10^{16}`$).
+
+`tests/test_arb_interval.py` repeats this on a subset of boxes.
+
 The rest is settled in GATE_6_PHASE section 7.1 (`geocusp.scaled_limit`).
 With $`d`$ the distance of the angle from a degenerate end and the
 constants prescribed as functions of $`d`$,

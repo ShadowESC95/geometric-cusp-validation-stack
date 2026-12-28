@@ -1704,6 +1704,14 @@ not change `certificate_iv`.
 
 Section 7.1 covers the rest of the range, up to the degenerate squares.
 
+*A second interval engine (run 42).* The phase-bound covers above were evaluated again, box by box, with the Arb
+engine of `arb_interval` (GATE_6_CONTOUR section 9): 12 268 boxes per region on $`[0.02,3.087]`$, 80 on
+$`[0,0.02]`$, and the graded covers to $`\pi-10^{-7}`$, 3 296 per region.
+- Every condition and (R7) hold on every box.
+- The largest bounds are the same: 0.190787, 0.169149 and 0.19378.
+- Booleans agree. Floats agree with mpmath's to $`10^{-12}`$, and to one unit in the last place of a double on the
+  graded covers.
+
 ### 7.1 The degenerate squares in scaled variables
 
 This closes the gap left by the covers near the degenerate end. Code:
@@ -1919,6 +1927,10 @@ continue to hold up to $`d=0.5`$ in $`(+,-)`$ and up to $`d=0.35`$ in
 $`(-,-)`$. Beyond that (H1) fails at $`e=\tfrac18`$ once $`e_*(d)`$ drops
 below $`\tfrac18`$ (near $`d=0.77`$ and $`d=0.40`$). The family is meant for
 the ends only.
+
+The scaled covers (the four cases, with 1 and with 100 boxes) and the limit $`d=0`$ were evaluated again with the Arb
+engine (run 42). Every condition holds. The bounds are 0.187448 at $`d=0`$ and 0.188256 on the 100-box cover, and
+every float agrees with mpmath's to $`10^{-12}`$.
 
 **Checks** (`test_scaled_limit.py`: 29 tests, about 10 s).
 

@@ -78,6 +78,25 @@ settle that.** What it proves:
      that chart. Explicit bounds, proved as in Lemma Q, are needed; shrinking $`R_x`$ conflicts with no other
      condition.
 
+  *Since (runs 43 and 44, reviews 44 and 42).*
+  - Piece 3 is closed at the admissible set by Lemma Q′ (after Lemma Q), together with Lemma T4 part 1, corner 2,
+    for the part inside the tube. Reviewed internally: accepted with one change, now made.
+  - For pieces 1 and 2 a restatement was drafted (Proposition K: $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$,
+    with T′'s square and T″'s rectangles as the corner pieces). Its internal review found the statement of the
+    right form, but the proof not yet valid:
+    - Lemma T2 must be applied chart by chart, keeping the side faces at the chart interfaces (as Proposition P′
+      does), not to one joined fibre;
+    - $`R^\sharp`$ must be an explicit list in which each piece appears once;
+    - the radii need explicit conditions;
+    - the holomorphy of the outer sweep needs explicit bounds in two more places, the $`\alpha`$-chart at complex
+      $`\alpha`$ and part 1 of R and R′. The text states these only qualitatively. Numerically they have room
+      ($`\min|x_{04}^2/\alpha|=1.32`$; relative deviation at most 0.44).
+
+    The draft stays outside the repository until these are done.
+  - Run 44 confirms the known double-pole coefficient of an edge piece on 20 new cases ($`p`$ real and complex,
+    three spacelike $`T`$), to about $`10^{-7}`$, with negative controls that fail as required. It is a
+    consistency check: it cannot see pieces 1 and 2 (GATE_6_PROOF section 6, *Runs 43 and 44*).
+
   Otherwise Lemma P's hypotheses are given by Proposition P′ and Lemmas A‴, O and Q, and the identification
   at $`\eta\ne0`$ by Lemma T3, for weights holomorphic on a strip. The periods do not need Proposition W′'s
   six argued rows.
@@ -2237,7 +2256,7 @@ $`\alpha/b=A_3`$ of the $`b`$-chart, $`Y_2=A_3+c-(1-b)P`$, which moves
 with $`b`$ and is treated as the end of a lip above (Lemma M); this
 needs $`Y_{\max}\le A_3-A_1`$, so that the end lies beyond the cut. For
 complex $`b`$ the zero of $`x_{01}^2`$ is at $`Y_2=c-P-1/b`$, beyond the
-end of the lips when $`R_x(A_3+A_1)`$ is small, as in part 2. The base points where the tube boundary
+end of the lips when $`R_x(A_3+A_1)`$ is small, as in part 2 (explicitly: Lemma Q′, item 2). The base points where the tube boundary
 crosses $`H`$ form a fixed set, and the form is $`b^{2\eta-1}`$ times the
 form of Proposition T″, holomorphic in $`b`$ for $`|b|\le R_x`$ when
 $`R_xY_{\max}`$ is small. So Lemma T2 applies to this region directly,
@@ -2281,7 +2300,7 @@ $`R_Y=0.02`$, a window of $`c`$ through the crossing): the segment and
 the circle over $`e^{4\pi i\eta}-1`$ agree to $`10^{-15}`$ for
 $`p=-0.3`$, $`0.2`$ and $`0.45`$, with the loop joined to the lips at
 the cut (the lips beyond the cut, whose end moves with $`b`$, are not
-included in that check). Where the whole loop lies outside the tube,
+included in that check; run 43 includes them, Lemma Q′, check 5). Where the whole loop lies outside the tube,
 $`c>2(1-\text{centre})R_Y`$, two different loops $`H`$ give the same fibre
 integral, and the integrand of this chart equals
 the one computed from $`(\alpha,\beta,\rho,u_3)`$, at real and complex
@@ -5062,7 +5081,7 @@ circle are:
 The joins of $`C_{\rm tube}`$ (Lemma A‴) lie in these discs. Part 3 and
 the $`\alpha`$-chart have real base points. The $`c`$-chart
 ($`c\le c_1`$) carries $`H`$, or a small circle round $`x=0`$, not R's
-circle, and is outside this lemma.
+circle, and is outside this lemma. Lemma Q′, after this lemma, treats it.
 
 $`P`$ and $`\vartheta`$ are real except on Lemma M's interface sweep in the
 $`b`$-chart. There the base point is $`v=v_0+\chi(\phi_b(v_0)-v_0)`$:
@@ -5261,6 +5280,138 @@ $`\blacksquare`$
 - The second test's control first used $`A_1=0.75`$, below the setting's
   $`A_1\ge1`$; it gave 87.5. It was rerun at $`A_1=1`$ with the criterion
   unchanged.
+
+**Lemma Q′ (Lemma M's chart next to $`(3,4)`$ at complex base points; run 43).** Take the $`c`$-chart of
+Lemma M: $`0<c\le c_1`$, $`\vartheta'`$ real, and now $`|b|\le R_x`$ complex. Its fibre is:
+- the loop $`H`$ (the circle through 1 with centre 0.3), cut at $`|1-x|=c/Y_{\max}`$;
+- the joining arcs on that circle;
+- for weights that are not entire, the two lips of $`(r_s,1-c/Y_{\max})`$ and the circle $`|x|=r_s`$ round 0;
+- beyond the cut, the two lips, moved with $`b`$ as the segment
+  $`Y=Y_{\max}+\tau\,(Y_{\rm end}(b)-Y_{\max})`$, $`0\le\tau\le1`$, with the branches $`\log(1/x)\pm i\pi`$ of
+  the real lips.
+
+The $`c`$-chart region proper is the part of this fibre outside the tube around $`(3,4)`$,
+$`|1-x|\le c/R_Y`$ (`twisted_cycle._x34_fibre`). The bounds below hold on the whole of it, which is harmless.
+The part inside the tube, after A″ part 3's Cauchy steps, is $`(0,R_Y)\times\ell\cup B`$ in $`(b,Y,x)`$, where $`c`$
+is complex at complex $`b`$. It is covered by Lemma T4 part 1, corner 2. That bound uses only $`|1-x|\le2`$, so it
+holds for $`|x|\le1`$, the arcs $`B`$ included. At the set below it gives $`\bar q_2=0.79<1`$ and
+$`\bar\Delta=1.542`$.
+
+Here $`Y=Y_2=c/(1-x)`$, $`U=Y-c`$, $`Y_{\rm end}(b)=A_3+c-\Phi(b)`$ is the end $`\alpha/b=A_3`$ of the lips, and
+
+```math
+k=\sqrt{\tfrac{T}{T+1}},\quad s(b)=\sqrt{\tfrac{T+1-b}{T+1}},\quad
+\Phi(b)=k^2+2ks\sqrt c\cos\vartheta'+cs^2,\quad P(b)=\frac{\Phi(b)}{1-b}.
+```
+
+In this chart (twisted_cycle._x34_integrand)
+
+```math
+-\frac{x_{02}^2}{b}\propto W=(1-b)\big(U+P(b)\big),\qquad
+x_{01}^2\propto u_1=-(1-b)\big(b\,(U+P(b))+1\big),
+```
+
+the zero of $`x_{03}^2`$ is $`x=0`$ ($`Y=c`$) and that of $`x_{04}^2`$ is $`x=\infty`$ ($`Y=0`$). Put
+
+```math
+\varepsilon(c)=\frac{R_x(1.028\,k\sqrt c+c)}{T+1},\qquad
+E(c)=\frac{\varepsilon(c)+R_x(k+\sqrt c)^2}{1-R_x},\qquad
+\bar P=\frac{(k+\sqrt{c_1})^2+\varepsilon(c_1)}{1-R_x},\qquad q=R_x\,(A_3+2c_1+\bar P).
+```
+
+Assume Lemma M's four conditions, $`Y_{\max}\le A_3-A_1`$, $`R_x\le0.1`$, and
+
+- (Q′1) $`(k-\sqrt{c_1})^2-E(c_1)\ge c_1/2+R_Y`$;
+- (Q′2) $`q<\sqrt{1-R_x^2/(T+1)^2}`$;
+- (Q′3) $`A_3\ge(k+\sqrt{c_1})^2+\varepsilon(c_1)+c_1/2`$.
+
+Then for every $`|b|\le R_x`$ and every point of the fibre:
+1. $`\operatorname{Re}P(b)\ge c/2+R_Y`$, so $`|U+P(b)|\ge R_Y`$ and $`|W|\ge(1-R_x)R_Y`$. The zero of
+   $`x_{02}^2`$, $`x=P/(P-c)`$, lies outside the closed unit disc.
+2. $`|b\,(U+P)|\le q<1`$, so $`|u_1|\ge(1-R_x)(1-q)`$. The zero of $`x_{01}^2`$,
+   $`Y_*=c-P(b)-1/b`$, has $`|Y_*|\ge1/R_x-c_1-\bar P>A_3+c_1`$, while $`|Y|\le A_3+c`$ on the whole fibre.
+3. On the moved segment $`\operatorname{Re}Y>c`$, so $`x\notin(-\infty,0]\cup\{\infty\}`$ and the branches
+   $`\log(1/x)\pm i\pi`$ continue holomorphically.
+4. The argument $`(U+P)(T+1-b)/\big(T(1+b(U+P))\big)`$ of the second logarithm stays off $`(-\infty,0]`$:
+   its argument is less than $`\pi/2+\arcsin q+\arcsin(R_x/(T+1))\le\pi`$ in modulus.
+
+So the fibre integral $`H(b)`$ of Lemma M is holomorphic on $`|b|\le R_x`$, the form is $`b^{2\eta-1}`$ times
+it, and Lemma T2 applies to the $`c`$-chart with complex $`b`$. At Lemma Q's admissible set ($`T=1.7`$,
+$`R_Y=0.02`$, $`c_1=0.05`$, $`R_x=0.1`$, $`A_1=1.2`$, $`A_3=2.2`$, $`Y_{\max}=0.5`$) the margins, in Arb at 128
+bits, are: (Q′1) 0.1553; $`q=0.3459`$; (Q′3) 1.132; $`1/R_x-c_1-\bar P-(A_3+c_1)=6.541`$; the bound in 4 is
+1.961.
+
+*Proof.*
+- *The identities.* Substitution; checked exactly in sympy and against `_x34_integrand` (relative
+  $`10^{-15}`$ at 2000 points).
+- *1.* $`P(b)-P(0)=\big(\Phi(b)-\Phi(0)\big)/(1-b)+\Phi(0)\,b/(1-b)`$, with
+  $`\Phi(b)-\Phi(0)=2k\sqrt c\cos\vartheta'(s-1)-cb/(T+1)`$. Since $`s-1=-\big(b/(T+1)\big)/(1+s)`$ and
+  $`\operatorname{Re}s\ge\sqrt{1-R_x/(T+1)}\ge\sqrt{0.9}`$, $`|s-1|\le0.514\,R_x/(T+1)`$. So
+  $`|\Phi(b)-\Phi(0)|\le\varepsilon(c)`$, and with $`\Phi(0)=|ke+\sqrt c\,e^{i\vartheta'}|^2\le(k+\sqrt c)^2`$,
+  $`|P(b)-P(0)|\le E(c)`$. Also $`P(0)\ge(k-\sqrt c)^2`$. Now $`(k-\sqrt c)^2-c/2`$ decreases in $`c`$ and
+  $`E(c)`$ increases, so (Q′1) at $`c_1`$ gives $`\operatorname{Re}P(b)\ge c/2+R_Y`$ on $`0<c\le c_1`$. On the
+  closed unit disc of $`x`$, $`\operatorname{Re}U\ge-c/2`$: this holds on $`H`$, the joining arcs, the inner
+  lips and the small circle. On the moved segment, $`\operatorname{Re}U\ge0`$, by part 3. So
+  $`\operatorname{Re}(U+P)\ge R_Y`$. The zero of $`x_{02}^2`$ is outside the unit disc because
+  $`|P|>|P-c|`$ exactly when $`\operatorname{Re}P>c/2`$.
+- *2.* $`|P(b)|\le\big(\Phi(0)+\varepsilon\big)/(1-R_x)\le\bar P`$. On the inner fibre $`|Y|\le Y_{\max}<A_3`$.
+  On the segment $`|Y|\le\max(Y_{\max},|Y_{\rm end}|)`$, and
+  $`|Y_{\rm end}|\le A_3+c-\Phi(0)+\varepsilon\le A_3+c`$, because $`\Phi(0)\ge(k-\sqrt c)^2\ge E\ge\varepsilon`$
+  by (Q′1). So $`|U+P|\le A_3+2c_1+\bar P`$, and $`|b(U+P)|\le q`$. Then
+  $`|Y_*|\ge1/|b|-c-|P|`$, and (Q′2) gives $`1/R_x>A_3+2c_1+\bar P`$.
+- *3.* $`\operatorname{Re}Y`$ is at least the smaller of $`Y_{\max}`$ and
+  $`\operatorname{Re}Y_{\rm end}\ge A_3+c-(k+\sqrt c)^2-\varepsilon\ge c+c_1/2`$ (Q′3), and $`Y_{\max}>c_1\ge c`$.
+  $`x=1-c/Y`$ is real and $`\le0`$ only for real $`Y\in(0,c]`$.
+- *4.* At $`b=0`$ the argument is $`(U+P)(T+1)/T`$, with $`\operatorname{Re}(U+P)>0`$, on the principal branch.
+  Its argument is the sum of $`\arg(U+P)\in(-\pi/2,\pi/2)`$, $`-\arg(1+b(U+P))`$ with modulus at most
+  $`\arcsin q`$, and $`\arg(1-b/(T+1))`$ with modulus at most $`\arcsin(R_x/(T+1))`$. Each depends continuously on
+  $`b`$, and the sum stays below $`\pi`$ by (Q′2), so it never reaches the cut.
+- *Holomorphy.* On the fibre every factor of the integrand is holomorphic in $`b`$ and bounded away from 0, by
+  1 to 4. Near the inner end, the small circle and $`H`$ do not depend on $`b`$. The moved segment is affine in
+  $`\tau`$ and holomorphic in $`b`$, with $`dx=c\,dY/Y^2`$. By 3, $`\operatorname{Re}Y\ge\min(Y_{\max},c+c_1/2)\ge c_1/2`$
+  there, so $`|dx/dY|\le4c/c_1^2`$ and $`|x|=|Y-c|/|Y|`$ is bounded below. So the integrand is dominated uniformly
+  in $`|b|\le R_x`$ by a constant times $`c^{\eta-1}`$, and Lemma M applies. (A first draft bounded $`|dx/dY|`$ by
+  $`1/c`$, which gives $`c^{\eta-2}`$ and is not integrable; corrected after review.)
+  $`\blacksquare`$
+
+*Scope.*
+- The conditions are explicit. As $`R_x\to0`$, (Q′1) tends to Lemma M's fourth condition and (Q′2), (Q′3) hold
+  trivially, so for every $`T`$ at which Lemma M's conditions hold there is an admissible $`R_x>0`$. Shrinking
+  $`R_x`$ conflicts with no other condition (run 41).
+- The two reported settings fail: at $`T=0.3`$ with $`R_x=0.1`$, (Q′1) fails ($`E`$ is crude there), and at
+  $`T=10`$ the choice $`A_1=1.4`$ breaks Lemma M's third condition.
+- For weights that are not entire, item 4 also bounds the excursion of $`\operatorname{Im}L`$ on the fibre. That
+  bound is weak. Measured (internal review): $`\max|\operatorname{Im}L|=\pi+1.003`$ on the whole fibre at complex
+  $`b`$, and $`\pi+0.24`$ on the moved lips, within Proposition F's $`\pi+1.04`$. For $`z^p`$, items 1 to 3 alone
+  give holomorphy. Item 4 identifies the principal logarithm used in the code with the continued branch.
+- Redundancies: (Q′3) follows from Lemma M's third condition with $`c_1<Y_{\max}\le A_3-A_1`$; the bound on
+  $`|Y_*|`$ in 2 follows from $`|b(U+P)|\le q<1`$.
+
+*Checks (run 43; criteria fixed before the runs).* An internal review (review 44) accepted the lemma with one
+change, now made (the domination on the moved segment). It re-derived the identities, reproduced every margin in
+Arb, and found no counterexample in $`2.4\times10^6`$ samples and 625 local optimisations at the set. Its worst
+cases: $`|U+P|/R_Y\ge13.84`$, $`|b(U+P)|/q\le0.669`$, $`|\arg Z|\le1.121`$ against the bound 1.961, and
+$`\operatorname{Re}Y-c\ge0.450`$ on the moved lips.
+- 1 (identities): exact.
+- 2 (conditions, Arb): pass, with the margins above.
+- 3 (200 000 sampled points, with $`b`$ weighted to the boundary of the disc): smallest $`|U+P|/R_Y=14.05`$;
+  $`\operatorname{Re}P(b)`$ above its bound everywhere; smallest $`|Y-Y_*|=7.89`$ against the bound 6.54.
+- 4 (controls): with $`c_1=0.3`$, which breaks (Q′1), $`|U+P|/R_Y`$ goes down to 0.088, as required. But it
+  fails already at $`b=0`$: it tests Lemma M's fourth condition, not the extension to complex $`b`$. The review found
+  no violation on the actual fibre for any $`c_1`$ below Lemma M's own threshold (0.1999 at $`T=1.7`$), so the
+  complex-$`b`$ part of (Q′1) cannot be controlled this way. (Q′1) is conservative: it uses
+  $`\operatorname{Re}U\ge-c/2`$ on the whole disc, while on $`H`$, $`\operatorname{Re}U\ge-0.286c`$. The
+  registered control $`R_x=0.4`$ did not fail: no zero of $`u_1`$ meets the fibre there, because (Q′2) is
+  sufficient, not necessary. That control does not test anything. A zero first meets the moved lips at
+  $`R_x\approx0.5`$.
+- 5 (end to end): the whole fibre integral, the moved lips included, gives segment = circle over
+  $`e^{4\pi i\eta}-1`$ to $`1.1\times10^{-15}`$ at $`\eta=0.3,0.15`$ and $`p=-0.3,0.2,0.45`$, over a window of $`c`$
+  from 0.005. So the moved lips do not spoil holomorphy. This tests holomorphy only: a wrong chain or a wrong branch
+  that is still holomorphic would pass.
+  - At $`R_x=0.6`$ the construction stops: the code's guard, $`\operatorname{Re}Z\le0`$ for the second
+    logarithm's argument $`Z`$, is triggered on the moved lips.
+  - Computed through the cut anyway (post hoc), the identity fails, though weakly ($`1.4\times10^{-4}`$ and
+    $`8.3\times10^{-4}`$).
 
 **Lemma A‴ (the joins on the tube boundaries: the chain $`C_{\rm tube}`$
 of Proposition P′).** Assume the hypotheses of Proposition P′, and take
@@ -5911,8 +6062,9 @@ of the regularising cycle.
 - The faces of $`\tilde R`$, Lemma A‴'s $`C_{\rm tube}`$, $`F_0`$ and the
   faces at $`\beta=0`$ are treated in Proposition W′. Six rows of it are
   argued rather than checked. Corollary D does not use them.
-- Lemma P's hypotheses at complex base points beyond Lemma Q. They are needed in Lemma M's chart next to
-  $`(3,4)`$ (run 41).
+- Lemma P's hypotheses at complex base points beyond Lemma Q. In Lemma M's chart next to $`(3,4)`$ they are
+  Lemma Q′ (run 43). In the $`\alpha`$-chart and in part 1 of R and R′ they are stated only qualitatively
+  (review 44).
 - The identity with $`\int_K\Omega`$ beyond Lemma S′'s range. On
   $`-1<\operatorname{Re}p<1-\eta`$, what continues is
   $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$.
@@ -7402,7 +7554,7 @@ range), and $`K`$ with the keyholes of Lemma B. Then, with $`\operatorname{reg}`
     with every minimum at least 0.0063. A post hoc rerun in the weighted charts (R3b) passes 18 of 18 and 17 of 18,
     the last a tail event with no trend.
 - Weights other than $`z^p`$; the class identity of condition 2 itself; Lemma P's hypotheses at complex base points
-  beyond Lemma Q.
+  beyond Lemmas Q and Q′ (the $`\alpha`$-chart, part 1 of R and R′; review 44).
 - Proposition W′'s list of $`F_0`$'s ends omits $`E_{34}`$. $`L_{34}`$ crosses $`\beta=0`$ at
   $`\kappa=C/(1+T)`$, $`\nu=m=0`$, where both keyholes shrink, so $`\bar F_0`$ meets $`E_{34}`$ there.
   - Its strict-transform statement is still right: the removed discs keep $`|X_3|,|X_4|\gtrsim N^2`$.
@@ -8646,10 +8798,10 @@ At $`\rho=0`$, $`0<\beta<1`$, the zeros 2 and 3 coincide with $`m_2+m_3=0`$. Tha
   hyperplanes and far out, with the same counts for the present envelope. That suggests Newton's method is the
   cause, not the field; it is an inference.
 - *P3b* (registered after P3) reruns those cases, locating every zero of the real part on the line by sign
-  changes and bisection. On the six families finished so far (809 cases, including those next to
-  $`a_1=0`$, $`a_2=0`$ and $`a_3=0`$; 9 276 zeros) it finds no wrong sign and no time without a zero. The
-  smallest scaled margin, $`9\cdot10^{-14}`$, is at points sampled down to $`10^{-13}`$ from a hyperplane.
-  The families next to $`a_4=0`$ and far out are still running.
+  changes and bisection. On all eight families (1 870 cases, including those next to $`a_1=0`$,
+  $`a_2=0`$, $`a_3=0`$ and $`a_4=0`$, and 813 far out; 21 119 zeros) it finds no wrong sign and no time
+  without a zero. The smallest scaled margin, $`9\cdot10^{-14}`$, is at points sampled down to $`10^{-13}`$
+  from a hyperplane; far out it is $`1.2\cdot10^{-4}`$. So P3's failures were Newton's, as inferred.
 - *Near the plane $`\rho=0`$* (post hoc, the internal review's own check: $`0.05<\beta<0.95`$, $`|y|`$ from
   $`10^{-8}`$ to $`10^{-1}`$). The strictness $`\tau_{2,3}`$ is $`O(\rho)`$ there. Lemma H6's hypotheses hold on 11 756
   points: largest ratio $`9\cdot10^{-11}`$.
@@ -8914,7 +9066,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). The regularising cycle is constructed in that relative form through the real oriented blow-up (Proposition RB; reviewed internally twice). Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D. The review of the assembled argument (run 41): the decomposition must use tube-local corner chains at the near ends; complex base points in Lemma M's chart next to $`(3,4)`$ are not settled |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). The regularising cycle is constructed in that relative form through the real oriented blow-up (Proposition RB; reviewed internally twice). Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D. The review of the assembled argument (run 41): the decomposition must use tube-local corner chains at the near ends; complex base points in Lemma M's chart next to $`(3,4)`$ are settled by Lemma Q′ (run 43; reviewed internally). Review 44 of a restatement of the other two pieces found the proof not yet valid, and found the $`\alpha`$-chart and part 1 of R and R′ without explicit bounds |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
@@ -8932,7 +9084,8 @@ construction was reviewed, with the corrections above.
 
   Its internal review (run 41) left three pieces missing: the decomposition with tube-local corner chains,
   the target as an identity of chains, and complex base points in Lemma M's chart next to $`(3,4)`$
-  (GATE_6_PROOF section 6). With a timelike diagonal no comparison chain is constructed. Nothing is done in the capped lift of GATE_6_PROOF sections 2
+  (GATE_6_PROOF section 6). The third is closed by Lemma Q′ (run 43). For the first two, a restatement was
+  drafted; its internal review (review 44) found the proof not yet valid. With a timelike diagonal no comparison chain is constructed. Nothing is done in the capped lift of GATE_6_PROOF sections 2
   to 5 with its rim collisions and grouped meridians; in position space
   the collisions are the pinches at the collinear lines, and they are
   resolved by the blow-up, not by grouping contours. GATE_6_PROOF

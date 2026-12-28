@@ -37,7 +37,7 @@ polar divisor.
 
 At a glance:
 
-- **776 tests** and **63 worked example groups**, all passing
+- **789 tests** and **63 worked example groups**, all passing
 - Python 3.10 or later; core dependencies NumPy, SciPy, SymPy, mpmath, Matplotlib, pandas; optional JAX, python-flint, pySecDec, VTK, Pillow, Plotly, and the programs Singular and Sage for the algebraic checks
 - A desktop window, **Cusp Studio**: solver pages, a 1D-to-nD explorer, and renders through matplotlib, VTK, ParaView, Blender, SALOME and FreeCAD, and interactive Plotly pages ([docs/STUDIO.md](docs/STUDIO.md))
 - MIT licensed. No review by a specialist yet: "reviewed" in this repository means internal reviews
@@ -86,7 +86,7 @@ in the documents.
 
 | Result | Status |
 | --- | --- |
-| Explicit integration contour, all kinematic regions | Constructed; conditions verified in interval arithmetic for every light-like square |
+| Explicit integration contour, all kinematic regions | Constructed; conditions verified in interval arithmetic for every light-like square; every box rechecked with a second interval engine (Arb), with the same decisions (run 42) |
 | Regulated integral of $`z^p`$ equals the Mellin–Barnes form | Written proof, for $`\vert\operatorname{Re}p\vert`$ below the regulator |
 | Double pole equals $`4M[F]`$ for the weights $`\bar F^{(0)},\bar F^{(1)},\bar F^{(2)}`$ | Written proof, at every square where the certificate passes; the certificate is verified in interval arithmetic for every light-like square, with constants scaled with the square near the degenerate ones |
 | Cusp-local model: a light-like triangle, double pole $`\sin\pi p/(\pi p)`$ | Exact closed form |
@@ -177,7 +177,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'          # add ,render for VTK, Pillow and Plotly; ,rigorous for python-flint
 
-make test        # 776 tests, about an hour
+make test        # 789 tests, about an hour
 make examples    # 63 example groups, about three minutes
 make studio      # Cusp Studio, the desktop window
 make figures     # the figures of the Gate 6 documents, and their interactive versions
@@ -514,6 +514,7 @@ src/geocusp/                 implementation
   lorentzian_cusp.py, lorentzian_edges.py   the edge chain, all cusps and regions; the twistors of a real square
   feynman_contour.py, schwinger.py          the contour, its certificate, the regulated integral
   certificate_iv.py, scaled_limit.py        the certificate in interval arithmetic, up to the degenerate squares
+  arb_interval.py                           a second interval engine (Arb), and the box-by-box recheck
   phase_bound.py, phase_bound_iv.py         the phase of the cross-ratio on the contour, timelike diagonal
   contour_mp.py, contour_integral.py        the contour in arbitrary precision; a numerical integral over it
   rigorous.py                               Arb enclosures of the Mellin–Barnes values (optional python-flint)
@@ -536,7 +537,7 @@ src/geocusp/                 implementation
   studio/                                   Cusp Studio: pages, the n-dimensional explorer, the job runner and worker
   (others)                                  the wider campaign: matrix model, continuum, amplituhedron sampler, bridges
 examples/                    63 worked example groups (python -m examples.run_suite)
-tests/                       776 tests
+tests/                       789 tests
 docs/                        derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/                     runners for the wider campaign; make_gate6_figures.py; install_desktop_entry.py
 external/                    pysecdec, arb, sage and singular: working checks with outside packages; the rest are untested templates
@@ -577,7 +578,10 @@ external/                    pysecdec, arb, sage and singular: working checks wi
   and W′, and Lemma V). An internal review of the whole assembled argument
   (run 41) finds three pieces missing: the decomposition with the tube-local
   corner chains, the target as an identity of chains, and complex base
-  points in one chart. GATE_6_PROOF section 6 lists them.
+  points in one chart. GATE_6_PROOF section 6 lists them. The third is now
+  closed (Lemma Q′, run 43). A restatement of the first two was drafted. Its
+  internal review found the proof not yet valid, with four errors to correct,
+  and found two more charts that need explicit bounds (runs 43 and 44).
 
   That the homotopy to example 36's own tube avoids the divisors is proved
   for small $`R_r`$, the caps included; no explicit radius is needed.
