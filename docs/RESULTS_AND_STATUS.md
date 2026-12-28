@@ -56,18 +56,19 @@ boundaries:
   points (it needs $`R_y\ge R_xR_Y`$) and at complex ones, with
   $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$ (Lemma Q).
 
-Each was reviewed internally, with corrections. Still missing:
-- in the tameness of the keyhole chain, Aomoto and Kita's construction of
-  the regularising cycle, in the relative form that Corollary D uses
-  (GATE_6_GLOBAL section 7). Corollary D gives
-  $`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$ on
-  Lemma S′'s range by deforming the exponents by a monomial in the four
-  cones and the mass, and continuing back (Proposition D). The divisors
-  that the chain's closure meets are listed in Lemma B, the normal crossings
-  are checked with Singular for every $`T>0`$, and the deformation is an
-  exact linear programme. It was reviewed internally, with corrections; one
-  registered test of the review failed its ratio rule, and is kept. It does
-  not need the rows below;
+Each was reviewed internally, with corrections. The tameness of the keyhole
+chain is also given (GATE_6_GLOBAL section 7). Corollary D gives
+$`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$ on Lemma
+S′'s range by deforming the exponents by a monomial in the four cones and
+the mass, and continuing back (Propositions D and D′). The divisors that
+the chain's closure meets are listed in Lemma B, the normal crossings are
+checked with Singular for every $`T>0`$, and the deformation is an exact
+linear programme. The regularising cycle is constructed in the relative
+form this needs, through the real oriented blow-up (Proposition RB), and
+the continuation in $`p`$ uses its holomorphy in the exponents. Both were
+reviewed internally, with corrections (RB twice); one registered test of
+the first review failed its ratio rule, and is kept. None of this needs
+the rows below. Still missing:
 - by the earlier route, in the tameness of the remainder, six rows of Proposition W′ that are
   argued rather than checked, the J2 faces among them ($`F_0`$'s terms at
   $`I`$ are counted, and its corners with $`Y`$ near $`P_0`$ added). The

@@ -147,6 +147,12 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 87. Y. Yomdin, G. Comte, *Tame Geometry with Application in Smooth Analysis*, Lecture Notes in Math. 1834, Springer (2004). The Cauchy–Crofton formula and the uniform bound on the number of points cut out by affine planes in a globally subanalytic family, which give the uniform volume bound in step 5 of Proposition D (GATE_6_GLOBAL section 7).
 
+88. M. Kashiwara, P. Schapira, *Sheaves on Manifolds*, Grundlehren der mathematischen Wissenschaften 292, Springer (1990), §2.6: proper base change, used in Lemma RB1 (GATE_6_GLOBAL section 7).
+
+89. S. Łojasiewicz, *Triangulation of semi-analytic sets*, Ann. Scuola Norm. Sup. Pisa (3) 18 (1964) 449–474. With 90, the triangulations in Proposition RB.
+
+90. H. Hironaka, *Triangulations of algebraic sets*, in *Algebraic Geometry (Arcata 1974)*, Proc. Sympos. Pure Math. 29, AMS (1975) 165–185.
+
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are
 capability mappings, not tools used for the cusp calculation.

@@ -4065,9 +4065,10 @@ chain-level form.
        (reviewed internally, with corrections). Six rows of W′ are argued
        rather than checked (the J2 faces among them). Corollary D
        (GATE_6_GLOBAL) gives the tameness of $`K`$ without them, on Lemma
-       S′'s range, by deforming the exponents; it rests on Aomoto and Kita's
-       construction in a relative form (reviewed internally, with
-       corrections).
+       S′'s range, by deforming the exponents (Proposition D′), with the
+       regularising cycle constructed in the relative form it needs
+       (Proposition RB, through the real oriented blow-up). Each was
+       reviewed internally, with corrections.
        $`F_0`$'s terms at $`I`$ are counted, and its corners with $`Y`$ near
        $`P_0`$, missing at first, are added. W′ also corrects Proposition
        W's action at $`Y`$ and gives the tube functions at $`I`$.
@@ -4216,6 +4217,9 @@ stated is not well posed at the near ends (part 13, item 5). In place:
   coordinates (Lemma T3); for weights holomorphic only near the segment,
   as a compact identity at each corner (Lemma T4);
 - item 4's lift (Lemma P);
+- item 4's tameness of $`K`$ on Lemma S′'s range, continued in $`p`$
+  (Corollary D with Propositions D′ and RB, GATE_6_GLOBAL); the earlier
+  route's rows below are not needed for it;
 - the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than
   $`2\pi+4e`$ plus Proposition H's margin, as identities of periods over
   the same chains, superposed from powers (Proposition F);
@@ -4224,9 +4228,6 @@ stated is not well posed at the near ends (part 13, item 5). In place:
   4's chain-level completion use (Lemma A‴, Lemma O).
 
 Remaining:
-- for the tameness of $`K`$, Aomoto and Kita's construction of the
-  regularising cycle in the relative form of Proposition D (GATE_6_GLOBAL).
-  Corollary D no longer needs the rows below;
 - by the earlier route, in the tameness of $`\tilde R`$, six rows of Proposition W′ that are
   argued rather than checked: the J2 faces at the corner over $`x_3`$ and
   at $`E_{12}`$, part 1's lips at $`T_\infty`$, the J1 annuli at infinity,

@@ -54,8 +54,9 @@ section 6. The open steps, roughly in the order they depend on each other:
    rather than checked, the J2 faces among them. Corollary D
    (GATE_6_GLOBAL) now gives the tameness of $`K`$ without them, by
    deforming the exponents (Proposition D; reviewed internally, with
-   corrections). What remains is Aomoto and Kita's construction of the
-   regularising cycle, in the relative form it uses.
+   corrections). The regularising cycle, in the relative form it uses, is
+   constructed through the real oriented blow-up (Proposition RB, with
+   Proposition D′; reviewed internally twice, with corrections).
    $`F_0`$'s terms at $`I`$ are counted. Proposition F carries the
    decomposition, as an identity of periods over the same chains, to
    weights holomorphic on a strip wider than $`2\pi+4e`$ plus Proposition

@@ -48,6 +48,15 @@ settle that.** What it proves:
     complement (Lemma P). With them the decomposition into corner chains
     follows under two stated hypotheses.
     *the null lines* (Lemma N) and *their junctions with the cusps*.
+  - *Tameness of the keyhole chain* (Corollary D, with Propositions D′ and
+    RB). $`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$ on
+    Lemma S′'s range ($`p\notin\mathbb Z`$), by deforming the exponents
+    and continuing back, so the six rows of W′ that are argued are not
+    needed for it. The regularising cycle is constructed in the relative
+    form this needs, through the real oriented blow-up, with no circle
+    actions. Reviewed internally, with corrections (Proposition RB
+    twice); a registered corner test of the review failed its ratio rule
+    and is kept.
   - *Orientation and the sign against example 36.* Each compact torus covers
     the tube once; the near-end compact chain is $`+1`$ times example 36's
     oriented tube in the fourth homology of the complement of the four
@@ -58,14 +67,6 @@ settle that.** What it proves:
   - Lemma P's two hypotheses: the passage to the later keyholes as one
     chain, and chain-level versions of the steps proved as identities of
     integrals;
-  - the tameness of $`K`$. Corollary D (section 7) gives
-    $`\langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega`$ on
-    Lemma S′'s range ($`p\notin\mathbb Z`$) by deforming the exponents, so
-    the six rows of W′ that are argued are no longer needed for it. What is
-    left is the construction of the regularising cycle (Aomoto and Kita),
-    as in Lemma W, here in a relative form. Reviewed internally, with
-    corrections; a registered corner test of the review failed its ratio
-    rule and is kept;
   - the identification at $`\eta\ne0`$, where the tori are not twisted
     cycles.
 
@@ -5863,9 +5864,14 @@ $`\partial K=-\partial F_0`$; $`F_0`$ adds nothing (Proposition W′, part 3).
 
 The identity continues in $`p`$:
 - $`K`$ does not depend on $`p`$.
-- For fixed $`\varepsilon`$, $`\operatorname{reg}_\varepsilon K`$ depends
-  on $`p`$ only through the $`c_\lambda`$. So the left side is holomorphic
-  for $`p\notin\mathbb Z`$.
+- The left side is holomorphic for $`p\notin\mathbb Z`$, by Proposition
+  RB, property 4, with $`M_s=z^s`$. Here $`z`$ is a constant times
+  $`X_2X_4/(X_1X_3)`$, whose divisor lies in the boundary. Along the
+  divisors that $`\bar K_1`$ meets only $`T_3`$'s exponent moves
+  ($`\lambda(T_3)=-p`$), and $`\operatorname{reg}F_0=0`$ for every $`p`$
+  (property 3). The class is Lemma W's where both are defined (property
+  2 and Lemma C). An earlier version argued this through Lemma W's
+  explicit chain, whose factors $`c_\lambda`$ depend on $`p`$.
 - $`\int_{K'}\Omega`$ is holomorphic on $`-1<\operatorname{Re}p<1-\eta`$,
   by R and R′.
 
@@ -6925,6 +6931,289 @@ claimed for an individual torus term.
 - Hypothesis 5 cannot be weakened to $`\ge0`$ in this proof: a met divisor with $`\Delta\lambda=0`$ keeps its
   exponent at $`cs^*`$.
 
+**Proposition RB (the regularising cycle through the real oriented blow-up).**
+Let $`\bar X^\infty`$, $`D_j`$, $`\lambda_j`$, $`\Omega`$, $`\mathcal L`$, $`\hat Z`$, $`Z`$ be as in Proposition D:
+a compact complex orbifold of dimension $`n`$ ($`n=5`$ here), $`D=\bigcup D_j`$, $`X=\bar X^\infty\setminus D`$,
+orbifold charts $`\tilde U\to\tilde U/G`$ whose smooth covers carry a $`G`$ acting freely off $`D`$ (Lemma C, and
+for the curve of $`\tfrac12(1,1,1,1)`$ points on $`E_\infty`$, which also lies in $`D`$), and exponents
+$`\lambda_j`$ read on the covers. Let $`C`$ be a locally finite $`n`$-chain in $`X`$ with coefficients in
+$`\mathcal L`$, made of finitely many pieces that are globally subanalytic in $`\bar X^\infty`$, with
+$`\partial C\subset Z`$. As in Proposition D, $`\bar S`$ is the closure in $`\bar X^\infty`$ and $`\mathcal M`$ the
+set of divisors that $`\bar C`$ meets. Assume:
+1. $`D`$ has normal crossings (in the orbifold sense) on a neighbourhood of $`\bar C\cap D`$;
+2. $`e^{2\pi i\lambda_j}\ne1`$ for $`D_j\in\mathcal M`$;
+3. at every point of $`\overline{\partial C}\cap D`$, $`\hat Z`$ and the divisors through that point have normal
+   crossings.
+
+No absolute integrability and no circle actions are assumed. Then there is a class
+$`\operatorname{reg}C\in H_n(X,Z;\mathcal L)`$ (singular homology with local coefficients and compact supports)
+with the following properties.
+1. *Construction.* It is represented by the compact relative cycle $`\phi_t(C^\sim-\beta)`$ of steps 1–6 below,
+   for every small $`t>0`$ and every admissible choice of data, and it does not depend on those choices.
+2. *It regularises $`C`$.* Its image in $`H^{\rm lf}_n(X,Z;\mathcal L)`$ is $`[C]`$. So wherever
+   $`H_n(X,Z;\mathcal L)\to H^{\rm lf}_n(X,Z;\mathcal L)`$ is injective, it is the unique preimage of $`[C]`$; for
+   $`C=K+F_0`$ and $`Z=\emptyset`$, with Lemma C, the unique preimage of Theorem L's class.
+3. *Additivity and chains in $`Z`$.* $`\operatorname{reg}`$ is additive on chains that satisfy the hypotheses for the
+   same $`\hat Z`$ and the same local system. If $`C`$ lies in $`Z`$ and hypothesis 3 holds at every point of
+   $`\bar C\cap D`$, then $`\operatorname{reg}C=0`$. If $`C`$ is an absolute locally finite cycle, its absolute class
+   maps to its relative one under $`H_n(X;\mathcal L)\to H_n(X,Z;\mathcal L)`$.
+4. *Holomorphy.* In the setting of Proposition D ($`M_s=\prod f_i^{s_i}`$, $`\mathcal L_s`$, and $`\mathcal R`$ the
+   resonance set of the divisors in $`\mathcal M`$), if $`C`$ is natural in the local system (Proposition D,
+   hypothesis 1), then $`G(s)=\langle\operatorname{reg}C,M_s\Omega\rangle`$, with $`\operatorname{reg}C`$ built for
+   $`\mathcal L\otimes\mathcal L_s`$, is holomorphic on $`\mathbb C^n\setminus\mathcal R`$.
+5. *The convergent case.* If $`\operatorname{Re}\lambda_j>1`$ for every $`D_j\in\mathcal M`$, then $`\int_C|\Omega|<\infty`$
+   and $`\langle\operatorname{reg}C,\Omega\rangle=\int_C\Omega`$.
+
+*Proof.*
+1. *The real oriented blow-up.* In a chart of a smooth cover with $`D=\{z_1\cdots z_k=0\}`$, put
+   $`z_j=r_je^{i\theta_j}`$ for $`j\le k`$. The real oriented blow-up is
+   $`\{r\in[0,\delta)^k,\ \theta\in T^k,\ z''\}`$ with $`\pi(r,\theta,z'')=(r_1e^{i\theta_1},\dots,z'')`$.
+   - It does not depend on the local equations: replacing $`f_j`$ by $`uf_j`$, $`u`$ a unit, gives
+     $`(|u|r_j,\theta_j+\arg u,z'')`$. These transition maps extend real-analytically to $`r_j\in(-\delta,\delta)`$,
+     so the charts glue to a manifold with corners sitting in a real-analytic manifold (a collar extension), where
+     subanalytic geometry applies.
+   - $`G`$ preserves $`D`$, so it acts on the blown-up cover, and it acts freely there. If $`g\in G_x`$ fixed a
+     point $`\xi`$ over $`x\in D`$, average a field inward to all faces near $`\xi`$ over $`\langle g\rangle`$ (a
+     convex combination of inward vectors is inward, and $`g`$ permutes the faces). Its flow commutes with $`g`$, so
+     $`g`$ would fix $`\phi_t(\xi)`$, a point off $`D`$ for small $`t>0`$, which contradicts freeness there. So the
+     quotients glue to a real-analytic manifold with corners $`\pi:\tilde X\to X\cup O`$, defined over the
+     neighbourhood of hypothesis 1. (On $`\tfrac12(1,1,1,1)`$ this is visible: $`-1`$ rotates the angle of the
+     divisor's normal coordinate by $`\pi`$.)
+   - Let $`O`$ be the open neighbourhood of hypothesis 1. Globally, $`\tilde X`$ is the closure of the graph of
+     $`x\mapsto(s_j(x)/|s_j(x)|_h)_j`$ in the product of the unit circle bundles of the $`\mathcal O(D_j)`$ over
+     $`X\cup O`$ ($`s_j`$ the canonical sections, $`h`$ a $`G`$-invariant Hermitian metric; at a self-crossing of some
+     $`D_j`$, its local branches). This settles Hausdorffness.
+   - $`\pi:\tilde X\to X\cup O`$ is proper and an isomorphism over $`X`$, and $`\partial\tilde X=\pi^{-1}(D\cap O)`$. Since
+     $`\bar C\subset X\cup O`$, the closure $`C^\sim`$ below is compact. Over $`x\in D\cap O`$ the fibre is
+     $`T^{I(x)}/G_x`$, the quotient of a torus by a free action of a finite group, with $`I(x)`$ the divisors (local
+     branches) through $`x`$. Comparisons between two choices of $`O`$ use $`\tilde X`$ over $`O_1\cup O_2`$.
+   - $`\mathcal L`$ extends uniquely to a local system on $`\tilde X`$ (a local model is homotopy equivalent to its
+     interior); keep the name. For $`S\subset X`$, $`S^\sim`$ is the closure in $`\tilde X`$, also as a chain.
+
+   *Admissible data.*
+   - $`\bar W`$, a compact subanalytic neighbourhood of $`\bar C\cap D`$, inside the neighbourhood of hypothesis 1,
+     meeting only divisors with $`e^{2\pi i\lambda_j}\ne1`$. In property 4 and in Proposition D′, $`\bar W`$ is
+     chosen to meet only divisors in $`\mathcal M`$. This is possible: the other divisors are closed and miss the
+     compact set $`\bar C\cap D`$.
+   - $`N`$, an open neighbourhood of $`\overline{\partial C}\cap D`$ on which $`\hat Z`$ and $`D`$ have normal
+     crossings (an open condition; hypothesis 3). Inside it, compact subanalytic neighbourhoods
+     $`N_1\subset\operatorname{int}N_1'\subset N_1'\subset\operatorname{int}N_2\subset N_2\subset N`$ of
+     $`\overline{\partial C}\cap D`$.
+   - $`Y_K=\pi^{-1}(D\cap\bar W)`$ and $`A=\pi^{-1}(\hat Z\cap D\cap\bar W\cap N_1)`$, compact and subanalytic.
+   - One triangulation of $`C^\sim\cup Y_K`$, compatible with $`\partial\tilde X`$, the pieces of $`C`$,
+     $`(\partial C)^\sim`$ and $`A`$ (Łojasiewicz, Hironaka).
+   - A field $`V`$ as in step 5.
+
+   Chains on the triangulation (for $`C^\sim`$, $`b`$, $`\beta`$, $`\gamma`$) are simplicial, hence of finite volume.
+   Pushed chains are singular ($`\phi_t`$ is only smooth).
+2. *Vanishing on the boundary (Lemma RB1).* For every compact subanalytic $`B\subset D\cap\bar W`$,
+   $`H_q(Y_K,\pi^{-1}(B);\mathcal L)=0`$ for all $`q`$.
+   - The pair is compact and triangulable. Over $`\mathbb C`$ it suffices that
+     $`H^q(Y_K,\pi^{-1}(B);\mathcal L^\vee)=0`$, and sheaf and singular cohomology agree.
+   - $`p=\pi|_{Y_K}:Y_K\to D\cap\bar W`$ is proper. By proper base change (Kashiwara and Schapira, *Sheaves on
+     Manifolds*, §2.6), $`(R^qp_*\mathcal L^\vee)_x=H^q(\pi^{-1}(x);\mathcal L^\vee)`$.
+   - On the cover, $`\mathcal L^\vee`$ has monodromy $`e^{-2\pi i\lambda_j}\ne1`$ around the $`j`$-th circle of
+     $`T^{I(x)}`$ for each $`j\in I(x)`$, because $`\bar W`$ meets only non-resonant divisors. By Künneth
+     $`H^*(T^{I(x)};\mathcal L^\vee)=0`$. With complex coefficients, transfer for the free action of $`G_x`$ gives
+     $`H^*(T^{I(x)}/G_x;\mathcal L^\vee)=H^*(T^{I(x)};\mathcal L^\vee)^{G_x}=0`$.
+   - So $`Rp_*\mathcal L^\vee=0`$ and $`H^*(Y_K;\mathcal L^\vee)=0`$. The same argument for
+     $`\pi^{-1}(B)\to B`$, whose fibres are the same full tori, gives $`H^*(\pi^{-1}(B);\mathcal L^\vee)=0`$. The
+     exact sequence of the pair gives the claim.
+   - No normal crossings with $`\hat Z`$ enter here.
+3. *The closure and its end.* $`C^\sim`$ is a finite simplicial chain with coefficients in $`\mathcal L`$:
+   - each closed simplex $`\sigma`$ is contractible, and $`\sigma\cap X`$ is $`\sigma`$ minus some closed faces, so
+     the coefficient of $`C`$ on $`\sigma\cap X`$ extends uniquely to $`\sigma`$;
+   - $`C^\sim|_X=C`$.
+
+   Write $`\partial C^\sim=(\partial C)^\sim+b`$:
+   - $`(\partial C)^\sim`$ is the sum of the simplices of $`\partial C^\sim`$ whose interiors lie in $`X`$;
+   - $`b`$ is supported in $`C^\sim\cap\partial\tilde X\subset Y_K`$;
+   - $`\partial b=-\partial(\partial C)^\sim`$ is supported in
+     $`(\partial C)^\sim\cap\partial\tilde X\subset\pi^{-1}(\hat Z\cap D\cap\bar W\cap N_1)=A`$, since
+     $`\partial C\subset Z\subset\hat Z`$ and $`\hat Z`$ is closed.
+
+   So $`b`$ is a simplicial relative cycle of $`(Y_K,A)`$.
+4. *The chain $`\beta`$.* By Lemma RB1 with $`B=\hat Z\cap D\cap\bar W\cap N_1`$, $`H_{n-1}(Y_K,A;\mathcal L)=0`$.
+   So $`b=\partial\beta+\zeta`$, with $`\beta`$ a simplicial $`n`$-chain in $`Y_K`$ and $`\zeta`$ an
+   $`(n-1)`$-chain in $`A`$. Then $`\partial(C^\sim-\beta)=(\partial C)^\sim+\zeta`$, supported in
+   $`\pi^{-1}(\hat Z)`$.
+5. *The push-in (Lemma RB2).* There is a smooth vector field $`V`$ on $`\tilde X`$ with compact support such that,
+   in every local model of step 1, with its face coordinates $`r_j`$ (one per local branch; where $`D_j`$ has no
+   self-crossing, $`r_j`$ is $`\rho_j=|s_j|_h\circ\pi`$ times a positive smooth function):
+   - (a) $`dr_j(V)\ge0`$ on $`\{r_j=0\}`$ everywhere, and $`dr_j(V)>0`$ there at points of $`Y_K`$;
+   - (b) $`V`$ is tangent to $`\pi^{-1}(\hat Z)`$ on $`\pi^{-1}(N_1')`$;
+   - (c) $`(\partial C)^\sim\cap\operatorname{supp}V\subset\pi^{-1}(\operatorname{int}N_1)`$.
+
+   *Construction.*
+   - Cover the compact set $`Y_K\cap\pi^{-1}(N_2)`$ by finitely many local models of step 1 inside $`\pi^{-1}(N)`$
+     whose coordinates have $`\hat Z=\{z_0=0\}`$ (or that miss $`\hat Z`$).
+   - Cover the compact set $`Y_K\setminus\pi^{-1}(\operatorname{int}N_2)`$ by models disjoint from
+     $`\pi^{-1}(N_1')`$.
+   - In each model put $`V_\alpha=\sum_j\partial/\partial r_j`$ ($`\theta`$ and $`z''`$ fixed), averaged over $`G`$,
+     which permutes the faces and preserves $`\hat Z`$.
+   - Glue with a $`G`$-invariant partition of unity $`\{\rho_\alpha\}`$ with $`\sum\rho_\alpha=1`$ near $`Y_K`$,
+     supported in a neighbourhood $`U_V`$ of $`Y_K`$ chosen so small that (c) holds. This is possible because
+     $`(\partial C)^\sim\cap\partial\tilde X`$ is a compact subset of the open set $`\pi^{-1}(\operatorname{int}N_1)`$.
+     So the compact set $`(\partial C)^\sim\setminus\pi^{-1}(\operatorname{int}N_1)`$ misses $`\partial\tilde X`$.
+
+   Then:
+   - (a) holds, because the face coordinate of another model is $`r_j'=|u|r_j`$, so $`dr_j'(V_\alpha)=|u|>0`$ on
+     $`\{r_j=0\}`$, and a nonnegative combination keeps the inequalities;
+   - (b) holds, because on $`\pi^{-1}(N_1')`$ only adapted models have $`\rho_\alpha\ne0`$, and their $`V_\alpha`$
+     does not move $`z_0`$.
+
+   *The flow.* Let $`\phi_t`$ be the flow of a smooth extension of $`V`$ across the faces, for $`t\in[0,t_0]`$.
+   - It stays in $`\tilde X`$. In a local model, $`dr_j(V)\ge-Lr_j`$ ($`V`$ is Lipschitz), so along a trajectory
+     $`r_j(t)\ge r_j(t_1)e^{-L(t-t_1)}`$ while it stays in the model (Grönwall). So the set of times at which the
+     trajectory lies in $`\tilde X`$ is open as well as closed.
+   - $`\phi_t(Y_K)\subset X`$ for $`t>0`$. At $`x\in Y_K`$, every face coordinate $`r_j`$ vanishing at $`x`$ has
+     $`\dot r_j>0`$, so it is positive for small $`t>0`$, and the same bound keeps the trajectory off
+     $`\partial\tilde X`$ afterwards. The others start positive.
+   - For $`t\le t_0`$ small, points of $`\pi^{-1}(N_1)`$ stay in $`\pi^{-1}(N_1')`$ (bounded speed). For such a
+     point $`x\in\pi^{-1}(\hat Z)`$, the set of $`t`$ with $`\phi_t(x)\in\pi^{-1}(\hat Z)`$ is closed. It is also
+     open, by Grönwall in an adapted model, where $`V`$ is tangent to $`\{z_0=0\}`$, so $`|\dot z_0|\le L|z_0|`$. So
+     the flow keeps $`\pi^{-1}(\hat Z)\cap\pi^{-1}(N_1)`$ in $`\pi^{-1}(\hat Z)`$.
+   - $`\phi_t\to\mathrm{id}`$ in $`C^1`$ as $`t\to0`$, uniformly on compact sets.
+
+   *Output.* For $`0<t\le t_0`$, $`\phi_t(S)\subset Z`$ for $`S=((\partial C)^\sim\cap\operatorname{supp}V)\cup A`$,
+   and $`\phi_t`$ fixes the rest of $`(\partial C)^\sim`$, which lies in $`Z`$. So
+   $`\phi_t((\partial C)^\sim+\zeta)\subset Z`$.
+6. *Definition.* $`\operatorname{reg}_tC=\phi_t(C^\sim-\beta)`$, with the coefficients transported along
+   $`s\mapsto\phi_s(x)`$, $`s\in[0,t]`$. It is a compact singular $`n`$-chain in $`X`$ with boundary
+   $`\phi_t((\partial C)^\sim+\zeta)`$ in $`Z`$. Put $`\operatorname{reg}C=[\operatorname{reg}_tC]`$.
+7. *Independence of the choices* (property 1).
+   - *Of $`t`$.* For $`t'<t`$, the image of $`(C^\sim-\beta)\times[t',t]`$ under $`(x,s)\mapsto\phi_s(x)`$ is a
+     compact $`(n+1)`$-chain in $`X`$. Its boundary is $`\pm(\operatorname{reg}_tC-\operatorname{reg}_{t'}C)`$ plus
+     the image of $`((\partial C)^\sim+\zeta)\times[t',t]`$, which lies in $`Z`$.
+   - *Of $`\beta`$, for fixed data.* If also $`b=\partial\beta'+\zeta'`$, then $`\beta-\beta'`$ is a relative cycle
+     of $`(Y_K,A)`$. By Lemma RB1 in degree $`n`$, $`\beta-\beta'=\partial\gamma+\xi`$ with $`\xi`$ in $`A`$, and
+     $`\phi_t(\beta-\beta')=\partial\phi_t(\gamma)+\phi_t(\xi)`$ with $`\phi_t(\xi)\subset Z`$.
+   - *Of the triangulation.* Take a triangulation that refines both, with the subdivision chain map
+     $`\mathrm{Sd}`$ and an acyclic-carrier chain homotopy $`H`$, $`H(\sigma)\subset\sigma`$, between the identity
+     and $`\mathrm{Sd}`$ on singular chains. Then:
+     - $`C^\sim-\mathrm{Sd}\,C^\sim=\partial HC^\sim+H(\partial C)^\sim+Hb`$;
+     - $`\mathrm{Sd}\,b=\partial(\beta-Hb)+(\zeta-H\partial b)`$, with $`H\partial b`$ in $`A`$;
+     - so $`\beta-Hb`$ serves for the refinement (by $`\beta`$-independence, any $`\beta`$ does, as a singular chain);
+     - and $`(C^\sim-\beta)-(\mathrm{Sd}\,C^\sim-(\beta-Hb))=\partial HC^\sim+H(\partial C)^\sim`$.
+
+     The last term is carried by $`(\partial C)^\sim`$, so $`\phi_t`$ maps it into $`Z`$.
+   - *Of $`V`$ and the data $`(\bar W,N,N_1,N_1',N_2)`$.* Let data $`\mathcal D^1`$, $`\mathcal D^2`$ with fields
+     $`V_1`$, $`V_2`$ and solutions $`\beta_1`$, $`\beta_2`$ be given. Build $`V_3`$ by step 5 for:
+     - $`\bar W_3=\bar W_1\cup\bar W_2`$, which is admissible;
+     - tangency on $`\pi^{-1}(N_1'^{\,1}\cup N_1'^{\,2})`$, inside $`N_2^1\cup N_2^2\subset N^1\cup N^2`$ (a union of
+       open normal-crossings regions is one);
+     - (c) for $`N_1^1\cap N_1^2`$.
+
+     Then:
+     - For $`i=1,2`$ and $`u\in[0,1]`$, $`(1-u)V_i+uV_3`$ has (a)–(c) for $`\mathcal D^i`$: it is inward on
+       $`Y_K^i\subset Y_K^3`$, tangent on $`\pi^{-1}(N_1'^{\,i})`$, and (c) holds for $`N_1^i`$. The homotopy
+       $`(u,x)\mapsto\phi^{(1-u)V_i+uV_3}_t(x)`$, for $`t`$ small uniformly in $`u`$, keeps the boundary in $`Z`$. So
+       $`[\phi^{V_i}_t(C^\sim-\beta_i)]=[\phi^{V_3}_t(C^\sim-\beta_i)]`$.
+     - With $`V_3`$ fixed, on a common refinement (previous bullet): $`\beta_1-\beta_2`$ is a relative cycle of
+       $`(Y_K^3,A^{12})`$, with $`A^{12}=\pi^{-1}(\hat Z\cap D\cap\bar W_3\cap(N_1^1\cup N_1^2))`$. By Lemma RB1 it
+       is $`\partial\gamma+\xi`$ with $`\xi`$ in $`A^{12}`$. Since $`N_1^i\subset\operatorname{int}N_1'^{\,i}`$,
+       the flow of $`V_3`$ keeps $`A^{12}`$ in $`\pi^{-1}(\hat Z)`$ for small $`t`$, so $`\phi^{V_3}_t(\xi)\subset Z`$.
+8. *The locally finite class* (property 2). Let $`\Phi(x,s)=\phi_s(x)`$ on $`(C^\sim-\beta)\times[0,t]`$. Then
+   $`\Phi^{-1}(\partial\tilde X)=(|C^\sim-\beta|\cap\partial\tilde X)\times\{0\}`$, a subcomplex, and $`\Phi`$ is
+   proper over $`X`$. So $`P=\Phi|_{\Phi^{-1}(X)}`$ is a locally finite $`(n+1)`$-chain in $`X`$. Its locally finite
+   boundary is
+   $`\operatorname{reg}_tC-(C^\sim-\beta)|_X-\Phi\big(((\partial C)^\sim+\zeta)\times(0,t]\big)`$. Here
+   $`(C^\sim-\beta)|_X=C`$, because $`\beta\subset\partial\tilde X`$, and the last term lies in $`Z`$. So
+   $`\operatorname{reg}_tC=C`$ in $`H^{\rm lf}_n(X,Z;\mathcal L)`$.
+9. *Additivity and chains in $`Z`$* (property 3).
+   - Additivity: use common admissible data. Take $`\bar W`$ a neighbourhood of both closures' intersections with $`D`$,
+     meeting only non-resonant divisors, and $`N_1`$ a neighbourhood of both $`\overline{\partial C_i}\cap D`$ inside
+     a normal-crossings region. Then closures and solutions $`\beta`$ add. By property 1 the classes do not depend on
+     the data.
+   - Chains in $`Z`$: if $`C\subset Z`$ and hypothesis 3 holds along $`\bar C\cap D`$, take $`N_1`$ a neighbourhood of
+     $`\bar C\cap D`$, so that $`C^\sim\cap\partial\tilde X\subset A`$. Take $`\beta=0`$, $`\zeta=b`$, and (c) for
+     $`C^\sim`$ in place of $`(\partial C)^\sim`$. Then $`\operatorname{reg}_tC=\phi_t(C^\sim)\subset Z`$, which is 0
+     in $`H_n(X,Z;\mathcal L)`$.
+   - Absolute cycles: an absolute $`\beta`$ is a relative one with $`\zeta=0`$, and by property 1 any relative choice
+     gives the same relative class.
+10. *Holomorphy* (property 4). Fix the data, with $`\bar W`$ meeting only $`\mathcal M`$, and fix $`V`$ and $`t`$
+    for all $`s`$ at once.
+    - Trivialise $`\mathcal L\otimes\mathcal L_s`$ on each cell of $`Y_K`$ by a basis at a nearby interior point,
+      with a chosen branch of each $`\log f_i`$. The transport factors of the cellular complex of $`(Y_K,A)`$ are
+      then $`\exp\big(\sum_is_i\,\Delta\log f_i\big)`$ times $`s`$-independent factors, so they are entire in $`s`$.
+    - By naturality (Proposition D, hypothesis 1), the coefficients of $`C`$ are the branches of $`M_s`$ fixed by the
+      same choice of $`\log f_i`$ on each simplex. So they are entire in $`s`$ (never meromorphic, unlike the
+      $`c_\lambda`$), and so are those of $`C^\sim`$ and $`b(s)`$.
+    - For $`s\notin\mathcal R`$, the exponents $`\lambda_j+\Delta\lambda_j(s)`$ of the divisors meeting $`\bar W`$
+      (all in $`\mathcal M`$) are non-resonant, so the complex is exact (Lemma RB1). Its ranks are then fixed by the
+      dimensions, from the top down, hence constant on $`\mathbb C^n\setminus\mathcal R`$.
+    - Near each $`s_0\notin\mathcal R`$, a maximal minor of the degree-$`n`$ differential that does not vanish at
+      $`s_0`$ gives, by Cramer's rule, a holomorphic $`\beta(s)`$ with $`b(s)-\partial\beta(s)`$ in $`A`$.
+    - $`G(s)=\int_{\phi_t(C^\sim-\beta(s))}M_s\Omega`$ integrates, over fixed compact chains in $`X`$ (where
+      $`M_s`$ has no poles), a form and coefficients that are holomorphic in $`s`$, locally uniformly on those chains.
+      So $`G`$ is holomorphic near $`s_0`$.
+    - By step 7 ($`\beta`$-independence at fixed data) it does not depend on the local choice, so these local
+      functions are one holomorphic function on $`\mathbb C^n\setminus\mathcal R`$.
+11. *The convergent case* (property 5).
+    - Near a point of $`Y_K`$ over $`D_I`$, in the coordinates of step 1 on a cover,
+      $`\Omega=\prod_{j\in I}f_j^{\lambda_j-1}H\,df_I\wedge dg`$ with $`H`$ holomorphic (Lemma W). Also
+      $`f_j^{\lambda_j-1}df_j=r_j^{\lambda_j-1}e^{i\lambda_j\theta_j}(dr_j+ir_j\,d\theta_j)`$, and
+      $`e^{i\lambda_j\theta_j}`$ is bounded on the local sheets where the branch is fixed.
+    - Every coefficient of $`\pi^*\Omega`$ carries $`\prod_{j\in I}r_j^{\lambda_j-1}`$, whose modulus
+      $`\prod r_j^{\operatorname{Re}\lambda_j-1}`$ tends to 0 wherever some $`r_j\to0`$, corners included. So
+      $`\pi^*\Omega`$, with the branches fixed by the coefficients, extends to a continuous twisted form $`\omega`$ on
+      a neighbourhood of $`Y_K`$ in $`\tilde X`$, equal to 0 on $`\partial\tilde X`$ there.
+    - Compact subanalytic sets of dimension $`n`$ have finite $`n`$-volume (Yomdin and Comte, as in Proposition D,
+      step 5), and $`C^\sim\cap\partial\tilde X`$ has dimension at most $`n-1`$. So $`\int_C|\Omega|<\infty`$.
+    - Since $`\phi_t\to\mathrm{id}`$ in $`C^1`$, and $`\omega`$ is uniformly continuous on a compact neighbourhood of
+      $`C^\sim\cup\beta`$:
+      - $`\int_{\phi_t(C^\sim)}\Omega=\int_{C^\sim}\phi_t^*\omega\to\int_{C^\sim}\omega=\int_C\Omega`$;
+      - $`\int_{\phi_t(\beta)}\Omega=\int_\beta\phi_t^*\omega\to\int_\beta\omega=0`$, with $`\beta`$ simplicial.
+    - The period of $`\operatorname{reg}_tC`$ does not depend on $`t`$ (step 7), so it equals the limit,
+      $`\int_C\Omega`$. $`\blacksquare`$
+
+*Remarks.*
+- Lemma RB1 is where non-resonance enters, through the fibres of $`\partial\tilde X\to D`$ only. It is the
+  computation behind Lemma C's vanishing of the stalks of $`Rj_*\mathcal L`$, since $`Rj_*=R\pi_*\circ R\iota_*`$
+  for $`X\overset{\iota}{\hookrightarrow}\tilde X\overset{\pi}{\to}\bar X^\infty`$. The absolute construction is
+  standard. The relative version, with $`\hat Z`$ transverse to $`D`$, is proved here.
+- Lemma W's circle actions are replaced by one inward vector field, which needs no compatibility between charts: a
+  convex combination of inward vectors is inward. Lemma W's torus terms are replaced by the single term
+  $`\int_{\phi_t(\beta)}\Omega`$, which tends to 0 when the exponents exceed 1.
+- Nothing else about Lemma W is used or changed. The earlier route (Proposition W and its face table) still uses
+  Lemma W's explicit chain.
+
+**Proposition D′ (Proposition D with the regularisation of Proposition RB).** Assume hypotheses 1–3 and 5 of
+Proposition D, and hypotheses 1 and 3 of Proposition RB in place of Proposition D's hypothesis 4 (normal crossings of
+$`D`$ near $`\bar C\cap D`$, and of $`\hat Z`$ and the divisors at the points of $`\overline{\partial C}\cap D`$; no
+circle actions). Then $`\langle\operatorname{reg}C,\Omega\rangle=\int_C\Omega`$, with $`\operatorname{reg}C`$ the
+class of Proposition RB.
+
+*Proof.* Steps 2 and 3 of Proposition D are unchanged: $`F(s)=\int_CM_s\Omega`$ is holomorphic on $`U`$ and
+continuous on bounded subsets of $`\bar U`$. By Proposition RB, property 4 (with $`\bar W`$ meeting only
+$`\mathcal M`$), $`G(s)`$ is holomorphic on $`\mathbb C^n\setminus\mathcal R`$.
+
+Take $`s\notin\mathcal R`$ with $`\operatorname{Re}(\lambda_j+\Delta\lambda_j(s))>1`$ for every $`D_j\in\mathcal M`$. Such
+$`s`$ form an open set: $`cs^*`$ plus a small ball, for $`c`$ large, minus $`\mathcal R`$. For them, property 5 applied
+to $`M_s\Omega`$ gives $`G(s)=F(s)`$. The poles of $`M_s`$ on divisors outside $`\mathcal M`$ do not enter, because
+$`\bar W`$ misses them.
+
+Steps 6 and 7 of Proposition D then give $`G=F`$ on $`U\setminus\mathcal R`$ and $`G(0)=F(0)`$. $`\blacksquare`$
+
+*Checks of Proposition RB* (run 38; criteria fixed before the run, failures kept;
+`geocusp.blowup_regularisation` and `tests/test_blowup_regularisation.py` repeat them). The recipe of steps 1–6, run
+literally on two examples, with $`\beta`$ found from the cellular boundary with transport factors:
+- *RB-1.* $`X=\mathbb C\setminus\{0,1\}`$, $`\Omega=x^{a-1}(1-x)^{b-1}dx`$, $`C=(0,1)`$. The period of the pushed
+  chain equals $`\Gamma(a)\Gamma(b)/\Gamma(a+b)`$ to $`10^{-9}`$ at three points with negative exponents and two
+  $`\varepsilon`$: 6 of 6, errors at most $`5\cdot10^{-13}`$. At $`a=1`$ (trivial monodromy) $`\partial\beta=b`$ has
+  no solution, as it must (relative residual 0.29).
+- *RB-2a.* $`C=\{x,y>0,\ x+y<\tfrac12\}`$, $`\hat Z=\{x+y=\tfrac12\}`$. The relative twisted homology of the boundary
+  skeleton (two cylinders and the corner torus, relative to the circles over the points of $`\hat Z`$) vanishes in
+  every degree at three points (Lemma RB1). At $`a=1`$ it is $`(0,1,1)`$: detected, as it must be.
+- *RB-2b.* The relative period of the pushed chain equals $`B(a,b)\,B_{1/2}(a+b,c)`$, the analytic continuation, to
+  $`10^{-7}`$ at three points and two $`\varepsilon`$: 6 of 6, errors $`2\cdot10^{-10}`$ to $`8\cdot10^{-9}`$.
+- Before the first run the step of the numerical Jacobians was changed from $`10^{-12}`$ to $`10^{-7}`$ and
+  Gauss–Legendre quadrature was switched on; no result had been seen. Not tested numerically: orbifold quotients,
+  points of $`A`$ where $`\hat Z`$ meets several divisors, the independence of the data, the holomorphy in $`s`$.
+- *Internal review* (two rounds, local). The first found two gaps, both fixed: the comparison of two sets of data
+  (now through a third field, step 7), and the choice of $`\bar W`$, which broke additivity for $`K_1+K_2`$ (now
+  $`\bar W`$ meets only non-resonant divisors). The second confirmed the fixes and the continuation in $`p`$.
+
 **Lemma B (the ends of $`K`$'s first edge piece).** Spacelike diagonals, $`0<\eta<\tfrac12`$, $`T>0`$. Let $`K_1`$
 be $`K`$ restricted to $`0<\beta<1`$, over real base points $`(\beta,\kappa,\nu,m)`$ with $`m>0`$, with the
 keyholes of Lemma S′ fixed as follows:
@@ -7025,54 +7314,71 @@ $`\{m=0\}`$: Theorem L's strict separation for $`m>0`$.
 
 **Corollary D (tameness of $`K+F_0`$, without the face table).** Spacelike diagonals, $`0<\eta<\tfrac12`$, $`T>0`$,
 the weight $`z^p`$ with $`p\notin\mathbb Z`$ and $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$ (Lemma S′'s
-range), and $`K`$ with the keyholes of Lemma B. Then
+range), and $`K`$ with the keyholes of Lemma B. Then, with $`\operatorname{reg}`$ the class of Proposition RB,
 
 ```math
 \langle\operatorname{reg}(K+F_0),\Omega\rangle=\int_K\Omega .
 ```
 
 *Proof.*
-1. $`\operatorname{reg}_\varepsilon(K+F_0)=\operatorname{reg}_\varepsilon K_1+\operatorname{reg}_\varepsilon K_2+\operatorname{reg}_\varepsilon F_0`$.
-   The actions are chosen once near each boundary point, and preserve $`\hat Z`$ near the closures of
-   $`\partial K_1`$, $`\partial K_2`$ and $`F_0`$. This is possible, because those closures meet the boundary only
-   at points where $`\hat Z`$ and the divisors through them have normal crossings:
-   - $`\partial K_i`$: Lemma B, part 2.
-   - $`F_0`$: Proposition W′, part 1, lists its ends, and no face meets the strict transforms of $`T_1`$, $`T_2`$,
-     $`T_4`$; this lifts to $`\bar X^\infty`$. $`\bar F_0`$ keeps away from the cusps (discs of radius at least
-     $`\theta_1`$ about $`\alpha_3\to0`$ and $`\alpha_4\to-1`$ are removed), from $`\hat T_\infty`$ (by real type,
-     $`1+d_1^2+u_1^2\ge1`$) and from $`B=-T`$ (the disc about $`\alpha_4`$ is removed).
-   - Normal crossings there: D5 at $`E_\infty`$, $`E_{12}`$ and $`\hat I`$; D10 at $`E_{34}`$.
-   - For every $`T>0`$: D13 (the arrangement without $`X_4`$, which does not involve $`T`$, has its bad locus on
-     $`\hat T_1\cap\hat T_2`$ or at $`\alpha\in\{0,-1\}`$), together with the form of $`E_{34}`$ for general $`T`$:
-     $`X_3=(1-\beta)\tilde b-Q`$, $`X_4=-(T+\beta)\tilde b-Q`$ with $`\tilde b=b/(1+T)`$.
+1. *Proposition RB applies to $`K_1`$, $`K_2`$ and $`F_0`$, with the same $`\hat Z`$.*
+   - *Subanalytic pieces.* $`K_1`$ is semialgebraic (Lemma B), and $`K_2`$ is its image under Lemma O. $`F_0`$ is
+     semialgebraic too: $`F_0=H\times(D_{0+}-D_{0-})`$ over $`\{\beta=0\}`$, with the keyholes of Lemma B, of radius
+     $`r_b=D_b/2`$, where $`D_b`$ is a minimum of semialgebraic functions.
+   - *Normal crossings of the boundary* near the closures: Lemma C away from $`E_\infty`$, and D5 on $`E_\infty`$
+     (generic, at $`P_0`$ and at $`I`$), in the coordinates of the smooth orbifold covers.
+   - *Normal crossings with $`\hat Z`$.* The closures of $`\partial K_1`$, $`\partial K_2`$ and $`F_0`$ meet the
+     boundary only at points where $`\hat Z`$ and the divisors through them have normal crossings:
+     - $`\partial K_i`$: Lemma B, part 2.
+     - $`F_0`$: Proposition W′, part 1, lists its ends, and no face meets the strict transforms of $`T_1`$, $`T_2`$,
+       $`T_4`$; this lifts to $`\bar X^\infty`$. $`\bar F_0`$ keeps away from the cusps (discs of radius at least
+       $`\theta_1`$ about $`\alpha_3\to0`$ and $`\alpha_4\to-1`$ are removed), from $`\hat T_\infty`$ (by real type,
+       $`1+d_1^2+u_1^2\ge1`$) and from $`B=-T`$ (the disc about $`\alpha_4`$ is removed).
+       It also meets $`E_{34}`$, where $`L_{34}`$ crosses $`\beta=0`$ (see "What it does not settle").
+     - Normal crossings there: D5 at $`E_\infty`$, $`E_{12}`$, $`\hat I`$ and $`Y`$ (D5's factors include $`m`$);
+       D10 at $`E_{34}`$.
+     - For every $`T>0`$: D13 (the arrangement without $`X_4`$, which does not involve $`T`$, has its bad locus on
+       $`\hat T_1\cap\hat T_2`$ or at $`\alpha\in\{0,-1\}`$), together with the form of $`E_{34}`$ for general $`T`$:
+       $`X_3=(1-\beta)\tilde b-Q`$, $`X_4=-(T+\beta)\tilde b-Q`$ with $`\tilde b=b/(1+T)`$.
+   - *The same $`\hat Z`$.* Lemma O gives $`\beta'=-\beta/T`$, so it maps $`\hat Z`$ to itself, and
+     $`\partial K_2\subset Z`$.
+   - *Non-resonance.* With $`p\notin\mathbb Z`$ every divisor is non-resonant (Lemma C, and
+     $`\lambda(E_\infty)=4-2\eta`$), so common data for the three chains are admissible.
 
-   $`F_0`$ lies in $`Z`$, so $`\operatorname{reg}_\varepsilon F_0`$ does too, and its period is 0.
-2. Proposition D applies to $`K_1`$ with $`M_s=X_1^{s_1}X_2^{s_2}X_3^{s_3}X_4^{s_4}m^{s_m}`$:
+   By property 3, $`\operatorname{reg}(K+F_0)=\operatorname{reg}K_1+\operatorname{reg}K_2`$ in
+   $`H_5(X,Z;\mathcal L)`$, and $`\operatorname{reg}F_0=0`$, since $`F_0`$ lies in $`Z`$.
+2. Proposition D′ applies to $`K_1`$ with $`M_s=X_1^{s_1}X_2^{s_2}X_3^{s_3}X_4^{s_4}m^{s_m}`$:
    - $`K_1`$ is natural in the local system (Theorem L), globally subanalytic (Lemma B), and has
      $`\partial K_1\subset Z`$;
    - it is absolutely integrable (Lemma S′);
    - its met divisors (Lemma B) have $`\lambda\in\{2\eta,4-2\eta,-p\}`$, none an integer;
    - $`s^*=(-3,0,4,-7,8)`$ raises them all by at least 2 (D9).
+   - the normal crossings are those of step 1.
 
    The poles of $`M_{s^*}`$ lie only on divisors that $`\bar K_1`$ does not meet: $`\hat T_1`$, $`\hat T_4`$,
-   $`\hat T_\infty`$, $`E_{x_1}`$, $`E_{x_4}`$, $`E_{14}`$. So $`\langle\operatorname{reg}K_1,\Omega\rangle=\int_{K_1}\Omega`$.
+   $`\hat T_\infty`$, $`E_{x_1}`$, $`E_{x_4}`$, $`E_{14}`$.
+   With $`\bar W`$ chosen to meet only the divisors that $`\bar K_1`$ meets,
+   $`\langle\operatorname{reg}K_1,\Omega\rangle=\int_{K_1}\Omega`$. By property 1 this is the class in step 1's sum.
 3. The second piece follows by Lemma O, with $`s^{*\prime}=(0,-3,-7,4,8)`$ and $`\lambda(T_4)=p`$. Summing the two
-   pieces gives the corollary. $`\blacksquare`$
+   pieces gives the identity in $`H_5(X,Z;\mathcal L)`$. $`K+F_0`$ is an absolute cycle ($`\partial K=-\partial F_0`$).
+   By property 2 and Lemma C its absolute class is the unique regularisation of Theorem L's class, and by property 3
+   it maps to the relative one, whose period is the same, since $`\Omega`$ restricts to 0 on $`Z`$. $`\blacksquare`$
 
 *What it settles.*
 - The tameness of $`K`$ on Lemma S′'s range ($`p\ne0`$), which the status list gave as "reduced by Lemma P to that
   of $`\tilde R`$".
   - It needs neither that reduction, nor Proposition W′'s table (six rows argued), nor Proposition W's torus
-    estimates.
+    estimates, nor Lemma W's circle actions: the regularising cycle is Proposition RB's.
   - Nothing in it needs a torus term to be small on its own.
 - With Lemma P's decomposition and Proposition F's region-by-region identity
   ($`\int_K\Omega=\int_{K'}\Omega=\sum_cP(\tilde A_c)+\int_{\tilde R}\Omega`$ on Lemma S′'s range), the period of
   $`\operatorname{reg}\tilde R`$ is $`\int_{\tilde R}\Omega`$ there. So $`\tilde R`$ is tame as a sum, again
-  without the face table. The existing corollary's continuation in $`p`$ then applies unchanged.
+  without the face table. The existing corollary's continuation in $`p`$ then applies, through Proposition RB,
+  property 4.
 
 *What it does not settle.*
-- Lemma W's construction of the regularising cycle (Aomoto and Kita), used here in the relative form of step 1. It
-  is on the same footing as in Lemma W.
+- That the charts of D5, D10 and D13 cover every point that step 1 needs is as in run 34; Proposition RB adds no
+  check of its own. The earlier route (Proposition W and its face table) still uses Lemma W's explicit chain.
 - Lemma B is proved by inequalities and exact identities. The numerical checks are consistency checks:
   - D12 sampled $`E_{34}`$, $`E_{23}`$ and $`E_\infty`$.
   - The internal review sampled the corners at $`x_2`$ and $`x_3`$ (R3), and $`E_{12}`$, $`P_0`$, $`x_1`$ (R5).
@@ -8258,7 +8564,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). It rests on Aomoto and Kita's construction, in a relative form. Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). The regularising cycle is constructed in that relative form through the real oriented blow-up (Proposition RB; reviewed internally twice). Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the
@@ -8391,6 +8697,8 @@ PYTHONPATH=src python -m geocusp.solver lift                           # Lemma P
 PYTHONPATH=src python -m geocusp.solver boundary                       # Lemma C (needs Singular)
 PYTHONPATH=src python -m geocusp.chain_tameness all                    # Lemma B, Proposition D, Corollary D (Singular for D10, D13)
 PYTHONPATH=src pytest -q tests/test_chain_tameness.py                  # about half a minute
+PYTHONPATH=src python -m geocusp.blowup_regularisation all             # Proposition RB, run 38 (rb2b about 40 minutes)
+PYTHONPATH=src pytest -q tests/test_blowup_regularisation.py           # under half a minute
 PYTHONPATH=src python -m geocusp.solver basis                          # the twisted cohomology in Baikov variables
 PYTHONPATH=src python -m geocusp.solver basis --fast --frame          # the Baikov frame (GATE_6_PROOF)
 PYTHONPATH=src python scripts/make_gate6_figures.py --html             # the figures, with interactive versions
