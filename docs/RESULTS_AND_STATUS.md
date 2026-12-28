@@ -169,9 +169,12 @@ $`z_1z_2\,z^pw`$ do imply the class identity of condition 2, under one
 hypothesis on the tube families: that their near and far sums are
 holomorphic families of compact cycles whose values at $`\eta=0`$ are the
 corner-torus sums (GATE_6_PROOF, part 13, Theorem C; reviewed internally).
-That hypothesis is open, and the chain-level form is still missing. Without
-it, the leading coefficient of the class is still fixed wherever
-$`\dim H^4(0)=5`$, so at the points of part 16.
+That hypothesis is open, and as stated it is not well posed at the near
+ends: the tails of the near-end chains meet the far propagator's divisor
+(GATE_6_PROOF, part 13, item 5). The chain-level form is still missing.
+Without the hypothesis, the leading coefficient of the class is fixed
+wherever $`\dim H^4(0)=5`$, so at the points of part 16 (Proposition T\*,
+reviewed internally).
 
 With a timelike diagonal, one edge piece is not treated as a chain. The
 ledger is in GATE_6_PROOF section 6.

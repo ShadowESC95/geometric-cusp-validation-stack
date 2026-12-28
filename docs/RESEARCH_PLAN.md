@@ -114,8 +114,10 @@ adds no condition there: modulo $`z^{p+1}w`$, $`v_p`$ and the torsion it
 is a nonzero multiple of a form on which both sides vanish. With the
 hard-region cycle as the third direction, these double poles imply the
 class identity of condition 2, under one hypothesis on the tube families
-(GATE_6_PROOF, part 13, Theorem C). That hypothesis, and the chain-level
-form, remain.
+(GATE_6_PROOF, part 13, Theorem C). That hypothesis is open, and as stated
+it is not well posed at the near ends (part 13, item 5). Where
+$`\dim H^4(0)=5`$ the leading coefficient of the class identity holds
+without it (Proposition T\*). The chain-level form remains.
 
 Every new step is prototyped outside the repository first, with its pass
 criteria written down before it is run (see

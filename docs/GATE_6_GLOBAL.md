@@ -4648,7 +4648,9 @@ Then, as locally finite chains in $`X'`$,
 
 - $`\tilde A_c`$ is the lift of the regularised local chain at the corner
   $`c`$ (that of Theorem T at a near end, of Proposition T″ at a far end).
-  It is closed. Its period is
+  It is closed. (For the full integrand, the near-end chain's tails meet
+  $`x_{04}^2=0`$: see the first constraint above and GATE_6_PROOF part 13,
+  item 5.) Its period is
   - $`P_c/(e^{2\pi i\eta}-1)^2`$ at a near end;
   - $`(P^{(1)}_c+P^{(2)}_c)/((e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1))`$ at a
     far end;

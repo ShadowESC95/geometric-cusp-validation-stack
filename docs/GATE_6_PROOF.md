@@ -67,9 +67,12 @@ diagonals"). In short:
 - in twisted homology of the Baikov space the target of section 6 holds
   as a statement about classes, for the weight $`z^p`$, under one
   hypothesis on the tube families (section 6, *The Baikov frame*, part 13,
-  Theorem C); the hypothesis is open. Without it the leading coefficient
-  is fixed where $`\dim H^4(0)=5`$, which part 16 proves at three points
-  and, at $`t/s=3`$ and $`2`$, for all but finitely many $`p`$ modulo 1.
+  Theorem C); the hypothesis is open, and as stated it is not well posed
+  at the near ends, whose tail chains meet the far propagator's divisor
+  (run 37). Without it the leading coefficient is fixed where
+  $`\dim H^4(0)=5`$ (part 13, Proposition T\*), which part 16 proves at
+  three points and, at $`t/s=3`$ and $`2`$, for all but finitely many $`p`$
+  modulo 1.
 
 With a timelike diagonal it is not supplied. So condition 2 remains
 open as stated. Condition 1 concerns the capped lift of sections 2 to 5,
@@ -558,7 +561,8 @@ each run).
    - Hence the reduced chains of Lemma P are locally finite twisted chains
      in $`U_B=\{G\prod_iz_i\ne0\}`$ with the Baikov local system. These
      are $`K`$'s reduced keyholes, the regularised corner chains and the
-     pieces of $`\tilde R`$. Lemma P's lift (attach the transverse segment)
+     pieces of $`\tilde R`$ (the corner chains with their tails only for
+     the model integrand: item 2, amendment). Lemma P's lift (attach the transverse segment)
      carries their Baikov periods to the periods in $`X'`$, times $`c_\eta`$
      and a constant independent of the weight. So $`\pi_*K`$, the
      position-space chain, is the lift of a Baikov chain (Theorem L). The
@@ -581,6 +585,15 @@ each run).
    $`T_c(\eta)=(e^{2\pi i\eta}-1)^2\tilde A_c`$ at a near end (at a far end
    $`(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)\tilde A_c`$) is one.
    - It is closed, because $`\tilde A_c`$ is (Lemma P).
+     - *Amended (run 37; part 13, item 5).* For the full integrand this
+       holds only on the compact piece $`S_R\times S_R\times\ell`$: on the
+       tails the far propagator $`x_{04}^2`$ vanishes on a real
+       2-dimensional set (GATE_6_GLOBAL, "First constraint"). So at a near
+       end $`\tilde A_c`$ with its tails is not a twisted chain in $`U_B`$,
+       and this item's statements that it is closed and a locally finite
+       cycle hold for the model integrand (far propagator frozen) only. The
+       far ends were not checked. Part 13's Proposition T\* does not use
+       these families.
    - At a near end, by Theorem T (Proposition T′ for the full integrand),
      it is the torus plus $`e^{2\pi i\eta}-1`$ times locally finite chains,
      so it equals the torus at $`\eta=0`$. At a far end (Proposition T″)
@@ -1309,7 +1322,8 @@ each run).
        The window shows independence only modulo its own relations; more
        relations could add dependences.
      - Part 13 proves the duality under the tube hypothesis (T), with the
-       hard-region cycle as the third direction.
+       hard-region cycle as the third direction, and, where
+       $`\dim H^4(0)=5`$, without it (Proposition T\*).
    - *What the class identity requires in this frame.* Condition 2 as a
      class identity means
      $`[\Sigma]=\sum_c T_c(\eta)/(e^{2\pi i\eta}-1)^2+(\text{far ends})+R`$
@@ -1634,7 +1648,8 @@ each run).
       - Anything beyond the double pole. The simple poles carry the
         remainder $`R`$, which this frame does not constrain. Part 13 shows
         that the class identity needs nothing beyond the double pole, under
-        the tube hypothesis (T).
+        the tube hypothesis (T), or, where $`\dim H^4(0)=5`$, without it
+        (Proposition T\*).
       - A proof of condition 2.
     - *Checks.* Criteria were fixed before runs 18, 19 and 20.
       - The test runs `third_direction_check` with the window at $`N=3`$ and
@@ -2309,10 +2324,14 @@ each run).
            could contribute at $`\eta=0`$, as they do for a single torus on
            $`\tau_a`$ (part 9).
          - Its first clause, membership in $`\Lambda`$, is not proved.
+         - As stated, (T) is not well posed at the near ends: the tails of
+           $`\tilde A_c`$ meet $`z_4=0`$ (item 5, run 37).
          - The regularisation from locally finite to compact assumes
            non-resonance on a compactification of $`U_B`$ for small
-           $`\eta\ne0`$; Lemma C is for position space.
-       - *Without (T), if $`\dim H^4(0)=5`$.*
+           $`\eta\ne0`$; Lemma C is for position space. That
+           non-resonance holds (item 5, *Checks*).
+       - *Without (T), if $`\dim H^4(0)=5`$* (proved as Proposition T\*,
+         item 5).
          - Then $`\Lambda/\eta\Lambda`$ is the common kernel of $`\tau_1`$
            and $`\tau_2`$, which contains the torus sums.
          - The same argument then shows that the leading coefficient of
@@ -2333,7 +2352,7 @@ each run).
        - The double poles carry the whole proof. The simple poles of $`[R]`$
          are not constrained, as the target allows.
        - *What it does not settle.*
-         - (T).
+         - (T); as stated it is not well posed at the near ends (item 5).
          - The chain-level form of condition 2 (the ledger below).
          - The exact dimension at $`\eta=0`$ in general: at least 5 and at
            most 20 (part 15). It is 5 at three points and, at $`t/s=3`$ and
@@ -2396,6 +2415,223 @@ each run).
         $`[-3,3]^4`$ (the derivative relations written at level 0), exactly
         over $`\mathbb Q`$, at two points: zero on every one. The control was
         nonzero on 2140.
+
+    5. **Proposition T\* (the torus sums lift; Theorem C without (T)).**
+       This proves the remark "Without (T), if $`\dim H^4(0)=5`$" after
+       Theorem C and part 16's "What it gives", and reads that remark as
+       Theorem C's conclusion for any lifts of the torus sums, so that the
+       families of (T) are not needed. What is new is the proof: the
+       dimension count, the descent of the tori, and their antisymmetry
+       under $`g`$.
+
+       *Statement.* Let $`(s,t)`$ be spacelike, $`p\notin\mathbb Z`$ and
+       $`\dim H^4(0)=5`$. Then $`v_{p-1},v_p,\tau_1,\tau_2,\Phi_0`$ restrict at
+       $`\eta=0`$ to a basis of $`H^4(0)`$ (Proposition Φ). Put
+       $`S_{\rm near}=N+gN`$ and $`S_{\rm far}=F_1+F_2+gF_1+gF_2`$, the torus
+       sums of part 9 as classes of $`H_4(0)`$ (part 9: the odd cycles on the
+       double cover descend).
+       1. The image of $`\Lambda/\eta\Lambda`$ in $`H_4(0)`$ is the common
+          kernel of $`\tau_1`$ and $`\tau_2`$.
+       2. $`S_{\rm near}`$ and $`S_{\rm far}`$ lie in it. So there are
+          $`\gamma_{\rm near},\gamma_{\rm far}\in\Lambda`$ with
+          $`\gamma_{\rm near}(0)=S_{\rm near}`$ and
+          $`\gamma_{\rm far}(0)=S_{\rm far}`$.
+       3. Any two such lifts differ by an element of $`\eta\Lambda`$. So
+
+          ```math
+          \mathcal T=\frac{\gamma_{\rm near}}{(e^{2\pi i\eta}-1)^2}+\frac{\gamma_{\rm far}}{(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)}
+          ```
+
+          is well defined modulo $`\eta^{-1}\Lambda`$, and on every
+          $`\eta`$-independent algebraic form
+          $`D_{\mathcal T}(F)=\big(\langle S_{\rm near},F\rangle+\tfrac12\langle S_{\rm far},F\rangle\big)/(2\pi i)^2`$.
+       4. (*Theorem C′*.) Let $`\kappa`$ be fixed by
+          $`D_\Sigma(z^pw)=\kappa D_{\mathcal T}(z^pw)`$. Then
+          $`[\Sigma]-\kappa\mathcal T\in\eta^{-1}\Lambda`$. Equivalently, in
+          $`H_4(0)`$,
+
+          ```math
+          (\eta^2[\Sigma])(0)=\kappa\,(2\pi i)^{-2}\big(N+gN+\tfrac12(F_1+F_2+gF_1+gF_2)\big).
+          ```
+
+          In the normalisation of section 6, $`\kappa=1`$.
+
+       *Proof.*
+       1. - $`\Lambda`$ is free of rank 3 and
+            $`\Lambda/\eta\Lambda\to H_4(0)`$ is injective (Lemma L: universal
+            coefficients for the finite free complex over the discrete
+            valuation ring $`\mathcal O`$). Directly: $`C_5=0`$, so
+            $`\Lambda=\ker d_4\subset C_4`$; if $`\eta c\in\ker d_4`$ then
+            $`d_4c=0`$, since $`C_3`$ is torsion-free. So $`\Lambda`$ is
+            saturated in $`C_4`$. The image has dimension 3.
+          - $`\tau_a=\nabla_\eta\xi_a/(2\eta c_a)`$, with $`\xi_a`$ regular on
+            $`U_B`$, $`c_a\ne0`$, and $`\tau_a=\sigma_az^{p+1}w`$ independent of
+            $`\eta`$ (part 7). For $`\gamma\in\Lambda`$,
+            $`\langle\gamma,\tau_a\rangle\in\mathcal O`$, and for
+            $`0<|\eta|<\varepsilon`$ it is
+            $`\langle\gamma(\eta),\nabla_\eta\xi_a\rangle/(2\eta c_a)=0`$ by
+            Stokes on a compact twisted cycle. So it vanishes identically, and
+            $`\langle\gamma(0),\tau_a\rangle=0`$: the image lies in the common
+            kernel.
+          - $`\tau_1`$ and $`\tau_2`$ are independent in $`H^4(0)`$, and the
+            pairing $`H_4(0)\times H^4(0)\to\mathbb C`$ is perfect (Deligne's
+            comparison for the regular singular connection
+            $`d+d\log u_0`$, and universal coefficients over $`\mathbb C`$). So
+            the common kernel has dimension $`5-2=3`$, and the inclusion is an
+            equality.
+       2. - Here $`gX=g_*X`$, with the pushed-forward orientation and branch.
+            $`g`$ is the rotation by $`\pi`$ in the plane of the two diagonals.
+            That plane is spacelike, so $`g`$ is proper and orthochronous. It
+            fixes the normal coordinate $`\nu`$ and commutes with
+            $`\nu\to-\nu`$, so it acts on $`U_B`$ by $`z_i\to z_{i+2}`$, with
+            $`g^*G=G`$, $`g^*z=z`$, $`g^*d^4z=d^4z`$ (the permutation
+            $`(13)(24)`$ is even) and $`g^*u=u`$ ($`\beta_1=\beta_3`$,
+            $`\beta_2=\beta_4`$).
+          - These are the tori of section 6's second edge piece: $`g`$
+            preserves $`w`$, the chain orientations and the $`-i0`$
+            prescription (part 8), and the real-domain branch of $`z^p`$, a
+            product of the $`(x_{0i}^2-i0)^{\pm p}`$, is $`g`$-invariant.
+          - $`g^*\sigma_a=-\sigma_a`$ and $`g^*(z^{p+1}w)=z^{p+1}w`$, so
+            $`g^*\tau_a=-\tau_a`$. For every cycle $`X`$,
+            $`\langle g_*X,\tau_a\rangle=\langle X,g^*\tau_a\rangle=-\langle X,\tau_a\rangle`$.
+            Hence $`\langle X+g_*X,\tau_a\rangle=0`$ for $`X=N,F_1,F_2`$, and
+            the torus sums lie in the image by 1. Run 17's values
+            ($`\sigma_a`$ at the corner, the opposite value at $`g(c_X)`$)
+            agree with this, but are not needed.
+       3. If $`\gamma(0)=\gamma'(0)`$, then $`\gamma-\gamma'`$ maps to 0 in
+          $`H_4(0)`$, so it lies in $`\eta\Lambda`$ by injectivity. Both
+          denominators are $`\eta^2`$ times units of $`\mathcal O`$:
+          $`(e^{2\pi i\eta}-1)^2=(2\pi i\eta)^2(1+O(\eta))`$ and
+          $`(e^{4\pi i\eta}-1)(e^{2\pi i\eta}-1)=2(2\pi i\eta)^2(1+O(\eta))`$.
+          The coefficient follows, since $`\langle\gamma,F\rangle`$ is
+          holomorphic with value $`\langle\gamma(0),F\rangle`$ at 0.
+       4. Theorem C's proof, with $`\gamma_{\rm near}`$, $`\gamma_{\rm far}`$
+          in place of $`T_{\rm near}`$, $`T_{\rm far}`$.
+          - Step 1: $`X=[\Sigma]-\kappa\mathcal T`$ is a meromorphic section of
+            $`\Lambda`$.
+          - Step 2 ($`k\le2`$): $`[\Sigma]`$ has at most double poles on every
+            algebraic form (part 6), and so has $`\mathcal T`$, because the
+            lifts lie in $`\Lambda`$. This replaces clause 1 of (T).
+          - Step 3: $`x=\eta^2X`$ lies in $`\Lambda`$, and
+            $`\langle x(0),F\rangle=D_\Sigma(F)-\kappa D_{\mathcal T}(F)`$.
+            - On $`z^pw`$ (the anchor): $`D_\Sigma=\kappa D_{\mathcal T}`$ by
+              the definition of $`\kappa`$, and $`D_{\mathcal T}(z^pw)`$ is the
+              torus value by 3. This replaces clause 2 of (T). Both
+              functionals vanish on forms exact at $`\eta=0`$, so by the
+              collapse (Proposition S) $`D_\Sigma=\kappa D_{\mathcal T}`$ on
+              $`z^{p+1}w`$.
+            - On $`v_{p-1}`$ and $`v_p`$: $`v_q`$ and $`z^{p+1}w`$ are
+              $`g`$-invariant, so
+              $`D_{\mathcal T}(v_q)/D_{\mathcal T}(z^{p+1}w)=A(v_q)/A(z^{p+1}w)=R_T(q)`$,
+              with $`A`$ as in part 8. Part 8's closed forms give
+              $`R_T(q)=R_\Sigma(q)=D_\Sigma(v_q)/D_\Sigma(z^{p+1}w)`$. Hence
+              $`D_\Sigma=\kappa D_{\mathcal T}`$ on $`v_q`$.
+            - On $`\Phi_0`$: $`D_\Sigma(\Phi_0)=0`$ by the pole bound, and the
+              tori give 0 (part 10).
+            - On $`\tau_1`$, $`\tau_2`$: $`x\in\Lambda`$, so
+              $`\langle x,\tau_a\rangle=0`$ identically (proof of 1).
+          - So $`x(0)`$ pairs to zero with a basis of $`H^4(0)`$. Hence
+            $`x(0)=0`$, $`x\in\eta\Lambda`$ by injectivity, and
+            $`X\in\eta^{-1}\Lambda`$. Theorem C's step 4 also goes through
+            verbatim with $`\gamma_{\rm near}(0)=S_{\rm near}`$ and
+            $`\gamma_{\rm far}(0)=S_{\rm far}`$, since it uses only their
+            periods: nothing in Theorem C's proof uses the families beyond
+            (T)'s two clauses.
+          - The equivalent form. By part 6 and the minimal-order argument of
+            step 2 applied to $`[\Sigma]`$ alone, $`\eta^2[\Sigma]`$ lies in
+            $`\Lambda`$, and $`D_\Sigma(F)=\langle(\eta^2[\Sigma])(0),F\rangle`$.
+            $`\eta^2\mathcal T`$ lies in $`\Lambda`$ (3), with
+            $`(\eta^2\mathcal T)(0)=(S_{\rm near}+S_{\rm far}/2)/(2\pi i)^2`$.
+            So $`x(0)=(\eta^2[\Sigma])(0)-\kappa(\eta^2\mathcal T)(0)`$, and
+            $`X\in\eta^{-1}\Lambda`$ iff $`x(0)=0`$ in $`H_4(0)`$.
+          - $`\kappa`$ is defined: $`D_{\mathcal T}(z^pw)\ne0`$, because the
+            six tori give $`z^qw`$ the same period, $`M[z^q]`$ times one
+            nonzero constant, and $`M[z^p]\ne0`$ for $`p\notin\mathbb Z`$. The
+            tori are normalised as in Theorem C's (T2): each near torus as the
+            value at $`\eta=0`$ of the Baikov tube of item 2 of *The Baikov
+            frame*, with period $`(2\pi i)^3M[F]`$ on $`F(z)\,w`$, and each far
+            pair with $`2(2\pi i)^3M[F]`$. This comes from the compact tori
+            only, not from the tails, so $`\kappa=1`$ in the normalisation of
+            section 6 for the same reason as in Theorem C (Theorem G). Another
+            normalisation of the tori multiplies $`\kappa`$ by the inverse
+            factor and leaves the class identity unchanged. $`\blacksquare`$
+
+       *What it changes.*
+       - (T) named the families $`T_c=(e^{2\pi i\eta}-1)^2\tilde A_c`$ at a
+         near end (with the far-end factor at a far end). At the near ends
+         they are not twisted chains in $`U_B`$ for the full integrand (run
+         37, below): on the tails $`\tau_\beta`$ and $`\tau_y`$ of Theorem T
+         the far propagator $`z_4=x_{04}^2`$ vanishes on a real
+         2-dimensional set. GATE_6_GLOBAL records this for the model's
+         product chain ("First constraint: the attachment cannot be global
+         in $`y`$"). So (T) as stated is not well posed at the near ends, and
+         item 2 of *The Baikov frame* is amended accordingly. The far-end
+         chains of Proposition T″ were not checked. Whether some other
+         family of locally finite cycles realises the tube with the torus
+         as its value is not addressed; Proposition T\* does not need one.
+       - Scope: the points where $`\dim H^4(0)=5`$ (part 16, "Extension in
+         $`p`$" and "What it gives"): three points, and at $`t/s=3`$ and $`2`$
+         all but finitely many $`p`$ modulo 1. Spacelike diagonals only.
+         Where $`\dim H^4(0)>5`$ the common kernel of $`\tau_1,\tau_2`$ is
+         larger than the image and the argument does not apply.
+       - Not addressed, as before: $`R`$ as chains (section 6), and the
+         timelike case.
+
+       *Checks* (run 37, criteria fixed before each step).
+       - *Regularisation* (the remark after Theorem C on non-resonance).
+         On a log resolution of $`(\mathbb P^4,\bar G+\sum Z_i+H_\infty)`$
+         every boundary divisor has a non-integral exponent for
+         $`0<|\eta|<\varepsilon`$. The non-normal-crossing locus is the four
+         edge lines with their points at infinity, the four corners, and the
+         vertex $`P`$ of the cone at infinity. Near the edges the resolution
+         can be taken functorial, so a product with the line of $`Z_0`$, and
+         $`H_\infty`$ enters no exceptional divisor there. At $`P`$,
+         $`G_1(P)=-st(s+t)/4\ne0`$ and $`\operatorname{rank}G_2=3`$, and two
+         blow-ups give exceptional divisors with $`\eta`$-coefficients $`-1`$
+         and $`-2`$. Exact; reviewed internally (review 29, with corrections:
+         the functorial resolution near the edges, and the count of
+         resonant divisors on the resolution, not on $`\mathbb P^4`$).
+       - *Where the near-end tails end* (exact, symbolic in $`T`$). As
+         $`y\to\infty`$ the chain tends to the cone at infinity, and to $`P`$
+         only where $`x=-\beta/(1-\beta)`$, which on the chain is the single
+         point $`(\beta,x)=(\tfrac12,-1)`$ of $`\tau_\beta\times\tau_y`$. As
+         $`\beta\to1`$ it tends to $`\{z_3=0\}\cap\bar G`$, away from the edges
+         and corners. No end point lies on an edge line, a corner or an edge
+         point at infinity.
+       - *The test that failed.* The registered prediction was that
+         $`\tilde A_c`$ avoids $`z_4=0`$ at finite points. A 30-digit scan at
+         $`T=3`$ and $`2`$ and radii $`R=0.1`$ and $`0.2`$, with $`y`$ up to
+         $`10^6`$, found zeros on every tail piece: 311 to 2 268 grid lines per
+         piece and case, 12 555 in all. There were none on the compact piece
+         $`S_R\times S_R\times\ell`$, as Proposition T′ implies. On
+         $`\tau_\beta\times\tau_y`$ the zeros lie at $`x=-1`$, on the surface of
+         GATE_6_GLOBAL's "First constraint"; an exact example is $`T=3`$,
+         $`\beta=\tfrac12`$, $`x=-1`$, $`y=3`$, $`t=\sqrt2/4`$ on the transverse
+         segment. The prediction for the zeros covered only
+         $`\tau_\beta\times\tau_y`$; the other tail pieces were found by the
+         registered scan.
+       - Reviewed internally (review 30), with corrections: the citation of
+         the remark; the normalisation behind $`\kappa`$; why
+         $`\eta^2[\Sigma]\in\Lambda`$; the chain from the anchor to $`v_q`$;
+         the amendment of item 2; the branch and orientation of $`gX`$; and
+         item 2 of the proof by antisymmetry, without run 17. The review's own
+         checks:
+         - Proposition J on $`U_B`$, exact for symbolic $`\eta`$ and $`p`$ at
+           $`T=1/3`$ and $`1/8`$: the scaling generators are polynomial vector
+           fields of degree 2 in Baikov coordinates, and
+           $`\nabla_\eta\xi_a=2\eta c_a\tau_a`$;
+         - $`g`$, exactly: proper, orthochronous, fixes $`\nu`$;
+           $`g^*z_i=z_{i+2}`$, $`g^*G=G`$, $`g^*\sigma_a=-\sigma_a`$;
+         - the tori of the second edge piece, rebuilt from scratch by the
+           repository's torus routines on the relabelled square: their
+           $`z^{p+1}w`$ periods equal those of the first piece to
+           $`10^{-12}`$, $`\sigma`$ is opposite, and $`N+gN`$ pairs with
+           $`\tau_a`$ below $`1.1\times10^{-12}`$;
+         - zeros of $`z_4`$ on the literal near-end chain, exact on
+           $`\tau_\beta\times\tau_y`$ and refined to $`10^{-31}`$ on
+           $`S_R\times\tau_y`$.
+       - The test file `test_tube_families.py` checks the exact zero and the
+         action of $`g`$ on $`G`$ and $`\sigma_a`$.
 
 14. *The half-integers: concentration for $`\eta\in\tfrac12+\mathbb Z`$.*
     Proposition K needs the monodromy $`e^{-4\pi i\eta}`$ at infinity to
@@ -3189,8 +3425,8 @@ each run).
     of the total space, with the projection submersive on the strata, is
     written down.
 
-    *What it gives* (part 13, Theorem C, the remark "Without (T), if
-    $`\dim H^4(0)=5`$").
+    *What it gives* (part 13, Proposition T\*, which proves the remark
+    "Without (T), if $`\dim H^4(0)=5`$" after Theorem C).
     - Where $`\dim H^4(0)=5`$, $`\Lambda/\eta\Lambda`$ is the common kernel
       of $`\tau_1`$ and $`\tau_2`$, and the leading coefficient
       $`(\eta^2[\Sigma])(0)`$ is $`\kappa`$ times the torus class
@@ -3969,8 +4205,10 @@ superseded, and that the corner chains continue to $`\eta\ne0`$ by a
 5-chain in $`U`$.
 
 **So condition 2 with spacelike diagonals is not closed.** As a
-statement about classes it is reduced to the tube hypothesis (T) (part 13
-of *The Baikov frame*, Theorem C). In place:
+statement about classes it holds for the leading coefficient where
+$`\dim H^4(0)=5`$, without hypothesis (T) (part 13 of *The Baikov frame*,
+Proposition T\*). In general it is reduced to (T) (Theorem C), which as
+stated is not well posed at the near ends (part 13, item 5). In place:
 - items 1, 2 and 3 as stated (item 1 for iterated integrals only);
 - item 5;
 - item 6 (Lemmas C and P);
