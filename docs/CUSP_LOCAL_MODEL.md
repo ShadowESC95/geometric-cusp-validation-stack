@@ -1411,6 +1411,9 @@ fixed $`(\beta,y_\perp)`$, then $`y_\perp`$, then $`\beta`$),
 st\int\frac{F(z)}{x_{01}^2x_{02}^2x_{03}^2x_{04}^2}=-2\pi^2i\,\frac{4\,M[F]}{\eta^2}+O\Big(\frac1\eta\Big),\qquad\eta\to0^+ .
 ```
 
+(The measure is that of section 11, $`d\alpha\,d\beta\,d^{2+2\eta}y_\perp`$, which is $`2\,d^Dx_0`$. In $`d^Dx_0`$ the
+right side is $`-i\pi^2\,4M[F]/\eta^2`$, as in GATE_6_BOUNDS step B; [NORMALISATION](NORMALISATION.md), check N5.)
+
 The hypothesis holds for $`\bar F^{(0)}`$ and $`\bar F^{(1)}`$ with any
 $`W`$ and for $`\bar F^{(2)}`$ with $`W=3\pi-\delta`$ (GATE_6_BOUNDS,
 Lemma 3′). It also holds, with $`W=3\pi-\delta`$ and $`k=6`$, for the

@@ -37,7 +37,7 @@ polar divisor.
 
 At a glance:
 
-- **789 tests** and **63 worked example groups**, all passing
+- **798 tests** and **63 worked example groups**, all passing
 - Python 3.10 or later; core dependencies NumPy, SciPy, SymPy, mpmath, Matplotlib, pandas; optional JAX, python-flint, pySecDec, VTK, Pillow, Plotly, and the programs Singular and Sage for the algebraic checks
 - A desktop window, **Cusp Studio**: solver pages, a 1D-to-nD explorer, and renders through matplotlib, VTK, ParaView, Blender, SALOME and FreeCAD, and interactive Plotly pages ([docs/STUDIO.md](docs/STUDIO.md))
 - MIT licensed. No review by a specialist yet: "reviewed" in this repository means internal reviews
@@ -177,7 +177,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'          # add ,render for VTK, Pillow and Plotly; ,rigorous for python-flint
 
-make test        # 789 tests, about an hour
+make test        # 798 tests, about an hour
 make examples    # 63 example groups, about three minutes
 make studio      # Cusp Studio, the desktop window
 make figures     # the figures of the Gate 6 documents, and their interactive versions
@@ -488,9 +488,10 @@ identity.
 | [GATE_6_CONTOUR](docs/GATE_6_CONTOUR.md) | The explicit contour, its certificate, convergence, and the regulated integral; its properties in $`D`$ dimensions (appendix); section 13 lists the reviews and what remains |
 | [GATE_6_PHASE](docs/GATE_6_PHASE.md) | The phase of the cross-ratio on the contour with a timelike diagonal: a bound close to $`2\pi`$, with its conditions |
 | [CUSP_LOCAL_MODEL](docs/CUSP_LOCAL_MODEL.md) | The cusp-local triangle; the double pole as a sum over cusps without Mellin–Barnes; the edge pieces and their single pole; the quarter-strip rule (section 12); timelike kinematics |
-| [GATE_6_GLOBAL](docs/GATE_6_GLOBAL.md) | The two cycles: the same functional on the line of $`\log z`$ (Theorem G); as chains (section 7): the cusp-local model, tubes around the edges, one divisor at a time, Proposition H (with Lemmas H5″, H7 at the cusps), Lemmas S, S′ and N, the sign against example 36, weights with branches, Lemma T3 (the corner chains at $`\eta\ne0`$), Theorem L (one class) with Proposition H (a) in $`D`$ dimensions, Lemma C (a normal-crossings compactification), Lemma P (the lift of the reduced chains), Lemma J and Proposition P′ (its hypotheses, reduced to one chain), Lemma A‴ (that chain, on the tube boundaries); Lemma O (the other edge piece, by relabelling); Lemma Q (the quarter claim at complex base points); Lemma W and Proposition W (tameness of the remainder's solid chains); Lemma B, Proposition D and Corollary D (the tameness of the keyhole chain, by deforming the exponents); the relation to gluon amplitudes, polygons and spin chains |
+| [GATE_6_GLOBAL](docs/GATE_6_GLOBAL.md) | The two cycles: the same functional on the line of $`\log z`$ (Theorem G); as chains (section 7): the cusp-local model, tubes around the edges, one divisor at a time, Proposition H (with Lemmas H5″, H7 at the cusps), Lemmas S, S′ and N, the sign against example 36, weights with branches, Lemma T3 (the corner chains at $`\eta\ne0`$), Theorem L (one class) with Proposition H (a) in $`D`$ dimensions, Lemma C (a normal-crossings compactification), Lemma P (the lift of the reduced chains), Lemma J and Proposition P′ (its hypotheses, reduced to one chain), Lemma A‴ (that chain, on the tube boundaries); Lemma O (the other edge piece, by relabelling); Lemma Q (the quarter claim at complex base points); Lemmas Q′ and Q″ (explicit bounds at complex base points in Lemma M's chart, the $`\alpha`$-chart and part 1 of R and R′); Lemma W and Proposition W (tameness of the remainder's solid chains); Lemma B, Proposition D and Corollary D (the tameness of the keyhole chain, by deforming the exponents); the relation to gluon amplitudes, polygons and spin chains |
 | [GATE_6_PROOF](docs/GATE_6_PROOF.md) | The gate's conditions, the adopted amendment, and the ledger of what is open for the chain-level identity (section 6); the earlier regulated-cap approach and its obstruction (sections 2 to 5) |
 | [GATE_6_FUNCTIONAL](docs/GATE_6_FUNCTIONAL.md) | The functionals on the Mellin family, and the solver |
+| [NORMALISATION](docs/NORMALISATION.md) | The conversion from the contour functional to $`\Gamma_{\rm cusp}`$: a table of conventions against the two source papers, the constant $`-8`$ derived from the definitions (complete at one loop), and the printed equations in each paper that disagree with its others |
 | [THREE_LOOP_WEIGHT](docs/THREE_LOOP_WEIGHT.md) | The published three-loop function: its circle mean against the four-loop coefficient, and whether the theorem applies to it |
 | [PHYSICAL_SCALE](docs/PHYSICAL_SCALE.md) | How the dimensionless results become physical: units, the coupling, the QCD cusp with its colour factors, an electroweak Sudakov example at TeV energies; entropy as an exploratory item outside Gate 6 |
 | [FROM_GEOMETRY](docs/FROM_GEOMETRY.md) | The two-loop form from its inequalities; the membership test for the sampler |
@@ -537,7 +538,7 @@ src/geocusp/                 implementation
   studio/                                   Cusp Studio: pages, the n-dimensional explorer, the job runner and worker
   (others)                                  the wider campaign: matrix model, continuum, amplituhedron sampler, bridges
 examples/                    63 worked example groups (python -m examples.run_suite)
-tests/                       789 tests
+tests/                       798 tests
 docs/                        derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/                     runners for the wider campaign; make_gate6_figures.py; install_desktop_entry.py
 external/                    pysecdec, arb, sage and singular: working checks with outside packages; the rest are untested templates
@@ -581,7 +582,11 @@ external/                    pysecdec, arb, sage and singular: working checks wi
   points in one chart. GATE_6_PROOF section 6 lists them. The third is now
   closed (Lemma Q′, run 43). A restatement of the first two was drafted. Its
   internal review found the proof not yet valid, with four errors to correct,
-  and found two more charts that need explicit bounds (runs 43 and 44).
+  and found two more charts that need explicit bounds (runs 43 and 44). Those
+  bounds are now Lemma Q″ (run 45), and a test of the outer stage chart by
+  chart passes (run 46). The restatement was rewritten with certified radius
+  conditions (run 47). Its review found pieces still missing, now added. It is
+  not yet a proof.
 
   That the homotopy to example 36's own tube avoids the divisors is proved
   for small $`R_r`$, the caps included; no explicit radius is needed.

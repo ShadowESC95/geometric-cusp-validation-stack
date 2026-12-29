@@ -678,7 +678,8 @@ of weights.
      spacelike diagonals there is Proposition H, with the step from the
      contour to the end chain written without the regulator.
 5. *The physical extraction.*
-   - $`\Gamma^{(L)}=-\tfrac4LM_L`$ with checked conventions (above), and the
+   - $`\Gamma^{(L)}=-\tfrac4LM_L`$, with the constant derived from the definitions at one loop and the
+     $`1/L`$ imported ([NORMALISATION](NORMALISATION.md)), and the
      double pole $`4M[F]`$ is proved for dimensional regularisation.
    - A uniform mass gives the same leading coefficient at one loop.
    - Imported, not proved here: the Lagrangian-insertion identity, the
@@ -689,11 +690,11 @@ of weights.
 Not covered: the timelike diagonal as chains (GATE_6_GLOBAL section 7),
 five points, and a review by a specialist.
 
-**Normalisation.** arXiv:2112.06956 eq. (2.10) prints
-$`g\,\partial_g\Gamma=-2I[F]`$, which is a factor 4 below its own eq. (1.2).
-arXiv:2605.28926 eq. (6.4) has $`-8I(F)`$. The convention used here,
-$`\Gamma^{(L)}=-\tfrac4LM[\bar F^{(L-1)}]`$, agrees with the latter and with
-the known coefficients.
+**Normalisation.** $`\Gamma^{(L)}=-\tfrac4LM[\bar F^{(L-1)}]`$, with the constant derived from the definitions
+in [NORMALISATION](NORMALISATION.md) (one loop by two routes; the $`1/L`$ from the imported scaling
+$`\epsilon\to L\epsilon`$). arXiv:2112.06956 eq. (2.10) prints $`g\,\partial_g\Gamma=-2I[F]`$, a factor 4 below
+its own eq. (1.2) and a misprint for $`-8`$. arXiv:2605.28926 eq. (6.4) has $`-8I(\mathcal F)`$, for $`\mathcal F=-F/g^2`$;
+its eq. (2.30) misprints the sign of $`\mathcal F^{(0)}`$ and $`\mathcal F^{(1)}`$.
 
 ## 10. Reproduce
 

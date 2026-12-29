@@ -31,9 +31,10 @@ section 6.
 - **B.** The chain-level homology from the Feynman cycle to the tube over the weighted-blow-up cycle, for
   spacelike diagonals, the weights $`z^p`$ and dimensional regularisation: items 1 to 5 below. The review of
   the assembled argument (run 41) names three pieces still missing. The third is closed (Lemma Q′, run 43).
-  The first two have a reviewed draft with four errors to correct, and two more charts need explicit bounds
-  (review 44). Next: run 45, the corrected Proposition K, explicit bounds in the $`\alpha`$-chart and in part 1 of
-  R and R′, and a test at fixed $`\eta`$ that computes every piece of the remainder.
+  The first two have a reviewed draft with four errors to correct (review 44). The explicit bounds that review
+  asked for in two more charts are Lemma Q″ (run 45), and run 46 checks the outer stage chart by chart. The corrected
+  Proposition K (run 47) has certified radius conditions. Review 47 found rows and hypotheses still missing,
+  now added. Next: a fresh review, and a test at fixed $`\eta`$ that computes every row of the remainder.
 - **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
   suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)). Rechecked with Arb (run 42).
 - **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good
@@ -57,7 +58,7 @@ The open steps, roughly in the order they depend on each other:
    ones (Lemma Q; reviewed internally, with corrections). Still open (run 41): the decomposition must use
    Proposition A″'s tube-local corner chains, since at the near ends the corner chains with tails meet
    $`x_{04}^2=0`$. The complex base points in Lemma M's chart next to $`(3,4)`$ now have explicit bounds (Lemma Q′,
-   run 43). Those in the $`\alpha`$-chart and in part 1 of R and R′ do not yet (review 44).
+   run 43). Those in the $`\alpha`$-chart and in part 1 of R and R′ now do too (Lemma Q″, run 45).
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a
    homotopy at each base point (Proposition P′), and one chain for each

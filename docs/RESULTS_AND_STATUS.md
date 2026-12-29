@@ -78,9 +78,17 @@ none known to fail:
 Since then (runs 43 and 44): the third is closed by Lemma Q′ (reviewed internally). A restatement of the first two
 was drafted (Proposition K). Its internal review found the form right and the proof not yet valid: Lemma T2 must
 be applied chart by chart, the remainder must be listed once, and the radii need explicit conditions. It also
-found that the $`\alpha`$-chart and part 1 of R and R′ need explicit bounds, as piece 3 did. Run 44 confirms the known
+found that the $`\alpha`$-chart and part 1 of R and R′ need explicit bounds, as piece 3 did; these are now Lemma Q″
+(run 45, reviewed internally), and a test of the outer stage chart by chart passes (run 46). Run 44 confirms the known
 double-pole coefficient on 20 new cases; it is a consistency check and cannot see pieces 1 and 2. Every box of
 the interval covers was rechecked with a second engine (Arb), with the same decisions (run 42).
+
+The normalisation from the contour functional to $`\Gamma_{\rm cusp}`$ is now derived from the definitions
+([NORMALISATION](NORMALISATION.md); reviewed internally): the constant $`-8`$ follows at one loop without using
+$`\Gamma^{(1)}=4`$, and the $`1/L`$ from two loops on is the imported scaling $`\epsilon\to L\epsilon`$. The page
+records printed equations that disagree with the rest of their own paper: arXiv:2112.06956 (v1) eq. (2.10) (a
+factor 4; its own resummed trees satisfy $`-8`$), (2.9) (a sign) and (1.14) (a factor $`\pi`$), and
+arXiv:2605.28926 eq. (2.30) (a sign). Two repository texts had copied the latter's sign; the code was right.
 
 Also still missing:
 - by the earlier route, in the tameness of the remainder, six rows of Proposition W′ that are

@@ -89,8 +89,8 @@ settle that.** What it proves:
     - $`R^\sharp`$ must be an explicit list in which each piece appears once;
     - the radii need explicit conditions;
     - the holomorphy of the outer sweep needs explicit bounds in two more places, the $`\alpha`$-chart at complex
-      $`\alpha`$ and part 1 of R and R′. The text states these only qualitatively. Numerically they have room
-      ($`\min|x_{04}^2/\alpha|=1.32`$; relative deviation at most 0.44).
+      $`\alpha`$ and part 1 of R and R′. These are now Lemma Q″ (run 45; reviewed internally). Run 46 confirms
+      the outer stage chart by chart on the full chart regions.
 
     The draft stays outside the repository until these are done.
   - Run 44 confirms the known double-pole coefficient of an edge piece on 20 new cases ($`p`$ real and complex,
@@ -2654,7 +2654,7 @@ reach $`u_3=0`$ only where the other zeros in $`u_3`$ are at a distance
 bounded below in the scale of the chart. In the charts of part 1 this
 happens only for $`\nu\ge\tilde R`$: the zero of $`x_{02}^2`$ is at
 $`u_3=-\nu`$, that of $`x_{01}^2`$ at $`u_3=-\nu-(1-\beta)`$ and that of
-$`x_{04}^2`$ at a distance $`1-O(R+\sqrt{R\nu_1})`$, so one fixed
+$`x_{04}^2`$ at a distance at least $`(1-\delta_Q)/(1+\delta_Q)`$ (Lemma Q″; 0.312 at $`T=1.7`$), so one fixed
 $`r_0\le\tilde R/5`$ joins the lips.
 - With $`\tilde R/4`$, as an earlier version had it, the ratio to the
   zero of $`x_{02}^2`$ reaches $`1/3`$ where $`\nu=\tilde R-r_0`$. Proof
@@ -2686,8 +2686,9 @@ $`\lambda`$-charts, and the $`\alpha`$-chart has lips only. Then:
    $`|\operatorname{Im}L|<\pi+\delta_1`$ with polynomial growth, with
    $`\delta_1`$ depending on $`r_0/\tilde R`$, $`R`$, $`\nu_1`$ and $`T`$
    (the excursion of $`\operatorname{Im}L`$ beyond $`\pm\pi`$ on the circle
-   and for complex radial coordinates; 0.39 for $`R=0.05`$, $`\nu_1=0.5`$,
-   $`T=1.7`$, dominated by complex $`\beta`$), the regions of Proposition R
+   and for complex radial coordinates; at most 0.677 for $`R=0.05`$, $`\nu_1=0.5`$,
+   $`T=1.7`$ by Lemma Q″, dominated by complex $`\beta`$; an earlier version gave the measured value 0.39,
+   which an internal review's optimisation exceeds, at 0.4005), the regions of Proposition R
    and Lemma T2 apply to $`f`$ itself. Identifying the keyhole chain with
    the edge piece ("two edges") needs $`|\operatorname{Im}L|<2\pi+\delta`$.
    On the prolongation of $`(1,2)`$ and the edges $`(2,3)`$ and $`(3,4)`$
@@ -5078,8 +5079,8 @@ circle are:
 - the $`\lambda`$-chart ($`P\ge A_1`$): $`|\lambda|\le R_x`$ with
   $`b=\lambda/P`$, so $`|b|\le R_x/P`$.
 
-The joins of $`C_{\rm tube}`$ (Lemma A‴) lie in these discs. Part 3 and
-the $`\alpha`$-chart have real base points. The $`c`$-chart
+The joins of $`C_{\rm tube}`$ (Lemma A‴) lie in these discs. Part 3 has real base points; the $`\alpha`$-chart at complex
+$`\alpha`$ is Lemma Q″. The $`c`$-chart
 ($`c\le c_1`$) carries $`H`$, or a small circle round $`x=0`$, not R's
 circle, and is outside this lemma. Lemma Q′, after this lemma, treats it.
 
@@ -5126,8 +5127,7 @@ $`|c(b)|\ge4r_0(1+P_0)`$.
 - *Part 1.* For complex $`\beta`$ in the disc:
   - the zero of $`x_{02}^2`$ is $`u_3=-\nu`$, real;
   - that of $`x_{01}^2`$ is at $`|u_3+\nu|=|1-\beta|\ge1-R`$;
-  - that of $`x_{04}^2`$ is at distance $`1-O(R+\sqrt{R\nu_1})`$, a bound
-    stated in R for $`|\beta|\le R`$.
+  - that of $`x_{04}^2`$ is at distance at least $`(1-\delta_Q)/(1+\delta_Q)`$, by Lemma Q″.
 
   On the $`\rho`$-disc with $`\beta=n\rho`$, the zero of $`x_{02}^2`$ is
   $`u_3=-1/n`$, real and at least $`\nu_1`$ in modulus. So
@@ -5412,6 +5412,97 @@ $`\operatorname{Re}Y-c\ge0.450`$ on the moved lips.
     logarithm's argument $`Z`$, is triggered on the moved lips.
   - Computed through the cut anyway (post hoc), the identity fails, though weakly ($`1.4\times10^{-4}`$ and
     $`8.3\times10^{-4}`$).
+
+**Lemma Q″ (complex base points in the $`\alpha`$-chart and in part 1 of Propositions R and R′).** Let both
+diagonals be spacelike, $`c=2\sqrt{T(T+1)}`$, and $`F=z^p`$.
+
+1. *The $`\alpha`$-chart of Proposition R, part 2.* Let $`A_1\ge1`$, $`A_3>A_1`$, and let $`(b'',\tau,\vartheta)`$ be
+   real, in the chart's region ($`b''<1/A_3`$ where $`\tau\le A_1b''`$; $`\tau<1/A_3`$ where $`\tau>A_1b''`$), and
+   $`|\alpha|\le R_x`$ complex. Put $`b_3=b''\alpha`$, $`e=R_x/A_3`$, $`g=A_1/A_3`$ and
+   ```math
+   B_{\min}=\Big(\sqrt{T+1}-\frac{\sqrt{TA_1}}{A_3}\Big)^2,\qquad
+   D_{\max}=e\big(1+g(1+e)\big)+\frac{c\sqrt{A_1}}{A_3}\,\frac{e}{1+\sqrt{1-e}} .
+   ```
+   If $`B_{\min}>D_{\max}`$, $`R_x(1+ge)<1`$, $`g(1+e)<1`$ and
+   $`\operatorname{Arg}_A=\arcsin(ge)+\arcsin(R_x(1+ge))+\arcsin(D_{\max}/B_{\min})+\arcsin(ge/(1-g))<\pi/2`$, then
+   no propagator vanishes, and $`|x_{04}^2/\alpha|\ge B_{\min}-D_{\max}`$. The weight $`\zeta`$ is $`\zeta_0\varrho_A`$ with
+   $`\zeta_0>0`$ its value at $`\alpha=0`$ and $`|\arg\varrho_A|\le\operatorname{Arg}_A`$. So the integrand of the chart is
+   holomorphic in $`\alpha`$ on the disc, for the principal branch. Its modulus is at most a constant times its
+   value at $`|\alpha|`$, by the same factor bounds, so the fibre integral is holomorphic too (dominated
+   convergence; the factors $`b''^{1+\eta}\tau^\eta(1-b_3)^{1+\eta}`$ are holomorphic since
+   $`\operatorname{Re}(1-b_3)>0`$, the Jacobian is a polynomial, and the chart's cuts are fixed fibre conditions).
+2. *Part 1 of Propositions R and R′.* Let $`|\beta|\le R`$ with $`\nu=\rho/\beta\in(0,\nu_1)`$ real (the first
+   region), or $`|\rho|\le R\nu_1`$ with $`n=\beta/\rho\in(0,1/\nu_1]`$ real (the second). Let $`u_3`$ be on the lips
+   ($`u_3>0`$) or on the keyhole's circle $`|u_3|=r\le\min(r_{\max},\nu/2)`$, and $`\vartheta`$ real. Put
+   ```math
+   \delta_Q=R\max\Big(1,\frac{T+1}{T(1-R)}\Big)+R\nu_1\Big(\frac{T+R}{T(1-R)}+\frac1T\Big)+\frac cT\sqrt{R\nu_1}.
+   ```
+   Then $`|{-x_{04}^2/T}-(1+u_3)|\le\delta_Q(1+|u_3|)`$. If $`\delta_Q(1+r_{\max})<1-r_{\max}`$, $`R+r_{\max}<1`$,
+   $`r_{\max}<\nu_1`$ and
+   $`\operatorname{Arg}_B=\arcsin\!\big(\delta_Q\tfrac{1+r_{\max}}{1-r_{\max}}\big)+\arcsin\max\big(\tfrac R{1-r_{\max}},\tfrac R{\nu_1}\big)<\pi/2`$,
+   then no propagator vanishes on the region and on the circle, and $`G=u_3\zeta`$ is its value $`G_0`$ at
+   $`\beta=\rho=0`$ times a factor of argument at most $`\operatorname{Arg}_B`$. On the lips $`G_0>0`$, and on the
+   circle $`|\arg G_0|\le\pi/6+0.04`$, so $`|\arg G|<\pi`$ and the principal logarithm of $`G`$ is continuous. So
+   the angle-averaged integrands of part 1 are holomorphic in the radial coordinate on the discs (at a fixed angle
+   only in $`\sqrt\beta`$, resp. $`\sqrt\rho`$; Lemma J, J2), their fibre integrals are holomorphic by the same
+   domination as in 1, and the constant $`C`$ in R's proof is explicit.
+3. *Consequences.*
+   - The zero of $`x_{04}^2`$ in $`u_3`$ lies at $`|u_3|\ge(1-\delta_Q)/(1+\delta_Q)`$: 0.312 at $`T=1.7`$, 0.158 at
+     $`T=0.6`$, 0.377 at $`T=4`$. This replaces "$`1-O(R+\sqrt{R\nu_1})`$" in Proposition R′ and in Lemma Q, part 1.
+   - The excursion of $`\operatorname{Im}L`$ beyond $`\pm\pi`$ that Proposition R′ part 2 needs is at most
+     $`\operatorname{Arg}_B`$, since $`\arg(G_0/u_3)`$ is monotone on R′'s circle when $`r/\nu\le1/4`$: 0.677 at
+     $`T=1.7`$, 0.958 at $`T=0.6`$, 0.590 at $`T=4`$. R′ states 0.39, a measured value; the internal review's
+     optimisation reaches 0.4005, so 0.39 was not a bound.
+   - The bound on $`x_{04}^2`$ holds for every complex $`u_3`$, so it also covers the joins of Lemma A‴ next to
+     the near corner (by the review's computation, $`|x_{04}^2/T|\ge0.40`$ there at $`T=1.7`$, 0.19 at $`T=0.6`$).
+
+*Which keyholes.* The circle in 2 is R′'s fixed circle, $`r_0=R_Y/11`$, used where $`\nu\ge\tilde R-r_0`$, so that
+$`r_0\le\nu/4`$. Lemma B's circles (radius $`\min(\nu,d_4)/2`$, up to about 0.25 in the first region) are not
+covered. They are replaced by R's keyholes at real base points before the outer stage (Proposition P′, item 1).
+
+*Proof.* (1) By the chart's formulas (`twisted_cycle.near_x3_charts`), $`x_{04}^2/\alpha=-(B+D)`$ with
+$`B=Tb''+T+1-c\sqrt{\tau b''}\cos\vartheta`$ real and
+$`D=-b_3+\tau b_3(1-b_3)-c\sqrt{\tau b''}\,(\sqrt{1-b_3}-1)\cos\vartheta`$. On the region $`b''<1/A_3`$,
+$`\tau<A_1/A_3`$ and $`\tau b''<A_1/A_3^2`$ (in the second part $`b''<\tau/A_1`$). With $`s=\sqrt{\tau b''}`$,
+$`B\ge(\sqrt{T+1}-\sqrt Ts)^2+Tb''(1-\tau)\ge B_{\min}`$, since $`\tau<1`$ and $`\sqrt Ts<\sqrt{T+1}`$. Next,
+$`|b_3|\le e`$, and $`|\sqrt{1-b_3}-1|=|b_3|/|1+\sqrt{1-b_3}|\le e/(1+\sqrt{1-e})`$, because
+$`\operatorname{Re}\sqrt w\ge\sqrt{\operatorname{Re}w}`$; so $`|D|\le D_{\max}`$. Then
+$`x_{01}^2=-(1-b_3)(1+\alpha(1+\tau b_3))`$, $`x_{02}^2/\alpha=-(1-b_3)(1+\tau b_3)`$ and
+$`x_{03}^2/(b''\alpha^2)=(1-\tau)+\tau b_3`$ are bounded below by $`(1-e)(1-R_x(1+ge))`$, $`(1-e)(1-ge)`$ and
+$`1-g-ge`$. In $`\zeta=-x_{02}^2x_{04}^2/(x_{01}^2x_{03}^2T)`$ the power $`\alpha^2`$ and the factors $`1-b_3`$ cancel,
+leaving $`\zeta_0=B/(b''(1-\tau)T)`$ times four factors, each within the stated distance of 1. (2) With
+$`\alpha=(u_3+\rho)/(1-\beta)`$ and $`\kappa=\sqrt\rho\cos\vartheta`$ (which give $`x_{03}^2=u_3`$),
+```math
+-\frac{x_{04}^2}T-(1+u_3)=-\beta+u_3\frac{\beta(T+1)}{T(1-\beta)}+\rho\frac{1+\beta/T}{1-\beta}+\frac\rho T-\frac cT\sqrt\rho\cos\vartheta ,
+```
+and in both regions $`|\beta|\le R`$, $`|\rho|\le R\nu_1`$. In the first region
+$`x_{02}^2=-\beta(u_3+\nu)/(1-\beta)`$ and $`x_{01}^2=-\beta(u_3+\nu+1-\beta)/(1-\beta)`$, with $`|u_3+\nu|\ge\nu/2`$ on
+the circle and $`\ge\tilde R`$ on the lips; in the second $`x_{02}^2=-\rho(nu_3+1)/(1-\beta)`$ and
+$`x_{01}^2=-\rho(nu_3+1+n(1-\beta))/(1-\beta)`$, with $`|nu_3+1|\ge1-r_{\max}/\nu_1`$. The factors $`1-\beta`$ cancel
+in $`\zeta`$, and the radial powers cancel against the measure as in Proposition R. Either branch of $`\sqrt\rho`$
+gives the same bound, and the angle average is even in it. $`\square`$
+
+*The set.* At $`T=1.7`$, $`R_x=0.1`$, $`A_1=1.2`$, $`A_3=2.2`$, $`R=0.05`$, $`\nu_1=0.5`$, $`r_{\max}=0.02`$ (run 45, Arb):
+$`B_{\min}-D_{\max}=0.868`$, $`\operatorname{Arg}_A=0.304`$; $`\delta_Q=0.524`$, margin 0.446, $`\operatorname{Arg}_B=0.677`$.
+At $`T=0.6`$ and at $`T=4`$ (with $`A_1=1.4`$) every condition also holds (smallest margins 0.239 and 0.335).
+
+*Checks (run 45; criteria fixed before the run, amended before any computation).*
+1. The identities, exactly (sympy).
+2. The conditions in Arb, as above.
+3. Sampling, $`7.7\times10^5`$ points in the $`\alpha`$-chart (not the registered $`10^6`$; recorded) and $`10^6`$ in
+   each region of part 1: every bound holds. Sample extremes: $`\min|x_{04}^2/\alpha|=1.32`$ against 0.87;
+   $`\max|D|=0.070`$ against 0.120; deviation in part 1 0.42 against 0.52; arguments 0.14 and 0.41 against 0.30 and
+   0.68. The internal review's optimisation goes beyond some of these (1.311; 0.438), still within the bounds. The
+   check printed no pass line; the bound $`\nu/2`$ on the circle was confirmed post hoc.
+4. Controls that must fail do: with $`A_3=1.05A_1`$ and $`R_x=0.6`$, $`|x_{04}^2/\alpha|`$ reaches 0.005; with $`R=0.4`$,
+   $`\nu_1=2`$, $`|x_{04}^2/T|/|1+u_3|`$ reaches 0.001. Both lie far outside every condition, so they test the
+   detector rather than the sharpness of the conditions. The review found a sharp one: $`g(1+e)<1`$ is attained.
+   With $`A_3=A_1/0.95`$, $`R_x=0.064`$ passes and $`R_x=0.07`$ gives a zero of $`x_{03}^2`$.
+
+*Review.* Internal review 45 accepted the lemma with changes, all made: the domination and the branch of $`G`$
+stated; "angle-averaged"; which keyholes; the consequences for R′ and Lemma Q; the names $`\delta_Q`$,
+$`\varrho_A`$. It re-derived 19 identities from the invariants, recomputed every margin at 200 bits, and found no
+violation in $`2\times10^6`$ points per $`T`$ and differential evolution at $`T=0.6,1.7,4`$.
 
 **Lemma A‴ (the joins on the tube boundaries: the chain $`C_{\rm tube}`$
 of Proposition P′).** Assume the hypotheses of Proposition P′, and take
@@ -6063,8 +6154,8 @@ of the regularising cycle.
   faces at $`\beta=0`$ are treated in Proposition W′. Six rows of it are
   argued rather than checked. Corollary D does not use them.
 - Lemma P's hypotheses at complex base points beyond Lemma Q. In Lemma M's chart next to $`(3,4)`$ they are
-  Lemma Q′ (run 43). In the $`\alpha`$-chart and in part 1 of R and R′ they are stated only qualitatively
-  (review 44).
+  Lemma Q′ (run 43). In the $`\alpha`$-chart and in part 1 of R and R′ they are Lemma Q″
+  (run 45).
 - The identity with $`\int_K\Omega`$ beyond Lemma S′'s range. On
   $`-1<\operatorname{Re}p<1-\eta`$, what continues is
   $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$.
@@ -7554,7 +7645,7 @@ range), and $`K`$ with the keyholes of Lemma B. Then, with $`\operatorname{reg}`
     with every minimum at least 0.0063. A post hoc rerun in the weighted charts (R3b) passes 18 of 18 and 17 of 18,
     the last a tail event with no trend.
 - Weights other than $`z^p`$; the class identity of condition 2 itself; Lemma P's hypotheses at complex base points
-  beyond Lemmas Q and Q′ (the $`\alpha`$-chart, part 1 of R and R′; review 44).
+  away from the admissible set (Lemmas Q, Q′ and Q″ are stated there).
 - Proposition W′'s list of $`F_0`$'s ends omits $`E_{34}`$. $`L_{34}`$ crosses $`\beta=0`$ at
   $`\kappa=C/(1+T)`$, $`\nu=m=0`$, where both keyholes shrink, so $`\bar F_0`$ meets $`E_{34}`$ there.
   - Its strict-transform statement is still right: the removed discs keep $`|X_3|,|X_4|\gtrsim N^2`$.
@@ -9066,7 +9157,7 @@ construction was reviewed, with the corrections above.
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
 | Compactification and non-resonance | On the quadric compactifying the $`D`$-dimensional space the boundary has normal crossings except on the four edges and one point at infinity; blowing up the cusps and that point, then the edges with weights $`(1,1,1,2)`$, gives orbifold normal crossings (Singular, 31 charts, three controls that fail). For $`p\notin\mathbb Z`$, $`2\eta\notin\mathbb Z`$ ordinary and locally finite homology agree; reviewed internally, with corrections | Lemma C |
-| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). The regularising cycle is constructed in that relative form through the real oriented blow-up (Proposition RB; reviewed internally twice). Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D. The review of the assembled argument (run 41): the decomposition must use tube-local corner chains at the near ends; complex base points in Lemma M's chart next to $`(3,4)`$ are settled by Lemma Q′ (run 43; reviewed internally). Review 44 of a restatement of the other two pieces found the proof not yet valid, and found the $`\alpha`$-chart and part 1 of R and R′ without explicit bounds |
+| Lifting the reduced chains | The transverse fibre over the frame-free reduced space is a segment with weight $`c_\eta\sigma^{\eta-1/2}`$; the reduced forms are its push-forwards in every frame; chains lift to locally finite chains in $`X'`$. The decomposition into corner chains follows under two hypotheses (the keyhole passage; chain versions of the integral-only steps), which Proposition P′, Lemma A‴ and Lemma O give for both edge pieces, with the quarter claim of part 2 of R proved at real base points and, under three added conditions, at complex ones (Lemma Q); it needs $`R_y\ge R_xR_Y`$, and at complex points $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$, $`c_1\ge2.4R_Y`$. Lemma O's carry-over is inherited from the first piece at $`T'=1/T`$, checked slice by slice and for the joins around $`(4,1)`$. Tameness is reduced to that of the remainder, which Lemma W and Proposition W give for its solid chains for $`-1<p<0`$, continued in $`p`$ as $`\langle\operatorname{reg}K,\Omega\rangle=\int_{K'}\Omega`$; Proposition W′ gives the faces of the remainder, $`C_{\rm tube}`$ and $`F_0`$ (Lemma V; six rows argued rather than checked, the J2 faces among them; $`F_0`$'s terms at $`I`$ counted, one of them after the count registered for it failed), after correcting Proposition W's action at $`Y`$. Each of these was reviewed internally, with corrections. Corollary D gives the tameness of $`K`$ directly on Lemma S′'s range, without W′'s six argued rows: Proposition D deforms the exponents by $`X_1^{s_1}\cdots X_4^{s_4}m^{s_m}`$ on the compactification with $`C_\infty`$ blown up, and Lemma B lists the divisors that $`K`$'s closure meets (Singular for the normal crossings, for every $`T>0`$; an exact linear programme for the deformation). The regularising cycle is constructed in that relative form through the real oriented blow-up (Proposition RB; reviewed internally twice). Reviewed internally, with corrections; one registered test of the review failed its ratio rule. Proposition F carries the decomposition to the weights of GATE_6_BOUNDS Lemma 3 with a strip wider than $`2\pi+4e`$ plus Proposition H's margin (the benchmark weights and the three-loop weight), as an identity of periods over the same chains superposed from powers on two lines; not as a class identity for those weights (reviewed internally, with corrections) | Lemma P, Proposition P′, Lemma Q, Lemma A‴, Lemma O, Lemma W, Proposition W, Lemma V, Proposition W′, Proposition F, Lemma B, Proposition D, Corollary D. The review of the assembled argument (run 41): the decomposition must use tube-local corner chains at the near ends; complex base points in Lemma M's chart next to $`(3,4)`$ are settled by Lemma Q′ (run 43; reviewed internally). Review 44 of a restatement of the other two pieces found the proof not yet valid, and found the $`\alpha`$-chart and part 1 of R and R′ without explicit bounds; those are now Lemma Q″ (run 45; reviewed internally) |
 | The capped lift of GATE_6_PROOF | Not touched; the position-space route does not use it | GATE_6_PROOF section 6 |
 
 - **The comparison chain for $`\Sigma`$.** Section 7 gives it in the

@@ -78,7 +78,8 @@ An internal review of the whole assembled argument (run 41, end of section 6) fi
 none known to fail: the decomposition with tube-local corner chains, the target as an identity of chains, and
 complex base points in one chart. The third is now closed (Lemma Q′, run 43, reviewed internally). For the
 first two a restatement was drafted. Its internal review (review 44) found the form right and the proof not yet
-valid, and found two more charts that need explicit bounds. See *Runs 43 and 44* at the end of section 6.
+valid, and found two more charts that need explicit bounds; those are now Lemma Q″ (run 45). See *Runs 43 and 44*
+and *Runs 45 and 46* at the end of section 6.
 
 With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
 reduces to $`(+,-)`$ (GATE_6_GLOBAL section 7, Lemmas H6′ and MP). So condition 2 remains
@@ -99,10 +100,13 @@ level of rigor.
 Use $`\bar F^{(0)}=-1`$ and $`\bar F^{(1)}=\log^2 z+\pi^2`$, with the principal
 logarithm on the open unit-circle arc $`-\pi<\phi<\pi`$, $`z=e^{i\phi}`$.
 For loop order $`L`$, write $`M_L=(2\pi)^{-1}\int_{-\pi}^{\pi} \bar F^{(L-1)}(e^{i\phi})\,d\phi`$. Then $`M_1=-1`$ and $`M_2=2\pi^2/3`$,
-the latter from integrating $`\pi^2-\phi^2`$. The implementation uses the
-conventions $`\mathcal I=-g^2`$ times the circle mean and
-$`g\partial_g\Gamma=-8\mathcal I`$. Thus $`\Gamma^{(L)}=-4M_L/L`$.
-[Dixon et al., arXiv:2605.28926, Eqs. (2.30)–(2.31) and (6.2)–(6.5)](https://arxiv.org/abs/2605.28926)
+the latter from integrating $`\pi^2-\phi^2`$. With $`\mathcal I[F]`$ the circle mean of
+$`F=g^2\sum_Lg^{2L}\bar F^{(L)}`$ (the normalisation of arXiv:2112.06956 eq. (2.4)) and $`g\partial_g\Gamma=-8\mathcal I[F]`$,
+$`\Gamma^{(L)}=-4M_L/L`$. [NORMALISATION](NORMALISATION.md) derives the constant from the definitions and compares
+the conventions of [Arkani-Hamed, Henn, Trnka, arXiv:2112.06956](https://arxiv.org/abs/2112.06956) and
+[Dixon et al., arXiv:2605.28926](https://arxiv.org/abs/2605.28926). An earlier version of this sentence quoted the
+latter's (6.3) and (6.4) with the functions of its (2.30). Read literally that gives $`+4M_L/L`$, because (2.30)
+misprints the sign of that paper's $`\mathcal F=-F/g^2`$. The code always computed $`-4M_L/L`$.
 
 The weighted-divisor construction in [example 36](../examples/weighted_boundary_cycle.py)
 uses radial-last orientation and a quotient fiber whose lift traverses half
@@ -3964,7 +3968,7 @@ chain-level form.
 1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S). Run 41's review finds this covered, with
    $`K`$ built with Lemma B's keyholes throughout; what remains of this item is the complex base points of
    run 41's piece 3. In Lemma M's chart these are now Lemma Q′ (run 43). The $`\alpha`$-chart and part 1 of R
-   and R′ still lack explicit bounds (review 44).
+   and R′ are Lemma Q″ (run 45).
    - What is done: an identity of iterated integrals over one chain
      $`D_\delta`$. Its vertical faces carry the form identically zero, and
      the arcs are controlled after an exhaustion in $`|\alpha|`$. The arc
@@ -3989,8 +3993,8 @@ chain-level form.
      internally, with corrections; checked at 1 983 wrong-side points at
      60 digits, largest ratio $`2.8\times10^{-9}`$ against the bound 1).
    - Done since (run 41's review): the passage from this $`K`$ to the keyholes of A″, R and R′, and the
-     quarter claim, as follows. Done since (run 43): complex base points in Lemma M's chart next to $`(3,4)`$, by Lemma Q′. Still missing:
-     explicit bounds in the $`\alpha`$-chart and in part 1 of R and R′ (review 44).
+     quarter claim, as follows. Done since (run 43): complex base points in Lemma M's chart next to $`(3,4)`$, by Lemma Q′. Done since (run 45): explicit
+     bounds in the $`\alpha`$-chart and in part 1 of R and R′, by Lemma Q″.
      - The passage from this $`K`$ to the keyholes of A″, R and R′ as one
        chain. At each real base point Lemma S′'s keyhole is homotopic to
        the fibre used downstream, away from the zeros (GATE_6_GLOBAL,
@@ -4393,8 +4397,61 @@ A test that could see pieces 1 and 2 is the identity at fixed $`\eta`$, the edge
 every piece of $`R^\sharp`$ computed separately.
 
 *So, for spacelike diagonals and $`z^p`$, the chain-level homology is still not closed.* Piece 3 is done. Pieces 1
-and 2 have a reviewed draft with four errors to correct, and two further charts need explicit bounds. Nothing found
-so far fails.
+and 2 have a reviewed draft with errors to correct (below). Nothing found so far fails.
+
+**Runs 45 and 46, and review 45 (28 December 2026).** Item 4 of review 44, and a test of item 1.
+- *Run 45: Lemma Q″* (GATE_6_GLOBAL, after Lemma Q′). It gives explicit bounds at complex radial values in the
+  $`\alpha`$-chart of R part 2 and in part 1 of R and R′. At the admissible set:
+  - $`|x_{04}^2/\alpha|\ge0.868`$;
+  - the far propagator within $`\delta_Q=0.524`$ of $`1+u_3`$, relative to $`1+|u_3|`$;
+  - the weight's argument within 0.304 and 0.677 of its value at the radial origin.
+
+  The checks: the identities exactly; the conditions in Arb; $`7.7\times10^5`$ and $`2\times10^6`$ sampled points;
+  two controls, which fail as required. Internal review 45 accepted the lemma with changes, all made, with no MUST
+  item. It recomputed the margins at 200 bits and found no violation under optimisation at $`T=0.6`$, 1.7 and 4.
+
+  Two consequences correct earlier text:
+  - Proposition R′ part 2 gave the excursion of $`\operatorname{Im}L`$ as 0.39. That was a measured value, and the
+    review's optimisation reaches 0.4005. The proved bound is 0.677.
+  - The distance to the zero of $`x_{04}^2`$ in part 1 is at least 0.312, in place of "$`1-O(R+\sqrt{R\nu_1})`$".
+
+  With Lemmas Q, Q′ and Q″, and T′ and Lemma T4 part 1 inside the tubes, every complex base point of the outer
+  stage now has explicit bounds at the admissible set.
+- *Run 46: the outer stage of Lemma T2, chart by chart.* The test ran on the full chart regions at the admissible
+  set: the $`b`$- and $`\lambda`$-charts with their lips' moving ends, the $`\alpha`$-chart's own region, and the two
+  charts of part 1. In each it compared the integral over the segment of the radial coordinate with the circle
+  term $`c_\lambda\oint`$. Criteria were fixed before the run.
+  - All 40 cases ($`p\in\{-0.7,-0.3,0.2,0.45\}`$, $`\eta\in\{0.3,0.15\}`$) agree to $`1.1\times10^{-15}`$ or better,
+    against $`10^{-8}`$.
+  - Two controls fail in every case, as required: the $`\alpha`$-chart with $`A_3=1.05A_1`$ and radius 0.6, and the
+    $`b`$-chart with radius 0.6 (differences 0.017 to 0.66).
+
+  So the integrand of each chart is holomorphic at every node of its fibre on the whole closed disc, the branches
+  and the moving ends included. The test does not see the bookkeeping of $`R^\sharp`$, the interface faces (on
+  which the form vanishes), or the gluing of the angle at the near end.
+- *Run 47 and review 47: the restatement revised (Proposition K, not yet in this repository).* The revision applies
+  Lemma T2 region by region and keeps the interface faces. It lists the remainder $`R^\sharp`$ row by row, each row
+  of one of three kinds (one circle with a factor $`c_\lambda`$; no circle; a chain on which the form vanishes). It
+  replaces the old guard on the radii, which was never proved, by the hypotheses of the lemmas it uses.
+  - The radius conditions are certified in Arb at the admissible set at $`T=1.7`$, and at sets for $`T=0.6`$ and
+    $`T=4`$. Review 47 reproduced every margin in a second interval arithmetic. The run as registered failed on an
+    enclosure defect (a NaN where an interval overhung zero) and is kept; the certified values are from corrected
+    runs, labelled post hoc.
+  - A control with the old guard ($`R_b=0.3`$, $`R_Y=0.05`$) breaks several of the lemmas' conditions, so that guard
+    was not sufficient. A sharp control flips exactly one condition across its threshold.
+  - Review 47 accepted the approach and found the revision not yet a proof:
+    - a row with non-zero integral was missing: the arcs of the tube around $`(3,4)`$ at the second far corner,
+      about 9.5% of the product term;
+    - the torus of Lemma T3 would leave a one-factor chain; the torus must be the product of the two circles;
+    - two rows overlapped when $`R_x<R_b`$;
+    - some faces were missing or of the wrong kind;
+    - hypotheses were missing from the conditions;
+    - the dominations needed for the one-circle chains were not stated.
+
+    None of this changes the double pole. A further revision addresses every item; it needs a fresh review.
+  - The decisive test is still to come: the identity at fixed $`\eta`$ with every row computed separately. It would
+    have caught the missing row.
+- *Still to do for pieces 1 and 2:* the review of the further revision, and the fixed-$`\eta`$ test of every row.
 
 *The certificates in a second interval engine (items A and C of the research plan; review 42).* Every box of the
 contour certificate, of the phase bound and of the scaled and graded covers was evaluated again with Arb in place of

@@ -81,15 +81,19 @@ def contour_I_insertion(func, radius=1.0, n=8192):
 def cusp_coefficient_from_mean(loop_order: int, mean: complex) -> complex:
     """Convert the unit-circle mean of Fbar^(L-1) to the g^(2L) coefficient.
 
-    Dixon et al., arXiv:2605.28926, Eqs. (2.30)–(2.31), (6.2)–(6.5).
-    The contour contributes -g^2 times the mean. The coupling derivative
-    multiplies the g^(2L) coefficient by 2L.
+    g d/dg Gamma = -8 I[F], with I[F] = (1/2 pi) int F(e^{i phi}) d phi and
+    F = g^2 sum_L g^(2L) Fbar^(L) in the normalisation of arXiv:2112.06956
+    eq. (2.4) (Fbar^(0) = -1). The coupling derivative multiplies the g^(2L)
+    coefficient by 2L, so Gamma^(L) = -(4/L) M[Fbar^(L-1)].
 
-    The overall constant is a convention: arXiv:2112.06956 prints
-    g d/dg Gamma = -2 I[F], which with its own F^(0) = -1 would give
-    Gamma^(1) = 1, not the 4 quoted in the same paper. The factor here (-8 I)
-    is the one that returns Gamma^(1) = 4. One loop therefore calibrates the
-    rule; two and three loops are checks that could fail.
+    The constant -8 is derived from the definitions in docs/NORMALISATION.md,
+    without using Gamma^(1) = 4: one loop then checks the inputs (the box's
+    double pole and Fbar^(0)), and the 1/L at two and three loops tests the
+    imported scaling eps -> L eps. arXiv:2112.06956 (v1) eq. (2.10) prints
+    -2 I[F], a misprint for -8 (its own eqs. (1.11)-(1.12) satisfy -8).
+    arXiv:2605.28926 eq. (6.4) prints -8 for calF = -F/g^2; its eq. (2.30)
+    misprints calF^(0), calF^(1) with the opposite sign (NORMALISATION
+    section 4).
     """
     if loop_order < 1:
         raise ValueError("loop_order must be positive")
