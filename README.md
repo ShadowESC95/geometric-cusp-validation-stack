@@ -588,7 +588,7 @@ external/                    pysecdec, arb, sage and singular: working checks wi
   conditions (run 47). Its review found pieces still missing, now added; a
   second review (review 48) accepted it with changes and lists three blockers.
   The test at fixed $`\eta`$ with every row of the remainder computed
-  separately passes at four cases, to $`2\times10^{-9}`$ relative, before the
+  separately passes at four cases, to $`2.2\times10^{-9}`$ relative, before the
   regulator limit (run 48b). A first run failed on the quadrature of one row
   and is kept (run 48). This is a numerical test, not a proof; the
   restatement is not yet a proof.

@@ -79,7 +79,7 @@ none known to fail: the decomposition with tube-local corner chains, the target 
 complex base points in one chart. The third is now closed (Lemma Q′, run 43, reviewed internally). For the
 first two a restatement was drafted. Its internal review (review 44) found the form right and the proof not yet
 valid, and found two more charts that need explicit bounds; those are now Lemma Q″ (run 45). The test at fixed
-$`\eta`$ of every row of the revised restatement passes at four cases to $`2\times10^{-9}`$ (run 48b, after a failed
+$`\eta`$ of every row of the revised restatement passes at four cases to $`2.2\times10^{-9}`$ (run 48b, after a failed
 first run, run 48, that is kept); it is a numerical test, not a proof. See *Runs 43 and 44*, *Runs 45 and 46* and
 *Review 48, run 48 and run 48b* at the end of section 6.
 
@@ -4499,8 +4499,10 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
   - Unchanged: the rows (the code is byte for byte the same, checked by hash), the radii, cases, sums, controls
     and tolerance.
   - Changed:
-    - the radial rules of the three rows with no circle (X0's far part, X0 inside with the $`(3,4)`$ rows, and
-      the middle rows);
+    - the rules for the integral over the base in three groups of rows, those where that integral has no circle
+      form: X0's far part; X0 inside, with E0 and E1 there; and the middle group (M0, M1, M2, and E0 and E1
+      there). That is 9 of the 24 rows. M0 and E0 have a circle, but only in the inner variable. Only X0's far
+      part had been diagnosed as wrong; the other two groups were refined as a precaution;
     - the refined level: every Gauss rule with 1.5 times the nodes. Run 48 registered twice the nodes; the change
       was made for cost, before running.
 
@@ -4520,13 +4522,13 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     whole of $`S-E`$ there. Their estimates on their own understate this, but the summed estimate still exceeds
     the deviation.
 - *What this shows.* At four cases at the admissible set at $`T=1.7`$, $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$
-  holds as an identity of integrals at fixed $`\eta`$, before the regulator limit, to $`2\times10^{-9}`$ relative
+  holds as an identity of integrals at fixed $`\eta`$, before the regulator limit, to $`2.2\times10^{-9}`$ relative
   or better.
   - Every remainder row is computed separately, and the circle forms of Lemma T2 are confirmed row by row.
   - It is a numerical test, not a proof. It does not supply the three blockers above, the global identity of
     classes, or the bounds at other radii.
   - Run 48b's criteria were written after run 48's failure was diagnosed. The change is confined to the
-    quadrature of three rows.
+    quadrature over the base in the three groups above (9 of the 24 rows).
   - Proposition K, as revised, stays outside this repository until the blockers are closed and it has had a
     further review.
 - *Still to do for pieces 1 and 2:*

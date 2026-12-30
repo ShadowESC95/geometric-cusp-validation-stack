@@ -83,7 +83,7 @@ found that the $`\alpha`$-chart and part 1 of R and R′ need explicit bounds, a
 double-pole coefficient on 20 new cases; it is a consistency check and cannot see pieces 1 and 2. The revised
 restatement (run 47; review 48 accepted it with changes and lists three blockers) passes the test at fixed $`\eta`$
 with every row of the remainder computed separately: at four cases its rows sum to the edge piece to
-$`2\times10^{-9}`$ relative or better, before the regulator limit (run 48b). A first run failed at $`10^{-4}`$ on the
+$`2.2\times10^{-9}`$ relative or better, before the regulator limit (run 48b). A first run failed at $`10^{-4}`$ on the
 radial rule of one row and is kept (run 48). This is a numerical test, not a proof (GATE_6_PROOF section 6). Every box of
 the interval covers was rechecked with a second engine (Arb), with the same decisions (run 42).
 
