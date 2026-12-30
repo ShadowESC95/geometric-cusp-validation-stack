@@ -183,6 +183,32 @@ def test_regions_next_to_the_prolongation_with_the_circle_kept():
         tc.edge_12_region(0.2, 0.3, 1.7, "rho", radius=0.02)                # the circle must stay within tube/4
 
 
+@pytest.mark.parametrize("p", [0.2, 0.45])
+def test_graded_rule_next_to_the_prolongation_converges_where_the_earlier_one_does_not(p):
+    """Run 48: in the rho chart the integrand has a power-law end at beta/rho = 0. The graded rule converges
+    exponentially there; the earlier rule, kept as rule="smoothstep", is still off by more than 1e-7 at n = 16."""
+    fine = tc.edge_12_region(p, 0.3, 1.7, "rho", n=16)
+    coarse = tc.edge_12_region(p, 0.3, 1.7, "rho", n=12)
+    earlier = tc.edge_12_region(p, 0.3, 1.7, "rho", n=16, rule="smoothstep")
+    size = abs(fine["segment"])
+    assert fine["rule"] == "graded" and size > 1
+    assert abs(coarse["segment"] - fine["segment"]) < 1e-9 * size
+    assert 1e-7 * size < abs(earlier["segment"] - fine["segment"]) < 1e-4 * size
+    with pytest.raises(ValueError):
+        tc.edge_12_region(p, 0.3, 1.7, "rho", rule="gauss")
+
+
+def test_end_rules_against_closed_forms():
+    """The two node sets behind the graded rule, on t^(a-1) g(t) with a power-law end, where int = B(a, 3) for
+    g = (1 - t)^2; the distances of `_towards_end` stay exact far below the rounding of 1 - d."""
+    from scipy.special import beta as euler_beta
+
+    for a in (0.3, 0.55, 1.3):
+        for t, w in (tc._log_to_zero(1.0, 16, a), tc._towards_end(1.0, 16, a)):
+            assert abs(np.sum(w * t ** (a - 1) * (1 - t) ** 2) / euler_beta(a, 3) - 1) < 1e-9
+            assert np.all(t > 0) and np.all(t < 1) and t.min() < 1e-14
+
+
 def test_each_edge_piece_is_one_term_of_the_box():
     """In the units of GATE_6_BOUNDS (s/t = 1/T) the edge piece A(p; T) is the term with (s/t)^eta of
     `box_two_edge_pieces` and T^eta A(-p; 1/T) the other one, each up to O(eta^2); together they are
@@ -349,6 +375,8 @@ def test_region_near_the_edge_34_where_the_tube_crosses_the_keyhole():
         tc.near_34_region(0.2, 0.3, 1.7, R=0.05, Y_max=20.0)
     with pytest.raises(ValueError):                    # the zero of x02^2 would enter the unit disc of x
         tc.near_34_region(0.2, 0.3, 1.7, c_window=(0.005, 0.3))
+    with pytest.raises(ValueError):                    # sqrt(c_b) > 3.4 k: only the square of the condition holds
+        tc.near_34_region(-0.3, 0.3, 0.01, c_window=(0.005, 0.3))
 
 
 @pytest.mark.parametrize("b", [0.02, 0.02 * np.exp(2.3j)])

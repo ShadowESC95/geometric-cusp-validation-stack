@@ -1914,8 +1914,29 @@ def keyhole_bracket_rule(radius: float, p, n: int = 24):
     return u, np.concatenate([np.exp(s) * ws, w_far, w_ring]), logs
 
 
+def _log_to_zero(top: float, n: int, a: float, depth: float = 40.0, panels: int = 8):
+    """Nodes and weights on (0, top) for an integrand ~ t^(a-1) at 0: Gauss in log t on (top e^-depth, top),
+    and t = lo u^(1/a) on (0, lo), lo = top e^-depth."""
+    t, wt = _panels(n, np.linspace(np.log(top) - depth, np.log(top), panels + 1))
+    lo = top * np.exp(-depth)
+    u, wu = _legendre(n, 0.0, 1.0)
+    return (np.concatenate([lo * u ** (1 / a), np.exp(t)]),
+            np.concatenate([lo / a * u ** (1 / a - 1) * wu, np.exp(t) * wt]))
+
+
+def _towards_end(length: float, n: int, a: float, depth: float = 1e-14, panels: int = 12):
+    """Distances d in (0, length) from an end and weights, for an integrand ~ d^(a-1) at d = 0: Gauss in log d on
+    (depth length, length), and d = d0 u^(1/a) below d0 = depth length. The distances are returned exactly, so a
+    caller can use them where a difference of two close numbers would round."""
+    t, wt = _panels(n, np.linspace(np.log(depth * length), np.log(length), panels + 1))
+    u, wu = _legendre(n, 0.0, 1.0)
+    d0 = depth * length
+    return (np.concatenate([d0 * u ** (1 / a), np.exp(t)]),
+            np.concatenate([d0 / a * u ** (1 / a - 1) * wu, np.exp(t) * wt]))
+
+
 def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float = 0.05, cut: float = 0.5,
-                   tube: float = 0.05, n: int = 24, keep_circle=None, radius=None) -> dict:
+                   tube: float = 0.05, n: int = 24, keep_circle=None, radius=None, rule: str = "graded") -> dict:
     """A one-divisor region of the keyhole chain next to the prolongation of the edge (1,2), for z^p.
 
     Coordinates beta, nu = rho/beta and u3 = x03^2 on the keyhole. The region with nu < cut and
@@ -1931,7 +1952,17 @@ def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float
     infinity minus the circle |u3| = radius over (1 - e^(2 pi i p)), which is the continuation in p
     of the lip integral and does not depend on the radius while the circle stays within a quarter
     of the distance to the other zeros. -1 < p < 1 - eta, p not 0.
+
+    `rule` chooses the fibre quadrature. "graded" (the default since run 48): in the beta chart, nu in
+    (0, tube/2) by log panels with an end piece for nu^eta, and nu in (tube/2, tube) by panels geometric
+    towards nu = tube, where the u3 integral behaves like (tube - nu)^(-p), with tube - nu passed exactly;
+    in the rho chart, beta/rho by log panels towards 0, where the integrand has a power-law end. "smoothstep"
+    is the earlier rule (the map S(a) = 10a^3 - 15a^4 + 6a^5 in the beta chart, two Gauss panels in
+    beta/rho), kept so that earlier recorded numbers reproduce. It converges only algebraically: in the rho
+    chart about 4e-7 relative at n = 24, and in the beta chart for p > 0 (GATE_6_PROOF section 6, run 48).
     """
+    if rule not in ("graded", "smoothstep"):
+        raise ValueError('rule is "graded" or "smoothstep"')
     if chart not in ("beta", "rho") or not -1 < p < 1 - eta or abs(p) < 1e-9 or not 0 < eta < 1 or not T > 0:
         raise ValueError('chart is "beta" or "rho"; need -1 < p < 1 - eta, p not 0, 0 < eta < 1 and T > 0')
     if not 0 < tube <= cut or not 0 < R <= 0.1 or not R * cut <= 0.05:
@@ -1969,13 +2000,19 @@ def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float
         if chart == "beta":
             beta = radial
             a, wa = _panels(n, np.linspace(0.0, 1.0, 3))
-            # inside nu < tube the u3 integral behaves like (tube - nu)^(-p) as nu -> tube, and nu^eta at 0:
-            # nu = tube S(a) with S(a) = 10 a^3 - 15 a^4 + 6 a^5, flat at both ends
-            smooth, d_smooth = 10 * a ** 3 - 15 * a ** 4 + 6 * a ** 5, 30 * a ** 2 * (1 - a) ** 2
-            pieces = [(tube * smooth, tube * d_smooth * wa, True), (tube + (cut - tube) * a, (cut - tube) * wa, False)]
-            for nus, w_nus, inside in pieces:
-                for nu, w_nu in zip(nus, w_nus):
-                    u3, w3, logs = third(tube - nu if inside else 0.0)
+            # inside nu < tube the u3 integral behaves like (tube - nu)^(-p) as nu -> tube, and nu^eta at 0
+            if rule == "smoothstep":
+                # nu = tube S(a) with S(a) = 10 a^3 - 15 a^4 + 6 a^5, flat at both ends
+                smooth, d_smooth = 10 * a ** 3 - 15 * a ** 4 + 6 * a ** 5, 30 * a ** 2 * (1 - a) ** 2
+                inner = (tube * smooth, tube * d_smooth * wa, tube - tube * smooth)
+            else:
+                x1, w1 = _log_to_zero(0.5 * tube, n, 1 + eta)
+                d2, w2 = _towards_end(0.5 * tube, n, min(1.0, 1 - p))
+                inner = (np.concatenate([x1, tube - d2]), np.concatenate([w1, w2]), np.concatenate([tube - x1, d2]))
+            outer = (tube + (cut - tube) * a, (cut - tube) * wa, np.zeros(len(a)))
+            for nus, w_nus, lowers in (inner, outer):
+                for nu, w_nu, lower in zip(nus, w_nus, lowers):
+                    u3, w3, logs = third(lower)
                     g = _edge_12_integrand(beta, nu, u3[:, None], theta, p, T, logs[:, None])
                     total = total + w_nu * nu ** eta * np.dot(w3, g @ w_theta)
             return total
@@ -1983,7 +2020,11 @@ def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float
         a, wa = _panels(n, np.linspace(0.0, 1.0, 3))
         u3, w3, logs = third(0.0)
         U = u3[:, None]
-        for ratio, w_ratio in zip(a / cut, wa / cut):                        # ratio = beta/rho in (0, 1/cut)
+        if rule == "smoothstep":
+            ratios, w_ratios = a / cut, wa / cut
+        else:                                                                # log panels: a power-law end at 0
+            ratios, w_ratios = _log_to_zero(1 / cut, n, 1.0)
+        for ratio, w_ratio in zip(ratios, w_ratios):                         # ratio = beta/rho in (0, 1/cut)
             g = _edge_12_integrand(ratio * rho, 1 / ratio, U, theta, p, T, logs[:, None]) / ratio ** 2   # d beta d nu = d rho d n / n
             total = total + w_ratio * np.dot(w3, g @ w_theta)
         return total
@@ -1993,7 +2034,7 @@ def edge_12_region(p: float, eta: float, T: float, chart: str = "beta", R: float
     cir, w_cir = _circle(top, eta, 12)
     segment = sum(w * fibre(complex(z)) for z, w in zip(seg, w_seg))
     circle = sum(w * fibre(complex(z)) for z, w in zip(cir, w_cir)) / (np.exp(2j * pi * eta) - 1)
-    return {"chart": chart, "segment": complex(segment), "circle_over_factor": complex(circle),
+    return {"chart": chart, "rule": rule, "segment": complex(segment), "circle_over_factor": complex(circle),
             "difference": float(abs(segment - circle))}
 
 
@@ -2208,14 +2249,15 @@ def near_34_region(p: float, eta: float, T: float, R: float = 0.05, c_window=(0.
     The form is b^(2 eta - 1) times a function holomorphic in b, so the segment equals the circle over
     e^(4 pi i eta) - 1. The default window of c contains the crossing. The lips beyond the cut, whose
     end alpha/b = A_3 moves with b (Lemma M), are not included. The window must satisfy c_b < Y_max
-    and (sqrt(T/(T+1)) - sqrt(c_b))^2 > c_b/2 + R_Y (the zero of x02^2 outside the unit disc of x).
+    and sqrt(T/(T+1)) - sqrt(c_b) > sqrt(c_b/2 + R_Y) (the zero of x02^2 outside the unit disc of x). The
+    square of the last inequality is not enough: it also holds for large c_b, where the claim fails.
     """
     if not -1 < p < 1 - eta or abs(p) < 1e-9 or not 0 < eta < 0.5 or not T > 0 or not 0 < R <= 0.1:
         raise ValueError("need -1 < p < 1 - eta, p not 0, 0 < eta < 1/2, T > 0 and 0 < R <= 0.1")
     if not 0 < c_window[0] < c_window[1] or not 0 <= centre < 0.5 or not 0 < R_Y < Y_max or R * Y_max >= 0.5:
         raise ValueError("need 0 < c_a < c_b, 0 <= centre < 1/2, 0 < R_Y < Y_max and R Y_max < 1/2")
-    if c_window[1] >= Y_max or (np.sqrt(T / (T + 1)) - np.sqrt(c_window[1])) ** 2 <= c_window[1] / 2 + R_Y:
-        raise ValueError("need c_b < Y_max and (sqrt(T/(T+1)) - sqrt(c_b))^2 > c_b/2 + R_Y")
+    if c_window[1] >= Y_max or np.sqrt(T / (T + 1)) - np.sqrt(c_window[1]) <= np.sqrt(c_window[1] / 2 + R_Y):
+        raise ValueError("need c_b < Y_max and sqrt(T/(T+1)) - sqrt(c_b) > sqrt(c_b/2 + R_Y)")
     fibre = lambda z: _x34_fibre(complex(z), p, eta, T, c_window, R_Y, Y_max, centre, n)
     seg, w_seg = _segment(R, 2 * eta, 12)
     seg = seg.copy()

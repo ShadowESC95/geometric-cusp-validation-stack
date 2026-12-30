@@ -784,7 +784,7 @@ def test_quarter_claim_at_complex_base_points():
     T, RY = 1.7, 0.02
     k = np.sqrt(T / (T + 1))
     c1 = 0.041
-    assert (k - np.sqrt(c1)) ** 2 > c1 / 2 + RY and c1 > 2 * RY
+    assert k - np.sqrt(c1) > np.sqrt(c1 / 2 + RY) and c1 > 2 * RY
     Rx = 0.1
     A1 = 1.01 * (k + np.sqrt(c1)) ** 2 / (1 - Rx)
     assert Rx ** 2 * A1 <= RY
@@ -829,7 +829,7 @@ def test_quarter_claim_b_chart_with_the_sweep():
         return out
     T, RY, c1, Rx, A1 = 1.7, 0.02, 0.05, 0.1, 1.2
     k = np.sqrt(T / (T + 1))
-    assert (k + np.sqrt(c1)) ** 2 < (1 - Rx) * A1 and (k - np.sqrt(c1)) ** 2 > c1 / 2 + RY
+    assert (k + np.sqrt(c1)) ** 2 < (1 - Rx) * A1 and k - np.sqrt(c1) > np.sqrt(c1 / 2 + RY)
     assert c1 >= 2.4 * RY and Rx ** 2 * A1 <= RY
     for chi, c, c0, lower, four_r in sweep(T, RY, c1, Rx, A1, (0.0, 0.5, 1.0)):
         assert np.all(lower <= np.abs(c) * (1 + 1e-12))

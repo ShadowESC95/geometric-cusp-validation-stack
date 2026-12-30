@@ -2278,14 +2278,18 @@ $`c=c_1`$, with four conditions:
   and does not enclose $`x=0`$;
 - $`(\sqrt{T/(T+1)}+\sqrt{c_1})^2<(1-R_x)A_1`$, so that the disc
   $`c\le c_1`$ lies in $`P<A_1`$;
-- $`(\sqrt{T/(T+1)}-\sqrt{c_1})^2>c_1/2+R_Y`$, with a margin for
-  $`|b|\le R_x`$, so that $`P>c/2+R_Y`$ on that disc.
+- $`\sqrt{T/(T+1)}-\sqrt{c_1}>\sqrt{c_1/2+R_Y}`$, with a margin for
+  $`|b|\le R_x`$, so that $`P>c/2+R_Y`$ on that disc. (Earlier versions gave
+  the square of this inequality, which also holds when $`\sqrt{c_1}`$ is
+  larger than about $`3.4\sqrt{T/(T+1)}`$. There the disc $`c\le c_1`$ contains
+  $`P=0`$ and the claim fails; internal review 50 found an example. Every set
+  of radii used in this repository has $`\sqrt{c_1}<\sqrt{T/(T+1)}`$.)
 
 The closed unit disc of $`x`$ is $`\operatorname{Re}U\ge-c/2`$, with
 $`U=cx/(1-x)`$. So the last condition keeps $`H`$ outside the tube around
 $`(2,3)`$, and keeps the zero of $`x_{02}^2`$, at $`x=P/(P-c)`$, outside
 the disc. It is sufficient because $`P\ge(k-\sqrt c)^2`$ and
-$`(k-\sqrt c)^2-c/2`$ decreases in $`c`$; at $`T=1.7`$ it holds for
+$`(k-\sqrt c)^2-c/2`$ decreases in $`c`$ for $`\sqrt c<2k`$; at $`T=1.7`$ it holds for
 $`c_1\le0.15`$. Without it the claim below fails: at $`c_1=0.3`$ the two
 fibres differ (a review found $`+178.8i`$ against $`-143.1i`$ at one base
 point). In the $`b`$-chart, with the scaled transverse
@@ -2398,7 +2402,10 @@ second, with $`n=\beta/\rho\le1/\nu_1`$,
 $`x_{02}^2=-\rho(nu_3+1)/(1-\beta)`$,
 $`x_{01}^2=-\rho(nu_3+1+n(1-\beta))/(1-\beta)`$ and $`\beta=n\rho`$, and
 the integrand is $`\rho^{\eta-1}`$ times a function with the same
-properties for $`|\rho|\le R\nu_1`$. The cut $`\nu=\nu_1`$ is a
+properties for $`|\rho|\le R\nu_1`$, except the decay: as $`n\to0`$ it is
+only $`u_3^{-2}`$, and the bound uniform in $`n`$ is a constant times
+$`u_3^{-1-\operatorname{Re}p}(1+u_3)^{\operatorname{Re}p-1}`$, still
+integrable (internal reviews 48 and 50). The cut $`\nu=\nu_1`$ is a
 coordinate surface in both charts, and $`u_3+\nu=\tilde R`$ is the
 boundary of the tube of Proposition A″ taken with the radius
 $`\tilde R/(1-\beta)`$, which varies holomorphically with $`\beta`$
@@ -2509,8 +2516,9 @@ inside the tubes or the regions of parts 1 and 2. What is left:
   $`O(b^{\eta-\operatorname{Re}p})`$, integrable.
 - $`u_3=0`$ elsewhere: the lip integral converges for $`p<0`$, and the
   circle is kept otherwise (Proposition R′).
-- Infinity: the integrand decays like $`|\alpha|^{-4}`$ in $`\alpha`$
-  ("two edges") and, after the $`\alpha`$ integral, like
+- Infinity: the integrand decays like $`|\alpha|^{-4}`$ in $`\alpha`$ at a
+  fixed base point ("two edges"; not uniformly as $`\beta\to0`$, see the
+  table) and, after the $`\alpha`$ integral, like
   $`\rho^{-3}`$ in $`\rho`$, against $`\rho^\eta d\rho`$.
 
 *A dominating function.* For $`-1<p<0`$ on the lips the integrand is
@@ -2552,7 +2560,8 @@ one-dimensional functions near each end, and the exponents are:
 
 | End, or corner | Bound | Integrable when |
 | --- | --- | --- |
-| $`u_3\to\infty`$ | $`u_3^{-4}`$ | always |
+| $`u_3\to\infty`$, $`\beta`$ bounded below | $`u_3^{-4}`$ | always |
+| $`\beta\to0`$ and $`u_3\to\infty`$, $`\rho\ge R\nu_1`$ | $`\rho^{\eta_0-2}u_3^{-1-\operatorname{Re}p}(\rho+u_3)^{\operatorname{Re}p-1}`$ | $`\eta_0+\max(\operatorname{Re}p,0)<2`$ |
 | $`\rho\to\infty`$ (after the $`u_3`$ integral, $`u_3=\rho s`$) | $`\rho^{-3+\eta_0}\,d\rho`$ | $`\eta_0<2`$ |
 | $`\beta\to1`$, $`\rho`$ bounded below | $`b^{2-\operatorname{Re}p}`$ | always |
 | $`\beta\to1`$ and $`\rho\to\infty`$ | $`b^{2-\operatorname{Re}p}\rho^{-3+\eta_0}`$ | as the two above |
@@ -2562,6 +2571,16 @@ one-dimensional functions near each end, and the exponents are:
 | $`\beta\to0`$ and $`\rho\to\infty`$ | $`\rho^{-3+\eta_0}`$ | $`\eta_0<2`$ |
 | $`\rho\to0`$, $`\alpha`$ bounded below | $`\rho^{-\eta_0}`$ | $`\eta_0<1`$ |
 | Tube boundaries | bounded | always |
+
+The second row corrects an earlier version, which gave $`u_3^{-4}`$ for
+every $`\beta`$. At fixed $`\rho`$ the decay is only $`u_3^{-2}`$ up to
+$`u_3\sim\rho/\beta`$ (internal review 50; checked again from the
+propagators). The bound given follows from
+$`(\rho+\beta u_3)^{\operatorname{Re}p-1}(\rho+\beta u_3+\beta b)^{-1-\operatorname{Re}p}\le\rho^{-2}`$
+and, outside the tube around $`(3,4)`$, from
+$`|x_{04}^2|\ge C^{-1}(\rho+|u_3|)`$. Its $`u_3`$ integral is of order
+$`\rho^{-1+\max(\operatorname{Re}p,0)}`$ (with a logarithm at
+$`\operatorname{Re}p=0`$), so the conclusion does not change.
 
 So the integrand on the rest is dominated, uniformly for
 $`|\eta|\le\eta_0`$ when $`\operatorname{Re}p<1-\eta_0`$, and by Morera
@@ -5328,7 +5347,7 @@ E(c)=\frac{\varepsilon(c)+R_x(k+\sqrt c)^2}{1-R_x},\qquad
 
 Assume Lemma M's four conditions, $`Y_{\max}\le A_3-A_1`$, $`R_x\le0.1`$, and
 
-- (Q′1) $`(k-\sqrt{c_1})^2-E(c_1)\ge c_1/2+R_Y`$;
+- (Q′1) $`\sqrt{c_1}<k`$ and $`(k-\sqrt{c_1})^2-E(c_1)\ge c_1/2+R_Y`$;
 - (Q′2) $`q<\sqrt{1-R_x^2/(T+1)^2}`$;
 - (Q′3) $`A_3\ge(k+\sqrt{c_1})^2+\varepsilon(c_1)+c_1/2`$.
 
@@ -5355,7 +5374,7 @@ bits, are: (Q′1) 0.1553; $`q=0.3459`$; (Q′3) 1.132; $`1/R_x-c_1-\bar P-(A_3+
   $`\Phi(b)-\Phi(0)=2k\sqrt c\cos\vartheta'(s-1)-cb/(T+1)`$. Since $`s-1=-\big(b/(T+1)\big)/(1+s)`$ and
   $`\operatorname{Re}s\ge\sqrt{1-R_x/(T+1)}\ge\sqrt{0.9}`$, $`|s-1|\le0.514\,R_x/(T+1)`$. So
   $`|\Phi(b)-\Phi(0)|\le\varepsilon(c)`$, and with $`\Phi(0)=|ke+\sqrt c\,e^{i\vartheta'}|^2\le(k+\sqrt c)^2`$,
-  $`|P(b)-P(0)|\le E(c)`$. Also $`P(0)\ge(k-\sqrt c)^2`$. Now $`(k-\sqrt c)^2-c/2`$ decreases in $`c`$ and
+  $`|P(b)-P(0)|\le E(c)`$. Also $`P(0)\ge(k-\sqrt c)^2`$. Now $`(k-\sqrt c)^2-c/2`$ decreases in $`c`$ for $`\sqrt c<2k`$ and
   $`E(c)`$ increases, so (Q′1) at $`c_1`$ gives $`\operatorname{Re}P(b)\ge c/2+R_Y`$ on $`0<c\le c_1`$. On the
   closed unit disc of $`x`$, $`\operatorname{Re}U\ge-c/2`$: this holds on $`H`$, the joining arcs, the inner
   lips and the small circle. On the moved segment, $`\operatorname{Re}U\ge0`$, by part 3. So
@@ -5832,7 +5851,7 @@ same terms as for $`0<\beta<1`$.
 algebra. Large $`T`$ is small $`T'`$, where the radii must shrink:
 - $`|\operatorname{Re}L|`$ grows like $`2\sqrt{2R_Y(1+T')/T'}`$ at the
   far end;
-- Lemma M's fourth condition $`(k'-\sqrt{c_1})^2>c_1/2+R_Y`$, with
+- Lemma M's fourth condition $`k'-\sqrt{c_1}>\sqrt{c_1/2+R_Y}`$, with
   $`k'=1/\sqrt{T+1}`$, needs $`R_Y`$ of order $`k'^2`$.
 
 No statement of the first piece fixes $`T`$, so this is a choice of

@@ -4551,11 +4551,43 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     - *Where a tube boundary meets $`x_{03}^2=0`$.* The chain in the statement keeps a circle there and its integrand is
       bounded. The chain the run integrated has no circle there, and its integrand is unbounded but integrable.
 - *Still to do for pieces 1 and 2:*
-  - a further review of the corrected text;
-  - the bounds cited for the rows, and the tiling, as written proofs;
-  - the same fix in this repository's `edge_12_region`. Its $`\rho`$-chart rule converges only algebraically
-    ($`4\times10^{-7}`$ at 24 nodes), and its $`\beta`$-chart rule needs graded panels for $`p>0`$. The test used
-    corrected copies of both.
+  - the changes review 50 asks for (below), and a review of them;
+  - the bounds cited for the rows, as written proofs.
+- *The tiling* (30 December 2026; a drafted proof, accepted with changes by review 50). That the rows cover the chain exactly once now has a
+  written argument. Each row's region comes from splitting on one real condition at a time, and the overlaps that
+  could remain are excluded by the conditions on the radii.
+  - It uses one condition that had not been stated: $`\sqrt{c_1}<\sqrt{T/(T+1)}`$. It holds at the three certified sets of
+    radii. Lemma M's fourth condition was meant to contain it, and now does (review 50).
+  - A test with criteria fixed in advance coded each row's region from the table's wording. At each of the three
+    sets, about $`10^7`$ points of the chain all lie in exactly one row. Four controls, each breaking one condition,
+    were caught. The last remainder row is defined as what the others leave, so the test cannot see a gap that it
+    fills.
+- *Review 50 (internal, 30 December 2026), on the tiling, the signs and the text corrected after review 49.* It rejected
+  nothing and accepted each part, all but one with changes. Two of the changes are necessary:
+  - *Lemma M's fourth condition* was written as a square, so it also allowed $`c_1`$ far too large. The review found
+    radii that met every stated condition and for which the tiling fails. The condition is now stated without the
+    square, and Lemma Q′ says $`\sqrt{c_1}<\sqrt{T/(T+1)}`$. No set of radii used here is affected.
+    The check of inputs in `twisted_cycle.near_34_region` had the same fault. At $`T=0.01`$ it accepted a window up to
+    $`c=0.3`$, where the segment and the circle disagree. It now rejects that window, and a test covers it.
+  - *A decay rate in Proposition R part 3 was wrong*: $`u_3^{-4}`$ for every $`\beta`$. For $`\beta\to0`$ it is only
+    $`u_3^{-2}`$ up to $`u_3\sim\rho/\beta`$. The corrected bound is still integrable, so the conclusion stands. Review 48
+    had found the same slip in part 1's second region, where only the draft had been corrected.
+  - Its own tiling test, with every region given positively, passed in both directions at the three certified sets
+    and at 300 random ones. So the last remainder row hides no gap. Its first run reported failures that came from
+    its own generator of points; the criteria were not changed.
+  - It confirmed every sign in the table by exact Jacobians, and asked that the order of the joins' coordinates be
+    stated.
+  - *A limit of runs 48 and 48b.* Where a tube boundary crosses the circle of the keyhole, the run's chain and the
+    chain in the statement share out the join and the keyhole differently. In one test slice the join's integral
+    differs by 8.6 per cent. So the run's separate values for a join row and its neighbouring keyhole row are not
+    those of the rows as stated; only their sum is. The totals of run 48b are not affected.
+- *The same fix in `edge_12_region`* (done, 30 December 2026). Its earlier rules missed the power-law ends of the
+  fibre. The default is now run 48's corrected rule; the earlier one is kept as `rule="smoothstep"`.
+  - The check was registered before running: $`p=-0.3,0.2,0.45`$ at $`\eta=0.3`$, $`T=1.7`$, both charts, with
+    the tube of radius $`0.02`$ in $`\nu`$ of the test above. In all six cases the new rule at 24 and 48 nodes agrees
+    to $`4\times10^{-13}`$ or better, against a tolerance of $`10^{-10}`$, and it reproduces run 48's copy to $`5\times10^{-16}`$.
+  - The earlier rule at 24 nodes is off by up to $`1.4\times10^{-6}`$ (the $`\beta`$ chart at $`p=0.45`$; $`5\times10^{-7}`$ or
+    less in the $`\rho`$ chart). Runs 48 and 48b did not use it.
 
 *The certificates in a second interval engine (items A and C of the research plan; review 42).* Every box of the
 contour certificate, of the phase bound and of the scaled and graded covers was evaluated again with Arb in place of

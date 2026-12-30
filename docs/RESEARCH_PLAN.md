@@ -36,8 +36,9 @@ section 6.
   Proposition K (run 47) has certified radius conditions. Review 47 found rows and hypotheses still missing,
   now added. Review 48 accepted the revision with changes and lists three blockers. The test at fixed $`\eta`$
   that computes every row of the remainder passes at four cases to $`2.2\times10^{-9}`$ (run 48b; the failed first
-  run, run 48, is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers. Next: a further
-  review of that text, and the row bounds and the tiling as written proofs.
+  run, run 48, is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers. The tiling now has a
+  drafted proof and a test. Review 50 accepted both with changes; two were necessary, and they corrected a condition in
+  Lemma M and a decay rate in Proposition R. Next: the row bounds as written proofs, and a review of them.
 - **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
   suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)). Rechecked with Arb (run 42).
 - **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good
