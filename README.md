@@ -590,8 +590,9 @@ external/                    pysecdec, arb, sage and singular: working checks wi
   The test at fixed $`\eta`$ with every row of the remainder computed
   separately passes at four cases, to $`2.2\times10^{-9}`$ relative, before the
   regulator limit (run 48b). A first run failed on the quadrature of one row
-  and is kept (run 48). This is a numerical test, not a proof; the
-  restatement is not yet a proof.
+  and is kept (run 48). A third review (review 49) confirmed the pass and
+  corrected the text drafted for the three blockers. This is a numerical
+  test, not a proof; the restatement is not yet a proof.
 
   That the homotopy to example 36's own tube avoids the divisors is proved
   for small $`R_r`$, the caps included; no explicit radius is needed.

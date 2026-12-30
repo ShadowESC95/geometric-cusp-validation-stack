@@ -84,7 +84,8 @@ double-pole coefficient on 20 new cases; it is a consistency check and cannot se
 restatement (run 47; review 48 accepted it with changes and lists three blockers) passes the test at fixed $`\eta`$
 with every row of the remainder computed separately: at four cases its rows sum to the edge piece to
 $`2.2\times10^{-9}`$ relative or better, before the regulator limit (run 48b). A first run failed at $`10^{-4}`$ on the
-radial rule of one row and is kept (run 48). This is a numerical test, not a proof (GATE_6_PROOF section 6). Every box of
+radial rule of one row and is kept (run 48). Review 49 confirmed the pass and corrected the text drafted for the three
+blockers, which needs a further review. This is a numerical test, not a proof (GATE_6_PROOF section 6). Every box of
 the interval covers was rechecked with a second engine (Arb), with the same decisions (run 42).
 
 The normalisation from the contour functional to $`\Gamma_{\rm cusp}`$ is now derived from the definitions

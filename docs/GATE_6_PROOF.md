@@ -4459,10 +4459,10 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
   - It reproduced the radius margins at all three sets in a second interval arithmetic. It also certified two
     conditions not checked before: $`R_x^2R_Y/5\le\nu_1/4`$ (margin 0.125), and that the tube zones are disjoint
     (separations 0.035 to 0.057).
-  - Its changes are applied. Three blockers remain open:
+  - Its changes are applied. It left three blockers (review 49, below, takes them further):
     - the absolute integrability of $`K'`$ (Lemma A‴ item 5, Proposition P′);
-    - the orientations and signs of the rows are not yet written in the statement (the test below fixes them
-      numerically);
+    - the orientations and signs of the rows are not yet written in the statement (the test below fixes the signed
+      value of each row, up to the arc and join pairs and the chains on which the form vanishes);
     - Proposition F's condition on $`\int|z|^{\pm\sigma}|\Omega|`$ is omitted.
 - *The test.* The criteria were registered before the run.
   - At fixed $`\eta`$, each row of the remainder table is computed separately:
@@ -4490,9 +4490,9 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     - $`E`$ agrees with the cube integral `edge_piece` to $`2\times10^{-13}`$.
     - The $`\alpha`$-line integral over all $`\beta`$, computed without the row code, agrees with $`E`$ to
       $`9\times10^{-6}`$. It also agrees with the rows in the near and middle regions.
-    - The excess is in one row, X0's far part. Its integrand in $`b`$ has kinks at $`b=R_x/(A_1A_3)`$, $`R_x/A_3`$
-      and $`R_x/A_1`$, where its region boundaries switch. The run's radial rule put 6 Gauss nodes across all
-      three kinks.
+    - The excess is in one row, X0's far part. Its integrand in $`b`$ has kinks at $`b=R_x/A_3`$ and
+      $`R_x/A_1`$, where its region boundaries switch. (At a third switch, $`R_x/(A_1A_3)`$, review 49 found no
+      detectable kink.) The run's radial rule put 6 Gauss nodes across all of them.
     - With panels aligned to the kinks the row is 0.3824356 instead of 0.3971965. The difference is the whole
       excess in case 0.
 - *Run 48b: passed.* It was registered after that diagnosis and before running.
@@ -4519,21 +4519,40 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
   - C2 has no power. The arcs and joins of each tube cancel (F1B + F1J is $`2\times10^{-10}`$ or smaller). This was
     found before the run and noted in the registration.
   - Post hoc: at $`p=0.45`$ the four arc–join pairs fail to cancel by $`2.3\times10^{-7}`$ in all, almost the
-    whole of $`S-E`$ there. Their estimates on their own understate this, but the summed estimate still exceeds
-    the deviation.
+    whole of $`S-E`$ there. The cause is a fixed cut in the join rule at $`|1-s|=10^{-14}`$, which more nodes do not
+    move (review 49). So the error estimate does not see it, and is not a bound. That the summed estimate exceeds the
+    deviation is a coincidence. The verdict is unaffected: the deviation is far below $`10^{-6}`$.
 - *What this shows.* At four cases at the admissible set at $`T=1.7`$, $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$
   holds as an identity of integrals at fixed $`\eta`$, before the regulator limit, to $`2.2\times10^{-9}`$ relative
   or better.
-  - Every remainder row is computed separately, and the circle forms of Lemma T2 are confirmed row by row.
+  - Every remainder row is computed separately, and the circle forms of Lemma T2 are confirmed row by row. The two
+    sums are not two tests of the tiling: both forms of a row use the same fibre code.
   - It is a numerical test, not a proof. It does not supply the three blockers above, the global identity of
     classes, or the bounds at other radii.
   - Run 48b's criteria were written after run 48's failure was diagnosed. The change is confined to the
-    quadrature over the base in the three groups above (9 of the 24 rows).
+    quadrature over the base in the three groups above (9 of the 24 rows). The corrected value of X0's far part
+    was known for case 0 before run 48b was registered, so case 0 was not blind for that row; cases 1 to 3 were.
   - Proposition K, as revised, stays outside this repository until the blockers are closed and it has had a
     further review.
+- *Review 49 (internal, 30 December 2026), on runs 48 and 48b and on new text for the three blockers.*
+  - It confirmed run 48b's pass. It rebuilt the rules from the registration, reproduced every deviation from the
+    stored values, and recomputed $`E`$ at 40 digits. It found no route from $`E`$ into the rows and no sign of tuning:
+    correcting X0's far part alone would have passed all four cases, at $`1.3\times10^{-7}`$ or better.
+  - It recomputed X0's far part with two rules of its own: 0.38243560, as in run 48b.
+  - It accepted the new text with changes, now made. None of it is proved, and the corrected text has not been
+    reviewed again:
+    - *Integrability of $`K'`$.* Outside the tubes the rows' bounds apply. Inside them $`K'`$ differs from the rows by
+      boundaries, so it needs its own bound, now written: at most $`Cd^{\eta-1}\,dd\,|dx|`$ with $`d=y(1-x)`$.
+    - *Orientations and signs.* They are written for both edge pieces; Lemma O's relabelling keeps the
+      orientation of $`\Sigma`$ (its Jacobian, $`+T^{-2}`$, was checked exactly). As the remainder table writes its chains,
+      some run with $`\Sigma`$ and some against it. The first draft gave all of them multiplicity 1, which was wrong; a
+      separate self-check found this, not the review. The run's code carries the right signs.
+    - *Proposition F's condition.* It reduces to the bounds already needed for $`z^p`$, taken at $`p=\pm\sigma`$.
+    - *Where a tube boundary meets $`x_{03}^2=0`$.* The chain in the statement keeps a circle there and its integrand is
+      bounded. The chain the run integrated has no circle there, and its integrand is unbounded but integrable.
 - *Still to do for pieces 1 and 2:*
-  - the three blockers of review 48;
-  - an internal review of runs 48 and 48b;
+  - a further review of the corrected text;
+  - the bounds cited for the rows, and the tiling, as written proofs;
   - the same fix in this repository's `edge_12_region`. Its $`\rho`$-chart rule converges only algebraically
     ($`4\times10^{-7}`$ at 24 nodes), and its $`\beta`$-chart rule needs graded panels for $`p>0`$. The test used
     corrected copies of both.

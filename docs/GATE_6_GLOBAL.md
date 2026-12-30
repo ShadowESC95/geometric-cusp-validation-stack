@@ -98,7 +98,8 @@ settle that.** What it proves:
     $`K'`$, the orientations and signs written out, and Proposition F's condition). The identity at fixed $`\eta`$,
     with every row computed separately and the circle forms of Lemma T2 checked row by row, holds at four cases to
     $`2.2\times10^{-9}`$ relative before the regulator limit (run 48b; a first run failed on the radial rule of one row
-    and is kept). This is a numerical test, not a proof (GATE_6_PROOF section 6, *Review 48, run 48 and run 48b*).
+    and is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers; that text is not yet
+    reviewed again. This is a numerical test, not a proof (GATE_6_PROOF section 6, *Review 48, run 48 and run 48b*).
   - Run 44 confirms the known double-pole coefficient of an edge piece on 20 new cases ($`p`$ real and complex,
     three spacelike $`T`$), to about $`10^{-7}`$, with negative controls that fail as required. It is a
     consistency check: it cannot see pieces 1 and 2 (GATE_6_PROOF section 6, *Runs 43 and 44*).
