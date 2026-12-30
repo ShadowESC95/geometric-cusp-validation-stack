@@ -98,6 +98,14 @@ def certify_transform():
             -primitive.subs({q: sp.Rational(1, 4), t: sp.Rational(1, 4)})) == 4*sp.log(3)
 
 
+def euclidean_bounds(z, zeta):
+    """Two-sided bounds on F(z, i*zeta), zeta > 0, from the moments of order -1, 0 and 1 (Jensen)."""
+    if zeta <= 0:
+        raise ValueError("need zeta > 0")
+    inverse, mass, first = pi*pi+log(z)**2, 8*log(2)-4, 4-16*log(2)/3
+    return mass*mass/(first+zeta*mass), mass*inverse/(mass+zeta*inverse)
+
+
 def check_regulator_spectrum():
     certify_transform()
     mass, first, second = critical_coefficients()
@@ -124,6 +132,11 @@ def check_regulator_spectrum():
                 F.real, eta*F.imag, eta**2*F.real,
             )
         assert max(mismatches) < 1e-8
+        # Euclidean regulator eta=i*zeta. Beyond zeta of order 1e4 the gap to the lower bound is below double precision.
+        for zeta in (1e-3, 0.02, 0.2, 1., 64.):
+            lower_bound, upper_bound = euclidean_bounds(z, zeta)
+            F = spectral_integral(z, lambda h: 1/(h+zeta)).real
+            assert lower_bound < F < upper_bound
         print(f"z={z:g}: support=[0,{upper:.9f}], mass={moments[1].real:.9f}, "
               f"max transform mismatch={max(mismatches):.3e}")
 

@@ -80,7 +80,8 @@ complex base points in one chart. The third is now closed (Lemma Q′, run 43, r
 first two a restatement was drafted. Its internal review (review 44) found the form right and the proof not yet
 valid, and found two more charts that need explicit bounds; those are now Lemma Q″ (run 45). The test at fixed
 $`\eta`$ of every row of the revised restatement passes at four cases to $`2.2\times10^{-9}`$ (run 48b, after a failed
-first run, run 48, that is kept); it is a numerical test, not a proof. See *Runs 43 and 44*, *Runs 45 and 46* and
+first run, run 48, that is kept); it is a numerical test, not a proof. The tiling and the bounds of the rows now have
+written proofs, accepted with changes by reviews 50 and 51. The restatement as a whole is not yet a proof. See *Runs 43 and 44*, *Runs 45 and 46* and
 *Review 48, run 48 and run 48b* at the end of section 6.
 
 With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
@@ -3523,9 +3524,9 @@ each run).
         out-of-memory daemon stopped the session that held them. Three were
         relaunched unchanged on 27 and 28 December: Singular's and Asir's at
         $`p=\tfrac14`$, and Macaulay2's at $`p=\tfrac13`$. The first attempts
-        were lost to a memory kill and a machine restart. All three are
-        still running, so the value 5 at $`\eta=0`$ still rests on this
-        pipeline alone.
+        were lost to a memory kill and a machine restart. None of the three
+        finished, and none is running (30 December 2026), so the value 5 at
+        $`\eta=0`$ still rests on this pipeline alone.
       - Registered before computing: the same computation, with run 32's
         scripts from a new Singular localisation at each point (these ideals
         are not shipped), at $`(-1,-3,\tfrac13)`$, a test of the extension in
@@ -4383,7 +4384,7 @@ $`R=0.05`$, $`R_b=0.1`$, $`R_Y=0.02`$, $`\tilde R=0.02`$, $`R_y=R_bR_Y`$, $`c_1=
 $`A_3=2.2`$, $`R_x=0.1`$. The largest bound is 0.61 < 1. Two of the conditions hold with equality, and a constant
 $`R_y=0.02`$ along the edge fails (2.39).
 
-*Run 44, a consistency check.* For 21 cases ($`p\in\{-0.7,-0.3,0.2,0.45,0.8,0.3+0.4i,-0.5-0.3i\}$,
+*Run 44, a consistency check.* For 21 cases ($`p\in\{-0.7,-0.3,0.2,0.45,0.8,0.3+0.4i,-0.5-0.3i\}`$,
 $`T\in\{0.6,1.7,4\}`$, $`\eta`$ from 0.1 to 0.005), the edge piece minus the three tube-local corner terms has
 at most a simple pole: the registered statistic is 0.50 to 0.54, against 0.5 predicted. Negative controls with the
 far corners weighted 1, with one far corner dropped, or with the near end weighted $`\tfrac12`$ all fail as
@@ -4551,8 +4552,10 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     - *Where a tube boundary meets $`x_{03}^2=0`$.* The chain in the statement keeps a circle there and its integrand is
       bounded. The chain the run integrated has no circle there, and its integrand is unbounded but integrable.
 - *Still to do for pieces 1 and 2:*
-  - the changes review 50 asks for (below), and a review of them;
-  - the bounds cited for the rows, as written proofs.
+  - the changes review 50 asked for: made, and checked by review 51;
+  - the bounds of the rows as written proofs: made, and accepted by review 51 with changes (below);
+  - a fresh review of the lift in the inner stage;
+  - the chains on which the form vanishes, one by one: their list and their signs. No integral can test them.
 - *The tiling* (30 December 2026; a drafted proof, accepted with changes by review 50). That the rows cover the chain exactly once now has a
   written argument. Each row's region comes from splitting on one real condition at a time, and the overlaps that
   could remain are excluded by the conditions on the radii.
@@ -4581,6 +4584,24 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     chain in the statement share out the join and the keyhole differently. In one test slice the join's integral
     differs by 8.6 per cent. So the run's separate values for a join row and its neighbouring keyhole row are not
     those of the rows as stated; only their sum is. The totals of run 48b are not affected.
+- *The bounds of the rows, and review 51 (internal, 30 December 2026).* Every row of the remainder now has a written
+  bound on its density, uniform in the regulator, at real base points and on the discs of the outer stage. The review
+  re-derived each inequality, tested the densities from the propagators and accepted the bounds with changes. It
+  found nothing false in the conclusions. Two changes were necessary:
+  - *The radii had been certified for one edge piece only.* The other piece is the same with $`T`$ replaced by $`1/T`$
+    (Lemma O), and needs its own radii there. The set for $`T=1.7`$ fails at $`1/1.7`$, on one condition; the set for $`T=4`$
+    fails at $`1/4`$ on nine. All conditions are now certified in Arb at $`T`$ and at $`1/T`$ for the three squares (run 47e,
+    post hoc; the set at $`1/4`$ came from the review's own search). The tests of the tiling and of the bounds were
+    repeated at the three new pairs with unchanged criteria.
+  - *Five entries of the table of bounds were wrong as stated*, because they put the inner radial power into a factor that
+    must be integrable uniformly in $`\eta`$. The conclusion does not use them in that form.
+  - One claim used in a chart does not follow from the stated conditions: the review gives radii, certified in Arb, that
+    satisfy all of them and break it. The condition it needs is added, and holds at all six sets.
+  - One of the repeated tests failed, at two of the three new pairs, and is kept. The cause is scatter in the sampling: the
+    review's follow-up computed the supremum without random points, and it does not grow.
+  - The bound on the phase in two charts has no control that it could fail, so it rests on its proof.
+  - The follow-up (review 51b) asked for no further necessary change. It notes that run 48b, the only sum of the rows, was made
+    at $`T=1.7`$ for the edge piece $`0<\beta<1`$ only; the other piece has certified radii and tested bounds, but no such sum.
 - *The same fix in `edge_12_region`* (done, 30 December 2026). Its earlier rules missed the power-law ends of the
   fibre. The default is now run 48's corrected rule; the earlier one is kept as `rule="smoothstep"`.
   - The check was registered before running: $`p=-0.3,0.2,0.45`$ at $`\eta=0.3`$, $`T=1.7`$, both charts, with

@@ -153,6 +153,14 @@ Each entry was found on arXiv and its number checked; the one-line notes say onl
 
 90. H. Hironaka, *Triangulations of algebraic sets*, in *Algebraic Geometry (Arcata 1974)*, Proc. Sympos. Pure Math. 29, AMS (1975) 165–185.
 
+91. W. Gong, Z. Nagy, D. E. Soper, *Direct numerical integration of one-loop Feynman diagrams for N-photon amplitudes*, Phys. Rev. D 79 (2009) 033005, arXiv:0812.3686. The contour deformation built from dilations about the vertices with non-negative coefficients, the idea Lemma TR (GATE_6_GLOBAL section 7) uses on the slice base.
+
+92. J. Henn, P. Raman, *Positivity properties of scattering amplitudes*, arXiv:2407.05755 (2024). Complete monotonicity of amplitudes and Feynman integrals (REGULATOR_SPECTRUM).
+
+93. S. Ditsch, J. M. Henn, P. Raman, *Approximating Feynman Integrals Using Complete Monotonicity and Stieltjes Properties*, arXiv:2512.18499 (2025). Feynman integrals as Stieltjes functions in a range of the dimension and the propagator powers (REGULATOR_SPECTRUM).
+
+94. H. Brochet, M. Haensch, J. Henn, B. Hollering, P. Raman, Q. Yang, S. Zoia, *The Stieltjes Bootstrap for Feynman Integrals*, arXiv:2609.37536 (2026). The Stieltjes property in each kinematic variable, under a condition on the powers (REGULATOR_SPECTRUM). Items 92 to 94 were read in part only.
+
 The figures and exports illustrate the geometry; no result depends on them.
 The adapters in `external/` for the wider campaign (items 4 to 12) are
 capability mappings, not tools used for the cusp calculation.

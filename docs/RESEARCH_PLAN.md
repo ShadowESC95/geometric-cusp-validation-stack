@@ -38,7 +38,9 @@ section 6.
   that computes every row of the remainder passes at four cases to $`2.2\times10^{-9}`$ (run 48b; the failed first
   run, run 48, is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers. The tiling now has a
   drafted proof and a test. Review 50 accepted both with changes; two were necessary, and they corrected a condition in
-  Lemma M and a decay rate in Proposition R. Next: the row bounds as written proofs, and a review of them.
+  Lemma M and a decay rate in Proposition R. The row bounds are now written; review 51 accepted
+  them with changes, and found that the radii had been certified for one of the two edge pieces only. They are now
+  certified for both. Next: the lift of the inner stage, and the chains on which the form vanishes, one by one.
 - **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
   suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)). Rechecked with Arb (run 42).
 - **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good
@@ -102,7 +104,10 @@ The open steps, roughly in the order they depend on each other:
    about classes, and any $`R_r`$ below the $`R_0`$ of part 6 serves. Run 41: since the tori are not twisted
    cycles for $`\eta\ne0`$, the conclusion must be stated as an identity of chains,
    $`\pi_*\Sigma=\sum_cc_cT_c+R+\partial W`$, with $`R`$'s period at most a simple pole.
-6. **A timelike diagonal** as chains: the Stokes step, integrability, and Lemma H6's conditions with
+6. **A timelike diagonal** as chains. Lemma TR rotates the slice base so that the pinch is separated and the edges
+   are kept, with a bounded slope in $`\alpha`$. Next: a displacement in $`\alpha`$ that is continuous in the base; the
+   chain, with its passage at $`\beta=T`$ for $`z^p`$; the homotopy from $`\Sigma`$; $`\varepsilon\to0`$ near the edges and the lines
+   over the marked points. With the earlier end field: the Stokes step, integrability, and Lemma H6's conditions with
    constants; or the uniform-mass route with its limit $`M\to0`$. The continuous end field is done (Lemma
    H6′, with Lemma C′; reviewed internally twice). The region $`(-,+)`$ reduces to $`(+,-)`$ (Lemma MP).
 7. **Five points**: the edge statement and the cusp units should carry over

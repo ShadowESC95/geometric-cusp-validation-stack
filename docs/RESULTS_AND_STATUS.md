@@ -85,7 +85,10 @@ restatement (run 47; review 48 accepted it with changes and lists three blockers
 with every row of the remainder computed separately: at four cases its rows sum to the edge piece to
 $`2.2\times10^{-9}`$ relative or better, before the regulator limit (run 48b). A first run failed at $`10^{-4}`$ on the
 radial rule of one row and is kept (run 48). Review 49 confirmed the pass and corrected the text drafted for the three
-blockers, which needs a further review. This is a numerical test, not a proof (GATE_6_PROOF section 6). Every box of
+blockers. That the rows cover the chain exactly once, and the bounds of the rows, now have written proofs. Reviews 50 and
+51 accepted them with changes, and the radii are certified for both edge pieces at three squares. The run is a numerical
+test, not a proof, and the restatement is not yet a proof: the lift of the inner stage needs a fresh review, and the
+chains on which the form vanishes must be checked one by one (GATE_6_PROOF section 6). Every box of
 the interval covers was rechecked with a second engine (Arb), with the same decisions (run 42).
 
 The normalisation from the contour functional to $`\Gamma_{\rm cusp}`$ is now derived from the definitions
@@ -173,8 +176,10 @@ then the last step of the Oaku–Takayama integration as exact linear algebra
 all 421 353 relations; four controls of dimension 3 passed). With one
 finite-field sum, part 17 then gives $`(h^2,h^3,h^4)=(1,3,5)`$ there (Theorem P). By
 semicontinuity in the monodromy and Lemma L, it is then 5 at $`t/s=3`$ for all
-but finitely many $`p`$ modulo 1; at other $`t/s`$ that needs a local triviality not
-proved here. The part
+but finitely many $`p`$ modulo 1. The same computation gives 5 at $`(-1,-3,\tfrac13)`$ and
+$`(-1,-2,\tfrac13)`$, so also at $`t/s=2`$ for all but finitely many $`p`$ modulo 1. At other $`t/s`$
+that needs a local triviality not proved here. No second program has confirmed the value at $`\eta=0`$: the
+cross-checks registered for it did not finish. The part
 of each period analytic at $`t=0`$ is the period of one such family, and
 among the window's classes it sees only $`z_1z_2\,z^pw`$. So that form is not
 exact at $`\eta=0`$, and the five window classes are independent (a
@@ -206,14 +211,18 @@ reviewed internally).
 
 With a timelike diagonal, one edge piece is not treated as a chain. Its end field is now continuous (Lemma
 H6′, with Lemma C′), and the region $`s<0<t`$ is the relabelled $`s>0>t`$ (Lemma MP); both were reviewed
-internally twice. The Stokes step, integrability and Lemma H6's conditions with constants are not done. The
-ledger is in GATE_6_PROOF section 6.
+internally twice. Lemma TR rotates the slice base so that the pinch is separated and the edges are kept (reviewed
+internally, with corrections); it does not give a chain. The Stokes step, integrability and, for the earlier end field,
+Lemma H6's conditions with constants are not done. The ledger is in GATE_6_PROOF section 6.
 
 ## Checks that do not go through the argument
 
 A numerical integral over the contour itself; the regulated box from
 pySecDec; Arb enclosures of the reference values; a uniform mass as a second
 regulator.
+
+A side note, not used by the argument, collects what is known of the error of a finite Feynman $`i\varepsilon`$ at the cusp
+([REGULATOR_SPECTRUM](REGULATOR_SPECTRUM.md)).
 
 The physical scale ([PHYSICAL_SCALE](PHYSICAL_SCALE.md)) is positioning,
 not a result: the parts of highest transcendental weight of the QCD cusp

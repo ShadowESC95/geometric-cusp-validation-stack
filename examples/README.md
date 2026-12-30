@@ -602,7 +602,7 @@ B = (1+z)**2/2 * (
 ```
 
 In the transform at positive `eta`, put `L=log(1/eta)`.
-The imaginary part has expansion `eta*(A*L**2/2+B*L+O(1))).
+The imaginary part has expansion `eta*(A*L**2/2+B*L+O(1))`.
 The real deficit from the boundary value is
 `(pi/2)*eta*(A*L+B)+o(eta)`. These follow by inserting the density
 expansion into the real and imaginary kernels. The constant
@@ -676,8 +676,8 @@ The order `1/sqrt(n)` term integrates to zero because it is odd in
 `s`. The Gaussian moments of `s**2+s**4/2` give the factor `7/8`
 in the correction. The profile satisfies `G(0)=sqrt(pi)*log(3)` and
 `lambda*G(lambda)->4*sqrt(pi)/3` at large `lambda`. The first limit
-recovers the `n**(-1/2)` law. The large-`lambda) coefficient matches
-the `n**(-3/2)` edge law with `delta>0).
+recovers the `n**(-1/2)` law. The large-`lambda` coefficient matches
+the `n**(-3/2)` edge law with `delta>0`.
 
 The example compares both terms against the original folded-coordinate
 integral and checks order 1024 independently against the spectral

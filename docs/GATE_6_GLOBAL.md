@@ -98,8 +98,8 @@ settle that.** What it proves:
     $`K'`$, the orientations and signs written out, and Proposition F's condition). The identity at fixed $`\eta`$,
     with every row computed separately and the circle forms of Lemma T2 checked row by row, holds at four cases to
     $`2.2\times10^{-9}`$ relative before the regulator limit (run 48b; a first run failed on the radial rule of one row
-    and is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers; that text is not yet
-    reviewed again. This is a numerical test, not a proof (GATE_6_PROOF section 6, *Review 48, run 48 and run 48b*).
+    and is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers. Reviews 50 and 51
+    accepted the tiling and the bounds of the rows, with changes. This is a numerical test, not a proof (GATE_6_PROOF section 6, *Review 48, run 48 and run 48b*).
   - Run 44 confirms the known double-pole coefficient of an edge piece on 20 new cases ($`p`$ real and complex,
     three spacelike $`T`$), to about $`10^{-7}`$, with negative controls that fail as required. It is a
     consistency check: it cannot see pieces 1 and 2 (GATE_6_PROOF section 6, *Runs 43 and 44*).
@@ -8488,7 +8488,8 @@ the zeros of $`x_{01}^2`$, $`x_{03}^2`$ and $`x_{02}^2`$ alternate.
 (`tests/test_contour_homology.py` checks the pinch on the surface, for
 $`\beta`$ below and above $`T`$.)
 
-*A candidate chain for a timelike diagonal (not proved).* Rotate the
+*A candidate chain for a timelike diagonal (not proved).* This is the first candidate. Lemma TR below rotates the
+base in another way, which does not have to be switched off at the chords. Rotate the
 transverse plane, $`y\to(1+i\nu)y`$, as the frame fields of $`\Sigma`$
 do near the edges ($`\rho\to(1+i\nu)^2\rho`$). In the cusp-local form of
 the slice, $`x_{0i}^2=a_i\alpha+C_i`$
@@ -8962,6 +8963,174 @@ Reviewed internally twice, with corrections. The no-partner case and the restric
 the cutoff was made explicit (claim 5); the hypothesis that opposite zeros are separated was turned into Lemma
 C′ with a proof; and three wrong counts in the first draft's numerics were corrected.
 
+**Lemma TR (a rotation of the base that separates the timelike pinch and keeps the edges).** Region $`(+,-)`$:
+$`x_{13}^2=1`$, $`x_{24}^2=-T`$, $`0<T<1`$, $`x_0=x_2+\alpha p_1+\beta p_2+y`$ with $`y\in\mathbb R^n`$ transverse (the
+extra dimensions included), $`y_4`$ the transverse part of $`x_4-x_2`$, $`|y_4|^2=T(1-T)`$. On the $`\alpha`$-line over
+$`b=(\beta,y)`$ write $`x_{0i}^2=a_i\alpha+C_i`$, and $`f_{ij}=a_iC_j-a_jC_i`$, so that the zeros of $`x_{0i}^2`$ and
+$`x_{0j}^2`$ coincide exactly when $`f_{ij}=0`$. With the displacement, $`C_i\to C_i-i\varepsilon`$. A pair is *opposite* if
+$`a_ia_j<0`$ at the real point: its zeros must stay on opposite sides of the $`\alpha`$ contour. Put $`q=b-(\tfrac12,0)`$.
+
+*The marked points of the pinch.* Over real $`b`$ the opposite zeros of $`x_{01}^2`$ and $`x_{03}^2`$ coincide on the sphere
+$`|q|=\tfrac12`$, the image of the two-sphere $`x_{01}^2=x_{03}^2=0`$. In the rest frame of $`x_3-x_1`$ that two-sphere lies at
+the middle time, so on it $`x_{02}^2=-|x_0-x_2|^2`$ and $`x_{04}^2=-|x_0-x_4|^2`$. Hence:
+- it contains $`x_2`$ and $`x_4`$, and nothing else vanishes on it except at those two points;
+- its image contains the three points $`b_1=(0,0)`$, $`b_3=(1,0)`$, $`b_4=(T,y_4)`$, over which the lines $`L_{12}`$, $`L_3`$,
+  $`L_4`$ lie. $`b_1`$ and $`b_4`$ are the images of $`x_2`$ and $`x_4`$. $`b_3`$ is the image of $`x_3-p_1`$, the antipode of
+  $`x_2`$, where $`x_{02}^2=-1`$ and $`x_{04}^2=T-1`$ do not vanish. $`b_3`$ matters because $`x_3`$ itself lies over it;
+- so the pinch cannot be cut out separately from the cusps at $`x_2`$ and $`x_4`$.
+
+*The field.* Let $`h_1,h_3,h_4\in[0,1]`$ be smooth functions of $`b`$ with compact support (the cut-off included), and
+
+```math
+W(b)=h_1(b)\,(b-b_1)+h_3(b)\,(b-b_3)+h_4(b)\,(b-b_4),
+```
+
+- (a) $`h_1=0`$ for $`\beta`$ near $`T`$ and above; $`h_3=0`$ for $`\beta`$ near $`T`$ and below; $`h_4=0`$ for $`\beta`$ near 0
+  and near 1;
+- (b) $`h_1+h_3+h_4\le1`$, and it is positive on $`|q|=\tfrac12`$ off the three points;
+- (c) $`h_4=0`$ for $`|y|\le r_1`$, for some $`r_1>0`$.
+
+Such functions exist for every $`T`$: `timelike_base_field.base_field` is one choice, with
+$`r_1=\tfrac14\min\sqrt{\beta(1-\beta)}`$ over $`[\tfrac34T,\,T+\tfrac14(1-T)]`$. Put $`\nu_0=r_1/(r_1+|y_4|)`$.
+
+*Statement.* Let $`0<\beta<1`$, $`\varepsilon\ge0`$ and $`0<\nu<\nu_0`$, and take the base point $`b+i\nu W(b)`$.
+1. For every opposite pair $`f_{ij}-i\varepsilon(a_i-a_j)\ne0`$, except for $`\varepsilon=0`$ on the pair's own edge:
+   - $`(2,3)`$: $`y=0`$, the image of the edge $`(2,3)`$;
+   - $`(1,4)`$: $`y=\beta y_4/T`$, the edge $`(4,1)`$;
+   - $`(3,4)`$: $`y=(1-\beta)y_4/(1-T)`$, the edge $`(3,4)`$.
+
+   The pair $`(1,3)`$ meets only at the marked point $`b_4`$, where two edges end, and $`(2,4)`$, opposite for
+   $`0<\beta<T`$, never does.
+2. $`a_i(b+i\nu W)=0`$ only on the real planes $`\beta=0`$ ($`i=1,2`$), $`\beta=T`$ ($`i=4`$), $`\beta=1`$ ($`i=3`$), as at
+   $`\nu=0`$, and $`W`$ is tangent to those planes. So the opposite pairs do not change with $`\nu`$. On those planes
+   $`C_i\ne0`$ off $`b_1`$, $`b_4`$, $`b_3`$ respectively.
+3. Quantitatively, with every pair on the range where it is opposite:
+   - at $`\varepsilon=0`$, $`|f_{14}|`$ and $`|f_{24}|`$ for $`\beta<T`$, and $`|f_{34}|`$ for $`\beta>T`$, are at least $`(1-\nu^2)`$ times their
+     values at $`\nu=0`$, and $`|f_{23}|\ge(1-\nu^2/\nu_0^2)|y|^2`$;
+   - on the sphere $`|\operatorname{Im}f_{13}|=2\nu\,q\cdot W=\nu\sum_kh_k|b-b_k|^2`$;
+   - for $`\varepsilon>0`$, $`|f_{13}-i\varepsilon|\ge\varepsilon/\sqrt{1+\nu^2}`$ everywhere.
+4. *The displacement in $`\alpha`$.* The lemma separates the opposite zeros from each other. It does not put them on the
+   right sides of the real $`\alpha`$ line: over the rotated base each of the four zeros can be on the wrong side, on open sets (found
+   numerically for `base_field`). What it gives is a bound. Let $`|W_\beta|\le3|a_i|`$ for every $`i`$ and $`\nu_0\le\tfrac15`$ (both true for `base_field`, by its
+   cut-offs and $`r_1\le\tfrac14|y_4|`$), and $`0<\nu\le\nu_0/2`$. Then for $`\beta\ne T`$, off the edges and marked points, and for every $`\varepsilon\ge0`$, there is a
+   bounded function $`h`$ of real $`\alpha`$ with Lipschitz constant $`6\nu/\nu_0`$ whose graph $`\alpha+ih(\alpha)`$ has the zeros with
+   $`a_i>0`$ above it and those with $`a_i<0`$ below it.
+
+*Proof.*
+- *The pair functions* (exact):
+
+  ```math
+  f_{13}=\tfrac14-q^2,\quad f_{23}=-y^2,\quad f_{14}=-T\Big(y-\frac{\beta y_4}T\Big)^2,\quad
+  f_{34}=(1-T)\Big(y-\frac{(1-\beta)y_4}{1-T}\Big)^2,\quad f_{24}=f_{14}-\beta(T-\beta).
+  ```
+
+  Squares are bilinear, so these continue to complex $`b`$.
+- *The planes.* On $`\beta=0`$ only $`h_1`$ is non-zero, so $`W_\beta=h_1\beta=0`$; likewise on $`\beta=T`$ and $`\beta=1`$. For real
+  $`b`$ off the plane, $`\operatorname{Re}(\beta+i\nu W_\beta)=\beta`$ is not 0, $`T`$ or 1. On $`\beta=0`$,
+  $`C_1=C_2=-(1+i\nu h_1)^2y^2`$; the others are the same.
+- *The edges $`(4,1)`$ and $`(3,4)`$.* For $`\beta<T`$, $`h_3=0`$. The linear form $`\delta(b)=y-\beta y_4/T`$ vanishes at $`b_1`$ and
+  $`b_4`$, so $`\delta(W)=(h_1+h_4)\,\delta(b)`$ exactly, and
+  $`f_{14}(b+i\nu W)=(1+i\nu(h_1+h_4))^2f_{14}(b)`$. Its real part has the sign of $`f_{14}(b)`$ and at least $`(1-\nu^2)`$ of its
+  size, while the term in $`\varepsilon`$ is imaginary. For $`\beta>T`$ the same holds for $`f_{34}`$, with $`b_3`$ and $`b_4`$.
+- *$`f_{24}`$ for $`0<\beta<T`$.* $`\operatorname{Re}\,(\beta+i\nu W_\beta)(T-\beta-i\nu W_\beta)=\beta(T-\beta)+\nu^2W_\beta^2>0`$. With the
+  previous item $`-\operatorname{Re}f_{24}\ge(1-\nu^2)|f_{24}(b)|>0`$.
+- *The edge $`(2,3)`$.* Where $`h_4=0`$, $`W_y=(h_1+h_3)y`$ and the argument is the same. Elsewhere $`|y|\ge r_1`$ and
+  $`|W_y|\le|y|+|y_4|`$, so $`\nu|W_y|<|y|`$ for $`\nu<\nu_0`$, and $`\operatorname{Re}(y+i\nu W_y)^2=y^2-\nu^2W_y^2>0`$.
+- *The pinch.* $`f_{13}-i\varepsilon=\tfrac14-q^2+\nu^2W^2-i(2\nu\,q\cdot W+\varepsilon)`$. If it vanishes, then
+  $`q^2=\tfrac14+\nu^2W^2\ge\tfrac14`$. With $`q_k=b_k-(\tfrac12,0)`$, $`|q_k|=\tfrac12`$,
+
+  ```math
+  q\cdot W=\sum_kh_k\,(q^2-q\cdot q_k)\ge|q|\,(|q|-\tfrac12)\sum_kh_k\ge0 .
+  ```
+
+  So $`\varepsilon=0`$ and $`q\cdot W=0`$: each term with $`h_k\ne0`$ has $`q=q_k`$. If some $`h_k\ne0`$, then $`b=b_k`$, which has
+  $`\beta\in\{0,T,1\}`$; $`\beta=0,1`$ are excluded, and at $`b_4`$, $`W=0`$. If all $`h_k=0`$, then $`W=0`$ and $`|q|=\tfrac12`$,
+  against (b). So the only zero with $`0<\beta<1`$ is $`b_4`$, which lies on the edges $`(4,1)`$ and $`(3,4)`$.
+- *The bound for $`\varepsilon>0`$.* Put $`A=\tfrac14-q^2+\nu^2W^2`$. If $`q\cdot W\ge0`$ the imaginary part is at least $`\varepsilon`$. Otherwise
+  $`|q|<\tfrac12`$ and $`t=-q\cdot W\le|q|(\tfrac12-|q|)\le\tfrac12(\tfrac14-q^2)\le\tfrac12A`$, so
+  $`|f_{13}-i\varepsilon|^2\ge4t^2+(\varepsilon-2\nu t)^2\ge\varepsilon^2/(1+\nu^2)`$.
+- *Part 4.* For an opposite pair with $`a_i>0>a_j`$ the difference of the two zeros is
+  $`\Delta=\alpha_i-\alpha_j=f_{ij}/(a_ia_j)`$, taken at the rotated point.
+  - $`a_ia_j`$ is its real value times $`(1+i\nu W_\beta/a_i)(1+i\nu W_\beta/a_j)`$. The two arguments have opposite signs, so
+    $`\arg`$ turns by at most $`\psi=\arctan3\nu`$.
+  - $`f_{14}`$, $`f_{34}`$ and $`f_{23}`$ keep a real part of fixed sign, and turn by at most $`2\arctan\nu`$, $`2\arctan\nu`$ and
+    $`2\arctan(\nu/\nu_0)`$; $`\Delta_{24}=\Delta_{14}+1`$. So for these pairs $`|\operatorname{Im}\Delta|\le\tan\Theta\,|\operatorname{Re}\Delta|`$ with
+    $`\Theta=2\arctan(\nu/\nu_0)+\psi`$.
+  - For $`(1,3)`$, $`-f_{13}=X+iY`$ with $`X=q^2-\tfrac14-\nu^2W^2`$ and $`Y=2\nu\,q\cdot W`$, and $`\Delta`$ is a positive number
+    times $`(X+iY)e^{-i\varphi}`$, $`|\varphi|\le\psi`$. If $`Y\ge0`$ and $`\operatorname{Im}\Delta<0`$, then
+    $`|\operatorname{Im}\Delta|\le\tan|\varphi|\,|\operatorname{Re}\Delta|`$. If $`Y<0`$, then $`X<0`$ and $`|Y|\le\nu|X|`$ (the bound on $`t`$ above), and
+    $`|\operatorname{Im}\Delta|\le\tan(|\varphi|+\arctan\nu)|\operatorname{Re}\Delta|`$.
+  - $`\varepsilon>0`$ adds $`i\varepsilon\kappa e^{-i\varphi}`$ to $`\Delta`$, with $`\kappa>0`$. Before the turn by $`-\varphi`$ this only
+    raises the imaginary part and leaves the real part fixed. So where $`\operatorname{Im}\Delta`$ is still negative, the angle of
+    $`\Delta`$ to the real axis, which is below $`90^\circ`$, has moved towards 0, and the ratio has not increased.
+  - So whenever $`\operatorname{Im}\alpha_i<\operatorname{Im}\alpha_j`$, the slope $`(\operatorname{Im}\alpha_j-\operatorname{Im}\alpha_i)/|\operatorname{Re}\Delta|`$ is at most
+    $`\tan\Theta`$. As $`\nu_0\le\tfrac15`$, $`\tan\Theta\le5.5\,\nu/\nu_0`$ for $`\nu\le\nu_0/2`$. Two points with the wrong order therefore
+    never have the same real part. A function with Lipschitz constant $`6\nu/\nu_0`$ that meets these finitely many one-sided
+    conditions strictly exists (McShane's envelope), and truncating it keeps it bounded. $`\blacksquare`$
+
+*Corollary (weight 1, $`\varepsilon>0`$).* Let $`R`$ be the integral of $`\prod_i(x_{0i}^2-i\varepsilon)^{-1}`$ over real $`\alpha`$, in closed form by
+residues. Over the rotated base $`R`$ means this closed form. For $`\nu\le\nu_0/2`$ it is the
+integral along the displaced line of part 4. It is not the integral along the real line. Then $`\int R\,d\beta\,d^ny`$ over real $`b`$, $`0<\beta<1`$, equals the same integral over $`b+i\nu W(b)`$, for
+$`0\le\nu<\nu_0`$.
+
+*Proof.* On $`0<\beta<T`$, $`R=2\pi i\,\big(1/(f_{23}f_{24})-1/(f_{13}f_{14})\big)`$, and on $`T<\beta<1`$,
+$`R=-2\pi i(1-\beta)^2/(f_{13}f_{23}f_{34})`$, with the $`f_{ij}`$ displaced. By the lemma both are holomorphic near the points
+swept out. The denominators are also non-zero on the closed slabs and at $`\nu=0`$: for $`\varepsilon>0`$ each displaced $`f_{ij}`$ there has
+either a real part of fixed sign or an imaginary part of the sign of its $`\varepsilon`$ term. Stokes' theorem on each slab leaves the faces over
+$`\beta=0,T,1`$. There $`W_\beta=0`$, so $`d\beta`$ restricts to zero. $`W`$ has compact support, so nothing is left at infinity. With a measure $`m^{2\eta-1}dm`$, $`\eta>0`$, in the extra
+dimensions the argument is the same, since $`m`$ is multiplied by $`1+i\nu\sum h_k\ne0`$. There is one more face, $`m=m_0\to0`$, and
+the swept form on it is $`O(m_0^{2\eta})`$. The corollary uses $`W`$ only through its first derivatives. $`\blacksquare`$
+
+*What this would replace.* The earlier candidate rotates $`y`$ alone and has to switch the rotation off at the edges,
+because a constant one makes $`y-y_c`$ isotropic near an edge. Here each edge is a line through two of the three centres,
+so the dilations map it to itself and scale the offset from it by a number. Nothing is switched off.
+- *The gain.* The slope needed in $`\alpha`$ has a proved bound, uniform in the base up to the edges and marked points
+  (part 4). For the earlier candidate, with the rotation switched off, a bounded slope was only observed on samples (above).
+  With a constant rotation of $`y`$ alone it is unbounded.
+- The field is smooth with compact support, so there is no side at infinity in $`y`$, and it acts on the extra dimensions as it
+  stands.
+- *At the marked points.* On the sphere the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ are $`\nu`$ apart near $`b_1`$ and $`b_3`$, where the
+  earlier separation vanishes. Near $`b_4`$ the separation is of the order of $`\nu|b-b_4|^2`$, as before: there nothing is gained.
+- *What stays.* A displacement in $`\alpha`$ is still needed (part 4), for all four invariants and not only for $`x_{04}^2`$. (The
+  first draft said that none was needed. Review 52 showed that this is false: along the real line, over the base rotated with $`\nu=\nu_0/2`$,
+  the integral at $`\varepsilon=0.002`$ is off by 45 per cent at $`T=0.3`$ and 38 per cent at $`T=0.727`$.)
+
+*What it does not do.* It does not give a chain. Missing are:
+- a choice of the function $`h`$ of part 4 that is continuous in the base, also next to the planes $`a_i=0`$, where zeros run to
+  infinity;
+- the chain itself. For $`T<\beta<1`$ one group is the zero of $`x_{03}^2`$. For $`0<\beta<T`$ the groups are $`\{1,2\}`$ and $`\{3,4\}`$, and
+  $`z^p`$ has no monodromy round $`\{3,4\}`$ together, so the contour closes to a loop. The passage at $`\beta=T`$ for $`z^p`$,
+  and the faces at $`\beta=0`$ and 1, where $`\{1,2\}`$ and $`\{3\}`$ run to infinity, are not written out;
+- the lines $`L_{12}`$, $`L_3`$ and $`L_4`$. $`W=0`$ at the marked points, so at $`\varepsilon=0`$ the chain meets a cone along each whole
+  line, and not only on the edges. $`b_1`$ lies under the whole edge $`(1,2)`$;
+- the homotopy from $`\Sigma`$. Lemma H6 does not carry over: its proof uses that $`W`$ has no component along $`\beta`$;
+- $`\varepsilon\to0`$, integrability near the edges and the marked points, the poles in $`\eta`$, the corollary for $`z^p`$, and the
+  region $`(-,+)`$ through Lemma MP.
+
+*Relation to the literature.* Contours built from dilations about the vertices, $`-\sum_jc_j(l-Q_j)`$ with non-negative
+$`c_j`$, are the construction of Gong, Nagy and Soper (arXiv:0812.3686) for numerical one-loop
+integrals (their eq. 23, which has two further terms along $`P+\bar P`$ that are not used here). What is used here is that
+idea on the base of the $`\alpha`$-slices, with centres on the pinch sphere, chosen so that the edges are preserved. No novelty
+is claimed.
+
+*Checks* (criteria registered before each run).
+- The pair functions, the invariants and the marked points, exactly (sympy).
+- Parts 3 and 4 at 50 digits, from the propagators, at $`T=0.1,0.3,0.5,0.727,0.9`$ and $`\nu/\nu_0`$ up to 0.98 (up to $`\tfrac12`$ for part 4),
+  about 1 900 base points per $`T`$ at distances down to $`10^{-12}`$ from the sphere, the marked points, the edges and the planes:
+  no violation. The largest slope found is a fifth of the bound. With $`-W`$ the bounds for $`f_{13}`$ and part 4 fail; with the
+  plain rotation of $`y`$ those for the edges and part 4 fail.
+  - An earlier run in double precision used a smaller $`\nu_0`$ than the lemma's and skipped points closer than $`3\times10^{-6}`$ to
+    an edge (review 52). It is replaced by this one.
+- *The corollary, a test that can fail.* At $`\varepsilon=0.02`$, $`T=0.3`$ and 0.727, for two values of $`\nu`$ each, the two integrals agree to
+  $`5\times10^{-8}`$ relative or better; the tolerance was $`10^{-4}`$.
+- *Controls* at $`\varepsilon=0.002`$: the rotation with the wrong sign is off by 55 and 63 per cent, and rotating $`y`$ alone with
+  $`\nu=0.5`$ by 38 and 31 per cent. With the right field the agreement there is $`1.5\times10^{-8}`$.
+
+Reviewed internally twice, with corrections: the first draft said that no displacement in $`\alpha`$ is needed, and that the
+separation improves at all three marked points. Both were wrong. Part 4 was added after the first review.
+
+*In the repository*, `geocusp.timelike_base_field` and `tests/test_timelike_base_field.py`.
+
 **Lemma MP (the region $`(-,+)`$ is the region $`(+,-)`$ relabelled).** Let $`\sigma`$ be the cyclic relabelling
 $`i\mapsto i+1`$ of the cusps and edges (indices mod 4), and let $`q=p_4^{(+-)}`$. CUSP_LOCAL_MODEL section 14 ("The
 other timelike region") uses the same $`\sigma`$ for the integrals, $`I_\varepsilon[z^p;s,t]=I_\varepsilon[z^{-p};t,s]`$;
@@ -9092,7 +9261,8 @@ invariants, the frames and the branch of $`\log z`$ at three angles, with both c
 corrections. The first draft claimed the same for the other cusp with $`D>0`$ through the shift by two,
 which is not a row shift; that claim is now the Remark, checked and not proved.
 
-*What is not done* for a timelike diagonal:
+*What is not done* for a timelike diagonal. The first two items concern the end field of Lemmas H6 and H6′. Lemma TR
+gives another base rotation; what it leaves open is listed with it.
 
 - the conditions of Lemma H6 with constants. These are $`b_i>0`$, (M$`_T`$), $`\tau_{\rm eff}>0`$ for
   $`i=4`$ near the cusps, and the separate bound at $`a_4=0`$, together with the far zone
@@ -9178,7 +9348,7 @@ construction was reviewed, with the corrections above.
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
 | Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2, where $`b_i\ge0`$, each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour in the inner zone and beyond $`\varrho_1`$; numerically 1, also at 40 digits on the cancellation set) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Reviewed internally (H5 twice, H5′ once), corrections applied. The faces next to the cusps: Lemma H5″ (along step 2, at least $`h_0/w`$ times $`\max(\vert x_{0i}^2\vert,2(1-t)b_i)`$) and Lemma H7 (rank-one split of the face, pairing of the derivatives of $`h`$ with the components of $`\sigma V`$, $`f_j(\delta)\le C(\delta\int_{F_\delta}G+\int_{T_\delta(L_j)\cap B_r}G+\delta^\eta L_\delta^2)`$); reviewed internally twice, with corrections; the side of the line tube next to the cusps is argued, and checked numerically only at $`x_2`$ on an exact local model (GATE_6_PROOF section 6, item 5). Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails. Lemma H6′ gives a continuous end field, the clamp of 0 between two McShane envelopes with the slope and strictness taken from the opposite pairs and no cap. Its proof uses Lemma C′: opposite zeros are separated off the chords, proved from exact identities. Reviewed internally twice, with corrections. With it (M$`_T`$) holds next to the three hyperplanes on 11 896 points (largest ratio $`4.9\times10^{-10}`$), where the present envelope fails at 2 150. The region $`(-,+)`$ is the relabelled $`(+,-)`$ (Lemma MP, reviewed internally twice). The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
-| Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$ | "Where the attachment stops" |
+| Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$. A rotation of the slice base separates that pinch without being switched off at the edges, with a bounded slope for the displacement that $`\alpha`$ still needs, and leaves the weight-1 integral at $`\varepsilon>0`$ unchanged (Lemma TR). It does not give a chain: that, the homotopy from $`\Sigma`$ and $`\varepsilon\to0`$ are not done | "Where the attachment stops"; Lemma TR |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
 | One class in twisted homology | The contour, the shrunk contour, the end chain and the keyhole chain plus the vertical face $`F_0`$ are one class in locally finite twisted homology of the complement $`X\subset\mathbb C^5`$; reviewed internally twice. A fuller assembly failed internal review and is recorded | Theorem L |
