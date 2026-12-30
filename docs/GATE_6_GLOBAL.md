@@ -93,6 +93,12 @@ settle that.** What it proves:
       the outer stage chart by chart on the full chart regions.
 
     The draft stays outside the repository until these are done.
+  - *Since (runs 47, 48 and 48b, reviews 47 and 48).* The revised draft lists the remainder row by row and has
+    certified radius conditions; review 48 accepted it with changes and lists three blockers (the integrability of
+    $`K'`$, the orientations and signs written out, and Proposition F's condition). The identity at fixed $`\eta`$,
+    with every row computed separately and the circle forms of Lemma T2 checked row by row, holds at four cases to
+    $`2\times10^{-9}`$ relative before the regulator limit (run 48b; a first run failed on the radial rule of one row
+    and is kept). This is a numerical test, not a proof (GATE_6_PROOF section 6, *Review 48, run 48 and run 48b*).
   - Run 44 confirms the known double-pole coefficient of an edge piece on 20 new cases ($`p`$ real and complex,
     three spacelike $`T`$), to about $`10^{-7}`$, with negative controls that fail as required. It is a
     consistency check: it cannot see pieces 1 and 2 (GATE_6_PROOF section 6, *Runs 43 and 44*).

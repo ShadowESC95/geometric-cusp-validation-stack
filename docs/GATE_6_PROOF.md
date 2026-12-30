@@ -78,8 +78,10 @@ An internal review of the whole assembled argument (run 41, end of section 6) fi
 none known to fail: the decomposition with tube-local corner chains, the target as an identity of chains, and
 complex base points in one chart. The third is now closed (Lemma Q′, run 43, reviewed internally). For the
 first two a restatement was drafted. Its internal review (review 44) found the form right and the proof not yet
-valid, and found two more charts that need explicit bounds; those are now Lemma Q″ (run 45). See *Runs 43 and 44*
-and *Runs 45 and 46* at the end of section 6.
+valid, and found two more charts that need explicit bounds; those are now Lemma Q″ (run 45). The test at fixed
+$`\eta`$ of every row of the revised restatement passes at four cases to $`2\times10^{-9}`$ (run 48b, after a failed
+first run, run 48, that is kept); it is a numerical test, not a proof. See *Runs 43 and 44*, *Runs 45 and 46* and
+*Review 48, run 48 and run 48b* at the end of section 6.
 
 With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
 reduces to $`(+,-)`$ (GATE_6_GLOBAL section 7, Lemmas H6′ and MP). So condition 2 remains
@@ -4449,9 +4451,90 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     - the dominations needed for the one-circle chains were not stated.
 
     None of this changes the double pole. A further revision addresses every item; it needs a fresh review.
-  - The decisive test is still to come: the identity at fixed $`\eta`$ with every row computed separately. It would
-    have caught the missing row.
-- *Still to do for pieces 1 and 2:* the review of the further revision, and the fixed-$`\eta`$ test of every row.
+  - The decisive test was the identity at fixed $`\eta`$ with every row computed separately, which would have
+    caught the missing row. It is run 48b below: it passed, after a failed first run (run 48) that was kept.
+
+**Review 48, run 48 and run 48b (29 December 2026): the test at fixed $`\eta`$ of every row.**
+- *Review 48 (internal) of the further revision.* Accepted with changes; not a proof.
+  - It reproduced the radius margins at all three sets in a second interval arithmetic. It also certified two
+    conditions not checked before: $`R_x^2R_Y/5\le\nu_1/4`$ (margin 0.125), and that the tube zones are disjoint
+    (separations 0.035 to 0.057).
+  - Its changes are applied. Three blockers remain open:
+    - the absolute integrability of $`K'`$ (Lemma A‴ item 5, Proposition P′);
+    - the orientations and signs of the rows are not yet written in the statement (the test below fixes them
+      numerically);
+    - Proposition F's condition on $`\int|z|^{\pm\sigma}|\Omega|`$ is omitted.
+- *The test.* The criteria were registered before the run.
+  - At fixed $`\eta`$, each row of the remainder table is computed separately:
+    - near: N0 to N4;
+    - middle: M0, M1, M2;
+    - far: F0, F1, F3 (the $`b`$-, $`\lambda`$- and $`\alpha`$-charts), F4, F5, F5b;
+    - the tube around $`(3,4)`$: E0, E1;
+    - the rest: X0.
+
+    This makes 24 rows, counting the arcs (B) and joins (J) of each tube separately. Each row with a circle is
+    computed twice: as a real chain, and in its circle form (Lemma T2 row by row).
+  - The sum $`S`$ is compared with the edge piece $`E=A(p;T)/\kappa`$ (`cusp_local.edge_piece_one_dim`). The
+    comparison is made before the regulator limit.
+  - Setting: the admissible set at $`T=1.7`$, with four cases $`(p,\eta)`$: $`(-0.3,0.3)`$, $`(0.2,0.3)`$,
+    $`(-0.3,0.15)`$ and $`(0.45,0.3)`$.
+  - To pass, $`|S-E|/|E|\le10^{-6}`$ must hold for both sums, with an error estimate from a refined level below
+    $`10^{-7}`$.
+  - Two controls:
+    - C1 drops F5b, the row review 47 found missing. It must move $`S`$ by at least $`10^{-3}`$.
+    - C2 counts F1 twice.
+- *Run 48: failed at level 0, and kept.*
+  - $`S-E`$ is $`+0.8\times10^{-4}`$ to $`+2.8\times10^{-4}`$ relative in all four cases.
+  - The refined level was not run, so run 48 has no verdict.
+  - Diagnosis, post hoc:
+    - $`E`$ agrees with the cube integral `edge_piece` to $`2\times10^{-13}`$.
+    - The $`\alpha`$-line integral over all $`\beta`$, computed without the row code, agrees with $`E`$ to
+      $`9\times10^{-6}`$. It also agrees with the rows in the near and middle regions.
+    - The excess is in one row, X0's far part. Its integrand in $`b`$ has kinks at $`b=R_x/(A_1A_3)`$, $`R_x/A_3`$
+      and $`R_x/A_1`$, where its region boundaries switch. The run's radial rule put 6 Gauss nodes across all
+      three kinks.
+    - With panels aligned to the kinks the row is 0.3824356 instead of 0.3971965. The difference is the whole
+      excess in case 0.
+- *Run 48b: passed.* It was registered after that diagnosis and before running.
+  - Unchanged: the rows (the code is byte for byte the same, checked by hash), the radii, cases, sums, controls
+    and tolerance.
+  - Changed:
+    - the radial rules of the three rows with no circle (X0's far part, X0 inside with the $`(3,4)`$ rows, and
+      the middle rows);
+    - the refined level: every Gauss rule with 1.5 times the nodes. Run 48 registered twice the nodes; the change
+      was made for cost, before running.
+
+  | $`(p,\eta)`$ | $`E`$ | $`\lvert S-E\rvert/\lvert E\rvert`$ (both sums) | error estimate | C1 | C2 |
+  | --- | --- | --- | --- | --- | --- |
+  | $`(-0.3,0.3)`$ | $`97.859981684849\,i`$ | $`7.1\times10^{-11}`$ | $`2.3\times10^{-9}`$ | $`2.0\times10^{-3}`$ | $`7.1\times10^{-11}`$ |
+  | $`(0.2,0.3)`$ | $`126.724075435999\,i`$ | $`7.7\times10^{-11}`$ | $`2.6\times10^{-9}`$ | $`2.1\times10^{-3}`$ | $`7.7\times10^{-11}`$ |
+  | $`(-0.3,0.15)`$ | $`439.044650349319\,i`$ | $`9.0\times10^{-12}`$ | $`1.5\times10^{-9}`$ | $`3.4\times10^{-3}`$ | $`9.0\times10^{-12}`$ |
+  | $`(0.45,0.3)`$ | $`109.940287705401\,i`$ | $`2.1\times10^{-9}`$ | $`3.9\times10^{-9}`$ | $`4.2\times10^{-3}`$ | $`2.3\times10^{-9}`$ |
+
+  - The two forms of each row agree to $`4\times10^{-16}`$ relative to $`E`$ or better.
+  - C1 moves $`S`$ by $`2\times10^{-3}`$ to $`4\times10^{-3}`$, so the test sees a missing row of the kind review 47
+    found.
+  - C2 has no power. The arcs and joins of each tube cancel (F1B + F1J is $`2\times10^{-10}`$ or smaller). This was
+    found before the run and noted in the registration.
+  - Post hoc: at $`p=0.45`$ the four arc–join pairs fail to cancel by $`2.3\times10^{-7}`$ in all, almost the
+    whole of $`S-E`$ there. Their estimates on their own understate this, but the summed estimate still exceeds
+    the deviation.
+- *What this shows.* At four cases at the admissible set at $`T=1.7`$, $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$
+  holds as an identity of integrals at fixed $`\eta`$, before the regulator limit, to $`2\times10^{-9}`$ relative
+  or better.
+  - Every remainder row is computed separately, and the circle forms of Lemma T2 are confirmed row by row.
+  - It is a numerical test, not a proof. It does not supply the three blockers above, the global identity of
+    classes, or the bounds at other radii.
+  - Run 48b's criteria were written after run 48's failure was diagnosed. The change is confined to the
+    quadrature of three rows.
+  - Proposition K, as revised, stays outside this repository until the blockers are closed and it has had a
+    further review.
+- *Still to do for pieces 1 and 2:*
+  - the three blockers of review 48;
+  - an internal review of runs 48 and 48b;
+  - the same fix in this repository's `edge_12_region`. Its $`\rho`$-chart rule converges only algebraically
+    ($`4\times10^{-7}`$ at 24 nodes), and its $`\beta`$-chart rule needs graded panels for $`p>0`$. The test used
+    corrected copies of both.
 
 *The certificates in a second interval engine (items A and C of the research plan; review 42).* Every box of the
 contour certificate, of the phase bound and of the scaled and graded covers was evaluated again with Arb in place of

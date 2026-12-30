@@ -585,8 +585,13 @@ external/                    pysecdec, arb, sage and singular: working checks wi
   and found two more charts that need explicit bounds (runs 43 and 44). Those
   bounds are now Lemma Q″ (run 45), and a test of the outer stage chart by
   chart passes (run 46). The restatement was rewritten with certified radius
-  conditions (run 47). Its review found pieces still missing, now added. It is
-  not yet a proof.
+  conditions (run 47). Its review found pieces still missing, now added; a
+  second review (review 48) accepted it with changes and lists three blockers.
+  The test at fixed $`\eta`$ with every row of the remainder computed
+  separately passes at four cases, to $`2\times10^{-9}`$ relative, before the
+  regulator limit (run 48b). A first run failed on the quadrature of one row
+  and is kept (run 48). This is a numerical test, not a proof; the
+  restatement is not yet a proof.
 
   That the homotopy to example 36's own tube avoids the divisors is proved
   for small $`R_r`$, the caps included; no explicit radius is needed.
