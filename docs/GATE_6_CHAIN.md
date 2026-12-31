@@ -30,7 +30,7 @@ coefficients in $`\mathcal L_p`$,
 where:
 - $`c`$ runs over the six corners of the two edge pieces (the second piece by Lemma O);
 - $`\tilde T_c`$ is the lift of $`S_{R_1}\times S_{R_2}\times\ell`$, with Lemma T4 part 2's radii.
-  - It is compact, and not a twisted cycle for $`\eta\ne0`$.
+  - The torus is compact in $`Z`$. Its lift is locally finite in $`X'`$, with ends on $`\mu=0`$ only. It is not a twisted cycle for $`\eta\ne0`$.
   - It differs from the lift of Lemma T3's $`T_C`$ by a chain $`c_{\lambda_2}[\beta_0,R_1]\times S_{R_2}\times\ell`$ of kind (a1)
     and faces of kind (b) (Lemma T3 part 3), so the two have the same double pole. Review 47 found the difference
     non-zero, so $`T_C`$ itself would leave that chain in $`R^\sharp`$.
@@ -888,12 +888,91 @@ with the near corner cut at 0.05 the tori have $`-90.0i/\eta`$ and the remainder
   and a control with a second factor grows tenfold per decade of $`\eta`$ (floating point, with two simplifications: Lemma M's sweep in F3, and the cut of the joins). (Its first run of the rows failed as registered, by a badly chosen clause; the pass uses an amended one.)
 - `tests/test_order_of_limits.py` repeats the comparison with the library's own tori.
 
+## The amendment's items (a), (c) and (d) for this chain
+
+This assembles results stated elsewhere; nothing in it is new. Item (b) is *The order of the limits*. Scope: both diagonals spacelike, $`\tfrac14\le T\le4`$, $`z^p`$, with $`F=1`$ as a statement about integrals only, conditional on the internally reviewed results above.
+
+**(a) One regulator and one prescription.** Both sides carry the same form $`z^p\Omega_\eta`$. The identity of chains contains no $`-i0`$: $`\Sigma`$ already sits at $`\varepsilon=0`$. What each step needs:
+
+| Step | Kind | Rests on |
+| --- | --- | --- |
+| Real domain to $`\Sigma`$, at $`\varepsilon>0`$ | integrals only; at $`\varepsilon=0`$ the real domain meets the cones and is not a chain in the complement | Theorem 13.3 (13.4 for $`\operatorname{Re}p\ne0`$) |
+| $`\varepsilon\to0`$ on $`\Sigma`$ | integrals | Lemma 8 (Lemma 8′ for $`\operatorname{Re}p\ne0`$) |
+| $`\Sigma`$ to $`K+F_0`$ | chains, at $`\varepsilon=0`$ | Theorem L, with Proposition H (a) in $`D`$ dimensions and Lemma S; Lemma P for $`X'`$ |
+| $`\int_\Sigma=\int_K`$ | integrals | Proposition H (b) with Lemmas H3, H4, S and S′; or Proposition H at $`\varepsilon=0`$ with S and S′ |
+| $`K`$ to the tori and $`R^\sharp`$ | chains, at $`\varepsilon=0`$ | the rest of Proposition CH |
+
+The amendment names Proposition H at $`\varepsilon=0`$ for (a). That controls the faces between $`\Sigma`$ and $`\Sigma_1`$; it does not reach back to the real domain. On the closure of each torus the four invariants do not vanish (Lemma T4 part 1) and the form is integrable at $`\mu=0`$, so the tori need no prescription.
+
+**(c) The cycle, the sign and the normalisation.**
+1. *The cycle.* At $`\eta=0`$ read $`\tilde T_c`$ as the reduced torus times the transverse circle, a 4-cycle in $`U`$. It is homologous to Lemma T3's $`T_C`$, and $`T_C`$ to example 36's own tube: first shrink $`|y|`$ (or $`|Y|`$) from $`R_2`$ inside the closed bidisc, where Lemma T4 part 1 keeps every invariant
+   non-zero and $`|L-i\varphi|\le\bar\Delta<\pi`$, then apply the homotopies H1 and H2 (Lemma T3 parts 4 to 6, Lemma T4 part 3). On the way $`L`$ is single-valued and $`z^p`$ is entire in $`L`$. For $`\eta\ne0`$, $`c_c\tilde T_c-c_cT_C`$ is $`c_{\lambda_2}[\beta_0,R_1]\times S_{R_2}\times\ell`$ plus faces of kind (b) plus a boundary.
+2. *The sign.* The signs $`+1`$ (near) and $`-1`$ (far) are both the orientation of $`\Sigma`$: the Jacobian of $`(\alpha,\rho,\beta)`$ is $`-\beta(1-\beta)y`$ in $`(\beta,y,x)`$ and $`+b^3(1-b)Y`$ in $`(b,Y,x)`$ at corner 1, with the same sign at corner 2, and $`x`$ runs clockwise. For the second piece use Lemma O.
+   The period has the same sign at all six tori. Relative to example 36's form it is $`+1`$ (GATE_6_GLOBAL, "The sign relative to example 36"), in the incidence convention used there; in the mirror convention the factor $`-4i`$ between the forms and this $`+1`$ both change sign.
+3. *The weight of each cusp.* $`\eta^2c_\eta^2\to-1/(4\pi^2)`$ at a near end, and the two far corners at one cusp add up to the same. The near ends are at $`x_2`$ and $`x_1`$, the far ends at $`x_3`$ and $`x_4`$ (Lemma O). So each cusp has weight 1.
+4. *The normalisation.* For $`st\,d^Dx_0/\prod x_{0i}^2`$ each torus has the period $`-\tfrac\pi2(2\pi i)^3M[F]=4i\pi^4M[F]`$ at $`\eta=0`$; $`(2\pi i)^3M[F]`$ is that of the reduced form. The six terms add up to $`-\pi^2i\cdot4M[F]/\eta^2`$, the value the amendment asks for. At $`F=1`$ this is the double pole of the box.
+
+**(d) Reviews.** Internal reviews 44, 47 to 51, 54 to 57 and 59 read this chain or parts of it; review 45 read Lemma Q″, on which it rests; review 58 read Lemma H2″ and led to one missing dependency being listed. What each accepted is in GATE_6_PROOF section 6. Review 61 read the first draft of this section; it computed the periods of 4 in Minkowski space at all six tori, for three squares and three weights, and its corrections are made. Review 62 read this version. No specialist has read any of it.
+
+## Where the chains meet the boundary
+
+Condition 2 asks for relative boundary data in a common resolved complement. This section gives them for the tori, for the rows of $`R^\sharp`$ of kinds (a1) and (a0) and, in outline, for $`K'`$. The chains of kind (b) are covered only in part, by Proposition W′ part 1. The space is Lemma C's $`\bar X'`$. $`E_{12}`$, $`E_{23}`$, $`E_{34}`$, $`E_{41}`$ are the divisors over the lines through two neighbouring cusps, and $`\sigma=\operatorname{Re}p`$.
+
+**Lemma K6 (the ends).** Assume (C1) to (C8), $`0<\eta<\tfrac12`$ and $`|\sigma|<\min(\eta,\tfrac12-\eta)`$. For the first edge piece the closures in $`\bar X'`$ meet the boundary only as follows.
+
+| Chains | Boundary met |
+| --- | --- |
+| the tori; rows N1, N2, M0, M1, F1, F3 ($`b`$-chart), F4, F5b, E0, E1 | $`Y'`$ |
+| N3 | $`Y'`$; $`T_\infty`$ |
+| N4 | $`Y'`$; $`T_\infty`$; the point $`P_0`$, on $`E_{12}`$ |
+| F3 ($`\lambda`$- and $`\alpha`$-chart) | $`Y'`$; $`T_3`$ along $`L_3`$ |
+| M2 | $`Y'`$; $`T_\infty`$, with $`T_3`$ at $`P_1`$ |
+| X0 | $`Y'`$; $`T_3`$ along $`L_3`$; $`T_\infty`$, with $`T_3`$ at $`P_1`$; $`P_0`$ |
+
+So no torus and no row of $`R^\sharp`$ of kind (a0) or (a1) meets a divisor over an edge at a finite point, $`E_{23}`$, $`E_{34}`$, a cusp divisor, $`T_4`$ or the vertex $`I`$. $`E_{12}`$ is met only at $`P_0`$, on the singular curve of Lemma C (Proposition W part 2). For the second piece exchange the labels $`1\leftrightarrow2`$, $`3\leftrightarrow4`$ (Lemma O): there $`T_4`$ takes the place of $`T_3`$.
+
+*How fast.* The integral of $`|z^p\Omega_\eta|`$ over the part of a row within $`e`$ of an end is $`O(e^r)`$:
+
+| End | $`r`$ |
+| --- | --- |
+| the edge of the transverse disc, on $`Y'`$ (every row and torus) | $`\eta`$ |
+| $`\rho\to0`$ or $`c\to0`$, on $`Y'`$ | $`1+\eta`$ |
+| $`T_3`$ along $`L_3`$ | $`1+\eta-\sigma`$ |
+| $`T_\infty`$ at bounded $`\rho`$, $`B`$ away from 0 and 1 (N3, M2) | 3 |
+| $`T_\infty`$ at bounded $`\rho`$, up to $`P_1`$ (X0 with $`b<R_b`$) | $`3-2\max(\sigma,0)`$ |
+| $`T_\infty`$ up to $`P_0`$ (N4, and X0 with $`\beta<R`$), uniformly in the other coordinate | 1 (an upper bound; integrated over that coordinate the rate is 2) |
+| $`T_\infty`$ with $`\rho\to\infty`$ (M2, X0) | $`2-\eta-\max(\sigma,0)`$, up to a logarithm |
+
+Only the first rate tends to 0 with $`\eta`$, and there Lemma P's constant $`\pi^\eta/\Gamma(\eta)`$ keeps the integral bounded. Every other rate is at least 1. For the second piece replace $`\sigma`$ by $`-\sigma`$ (Lemma O).
+
+*Proof.* The sections are $`T_i=x_{0i}^2-\mu`$, $`\mu`$ and $`T_\infty`$, on the embedding vector $`(1,x_0^2-\mu,x_0,m)`$.
+1. *Bounded rows.* Where $`x_0`$ stays bounded, Lemma K2 bounds the four propagators below up to the powers of the row's coordinates in its table. The radial coordinate has a fixed modulus on a circle, or a positive lower bound in M0's and E0's base. For the tori the bounds are Lemma T4 part 1's, on the closed bidisc. What is left is $`x_{03}^2`$, with the factors $`q`$, $`b''`$ and $`b`$ in F3's two charts and in X0.
+2. *At infinity.* With $`B=1-u_3/\alpha`$, the limits of $`T_1,T_2`$, $`T_3`$ and $`T_4`$ are proportional to $`B`$, $`1-B`$ and $`B+T`$. On N3 $`B\to\beta`$ with $`|\beta|=R`$. On N4 $`B\to0`$ only as $`n\to0`$. On M2 and X0 $`B`$ lies in $`[\beta,1]`$ up to $`O(1/|\alpha|)`$. So $`B+T`$ stays away from 0.
+   $`|x_0^2-\mu|=O(|\alpha|)`$ on all of them, so $`I`$ is not met.
+3. *Rates.* They are the tails of the integrals of Lemma K2's $`\mathcal M`$. In M2 and X0 the integral over $`u`$ comes first, at fixed $`\delta`$ (or $`w=\beta\delta`$), and gives $`\delta^{\eta+\max(\sigma,0)-3}`$ up to a logarithm. In X0 with $`b<R_b`$ and $`\rho`$ bounded, $`b\lesssim1/\delta`$ adds the factor $`\delta^{-(1+\eta-\sigma)}`$. For F4, $`c^{\eta-1}`$ on a fibre of length $`O(c)`$. $`\blacksquare`$
+
+Proposition W has the same ends for the solid chains outside the tubes, for $`-1<p<0`$. What is added is the assignment to rows, the tube rows and the rates.
+
+*The other chains.*
+- The chains of kind (b) in $`R^\sharp`$ do reach further: $`E_{12}`$ along $`L_{12}`$, the divisor over $`x_3`$ and, for $`F_0`$, $`I`$ (Proposition W′ part 1). The inner end faces of M0 and E0 reach $`E_{23}`$ and $`E_{34}`$. The form vanishes on them, but their ends belong to the relative data. They are not tabulated here,
+  and whether copies from neighbouring rows cancel there has not been shown.
+- $`K'`$ has in addition the ends at which the radial coordinates tend to 0. There it meets $`E_{12}`$ (rows N), $`E_{23}`$ and $`E_{34}`$ (the tube rows) and the divisors over the cusps, with the exponents $`\eta`$ and $`2\eta`$ of Table K ($`\eta`$ at an edge is $`2\eta`$ in Lemma C's weighted coordinate).
+- The sweeps $`c_\lambda D_R\times C`$ in $`W`$ reach the same divisors at the centres of their discs.
+- $`\Sigma`$ and $`\Sigma_1`$ are locally finite in $`X`$ and the form is absolutely integrable on them (Lemmas 8 and H4). $`W_0`$ is locally finite. **The ends of $`\Sigma`$, $`\Sigma_1`$, $`W_0`$ and of the other parts of $`W`$** (the sweeps of $`E_b`$, $`Z_b`$ and $`Z_3`$, and step 6's chains) **are not tabulated divisor by divisor.** That is still missing.
+
+*What it means for condition 2.* The contour reaches the divisors over the edges and the cusps. The tori do not. The rows of $`R^\sharp`$ of kinds (a1) and (a0) reach none of them at finite points; its chains of kind (b) do. This does not close the condition: $`R^\sharp`$ is not closed, its simple pole depends on the radii, and its contribution has not been computed as a number.
+
+*Tests* (criteria first; both needed a second run).
+- *Ends.* 15 million points, every improper coordinate over 12 to 18 decades, at $`T=\tfrac14`$, 0.6, 1.7 and 4: no forbidden contact. With the circles replaced by real segments, every row with a radial coordinate meets a forbidden divisor, as it must. The first run was not a pass: its range was too short to reach three of the claimed ends.
+- *Rates.* Slopes of the exact density at three pairs $`(\eta,\sigma)`$, at $`T=1.7`$ only, with the other coordinates at one fixed value and F4's loop without its lips. The first run failed at F4 (a grid too coarse for the shrinking loop) and at one end at infinity (no allowance for the logarithm). The second passes, and the shortfall at infinity shrinks as predicted beforehand. The test did not look at X0's end at bounded $`\rho`$; the rate first stated there, 3, was wrong for $`\sigma>0`$. Review 62 found it and computed 2.600 at $`\sigma=0.2`$.
+- `tests/test_chain_ends.py` repeats the first with fewer points. It samples; the lemma rests on its proof. Review 62 confirmed the table of contacts with its own code.
+
 ## What it does not say
 
 - It is not a statement about closed or twisted cycles: $`\tilde T_c`$ is not a twisted cycle for $`\eta\ne0`$, and $`R^\sharp`$ is not closed.
 - The double pole itself is an input (GATE_6_BOUNDS Theorem M; its scope needs $`h_0/w\le0.33`$).
 - It does not close condition 2 of Gate 6. Proposition OL writes out item (b) of the amendment for this chain on $`\operatorname{Re}p=0`$ only; for $`\operatorname{Re}p\ne0`$ the continuation in $`p`$ of run 41 comes first.
-  Items (a), (c) and (d) have still to be gone through for this chain. The resolved complement and its relative data are separate, and so is condition 1.
+  Items (a), (c) and (d) are gone through above. The relative data are given for the tori and the rows of kinds (a1) and (a0) (Lemma K6), not yet for the chains of kind (b), $`\Sigma`$ and $`W`$. Whether an explicit remainder answers the condition's last clause is undecided. Condition 1 is separate.
 - It says nothing about a timelike diagonal, about other weights than $`z^p`$, or about squares outside $`\tfrac14\le T\le4`$. The bound on $`K'`$ in Lemma K5 is not uniform as $`\eta\to0`$.
 
 ## Evidence, not proof

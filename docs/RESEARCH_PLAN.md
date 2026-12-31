@@ -32,7 +32,15 @@ section 6.
   spacelike diagonals, the weights $`z^p`$ and dimensional regularisation: items 1 to 5 below. The three pieces that the review of
   the assembled argument (run 41) found missing are supplied, by Lemma Q′ and by Proposition CH ([GATE_6_CHAIN](GATE_6_CHAIN.md)).
   The proposition is proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. The order of the limits, item (b) of the amendment, is written out for $`\operatorname{Re}p=0`$ (Proposition OL).
-  Next: the amendment's items (a), (c) and (d) for this chain, and the resolved complement; then squares outside $`\tfrac14\le T\le4`$, for which no radii have been certified.
+  Items (a), (c) and (d) are written out for this chain (review 61), and Lemma K6 says where the tori and the remainder's rows of kinds (a1) and (a0) meet the boundary (review 62). Condition 2 stays open. Next, in order:
+  1. the same table for the chains of kind (b), for $`\Sigma`$ and for all of the bounding chain $`W`$;
+  2. the remainder's simple pole as a number at fixed radii, from two sides: the rows of $`R^\sharp`$ enclosed in Arb, against the exact edge formula minus the tori. The coefficient depends on the radii, so both sides must use the same ones;
+  3. whether an explicit remainder answers condition 2's clause on the surviving class: a decision about the criterion, to be taken by the author, not chosen after the fact;
+  4. the link between the contour and the lattice of closed cycles in GATE_6_PROOF part 13 (Proposition T\*);
+  5. the bound $`C/\eta`$ read off the rows for the other weights of Proposition F. The inequality is known (CUSP_LOCAL_MODEL section 12); only the route would be new;
+  6. squares outside $`\tfrac14\le T\le4`$, for which no radii have been certified.
+
+  Paused: the cross-checks of the dimensions at $`\eta=0`$ with Singular, Macaulay2 and Asir. They did not finish and are not running.
 - **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
   suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)). Rechecked with Arb (run 42).
 - **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good

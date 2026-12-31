@@ -4674,7 +4674,7 @@ every piece of $`R^\sharp`$ computed separately.
 - *The status:* proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. No specialist has read it.
 - *What it does not give.* Condition 2 as stated stays open:
   - the amendment's items below have to be met by this chain. The order of the limits, item (b), is now written out for $`\operatorname{Re}p=0`$, with $`F=1`$ included as a statement about integrals (GATE_6_CHAIN, Proposition OL; review 59 accepted it with changes, which are made);
-    for $`\operatorname{Re}p\ne0`$ it is run 41's order, with the continuation in $`p`$ first. Items (a), (c) and (d) have not been gone through again as one list for this chain;
+    for $`\operatorname{Re}p\ne0`$ it is run 41's order, with the continuation in $`p`$ first. Items (a), (c) and (d) are written out there too (review 61), and Lemma K6 gives the boundary data of the tori and of the remainder's rows of kinds (a1) and (a0); those of its chains of kind (b) and of the contour itself are missing;
   - condition 2 asks for the resolved complement and its relative data. Proposition CH is an identity of locally finite chains there, with a remainder that is not closed, so it says nothing about classes for $`\eta\ne0`$;
   - squares outside $`\tfrac14\le T\le4`$, a timelike diagonal and other weights are not covered.
 - *Runs 48c and 48d: the rows of the second edge piece, summed at $`T=1.7`$.* Run 48c finished undecided by its registered rule. The auxiliary circle of one row had been left at its place for $`T=1.7`$; at $`T'=1/T`$ it cuts through the disc it should enclose,

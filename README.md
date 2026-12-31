@@ -37,7 +37,7 @@ polar divisor.
 
 At a glance:
 
-- **882 tests** (879 pass; 3 need data files that are not distributed here and are skipped) and **63 worked example groups**, all passing
+- **901 tests** (898 pass; 3 need data files that are not distributed here and are skipped) and **63 worked example groups**, all passing
 - Python 3.10 or later; core dependencies NumPy, SciPy, SymPy, mpmath, Matplotlib, pandas; optional JAX, python-flint, pySecDec, VTK, Pillow, Plotly, and the programs Singular and Sage for the algebraic checks
 - A desktop window, **Cusp Studio**: solver pages, a 1D-to-nD explorer, and renders through matplotlib, VTK, ParaView, Blender, SALOME and FreeCAD, and interactive Plotly pages ([docs/STUDIO.md](docs/STUDIO.md))
 - MIT licensed. No review by a specialist yet: "reviewed" in this repository means internal reviews
@@ -177,7 +177,7 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[test]'          # add ,render for VTK, Pillow and Plotly; ,rigorous for python-flint
 
-make test        # 882 tests, about an hour
+make test        # 901 tests, about an hour
 make examples    # 63 example groups, about three minutes
 make studio      # Cusp Studio, the desktop window
 make figures     # the figures of the Gate 6 documents, and their interactive versions
@@ -546,7 +546,7 @@ src/geocusp/                 implementation
   studio/                                   Cusp Studio: pages, the n-dimensional explorer, the job runner and worker
   (others)                                  the wider campaign: matrix model, continuum, amplituhedron sampler, bridges
 examples/                    63 worked example groups (python -m examples.run_suite)
-tests/                       882 tests
+tests/                       901 tests
 docs/                        derivations and status; docs/figures and docs/data hold the figures and the runs behind them
 scripts/                     runners for the wider campaign; make_gate6_figures.py; install_desktop_entry.py
 external/                    pysecdec, arb, sage, singular and julia: working checks with outside packages; the rest are untested templates
