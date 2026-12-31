@@ -76,7 +76,7 @@ the rows below. An internal review of the whole assembled argument (run 41) foun
 
 All three are supplied: the third by Lemma Q′, the first two by Proposition CH ([GATE_6_CHAIN](GATE_6_CHAIN.md)). It writes the contour as the six
 corner tori with explicit coefficients, plus an explicit remainder with at most a simple pole, plus a boundary. It is proved
-at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists.
+for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists.
 It is an identity of chains; condition 2 of Gate 6 as stated is still open (GATE_6_PROOF, end of section 6).
 
 The numerical tests of it, which are not part of the proof: at four cases the rows of the remainder and the corner terms, each computed separately,

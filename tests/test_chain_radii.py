@@ -11,7 +11,7 @@ from geocusp import chain_radii as cr  # noqa: E402
 def test_every_radius_condition_holds_for_both_edge_pieces(T):
     result = cr.certify(T)
     for piece in ("first", "second"):
-        assert len(result[piece]) == 45
+        assert len(result[piece]) == 46
         assert [name for name, (holds, _) in result[piece].items() if not holds] == []
     # the smallest margins decided in ball arithmetic are not at rounding level
     assert min(float(m.mid()) for piece in result.values() for _, m in piece.values() if m is not None) > 3e-3

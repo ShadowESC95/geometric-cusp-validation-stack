@@ -35,9 +35,9 @@ settle that.** What it proves:
     (Lemmas H1 to H4, reviewed, with corrections). The null field vanishes
     at the cusps; without that, the earlier construction has a genuine zero
     within $`10^{-11}`$ of $`x_3`$. Also written at $`\varepsilon=0`$
-    directly (Lemmas H5, H5′ and Proposition H at $`\varepsilon=0`$), with
+    directly (Lemmas H2″, H5, H5′ and Proposition H at $`\varepsilon=0`$), with
     tubes whose face integrals tend to zero along sequences of radii;
-    reviewed internally twice, with corrections. The faces next to the
+    reviewed internally, with corrections (Lemma H2″ repairs an error found by review 57; review 58, by another reviewer, confirmed the repair). The faces next to the
     cusps are written out (Lemmas H5″ and H7; reviewed internally twice).
   - *The slices as one chain* (Lemma S; with Lemma S′ the keyhole chain is
     absolutely integrable), and *one class* (Theorem L: in locally finite
@@ -69,8 +69,8 @@ settle that.** What it proves:
      no statement about their classes is made there.
   3. Avoidance at complex base points in Lemma M's chart next to $`(3,4)`$ is Lemma Q′; two more charts are Lemma Q″.
 
-  Items 1 and 2 are Proposition CH, on its own page: [GATE_6_CHAIN](GATE_6_CHAIN.md). It is proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. The history, with the failed runs and what each review changed, is in GATE_6_PROOF section 6.
-- **Open** (the ledger of GATE_6_PROOF section 6): condition 2 as stated there, other squares, and a timelike diagonal.
+  Items 1 and 2 are Proposition CH, on its own page: [GATE_6_CHAIN](GATE_6_CHAIN.md). It is proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. The history, with the failed runs and what each review changed, is in GATE_6_PROOF section 6.
+- **Open** (the ledger of GATE_6_PROOF section 6): condition 2 as stated there, squares outside $`\tfrac14\le T\le4`$, and a timelike diagonal.
 
   Lemma P's hypotheses are given by Proposition P′ and Lemmas A‴, O and Q, and the identification
   at $`\eta\ne0`$ by Lemma T3, for weights holomorphic on a strip. The periods do not need Proposition W′'s
@@ -3612,45 +3612,92 @@ the polar divisor. Two uniform bounds, one for each step (Lemmas H5 and
 H5′), give one integrable majorant for the whole family. The integrals
 over the tube faces then tend to zero along suitable sequences of radii.
 
-*(M) on both sides of the sign change.* On $`\{|x_{0i}^2|\le2K_i\}`$,
-(M) holds on both sides of the sign change of $`h\,a_i`$, with a factor
-2: $`(h_0/w)K_i\le b_i/2`$. This uses the hypothesis
+*(M) with a factor 2, and what replaces it on the right side.* On
+$`\{|x_{0i}^2|\le2K_i\}`$, (M) holds with a factor 2,
+$`(h_0/w)K_i\le b_i/2`$, on the wrong side ($`h\,a_i>0`$). On the right
+side ($`h\,a_i\le0`$) it is false next to the lines of the closing edges
+beyond $`x_3`$ and $`x_4`$ (below), and Lemma H2″ takes its place wherever
+$`a_i`$ is not small. This uses the hypothesis
 $`\delta_1>\max(4,\,96C_1/\min_j|D_j|)\,h_0^2|p_1|/w`$ of Proposition H.
-The proof of Lemma H2 uses the side only in its cusp case. There the
-wrong-side bound of Lemma H1(3) disposes of the whole near-flat set in
-the ball except next to $`L_i`$. On the right side two parts of that set
-remain.
+The proof of Lemma H2 uses the side only at the closing edges and in its
+cusp case.
 
-- *Next to $`L_i`$.* The cutoff bound $`|h|\le h_0d/\delta_1`$ gives (M″)
-  directly: next to $`L_3`$, $`L_4`$ because $`\rho_j=c_j\lambda^2`$, and
-  next to $`L_{12}`$ frame by frame.
-- *Next to a closing edge $`(j,k)`$, in the ball of $`x_j`$.* Here the
-  cutoff bound is not enough. At distance $`e`$ from the edge it leaves
-  $`(h_0/w)K_i/b_i\approx(h_0/w)\nu+2\big(h_0^2/(w\delta_1)\big)B_{1,j}\,d/e`$,
-  unbounded as $`e\to0`$ (2.4 at $`x_3`$, 6.5 at $`x_4`$, for
-  $`d=10^{-2}`$, $`e=10^{-11}`$).
-  - Lemma H1(1),(2) gives
-    $`|h|\le(h_0/w)(d/\delta_1)(|s_i|+|s_i-s_k|)`$.
-  - The two identities of the proof of Lemma H4 give
-    $`s_j-s_k=(\ell_k+c_ks_j)/a_k`$.
-  - Use $`|a_j|\ge c\,d`$ and $`|a_k|\ge|c_k|/2`$.
-  - On the own cone ($`i=j`$), $`x_{0j}^2=\pm\ell_k\xi-\rho_j`$ with
-    $`|\xi|\ge c\,d`$ gives $`|\ell_k|\le C(\rho_j+K_i)/d`$, and
-    $`|s_j|\le2K_i/(c\,d)`$.
-  - On the other cone ($`i=k`$), $`x_{0k}^2=\pm\ell_k(1-\beta)-\rho_j`$
-    (or with $`1+\alpha`$) gives the stronger $`|\ell_k|\le C(\rho_j+K_i)`$.
-    Hence $`|s_j|=|x_{0k}^2-\ell_k|/|a_j|\le C(\rho_j+K_i)/d`$ and
-    $`|s_k|\le4K_i/|c_k|`$. The weaker bound would not do here.
-  - In both cases $`|s_i|+|s_i-s_k|\le C(\rho_j+K_i)/d`$, so
-    $`|h|\le C\big(h_0/(w\delta_1)\big)(\rho_j+K_i)`$.
-  - Now use $`\rho_j\le B/\nu`$, and absorb the $`h`$-term of $`K_i`$ as
-    in the closing-edge case. Then
-    $`4Eh^2\le C'E\big(h_0/(w\delta_1)\big)^2B^2/\nu^2\le B`$, since
-    $`B`$ is small there.
-  - On the sampled points $`C\le0.87`$ (two independent samples gave
-    0.74 and 0.87) and $`4Eh^2/b_i\le6\times10^{-20}`$.
+*The wrong side, uniformly in $`d`$.* Let $`h\,a_i>0`$ and $`|x_{0i}^2|\le2K_i`$, with $`d`$, $`c`$ and $`C_p`$ as in the next paragraph.
+- Where $`|a_i|\ge c\min(1,d)`$: by Lemma H1(3), $`|h\,a_i|\le(h_0/w)|x_{0i}^2|\le2(h_0/w)K_i`$. So $`2|h||\tilde V\cdot p_1|\le2C_p|h\,a_i|\le4(h_0/w)C_pK_i`$, hence
+  $`K_i\le\theta b_i/\big(1-4(h_0/w)C_p\big)`$. That gives $`(h_0/w)K_i\le b_i/2`$ as soon as $`(h_0/w)C_p\le\tfrac18`$ and $`(h_0/w)\theta\le\tfrac14`$.
+- Where $`|a_i|<c\min(1,d)`$, the argument of (ii) below does not use the side.
 
-With $`h_0\theta/w\le1/4`$ (here $`3.7\times10^{-10}`$) and $`4E`$ in
+*The two cases on the right side.* Let $`d`$ be the distance to the nearest
+cusp, and take $`c=0.99\min_{k=2,3,4}2|p_1\cdot p_k|/|p_k|`$. In the inner zone, on the right side with $`|x_{0i}^2|\le2K_i`$:
+- (i) *Where $`|a_i|\ge c\min(1,d)`$*, Lemma H2″ applies. $`V`$ is Lipschitz with a
+  constant $`\Lambda`$ (condition (E) of GATE_6_CONTOUR) and vanishes at the cusps, so
+  $`|\tilde V\cdot p_1|\le|p_1|\min(\Lambda d,v_{\max})\le C_p|a_i|`$ with
+  $`C_p=|p_1|\max(\Lambda,v_{\max})/c`$. And $`|\tilde V^2|\le\theta b_i`$ is Lemma 6 there.
+  This case contains the closing edges and their lines beyond the cusps, where
+  $`a_j=2\lambda\,p_1\cdot p_k`$ at $`x_j+\lambda p_k`$, and there the cones of the neighbours, whose $`a`$ is bounded below.
+- (ii) *Where $`|a_i|<c\min(1,d)`$*, (M) holds with the factor 2.
+  - If $`B\ge4Eh^2`$, this is (M″).
+  - If not, then in a ball around $`x_j`$, $`B<4Eh_0^2d^2/\delta_1^2`$. So $`\rho_j`$, $`K_i\le\theta B+2|h||p_1|\sqrt{\theta B}`$ and
+    $`|\alpha\beta D_j|\le\rho_j+2K_i`$ are at most small multiples of $`d^2`$ that do not depend on $`d`$ (for the default contour $`\rho_j<8\times10^{-15}d^2`$ and $`K_i<10^{-16}d^2`$). So $`x`$ lies next to one of the two frame lines through
+    $`x_j`$. The cones of the neighbours across a closing edge do not occur, since their $`|a_i|`$ is bounded below in the ball. Outside the balls and the strips $`B\ge4Eh_0^2`$; in the strips of the closing edges the points with $`B<4Eh_0^2`$ have $`|a_i|\ge c\min(1,d)`$. By (i) it is not the line of a closing edge. So it is $`L_{12}`$ at $`x_1`$ or $`x_2`$, or,
+    away from the cusps, the edge $`(1,2)`$. There the frames that are on contain $`p_1`$, and
+    (M′) holds frame by frame with the factor 2, as in the proof of Lemma H2. ((M″) fails on $`L_{12}`$ for small $`d`$.)
+  - At $`x_3`$ and $`x_4`$, next to $`L_3`$ and $`L_4`$, $`\rho_j\ge c'd^2`$, and the cutoff bound $`|h|\le h_0d/\delta_1`$ gives (M″).
+
+In the blend and outer zones (M) holds with the factor 2 by Lemma H2′.
+
+**Lemma H2″ (the right side without (M)).** Let $`b_i\ge0`$, $`h\,a_i\le0`$,
+$`|\tilde V^2|\le\theta b_i`$ and $`|\tilde V\cdot p_1|\le C_p|a_i|`$. Then, for
+$`0\le t\le1`$,
+
+```math
+|x_{0i}^2(x+iU_t)|\ \ge\ \frac{\min\big(|x_{0i}^2(x+iU_0)|,\,|x_{0i}^2(x+iU_1)|\big)}{2+\theta+2C_p},\qquad
+|x_{0i}^2(x+iU_t)|\ \ge\ \frac{\max\big(|x_{0i}^2|,\,2(1-t)b_i\big)}{1+\theta/2+2C_p}.
+```
+
+*Proof.* Put $`u=1-t`$, $`X=x_{0i}^2`$, $`I_0=2b_i`$, $`I_1=h\,a_i`$ and $`Q_t=x_{0i}^2(x+iU_t)`$.
+- The two terms of $`\operatorname{Im}Q_t=-uI_0+(1-u)I_1`$ have one sign. So $`|\operatorname{Im}Q_t|=uI_0+(1-u)|I_1|`$.
+- $`|U_t^2|\le u^2|\tilde V^2|+2u(1-u)|h||\tilde V\cdot p_1|\le\tfrac\theta2uI_0+2C_p(1-u)|I_1|\le(\tfrac\theta2+2C_p)|\operatorname{Im}Q_t|`$.
+- So $`|X|\le|\operatorname{Re}Q_t|+|U_t^2|\le(1+\tfrac\theta2+2C_p)|Q_t|`$, and $`uI_0\le|\operatorname{Im}Q_t|`$. This is the second bound.
+- At the ends, $`|Q_0|\le|X|+(1+\tfrac\theta2)I_0`$ and $`|Q_1|\le|X|+|I_1|`$. So
+  $`\min(|Q_0|,|Q_1|)\le u|Q_0|+(1-u)|Q_1|\le|X|+(1+\tfrac\theta2)|\operatorname{Im}Q_t|\le(2+\theta+2C_p)|Q_t|`$. $`\blacksquare`$
+
+With the proved values of $`\Lambda`$, $`C_p\le0.76`$ at 41 squares with $`\tfrac14\le T\le4`$, and 0.70 for the default contour. On sampled points of case (i) the quotient $`|\tilde V\cdot p_1|/|a_i|`$ is at most $`3\times10^{-6}`$ (review 58).
+
+*In $`D`$ dimensions* (Proposition H at $`\varepsilon=0`$ is used there) the lemma and both cases hold in $`\mathbb R^{1,3+k}`$ with $`\hat X_i`$, $`\hat\rho_j`$ and $`\hat d`$ and the same constants: $`a_i`$ has no extra component, and Lemma 6 and the Lipschitz bound are GATE_6_CONTOUR A.3 and Corollary A.4.
+
+*Correction (31 December 2026).* Earlier versions claimed (M) with the
+factor 2 on the right side also next to the closing edges, from Lemma H1(2).
+That lemma needs two zeros that ask for opposite signs. Beyond $`x_3`$ and
+$`x_4`$ all four ask for one sign, so $`|h|=h_0d/\delta_1`$, while
+$`b_j\simeq\kappa|D|d^3/2+\nu\rho`$. At $`\rho\sim d^3`$ the ratio
+$`(h_0/w)K_j/b_j`$ then grows like $`d^{-1/2}`$ (in this note $`d`$ is the frame coordinate along the line, not the Euclidean distance): at $`x_3`$, for the default
+contour, it is 0.39 at $`d=10^{-16}`$ and $`3.9\times10^3`$ at $`10^{-24}`$; at
+$`x_4`$ it is 1.7 and $`1.7\times10^4`$. A smaller $`h_0`$ moves the failure to
+smaller $`d`$ and does not remove it. Review 57 found this and proposed the
+argument of Lemma H2″; both were then checked with separate code at 120
+digits (criteria first): 6 000 points next to the closing edges and their
+lines, $`d`$ from $`10^{-30}`$ to $`4\times10^{-3}`$, with $`(h_0/w)K_i/b_i`$ up
+to $`5.8\times10^6`$; both bounds hold, with smallest ratio 1. The two cases
+were then tested by the same reviewer with the full field at 160 digits:
+78 141 points on the right side, $`d`$ from $`10^{-36}`$ to 0.02, four
+contours. The factor 2 fails at 2 170 of them, all on the own cone beyond
+$`x_3`$ or $`x_4`$, and case (i) covers each.
+
+Review 58, by a reviewer who had no part in this, read the lemma, the two cases and
+their uses, found no error in them and asked for the wording above: the short
+argument for the wrong side, the value of $`c`$, the sizes in (ii), the dimension, and the
+reason for the logarithms in Proposition H at $`\varepsilon=0`$. Its own code at 1 000 bits
+found no violation at 132 105 points with $`|x_{0i}^2|\le2K_i`$, $`d`$ from $`10^{-40}`$ to 1. Next to a closing edge the wrong side and
+that set do not meet: the smallest $`|x_{0i}^2|/(2K_i)`$ found there is $`1.6\times10^{11}`$. So its registered
+count of 300 such points was not reached. Its first run reported 581 violations of Lemma H2″; its time grid had left
+$`[0,1]`$, and with the grid clipped there are none.
+
+Only the step at $`\varepsilon=0`$ is concerned (Lemmas H5, H5″ and H7, and
+Proposition H at $`\varepsilon=0`$). Proposition H (a) and (b) use (M) only where $`h\,a_i>0`$. Theorem L uses only (a), and
+Proposition CH only Theorem L and (b).
+
+*The factor 2 elsewhere.* With $`h_0\theta/w\le1/4`$ (here $`3.7\times10^{-10}`$) and $`4E`$ in
 place of $`E`$, the proof of Lemma H2 then gives $`(h_0/w)K_i\le b_i/2`$.
 
 - The lower bound it uses still exceeds the threshold:
@@ -3704,7 +3751,10 @@ $`|\operatorname{Re}|\ge|X|/2`$.
 - *Wrong side* ($`I_1>0`$). By Lemma H1, $`I_1\le(h_0/w)|X|`$, so
   $`|x_{0i}^2(U_1)|\le2|X|\le4|x_{0i}^2(U_t)|`$.
 
-*Where $`|X|\le2K_i`$*, (M) with the factor 2 gives
+*Where $`|X|\le2K_i`$, on the right side with $`|a_i|\ge c\min(1,d)`$ in the inner zone* (case (i) above),
+Lemma H2″ gives the claim with the constant $`1/(2+\theta+2C_p)`$.
+
+*Elsewhere where $`|X|\le2K_i`$*, (M) with the factor 2 gives
 $`I_0\ge(4h_0/w)K_i`$.
 
 - *Right side, $`u|A|\le|X|/2`$.* As above, $`|x_{0i}^2(U_t)|`$ is at
@@ -3721,7 +3771,8 @@ $`I_0\ge(4h_0/w)K_i`$.
   So
   $`|x_{0i}^2(U_t)|\ge uI_0/2\ge(h_0/w)|X|\ge\tfrac{h_0}{2w}|x_{0i}^2(U_1)|`$.
 
-The smallest of these constants is $`h_0/(2w)`$. $`\blacksquare`$
+The smallest of these constants is $`h_0/(2w)`$, provided $`2+\theta+2C_p\le2w/h_0`$
+(at most 4 against $`10^5`$ for the values used). $`\blacksquare`$
 
 *Numerically* the ratio is 1 (`homotopy_uniform_bound`: 5 647 points,
 41 values of $`t`$). This sample does not test the constant:
@@ -3736,7 +3787,8 @@ $`t`$, on 4 335 point–shift pairs:
 - $`L_{12}`$ beyond the cusps, down to $`10^{-14}`$;
 - both sides of the sign change near $`L_3`$.
 
-It also finds 1, with $`(h_0/w)K_i/b_i\le2.3\times10^{-8}`$.
+It also finds 1, with $`(h_0/w)K_i/b_i\le2.3\times10^{-8}`$. It did not go to the
+prolongations beyond $`x_3`$ and $`x_4`$ at smaller $`d`$, where that ratio is large.
 
 **Lemma H5′ (uniform bound along step 1).** Off the edges, for
 $`\sigma\le\lambda\le1`$,
@@ -5081,7 +5133,8 @@ of the quarter claim of part 2 of R (Proposition P′'s checks), and add:
 - $`R_x\le0.1`$;
 - $`R_x^2A_1\le R_Y`$;
 - $`c_1\ge2.4R_Y`$, or Lemma M's sweep is affine (cut-off 1) wherever
-  $`c_0\le2.4R_Y`$.
+  $`c_0\le2.4R_Y`$;
+- $`(1-\delta_Q)/(1+\delta_Q)\ge4r_0`$, with $`\delta_Q`$ of Lemma Q″ (for part 1 only; it follows from (C7) of [GATE_6_CHAIN](GATE_6_CHAIN.md), see the proof).
 
 The set at $`T=1.7`$, $`R_Y=0.02`$, $`c_1=0.05`$, $`R_x=0.1`$,
 $`A_1=1.2`$, $`A_3=2.2`$, $`Y_{\max}=0.5`$, $`r_0=R_Y/11`$ meets every
@@ -5148,7 +5201,8 @@ $`|c(b)|\ge4r_0(1+P_0)`$.
 
   On the $`\rho`$-disc with $`\beta=n\rho`$, the zero of $`x_{02}^2`$ is
   $`u_3=-1/n`$, real and at least $`\nu_1`$ in modulus. So
-  $`r_0\le\tilde R/5`$ gives a quarter as at real points.
+  $`r_0\le\tilde R/5`$ gives a quarter as at real points. The zero of $`x_{04}^2`$ is covered by the last condition of the list. That condition follows from (C7):
+  since $`\max_b(T+1-b)b\ge T`$, it gives $`(1-\delta_Q)-r_{\max}(1+\delta_Q)>1.4R_Y`$, so $`(1-\delta_Q)/(1+\delta_Q)>0.7R_Y\ge4r_0`$ (as $`r_0\le R_Y/10`$).
 - *Part 2, the zeros of $`x_{02}^2`$ and $`x_{01}^2`$.*
   - In the $`b`$-chart $`x_{02}^2=-b(1-b)(U+P)`$ exactly. So its zero
     $`U=-P`$ and the tube $`|U+P|<R_Y`$ do not move with $`b`$, and the
@@ -5459,7 +5513,7 @@ diagonals be spacelike, $`c=2\sqrt{T(T+1)}`$, and $`F=z^p`$.
    $`\operatorname{Arg}_B=\arcsin\!\big(\delta_Q\tfrac{1+r_{\max}}{1-r_{\max}}\big)+\arcsin\max\big(\tfrac R{1-r_{\max}},\tfrac R{\nu_1}\big)<\pi/2`$,
    then no propagator vanishes on the region and on the circle, and $`G=u_3\zeta`$ is its value $`G_0`$ at
    $`\beta=\rho=0`$ times a factor of argument at most $`\operatorname{Arg}_B`$. On the lips $`G_0>0`$, and on the
-   circle $`|\arg G_0|\le\pi/6+0.04`$, so $`|\arg G|<\pi`$ and the principal logarithm of $`G`$ is continuous. So
+   circle $`|\arg G_0|\le\pi/6+0.04`$ (for $`r_{\max}\le0.02`$), so $`|\arg G|<\pi`$ and the principal logarithm of $`G`$ is continuous. So
    the angle-averaged integrands of part 1 are holomorphic in the radial coordinate on the discs (at a fixed angle
    only in $`\sqrt\beta`$, resp. $`\sqrt\rho`$; Lemma J, J2), their fibre integrals are holomorphic by the same
    domination as in 1, and the constant $`C`$ in R's proof is explicit.
@@ -7932,7 +7986,11 @@ with $`K`$ built with Lemma B's keyholes (an earlier version said "slice by slic
    - Along both steps
      $`|x_{0i}^2(U)|\le C\big(|x_{0i}^2(U_0)|+|x_{0i}^2(U_1)|\big)`$. So
      the logarithms in the weight are bounded by those at the ends, and
-     the arguments stay in the strip of Lemma H3.
+     the arguments stay in the strip of Lemma H3. The reason, along step 2 where $`b_i\ge0`$
+     (write $`Q_t=x_{0i}^2(x+iU_t)`$, so $`x_{0i}^2=\operatorname{Re}Q_1`$, and $`|U_t^2|\le K_i`$):
+     - in case (i) before Lemma H2″, $`|U_t^2|\le(\tfrac\theta2+2C_p)|\operatorname{Im}Q_t|`$, so
+       $`|Q_t|\le(2+\tfrac\theta2+2C_p)(|Q_0|+|Q_1|)`$;
+     - elsewhere $`K_i\le|x_{0i}^2|/2`$, or $`K_i\le\tfrac{w}{4h_0}\,2b_i\le\tfrac{w}{4h_0}|Q_0|`$ by (M) with the factor 2.
    - The maps are locally Lipschitz off the lines:
      - $`\sigma V`$ is the radial retraction of $`V`$ onto the ball of
        radius $`v_{\max}`$, and $`c`$ is a distance;
@@ -7960,10 +8018,11 @@ with $`K`$ built with Lemma B's keyholes (an earlier version said "slice by slic
    - $`V`$ vanishes on the edges and is Lipschitz, so
      $`|\sigma V|\le C\delta`$ on $`\partial T_\delta`$.
    - *The closing edges.* There
-     $`|h|\le(h_0/w)(|s_i|+|s_i-s_k|)\le C\delta`$ (Lemma H1), including
-     near their cusps. On the sampled points the ratio to $`\delta`$ is at
-     most $`1.4\times10^{-5}`$ at $`(3,4)`$ and $`1.3\times10^{-4}`$ at
-     $`(2,3)`$, for $`d`$ from $`10^{-2}`$ down to $`10^{-8}`$. So the
+     $`|h|\le(h_0/w)(|s_i|+|s_i-s_k|)\le C\delta`$ (Lemma H1) along the edge.
+     Within $`C\delta`$ of a cusp, and on the cap beyond it, where all zeros can ask for one sign,
+     $`|h|\le h_0d/\delta_1\le C\delta`$ by the cutoff. On sampled points, the caps included, the ratio $`|h|/\delta`$ is at
+     most $`5.0\times10^{-5}`$ at $`(3,4)`$, $`6.9\times10^{-5}`$ at $`(4,1)`$ and $`1.9\times10^{-4}`$ at
+     $`(2,3)`$, for $`\delta`$ from $`10^{-2}`$ down to $`10^{-30}`$ (review 58; earlier numbers left out the caps). So the
      transport is $`O(\delta)`$ there.
    - *The edge $`(1,2)`$.*
      - $`W=h\,p_1`$ is tangent to the edge, so it pairs only with
@@ -8059,7 +8118,8 @@ This removes the regulator from the step from $`\Sigma`$ to
 $`\Sigma_1`$. A first internal review found gaps:
 
 - the shrunk contour and the shrink step (Lemma H5′, new);
-- the right side of (M) next to the closing edges inside the cusp balls;
+- the right side of (M) next to the closing edges inside the cusp balls (that
+  correction was itself wrong beyond $`x_3`$ and $`x_4`$; Lemma H2″ replaces it);
 - the rank-one band at the edge $`(1,2)`$;
 - the lines for $`t<1`$;
 - the order of the limits.
@@ -8093,7 +8153,9 @@ $`|A|\le K_i`$, $`\operatorname{Im}=-uI_0+(1-u)I_1`$):
     $`uI_0\ge2(h_0/w)|X|`$, then $`\operatorname{Im}\le-uI_0/2`$. Otherwise
     $`uI_0<|X|`$. Either way the modulus is at least
     $`\tfrac12\max(|X|,uI_0)`$.
-- *$`|X|\le2K_i`$.* By (M) with the factor 2, $`I_0\ge(4h_0/w)K_i\ge(2h_0/w)|X|`$.
+- *$`|X|\le2K_i`$, right side, $`|a_i|\ge c\min(1,d)`$, inner zone.* Lemma H2″, second bound, with
+  $`1/(1+\theta/2+2C_p)\ge h_0/w`$.
+- *Elsewhere where $`|X|\le2K_i`$.* By (M) with the factor 2, $`I_0\ge(4h_0/w)K_i\ge(2h_0/w)|X|`$.
   - If $`u|A|\le|X|/2`$, as in the first case.
   - If $`u|A|>|X|/2`$, then $`|X|<2uK_i`$, so $`uI_0>(2h_0/w)|X|`$. On the
     right side $`|\operatorname{Im}|\ge uI_0`$. On the wrong side
@@ -9356,7 +9418,7 @@ construction was reviewed, with the corrections above.
   the three null lines. All its lemmas are proved and reviewed, and the
   step from $`\Sigma`$ to the end chain is written at $`\varepsilon=0`$
   directly (Lemma H5 reviewed internally twice, Lemma H5′ once;
-  corrections applied; the faces next to the cusps by Lemmas H5″ and H7,
+  corrections applied; a further error found by review 57, repaired by Lemma H2″ and confirmed by review 58; the faces next to the cusps by Lemmas H5″ and H7,
   reviewed twice). With a
   timelike diagonal it is not available.
 - On the whole real domain the passage to $`Q`$ is an identity of
@@ -9401,7 +9463,7 @@ construction was reviewed, with the corrections above.
 | Single pole of an edge piece | Proved: no single pole beyond that of the regulated circle functional, for $`z^p`$ at every square and either sign of $`\varrho`$, and for the weights of section 12 with spacelike diagonals; reviewed | CUSP_LOCAL_MODEL 11.5, corollary |
 | First-order expansion of the full regulated integral | Proved in all three regions, where the certificate passes; reviewed | GATE_6_BOUNDS, Corollary M′ |
 | Keyhole chain outside the tubes | Written out in full: part 1 next to the prolongation of $`(1,2)`$; part 2 in three charts next to $`x_3`$ and, near the direction of $`(3,4)`$, in the coordinates of Proposition T″, where the crossing of the tube boundary with the keyhole is a fixed corner; part 3 with a dominating function; Lemma M for moving boundaries. Reviewed with corrections, including the last two steps (the outer end of the $`(3,4)`$ region joined to the lips; the circle radius in part 3 capped). The faces reproduce the exact single pole | Propositions R, R′; Lemma M |
-| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2, where $`b_i\ge0`$, each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour in the inner zone and beyond $`\varrho_1`$; numerically 1, also at 40 digits on the cancellation set) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Reviewed internally (H5 twice, H5′ once), corrections applied. The faces next to the cusps: Lemma H5″ (along step 2, at least $`h_0/w`$ times $`\max(\vert x_{0i}^2\vert,2(1-t)b_i)`$) and Lemma H7 (rank-one split of the face, pairing of the derivatives of $`h`$ with the components of $`\sigma V`$, $`f_j(\delta)\le C(\delta\int_{F_\delta}G+\int_{T_\delta(L_j)\cap B_r}G+\delta^\eta L_\delta^2)`$); reviewed internally twice, with corrections; the side of the line tube next to the cusps is argued, and checked numerically only at $`x_2`$ on an exact local model (GATE_6_PROOF section 6, item 5). Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails. Lemma H6′ gives a continuous end field, the clamp of 0 between two McShane envelopes with the slope and strictness taken from the opposite pairs and no cap. Its proof uses Lemma C′: opposite zeros are separated off the chords, proved from exact identities. Reviewed internally twice, with corrections. With it (M$`_T`$) holds next to the three hyperplanes on 11 896 points (largest ratio $`4.9\times10^{-10}`$), where the present envelope fails at 2 150. The region $`(-,+)`$ is the relabelled $`(+,-)`$ (Lemma MP, reviewed internally twice). The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
+| Passage from the contour $`\Sigma`$ to the keyhole chain as a homology | Spacelike diagonals, $`0<\eta<\tfrac12`$: a homology in the sense of Proposition H (at fixed $`\varepsilon`$, then $`\varepsilon\to0`$ on the integrals), relative to the edges and $`L_{12}`$, $`L_3`$, $`L_4`$. Shrink, straight homotopy to a null field along $`p_1`$ whose amplitude vanishes at the cusps, closing in $`\alpha`$. Step 2 by Lemma H1 (on the wrong side $`\vert h\,a_i\vert\le(h_0/w)\vert x_{0i}^2\vert`$) and the margin of Lemma H2 (its cusp case uses $`\vert d_\perp\vert\le(3\Psi)^{2/3}`$ on $`L_{12}`$ beyond the cusps). Stokes at fixed $`\varepsilon`$ (Lemma H3), then $`\varepsilon\to0`$ on both ends (Theorem 13.3 and Lemma H4). Lemma H2 is proved with the constants of the certificate. At $`\varepsilon=0`$ directly, for the step from $`\Sigma`$ to $`\Sigma_1`$: Lemma H5 (along step 2, where $`b_i\ge0`$, each invariant is at least $`h_0/(2w)`$ times the smaller of its values on the shrunk contour and on $`\Sigma_1`$; numerically 1) and Lemma H5′ (along the shrink, at least a quarter of its value on the shrunk contour in the inner zone and beyond $`\varrho_1`$; numerically 1, also at 40 digits on the cancellation set) give one majorant, and the tube faces around the edges and the lines tend to zero along sequences of radii. Reviewed internally (H5 twice, H5′ once), corrections applied; an error on the right side beyond $`x_3`$ and $`x_4`$, found by review 57, is repaired by Lemma H2″ (confirmed by review 58). The faces next to the cusps: Lemma H5″ (along step 2, at least $`h_0/w`$ times $`\max(\vert x_{0i}^2\vert,2(1-t)b_i)`$) and Lemma H7 (rank-one split of the face, pairing of the derivatives of $`h`$ with the components of $`\sigma V`$, $`f_j(\delta)\le C(\delta\int_{F_\delta}G+\int_{T_\delta(L_j)\cap B_r}G+\delta^\eta L_\delta^2)`$); reviewed internally twice, with corrections; the side of the line tube next to the cusps is argued, and checked numerically only at $`x_2`$ on an exact local model (GATE_6_PROOF section 6, item 5). Lemma H4 is proved region by region, with explicit local bounds at the cusps (a loss on one cone, or at $`x_1`$, $`x_2`$ on one of two cones on disjoint shells, that costs a logarithm); reviewed, with ten corrections, which also proved the separation of the two groups of zeros. Without the cutoff at the cusps there is a genuine zero within $`10^{-11}`$ of $`x_3`$ (80 digits; confirmed independently at 150 digits, winding number 1). Reviewed, with corrections. Timelike: on $`\rho=\beta(1-\beta)`$, $`0<\beta<1`$, the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch, so there is no chain over the real transverse domain. A candidate over the base rotated by $`y\to(1+i\nu)y`$ separates the pinching zeros by $`\nu(2i-\nu)`$ and needs a null field only for $`x_{04}^2`$. A constant rotation fails near the chords of the closing edges (3,4) and (4,1), so the rotation is switched off there; the slope the null field needs is then bounded on all samples, and admissible end fields exist slice by slice. With the McShane envelope of the slice conditions as null field, the four-dimensional homotopy has no zero on the wrong side on 11 149 probes in four sampling families (float64; an internal review's independent search, 10 320 probes, found none either). Near the cusps the cusp cutoff is needed: without it there are microscopic zeros near $`x_3`$ and $`x_2`$; with it none on 4 341 points at 60 digits. The homotopy is reduced to three pointwise conditions (Lemma H6, proved), which hold on the sampled points (ratio at most $`4.3\times10^{-4}`$). The envelope as defined is not continuous in the base and is unbounded next to the null hyperplane through $`x_3`$, where (M$`_T`$) fails. Lemma H6′ gives a continuous end field, the clamp of 0 between two McShane envelopes with the slope and strictness taken from the opposite pairs and no cap. Its proof uses Lemma C′: opposite zeros are separated off the chords, proved from exact identities. Reviewed internally twice, with corrections. With it (M$`_T`$) holds next to the three hyperplanes on 11 896 points (largest ratio $`4.9\times10^{-10}`$), where the present envelope fails at 2 150. The region $`(-,+)`$ is the relabelled $`(+,-)`$ (Lemma MP, reviewed internally twice). The envelope's strictness includes half the rotation's margin: without it the end chain touches the divisor on a codimension-2 surface next to the pinch sphere. With a uniform mass $`M`$ and a constant rotation below $`\nu_*\propto M`$ the chord coincidences and the special base points disappear (slope at most 1, uniformly as $`M\to0`$ along $`\nu=\kappa M`$; predictions fixed beforehand); the limit $`M\to0`$ as chains is not done. Reviewed internally, with corrections. Not proved: those conditions with constants, the Stokes step (with the rotation acting on the extra dimensions), integrability, the closing over the complex base | Proposition H |
 | Full timelike chain comparison | Not proved. The obstruction is explicit: in the other piece the zeros of $`x_{01}^2`$ and $`x_{03}^2`$ pinch the real $`\alpha`$ line from opposite sides on $`\rho=\beta(1-\beta)`$, so no chain over the real transverse domain exists and the question becomes part of the passage from $`\Sigma`$. A rotation of the slice base separates that pinch without being switched off at the edges, with a bounded slope for the displacement that $`\alpha`$ still needs, and leaves the weight-1 integral at $`\varepsilon>0`$ unchanged (Lemma TR). A displacement in $`\alpha`$ that is continuous in the base then gives a chain at $`\varepsilon>0`$, homotopic to the real domain, for $`z^p`$ with $`\vert\operatorname{Re}p\vert<1-2\eta`$ (part 5, Proposition TR; reviewed internally, with corrections). $`\varepsilon\to0`$ and the comparison with the geometric cycle are not done | "Where the attachment stops"; Lemma TR, Proposition TR |
 | Weights for which the keyhole circle cannot be shrunk | Partly done, with the circle kept: for $`z^p`$, $`-1<\operatorname{Re}p<1-\eta`$, $`p\ne0`$, by continuation in $`p`$, and for $`f`$ holomorphic with polynomial growth on $`\vert\operatorname{Im}L\vert<\pi+\delta_1`$; the circle $`\vert u_3\vert=r_0(b^2+\rho/\beta)`$ is fixed in the fibre of the $`b`$- and $`\lambda`$-charts next to $`x_3`$ (the $`\alpha`$-chart has lips only), which removes the step left open there; near $`(3,4)`$ the keyhole is replaced by the loop $`H`$ of Proposition A″, cut at $`\vert Y_2\vert=Y_{\max}`$ and joined to the lips, so no circle is needed there; reviewed | Proposition R′ |
 | The keyhole chain as a chain | Absolutely integrable, slice by slice dominated by the end chain's majorant, for keyholes comparable to the distance to the nearest zero (largest ratio 0.27 on 620 lines against the pre-set bound 10); the passage to the later keyholes is still a family of slice homologies; reviewed internally, with corrections | Lemma S′ |
@@ -9424,7 +9486,7 @@ construction was reviewed, with the corrections above.
   - the periods by Corollary D and Proposition F.
 
   Its internal review (run 41) left three pieces missing. They are now supplied, the third by Lemma Q′ and the first two by Proposition CH
-  ([GATE_6_CHAIN](GATE_6_CHAIN.md)), at the squares $`T=0.6`$, 1.7 and 4. With a timelike diagonal a chain is available at positive displacement only (Proposition TR). Nothing is done in the capped lift of GATE_6_PROOF sections 2
+  ([GATE_6_CHAIN](GATE_6_CHAIN.md)), for every square with $`\tfrac14\le T\le4`$. With a timelike diagonal a chain is available at positive displacement only (Proposition TR). Nothing is done in the capped lift of GATE_6_PROOF sections 2
   to 5 with its rim collisions and grouped meridians; in position space
   the collisions are the pinches at the collinear lines, and they are
   resolved by the blow-up, not by grouping contours. GATE_6_PROOF

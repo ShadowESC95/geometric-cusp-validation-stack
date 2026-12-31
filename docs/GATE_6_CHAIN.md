@@ -1,7 +1,7 @@
 # Gate 6: the spacelike contour as an identity of chains (Proposition CH)
 
-*Status: proved at the squares $`T=0.6`$, 1.7 and 4, both edge pieces included,* for $`z^p`$ with $`p`$ not an integer, $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$, $`0<\eta<\tfrac12`$ and both diagonals spacelike, conditional on the results
-listed under *What the proposition depends on*, which have had internal review only. Not shown for other squares. No specialist has read it. It does not close condition 2 of Gate 6 (*What it does not say*).
+*Status: proved for every square with both diagonals spacelike and $`\tfrac14\le T\le4`$ ($`T`$ is the ratio $`t/s`$; both edge pieces included),* for $`z^p`$ with $`p`$ not an integer, $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$, $`0<\eta<\tfrac12`$, conditional on the results
+listed under *What the proposition depends on*, which have had internal review only. Not shown for other squares. The numerical tests under *Evidence* were made at a few squares only. No specialist has read it. It does not close condition 2 of Gate 6 (*What it does not say*).
 
 This page states and proves one identity: with both diagonals spacelike and the weight $`z^p`$, the Lorentzian contour equals the six corner tori with explicit coefficients, plus an
 explicit remainder that contributes at most a simple pole, plus a boundary. The lemmas and propositions named by letters without a link are in [GATE_6_GLOBAL](GATE_6_GLOBAL.md) section 7
@@ -464,7 +464,7 @@ integral is $`R_y^\eta/\eta`$, not uniform in $`\eta`$; and in M0 and E0 it coun
      $`\epsilon_s`$ is 0 off the sweep. On it, it bounds $`\arg P`$: $`\epsilon_s=\arcsin\big(e_v(2\kappa_1+e_v)/\kappa_1^2\big)`$ with
      $`\kappa_1=k-\sqrt{c_1}`$ and $`e_v=0.542R_x\big(k+(1+\tfrac1{T+1})\sqrt{c_1}\big)\ge|v-v_0|`$. On the circle $`\operatorname{Im}L`$ is monotone in
      $`\arg U`$ as before, so its extremes are on the lips. At the certified sets the sum beyond $`\pi`$ is at most 1.70, 1.72
-     and 1.76 ($`T=0.6`$, 1.7, 4), so $`|\operatorname{Im}L|<2\pi`$. $`\blacksquare`$
+     and 1.76 ($`T=0.6`$, 1.7, 4), so $`|\operatorname{Im}L|<2\pi`$. With the two sets of radii of the range $`\tfrac14\le T\le4`$ it is at most 1.80 (1.792 at $`T=1`$ on 8 000 values; an enclosure in Arb by review 57 gives 1.797), so $`|\operatorname{Im}L|<2\pi`$ there too. $`\blacksquare`$
 
 *Checks of Lemma K2* (criteria registered before each run), at the three certified sets.
 - *M2 and X0.* The formula for $`D`$ against the propagators; the inequalities of item 3, with no violation in 1.2 to 5.3
@@ -726,7 +726,7 @@ from a guard in `far_end_corner` and is not proved. In the order chosen:
   - $`R_xA_1\le2c_1+\bar P`$, with $`\bar P`$ of Lemma Q′. Then $`R_x(A_3+R_xA_1)\le q<1`$, which Lemma K2 uses in the $`b`$-chart. It does
     not follow from the other conditions: they all hold at $`T=\tfrac1{10}`$ with $`R_x=\tfrac1{200}`$, $`A_1=100`$, $`A_3=199.8`$,
     where $`R_x(A_3+R_xA_1)=1.0015`$ (review 51);
-  - Lemma Q″'s conditions with $`(R,\nu_1,r_{\max})`$, and $`r_{\max}\ge r_0`$.
+  - Lemma Q″'s conditions with $`(R,\nu_1,r_{\max})`$, and $`r_0\le r_{\max}\le0.02`$ (the upper bound is used in its proof; review 57).
 - (C7) Part 1's charts (Proposition R's proof, made explicit):
   - $`\nu_1\ge1.4\tilde R`$, so that the second region misses the tube around $`(2,3)`$ and A″'s chord, and the joins lie
     in Lemma Q″'s first region;
@@ -782,7 +782,7 @@ $`r_{\max}=0.02`$.
 - So the conditions are certified non-empty for both edge pieces at the squares $`T=0.6`$, 1.7 and 4.
 - *Every $`T`$ from $`\tfrac14`$ to 4* (31 December 2026; criteria first). Two of the sets above are enough: the radii of $`T'=\tfrac14`$ for $`\tfrac14\le T\le1`$ and those of $`T=4`$ for $`1\le T\le4`$. All conditions are certified in Arb on 50 closed intervals of $`T`$
   that match at rational ends (`chain_radii.cover`). The range is its own reflection under $`T\to1/T`$, so it serves both edge pieces. Controls: each set fails near the far end of the other's range.
-  This concerns the radii only. The proposition is still stated at three squares, because the other results it rests on have not been checked for every $`T`$ in the range, the numbers in the proof of Proposition H among them. The conditions are not shown for all $`T>0`$.
+  The conditions are not shown for all $`T>0`$. That the other results hold over the range is the next section but one.
 
 *Run 46's coverage* is less than "the full regions":
 - its $`b`$-chart box excludes $`P<0.028`$ and does not impose $`c\ge c_1`$;
@@ -793,19 +793,44 @@ $`r_{\max}=0.02`$.
 ## What the proposition depends on
 
 These are part of the statement, not open steps. All have had internal review only.
-- *The squares.* The conditions (C1) to (C8) are certified at $`T=0.6`$, 1.7 and 4 only, for both edge pieces (`geocusp.chain_radii`, in Arb). The proposition is for squares at which they hold.
+- *The squares.* The proposition is for squares at which (C1) to (C8) can be met for both edge pieces. They are certified for every $`T`$ from $`\tfrac14`$ to 4 (`geocusp.chain_radii`, in Arb).
 - *For step 1.* Theorem L, with what it uses: Proposition H (a) in $`D`$ dimensions, Lemma S, Theorem 13.3 of [CUSP_LOCAL_MODEL](CUSP_LOCAL_MODEL.md), and the contour certificate of [GATE_6_CONTOUR](GATE_6_CONTOUR.md) section 9, which holds
-  at the three squares and their reflections. Proposition H's constant $`c_{\rm out}`$, for long a numerical estimate, now has a proved lower bound (Lemma H2′ in GATE_6_GLOBAL).
+  at every such square (*Why the range of squares is allowed*). Proposition H's constant $`c_{\rm out}`$, for long a numerical estimate, now has a proved lower bound (Lemma H2′ in GATE_6_GLOBAL).
 - *For the other steps.* Lemmas J, M, O, P, Q, Q′, Q″, T2, T4 and A‴; Propositions A″, P′, R, R′, T′ and T″. Lemma S′ is used where the identities on the slices are integrated.
-- *For step 8 and the consequence on the double pole.* Lemma T3; Propositions T‴ and T⁗; GATE_6_BOUNDS Theorem M; the continuation in $`p`$ of run 41.
-- *What is not used.* GATE_6_PROOF part 13's hypothesis (T), which is not well posed at the near ends. It belongs to the statement about classes (Theorem C), not to this identity of chains.
+- *For step 8 and the consequence on the double pole.* Proposition H (b), with Lemmas S and S′, for $`\int_\Sigma z^p\Omega=\int_Kz^p\Omega`$ (missing from this list before review 58); Lemma T3; Propositions T‴ and T⁗; GATE_6_BOUNDS Theorem M; the continuation in $`p`$ of run 41.
+- *What is not used.* Proposition H at $`\varepsilon=0`$, with Lemmas H2″, H5, H5′, H5″ and H7. That step belongs to condition 2 (the amendment's item (a)). Nor is GATE_6_PROOF part 13's hypothesis (T), which is not well posed at the near ends. It belongs to the statement about classes (Theorem C), not to this identity of chains.
+
+## Why the range of squares is allowed
+
+Until review 57 the proposition was stated at $`T=0.6`$, 1.7 and 4. Nothing in its proof is special to them:
+1. *Radii.* (C1) to (C8) are certified for every $`T`$ in $`[\tfrac14,4]`$, as above. Lemmas K1 to K5 use the square only through them.
+2. *The contour certificate.* The conditions of GATE_6_CONTOUR section 9 and (Q4) hold in interval arithmetic for $`2.5\times10^{-15}\le s/t\le4\times10^{14}`$, with constants chosen square by square. Lemma H2′ bounds $`c_{\rm out}`$ below for $`0.023\le T\le43`$.
+3. *Proposition H.* Its text quotes numbers for the default square, but its free parameters can be chosen at each square in this order: the constants of the certificate; $`w`$; then $`\delta_1`$ small against them
+   ($`\delta_1^2<\delta_0`$, $`4|p_1|\delta_1\le\min|a_i(x_j)|`$ over the non-zero ones, the ball of radius $`\delta_1`$ in the inner zone); then $`h_0=v_{\max}`$ small. The only lower bound on $`\delta_1`$ is $`O(h_0^2)`$, so the choices do not conflict. Every condition used in its parts (a) and (b)
+   with the regulator then holds, because its left side tends to 0 with $`h_0`$ and its right side does not (the constants of Lemmas H3 and H4 come from compactness and may depend on $`h_0`$):
+
+   | Condition | Left side | Right side |
+   | --- | --- | --- |
+   | $`N_i`$ near the cone: $`2v_{\max}^2+4h_0v_{\max}\vert p_1\vert<\delta_0/2`$ | $`O(h_0^2)`$ | certificate |
+   | $`h_0\theta/w\le\tfrac14`$; $`h_0/w\le0.33`$ (Theorem M, Lemma S′) | $`O(h_0)`$ | constant |
+   | $`\delta_1>\max(4,96C_1/\min\vert D_j\vert)h_0^2\vert p_1\vert/w`$ | $`O(h_0^2)`$ | $`\delta_1`$ |
+   | (M″) outside the strips: $`Eh_0^2\le B_*/9`$, steps 1 to 5 with $`B_*=9Eh_0^2`$ | distances $`O(h_0)`$, $`\rho`$ $`O(h_0^2)`$ | $`a_1`$, $`\rho_1`$, $`1-2b_0>0`$ |
+   | closing edges, wrong side: $`C'E(h_0/w)^2B/\nu^2\le1`$, and the $`h`$-term of $`K_i`$ | $`O(h_0^4)`$, $`O(h_0)`$ | constants ($`C'`$ depends on $`\delta_1`$) |
+   | cusp balls, wrong side: (M″) can fail only where $`\vert a_i\vert\le C(h_0)d^2`$, that is next to $`L_i`$ | $`C(h_0)=O(h_0^3)`$ | $`\vert a_i\vert\ge c\,d`$ next to the other lines |
+   | blend and outer zones: $`(h_0/w)(v_{\max}+2h_0\vert p_1\vert)\le c_{\rm out}`$ | $`O(h_0^2)`$ | Lemma H2′ |
+   | where $`b_i<0`$: $`(v_{\max}+h_0\vert p_1\vert)^2\le\tfrac12\vert x_{0i}^2\vert`$ | $`O(h_0^2)`$ | $`\delta_0`$, $`c\vert n_i\vert`$ |
+
+   No later step compares $`h_0`$ with the radii of the keyholes, or needs one $`h_0`$ for all $`T`$. ($`\delta_1=0.02`$ meets both upper bounds at 41 sampled squares of the range.)
+4. *The other cited results* restrict the radii, and not $`T`$. The numbers in their proofs follow from (C5) to (C7) or are tests. The special values $`\beta=-T<0<1`$ never meet or change order.
+
+Internal review 57 examined this argument twice, asked for the changes made here, and found no $`T`$ in the range at which a step fails.
 
 ## What it does not say
 
 - It is not a statement about closed or twisted cycles: $`\tilde T_c`$ is not a twisted cycle for $`\eta\ne0`$, and $`R^\sharp`$ is not closed.
 - The double pole itself is an input (GATE_6_BOUNDS Theorem M; its scope needs $`h_0/w\le0.33`$).
 - It does not close condition 2 of Gate 6. The amendment's items (a) to (d) in GATE_6_PROOF section 6, the resolved complement and its relative data are separate, and so is condition 1.
-- It says nothing about a timelike diagonal, about other weights than $`z^p`$, or about squares other than the three. The bound on $`K'`$ in Lemma K5 is not uniform as $`\eta\to0`$.
+- It says nothing about a timelike diagonal, about other weights than $`z^p`$, or about squares outside $`\tfrac14\le T\le4`$. The bound on $`K'`$ in Lemma K5 is not uniform as $`\eta\to0`$.
 
 ## Evidence, not proof
 

@@ -77,8 +77,8 @@ diagonals"). In short:
 An internal review of the whole assembled argument (run 41, end of section 6) found three pieces missing: the decomposition with
 tube-local corner chains, the target as an identity of chains, and complex base points in one chart. All three are now supplied.
 The third is Lemma Q′. The first two are Proposition CH (GATE_6_CHAIN.md): the contour is the six corner tori with explicit
-coefficients, plus a remainder with at most a simple pole, plus a boundary. It is proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists
-(reviews 44, 47 to 51 and 54 to 56). It is an identity of chains, not yet condition 2: see *Proposition CH and what is left of condition 2* at the end of section 6.
+coefficients, plus a remainder with at most a simple pole, plus a boundary. It is proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists
+(reviews 44, 47 to 51 and 54 to 57). It is an identity of chains, not yet condition 2: see *Proposition CH and what is left of condition 2* at the end of section 6.
 
 With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
 reduces to $`(+,-)`$ (GATE_6_GLOBAL section 7, Lemmas H6′ and MP). So condition 2 remains
@@ -4300,7 +4300,7 @@ stated is not well posed at the near ends (part 13, item 5). In place:
   4's chain-level completion use (Lemma A‴, Lemma O).
 
 Remaining, after the review of the assembled argument (run 41, below):
-- the three pieces listed there. They have since been supplied (Proposition CH, GATE_6_CHAIN.md), at three squares. What is left of
+- the three pieces listed there. They have since been supplied (Proposition CH, GATE_6_CHAIN.md), for $`\tfrac14\le T\le4`$. What is left of
   condition 2 is at the end of this section;
 - by the earlier route, in the tameness of $`\tilde R`$, six rows of Proposition W′ that are
   argued rather than checked. The periods do not need them (run 41, point A). They are: the J2 faces at the
@@ -4657,7 +4657,7 @@ every piece of $`R^\sharp`$ computed separately.
   - The earlier rule at 24 nodes is off by up to $`1.4\times10^{-6}`$ (the $`\beta`$ chart at $`p=0.45`$; $`5\times10^{-7}`$ or
     less in the $`\rho`$ chart). Runs 48 and 48b did not use it.
 
-**Proposition CH and what is left of condition 2 (reviews 54 to 56, 31 December 2026).** The restatement is complete and is on its own page,
+**Proposition CH and what is left of condition 2 (reviews 54 to 57, 31 December 2026).** The restatement is complete and is on its own page,
 [GATE_6_CHAIN](GATE_6_CHAIN.md), with its Lemmas K1 (tiling), K2 (bounds), K3 (chains on which the form vanishes), K4 (lifts) and K5 (integrability of $`K'`$).
 - *Review 54* found three faces missing from the list of chains on which the form vanishes. They were added, and a test of completeness was written that fails without them.
 - *Review 55* read the assembled text and accepted it with four necessary changes. None altered an integral, a radius or a sign that had been stated:
@@ -4667,11 +4667,15 @@ every piece of $`R^\sharp`$ computed separately.
   - the list of results it depends on was incomplete. One of them, Proposition H, contained a constant that had only been estimated. It now has a proved lower bound (Lemma H2′).
 - *Review 56* read the corrected text and Lemma H2′. It accepted both once two leftover pointers and one status sentence were corrected, which they are. It also found that the certificate module would have passed over an undefined value
   without a word. It now stops with an error; no such value occurs at the certified squares.
-- *The status:* proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. No specialist has read it.
+- *Review 57* examined the step from the three squares $`T=0.6`$, 1.7 and 4 to every $`T`$ from $`\tfrac14`$ to 4, and accepted it with changes: the order in which the parameters of Proposition H are chosen, missing conditions in the list, and one bound on
+  $`r_{\max}`$ that Lemma Q″ uses. It also found an error in the step at $`\varepsilon=0`$ (GATE_6_GLOBAL, the right side of (M) beyond $`x_3`$ and $`x_4`$). That is repaired by Lemma H2″; Proposition CH does not use it.
+- *Review 58*, by a reviewer who had no part in the repair, confirmed Lemma H2″ and its uses, with changes of wording. It could not tell from its inputs whether Proposition CH uses the repaired step.
+  A check of what CH cites shows that it does not. Its list of dependencies had left out Proposition H (b), which the statement on the double pole uses; it is now listed.
+- *The status:* proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. No specialist has read it.
 - *What it does not give.* Condition 2 as stated stays open:
   - the amendment's items (a) to (d) below have to be checked for this chain, the order of the limits among them;
   - condition 2 asks for the resolved complement and its relative data. Proposition CH is an identity of locally finite chains there, with a remainder that is not closed, so it says nothing about classes for $`\eta\ne0`$;
-  - other squares, a timelike diagonal and other weights are not covered.
+  - squares outside $`\tfrac14\le T\le4`$, a timelike diagonal and other weights are not covered.
 - *Runs 48c and 48d: the rows of the second edge piece, summed at $`T=1.7`$.* Run 48c finished undecided by its registered rule. The auxiliary circle of one row had been left at its place for $`T=1.7`$; at $`T'=1/T`$ it cuts through the disc it should enclose,
   so the row's circle form was not a deformation of its real form (review 56). Run 48d was registered with that circle moved and that row recomputed, everything else taken from run 48c. It passed:
   $`8\times10^{-11}`$ relative at two parameter pairs, error estimates below $`10^{-9}`$. Putting run 48c's row back restores its deviations of $`7.9\times10^{-6}`$ and $`4.5\times10^{-5}`$. The proof does not use these runs.
@@ -4760,10 +4764,11 @@ particular construction, the capped lift, becomes one of two routes.
 
 **For the position-space route:**
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
-  (Proposition H at $`\varepsilon=0`$);
+  (Proposition H at $`\varepsilon=0`$). Review 57 found an error in that step, repaired by Lemma H2″; review 58, by a reviewer
+  who had no part in the repair, confirmed it;
 - (b) is the ledger above. Item 1 holds as integrals over one chain (Lemmas S and S′). Proposition W′'s six
   argued rows are not needed for the periods (Corollary D, Proposition F; run 41). The three pieces of run 41 are
-  supplied: the third by Lemma Q′, the first two by Proposition CH, at three squares;
+  supplied: the third by Lemma Q′, the first two by Proposition CH, for $`\tfrac14\le T\le4`$;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

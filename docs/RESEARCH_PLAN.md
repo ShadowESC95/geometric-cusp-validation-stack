@@ -31,9 +31,8 @@ section 6.
 - **B.** The chain-level homology from the Feynman cycle to the tube over the weighted-blow-up cycle, for
   spacelike diagonals, the weights $`z^p`$ and dimensional regularisation: items 1 to 5 below. The three pieces that the review of
   the assembled argument (run 41) found missing are supplied, by Lemma Q′ and by Proposition CH ([GATE_6_CHAIN](GATE_6_CHAIN.md)).
-  The proposition is proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. Next: the amendment's items (a) to (d) for this chain, the
-  order of the limits first; then every square with $`\tfrac14\le T\le4`$: the conditions on the radii are certified there,
-  and what is left is to check the other results it rests on for every such $`T`$, the numbers in the proof of Proposition H first.
+  The proposition is proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. Next: the amendment's items (a) to (d) for this chain, the
+  order of the limits first; then squares outside $`\tfrac14\le T\le4`$, for which no radii have been certified.
 - **C.** The phase bound $`|\arg z|\le2\pi+0.1908`$ with a timelike diagonal, in interval arithmetic for a
   suitable contour at each square ([GATE_6_PHASE](GATE_6_PHASE.md)). Rechecked with Arb (run 42).
 - **D.** The dimensions of the twisted cohomology at $`\eta=0`$, from finite-field point counts and good
@@ -55,7 +54,7 @@ The open steps, roughly in the order they depend on each other:
    is proved at real base points (it needs $`R_y\ge R_xR_Y`$) and, with
    $`R_x\le0.1`$, $`R_x^2A_1\le R_Y`$ and $`c_1\ge2.4R_Y`$, at complex
    ones (Lemma Q; reviewed internally, with corrections). The decomposition with
-   Proposition A″'s tube-local corner chains, found missing by run 41, is Proposition CH (at three squares). The complex base points in Lemma M's chart next to $`(3,4)`$ now have explicit bounds (Lemma Q′,
+   Proposition A″'s tube-local corner chains, found missing by run 41, is Proposition CH (for $`\tfrac14\le T\le4`$). The complex base points in Lemma M's chart next to $`(3,4)`$ now have explicit bounds (Lemma Q′,
    run 43). Those in the $`\alpha`$-chart and in part 1 of R and R′ now do too (Lemma Q″, run 45).
 2. **The keyhole chain as a chain.** Its absolute integrability is done
    (Lemma S′). The passage to the keyholes of the later propositions is a

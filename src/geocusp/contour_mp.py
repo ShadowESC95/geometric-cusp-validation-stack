@@ -240,3 +240,56 @@ class ContourMP:
         """{c: K_c = u_c - u_{c-1} - u_{c+1}} at the cusps with a timelike diagonal (GATE_6_PHASE)."""
         u = self.phases(X)
         return {c: u[c] - u[(c - 1) % 4] - u[(c + 1) % 4] for c in self.timelike_cusps()}
+
+
+def cusp_ball_data(contour: "ContourMP", j: int, i: int, alpha, beta, rho, angle, h0="1e-6", width="0.05",
+                   delta1="0.02", v_max="1e-6") -> dict:
+    """The quantities of GATE_6_GLOBAL Lemmas H2 and H2'' at x = x_j + alpha p_{j-1} + beta p_j + y, |y|^2 = rho.
+
+    Only the frame of x_j is used, which is exact within about 0.0088 of a cusp of the default contour (Lemma H7).
+    The offsets x - x_i are formed from the frame coordinates, so nothing cancels at small distance.
+    Returns X = x0i^2, a = a_i, h, b = b_i, V2 = V~^2, Vp = V~.p1, K = K_i, d, the Euclidean distance from x_j,
+    and the point x itself."""
+    h0, width, delta1, v_max = (mp.mpf(v) for v in (h0, width, delta1, v_max))
+    pm, pp, D, p1 = contour.p[(j - 1) % 4], contour.p[j], contour.D[j], contour.p[0]
+    basis = []
+    for k in range(4):                              # Minkowski-orthonormal basis of the transverse plane
+        seed = [mp.mpf(int(k == m)) for m in range(4)]
+        v = _add(seed, _add(_scale(-2 * mdot(seed, pp) / D, pm), _scale(-2 * mdot(seed, pm) / D, pp)))
+        for e in basis:
+            v = _add(v, _scale(mdot(v, e), e))
+        norm = -mdot(v, v)
+        if norm > mp.mpf("1e-20") and len(basis) < 2:
+            basis.append(_scale(1 / mp.sqrt(norm), v))
+    y = _add(_scale(mp.sqrt(rho) * mp.cos(angle), basis[0]), _scale(mp.sqrt(rho) * mp.sin(angle), basis[1]))
+    n = _add(_add(_scale(alpha, pm), _scale(beta, pp)), y)
+    offsets = [_add(n, _sub(contour.x[j], xk)) for xk in contour.x]
+    X, a = [mdot(m, m) for m in offsets], [2 * mdot(p1, m) for m in offsets]
+    length = [mp.sqrt(sum(c * c for c in m)) for m in offsets]
+    # the null field of Proposition H: zeros with a < 0 ask for h > 0
+    plus = [-X[k] / a[k] for k in range(4) if a[k] < 0]
+    minus = [-X[k] / a[k] for k in range(4) if a[k] > 0]
+    h = h0 * min(mp.mpf(1), min(length) / delta1)
+    if not plus:
+        h = -h
+    elif minus:
+        first, second = (plus, minus) if max(plus) < min(minus) else (minus, plus)
+        if not max(first) <= min(second):           # equal only where the line along p1 meets an edge
+            raise ArithmeticError("the two groups of zeros are interleaved")
+        h *= mp.tanh((max(first) + min(second)) / (2 * width)) * (1 if first is plus else -1)
+    d_beta, d_alpha = triangle_gradient(beta, alpha)
+    sign = -1 if D > 0 else 1
+    V = _add(_add(_scale(sign * contour.kappa * d_beta, pm), _scale(sign * contour.kappa * d_alpha, pp)),
+             _scale(contour.nu, y))
+    size = mp.sqrt(sum(c * c for c in V))
+    if size > v_max:
+        V = _scale(v_max / size, V)
+    V2, Vp = mdot(V, V), mdot(V, p1)
+    return {"X": X[i], "a": a[i], "h": h, "b": -mdot(V, offsets[i]), "V2": V2, "Vp": Vp,
+            "K": abs(V2) + 2 * abs(h) * abs(Vp), "d": length[j], "x": _add(contour.x[j], n)}
+
+
+def displaced_invariant(q: dict, u):
+    """x0i^2(x + i U_t) at u = 1 - t, from the data of `cusp_ball_data`."""
+    t = 1 - u
+    return mp.mpc(q["X"] - u * (u * q["V2"] + 2 * t * q["h"] * q["Vp"]), -2 * u * q["b"] + t * q["h"] * q["a"])

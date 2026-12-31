@@ -200,6 +200,7 @@ def conditions(T, P: dict, T_hi=None, n: int = SUBINTERVALS) -> dict:
         less("C6 Q'': Arg_B < pi/2", (dQ * (1 + rmax) / (1 - rmax)).asin()
              + _max(R / (1 - rmax), R / nu1).asin(), pi / 2)
         exact("C6 Q'': r0 <= r_max", P["r0"] <= P["rmax"])
+        exact("C6 Q'': r_max <= 0.02", P["rmax"] <= Fr(1, 50))
 
         exact("C7 nu1 >= 1.4 Rt", P["nu1"] >= Fr(7, 5) * P["Rt"])
         widest = T_hi if T_hi >= 1 else (T_hi + 1) ** 2 / 4                  # max of (T+1-b) b on [0, 1]
