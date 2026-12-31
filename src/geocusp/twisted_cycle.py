@@ -1143,8 +1143,8 @@ def keyhole_tube(f, eta: float, T: float, position: float, radius: float, corner
             "rho_imaginary": float(np.max(np.abs(real.imag) / np.abs(real)))}
 
 
-def edge_piece_against_corners(p: float, eta: float, T: float, R: float = 0.05,
-                               one_dimensional: bool = False) -> dict:
+def edge_piece_against_corners(p: complex, eta: float, T: float, R: float = 0.05,
+                               one_dimensional: bool = False, n: int | None = None) -> dict:
     """An edge piece of the full integral against the three local compact chains.
 
     A(p; T) of `cusp_local.edge_piece` (prefactor s t, measure d alpha d beta d^(2+2 eta) y) minus
@@ -1152,7 +1152,8 @@ def edge_piece_against_corners(p: float, eta: float, T: float, R: float = 0.05,
     kappa = -pi^(1+eta)/Gamma(1+eta). If the three corners carry the whole double pole with these
     coefficients, eta times the difference stays bounded as eta -> 0. Its limit depends on R.
     With `one_dimensional` the edge piece is taken from `cusp_local.edge_piece_one_dim`, which is
-    fast and stays accurate at small eta.
+    fast, stays accurate at small eta and accepts complex p. `n` sets the radial rules of the corners
+    (default: those of `full_near_end` and `far_end_corner`); the cost grows like n^2.
     """
     from scipy.special import gamma
 
@@ -1160,8 +1161,9 @@ def edge_piece_against_corners(p: float, eta: float, T: float, R: float = 0.05,
 
     f = lambda L: np.exp(p * L)
     kappa = -pi ** (1 + eta) / gamma(1 + eta)
-    near = full_near_end(f, eta, R, T)["torus_over_factor_squared"]
-    far = [far_end_corner(f, eta, T, corner)["torus_over_factors"] for corner in (1, 2)]
+    rule = {} if n is None else {"n": n}
+    near = full_near_end(f, eta, R, T, **rule)["torus_over_factor_squared"]
+    far = [far_end_corner(f, eta, T, corner, **rule)["torus_over_factors"] for corner in (1, 2)]
     local = kappa * (near + far[0] + far[1])
     whole = complex(cl.edge_piece_one_dim(p, eta, T / (T + 1))) if one_dimensional else complex(cl.edge_piece(p, eta, T))
     return {"p": p, "eta": eta, "T": T, "R": R, "edge_piece": whole, "corners": local, "near": kappa * near,

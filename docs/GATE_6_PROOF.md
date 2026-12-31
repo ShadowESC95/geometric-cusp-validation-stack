@@ -4001,7 +4001,7 @@ each run).
 | Step | Where | Relative faces and their control | Status |
 | --- | --- | --- | --- |
 | $`\Sigma\to\Sigma_\sigma`$ (shrink) | position space, $`\varepsilon=0`$ | infinity, $`m=0`$ (none at the edges: the identity there); coarea sequences | Lemma H5′, Proposition H at $`\varepsilon=0`$; reviewed internally (H5′ once, the proposition twice), corrections applied |
-| $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5 (reviewed internally twice), Proposition H at $`\varepsilon=0`$; as above |
+| $`\Sigma_\sigma\to\Sigma_1`$ (null field) | position space, $`\varepsilon=0`$ | tubes around the edges (all $`t`$) and $`L_{12}`$, $`L_3`$, $`L_4`$ (near $`t=1`$), infinity, $`m=0`$; $`O(\delta\int G)+o(1)`$ along sequences | Lemma H5 (reviewed internally twice; an error in a bound it uses, (M) next to the closing edges, repaired by Lemma H2″ and confirmed by review 58), Proposition H at $`\varepsilon=0`$; as above |
 | $`\Sigma_1\to K`$ (closing in $`\alpha`$) | one chain $`D_\delta`$ over $`B_\delta`$ for each $`\delta`$ (Lemma S) | relative faces $`(\Sigma_1-K)\vert_{B\setminus B_\delta}`$ of vanishing period, absolutely (Lemmas H4, S′) | Lemma S reviewed (arc bound corrected); Lemma S′ reviewed, with corrections |
 | $`K\to`$ corner chains near the edges | tubes around the edge and the next edge | regularised circles; the corner chains carry the factors above | Propositions T′, T″, A′, A″; reviewed, with corrections. Proved for the reduced form; lifted to $`X'`$ by Lemma P, where A′ is an identity of integrals only |
 | $`K\to`$ the rest | away from the tubes, one divisor at a time | the circle kept where it cannot be shrunk; the faces give the single pole | Propositions R, R′, Lemma M; reviewed, with corrections. Lifted by Lemma P; Lemma M and part 3 of R are identities of integrals only |
@@ -4673,7 +4673,8 @@ every piece of $`R^\sharp`$ computed separately.
   A check of what CH cites shows that it does not. Its list of dependencies had left out Proposition H (b), which the statement on the double pole uses; it is now listed.
 - *The status:* proved for every square with $`\tfrac14\le T\le4`$, $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. No specialist has read it.
 - *What it does not give.* Condition 2 as stated stays open:
-  - the amendment's items (a) to (d) below have to be checked for this chain, the order of the limits among them;
+  - the amendment's items below have to be met by this chain. The order of the limits, item (b), is now written out for $`\operatorname{Re}p=0`$, with $`F=1`$ included as a statement about integrals (GATE_6_CHAIN, Proposition OL; review 59 accepted it with changes, which are made);
+    for $`\operatorname{Re}p\ne0`$ it is run 41's order, with the continuation in $`p`$ first. Items (a), (c) and (d) have not been gone through again as one list for this chain;
   - condition 2 asks for the resolved complement and its relative data. Proposition CH is an identity of locally finite chains there, with a remainder that is not closed, so it says nothing about classes for $`\eta\ne0`$;
   - squares outside $`\tfrac14\le T\le4`$, a timelike diagonal and other weights are not covered.
 - *Runs 48c and 48d: the rows of the second edge piece, summed at $`T=1.7`$.* Run 48c finished undecided by its registered rule. The auxiliary circle of one row had been left at its place for $`T=1.7`$; at $`T'=1/T`$ it cuts through the disc it should enclose,
@@ -4768,7 +4769,7 @@ particular construction, the capped lift, becomes one of two routes.
   who had no part in the repair, confirmed it;
 - (b) is the ledger above. Item 1 holds as integrals over one chain (Lemmas S and S′). Proposition W′'s six
   argued rows are not needed for the periods (Corollary D, Proposition F; run 41). The three pieces of run 41 are
-  supplied: the third by Lemma Q′, the first two by Proposition CH, for $`\tfrac14\le T\le4`$;
+  supplied: the third by Lemma Q′, the first two by Proposition CH, for $`\tfrac14\le T\le4`$. All limits in order, for $`\operatorname{Re}p=0`$: Proposition OL (GATE_6_CHAIN);
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

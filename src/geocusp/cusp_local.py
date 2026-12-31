@@ -708,11 +708,14 @@ def edge_piece_one_dim(p, eta, rho, side: int = 0, dps: int = 25):
     is the boundary value at rho + i0 (side = +1) or rho - i0 (side = -1):
     1 - (1-rho) y changes sign at y = 1/(1-rho), an integrable singularity
     of exponent -eta. Returns an mpmath complex number.
+
+    p may be complex with Re p < 1 - eta: the right side is analytic in p there. p must not be a
+    negative integer (the gamma function raises there; the value is 0).
     """
     import mpmath as mp
 
     with mp.workdps(dps):
-        p, eta, rho = mp.mpf(p), mp.mpf(eta), mp.mpf(rho)
+        p, eta, rho = mp.mpmathify(p), mp.mpf(eta), mp.mpf(rho)
         if rho < 0 and side not in (1, -1):
             raise ValueError("for rho < 0 give side = +1 or -1")
         if rho == 0:

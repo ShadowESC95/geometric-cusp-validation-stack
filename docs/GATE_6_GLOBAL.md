@@ -2883,7 +2883,7 @@ keyhole chain is homologous to the three regularised local chains plus
 chains with one circle or none (Proposition A″, as chains); and the
 rest is $`O(1/\eta)`$ (Proposition A′ with the superposition of section
 12, as an integral; Propositions R and R′ give it one divisor at a
-time, as chains). For a fixed power the first step is not available
+time, as chains). For a fixed power with $`\operatorname{Re}p\ne0`$ the first step is not available
 as $`\eta\to0`$, since Theorem 13.4 needs
 $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. What is missing for a
 theorem about chains throughout was, with spacelike diagonals, the

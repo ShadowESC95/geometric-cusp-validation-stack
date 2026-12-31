@@ -51,7 +51,7 @@ where:
 - $`\int_{R^\sharp}z^p\Omega`$ converges absolutely, continues in $`p`$ as in run 41 ("The ranges"), and has at most a
   simple pole at $`\eta=0`$.
 - $`R^\sharp`$ is not closed, so no regularised period of it alone is claimed.
-- The double pole of $`\int_\Sigma z^p\Omega`$ is that of $`\sum_cc_c\int_{\tilde T_c}z^p\Omega`$. At fixed $`p`$ with $`\operatorname{Re}p\ne0`$ the limit $`\eta\to0`$ leaves the range above, so this too uses the continuation in $`p`$ of run 41.
+- The double pole of $`\int_\Sigma z^p\Omega`$ is that of $`\sum_cc_c\int_{\tilde T_c}z^p\Omega`$. At fixed $`p`$ with $`\operatorname{Re}p\ne0`$ the limit $`\eta\to0`$ leaves the range above, so this too uses the continuation in $`p`$ of run 41. For $`\operatorname{Re}p=0`$ it does not (Proposition OL, *The order of the limits*).
 
 **Table K** (the edge piece $`0<\beta<1`$; $`b=1-\beta`$; $`R_x=R_b`$ by (C5); "caps" are the faces $`\{r_t\}\times\mathrm{Reg}`$
 of A″ part 2 at the tube radius, with $`y`$ fixed, hence of kind (b); in a row with a radial circle a cap enters as $`c_\lambda S\times`$cap and $`c_\lambda D\times\partial`$cap, Lemma K3).
@@ -660,7 +660,7 @@ Assume (C1) to (C8), $`0<\eta<\tfrac12`$ and $`|\operatorname{Re}p|<1-\eta`$. Th
    at most $`C\,a^{\lambda-1}|y|^{\eta-1}|1-x|^\eta\,|x|^{-1-\operatorname{Re}p}|\sin\vartheta|^{2\eta}`$, or with $`|x|^{-1-\operatorname{Re}p}`$ bounded as well: by A″ in the middle and along (3,4), and by Lemma T4 part 1 at the corners. Their
    estimates use only $`|x|\le1`$ and $`|1-x|\le2`$, which hold on $`H`$; and $`|x|\ge0.4`$ there. At fixed $`x`$, $`|y|^{\eta-1}|1-x|^\eta|dy|=d^{\eta-1}dd`$. So the density is at most $`C\,a^{\lambda-1}d^{\eta-1}|\sin\vartheta|^{2\eta}`$ in the coordinates $`(a,d,x,\vartheta)`$, with $`|dx|`$ on $`H`$.
    $`d`$ is bounded, by $`|y|\le r_t`$. This is integrable for $`\eta>0`$.
-3. The chords, the joins and $`W`$ are finitely many pieces, in each of the two edge pieces. On $`X'`$ the lift adds the factor $`\int_{-1}^1(1-t^2)^{\eta-1}dt=B(\tfrac12,\eta)`$, finite for $`\eta>0`$. $`\blacksquare`$
+3. The chords, the joins and $`W`$ are finitely many pieces, in each of the two edge pieces. On $`X'`$ the lift adds the factor $`\int_{-1}^1(1-t^2)^{\eta-1}dt=B(\tfrac12,\eta)`$, finite for $`\eta>0`$ (with Lemma P's constant it becomes $`\pi^{\eta+1/2}/\Gamma(\eta+\tfrac12)`$, between 1 and $`\pi`$; *The order of the limits*). $`\blacksquare`$
 
 *What it gives.* $`\int_\Sigma=\int_K=\int_{K'}`$ and Proposition F's condition on $`\int|z|^{\pm\sigma}|\Omega|`$ for $`K'`$ as a whole, at $`p=\pm\sigma`$.
 
@@ -825,11 +825,75 @@ Until review 57 the proposition was stated at $`T=0.6`$, 1.7 and 4. Nothing in i
 
 Internal review 57 examined this argument twice, asked for the changes made here, and found no $`T`$ in the range at which a step fails.
 
+## The order of the limits
+
+Item (b) of the amendment (GATE_6_PROOF section 6) asks for every limit in order, with each interchange justified. For $`z^p`$ with $`\operatorname{Re}p\ne0`$ the limit $`\eta\to0`$ at fixed $`p`$ leaves the range of
+Proposition CH, so run 41 continues in $`p`$ first. On the line $`\operatorname{Re}p=0`$ this is not needed: $`0<\min(\eta,\tfrac12-\eta)`$ for every $`\eta`$ in $`(0,\tfrac12)`$.
+
+*The form.* $`\Omega_\eta`$ is taken with Lemma P's measure $`\frac{\pi^\eta}{\Gamma(\eta)}\mu^{\eta-1}d\mu`$ on the lift. The fibre then contributes $`\frac{\pi^\eta}{\Gamma(\eta)}B(\tfrac12,\eta)=\pi^{\eta+1/2}/\Gamma(\eta+\tfrac12)`$
+(called $`c_\eta`$ in Lemma P; on this page $`c_\lambda`$ is always $`(e^{2\pi i\lambda}-1)^{-1}`$), which lies between 1 and $`\pi`$ for $`0<\eta\le\tfrac12`$. With $`\mu^{\eta-1}d\mu`$ alone the factor $`B(\tfrac12,\eta)\sim1/\eta`$ would remain, and statement 2 below would be false.
+
+**Proposition OL.** Keep the setting of Proposition CH, fix $`\eta_0<\tfrac12`$, and let $`p=i\tau`$ with $`\tau`$ real. The supports of $`\Sigma`$, $`K`$, $`K'`$, $`\tilde T_c`$ and of the pieces of $`R^\sharp`$ do not depend on
+$`\eta`$ or $`\tau`$; only the coefficients $`c_\lambda`$ and the local system do. For $`0<\eta\le\eta_0`$:
+1. for $`\tau\ne0`$, Proposition CH holds at $`(i\tau,\eta)`$ as it stands;
+2. $`\Big|\int_\Sigma z^{i\tau}\Omega_\eta-\sum_cc_c\int_{\tilde T_c}z^{i\tau}\Omega_\eta\Big|\le\dfrac C\eta`$, where $`C`$ depends on $`\eta_0`$, $`T`$, the radii and a bound for $`|\tau|`$, and not on $`\eta`$;
+3. statement 2 holds at $`\tau=0`$ ($`F=1`$) as well, as a statement about integrals.
+
+So $`\lim_{\eta\to0+}\eta^2\int_\Sigma z^{i\tau}\Omega_\eta=\lim_{\eta\to0+}\eta^2\sum_cc_c\int_{\tilde T_c}z^{i\tau}\Omega_\eta`$ at fixed $`\tau`$, without a continuation in $`p`$. Both limits exist: $`\eta^2c_\eta^{\,2}\to-1/(4\pi^2)`$ and
+$`\eta^2c_{2\eta}c_\eta\to-1/(8\pi^2)`$, and the integrals over the compact tori are continuous at $`\eta=0`$.
+
+*What is new.* Not the equality of the two limits: Theorem 13.2 and section 11.2 of [CUSP_LOCAL_MODEL](CUSP_LOCAL_MODEL.md), with Lemma T4, give it as a statement about integrals. New is that it follows from the identity of chains with no continuation in $`p`$.
+(That $`z^{i\tau}`$ stays in the range for every $`\eta`$ was already used for periods, in part 3 of the proof of Proposition F.)
+$`F=1`$, which $`p\notin\mathbb Z`$ excludes from Proposition CH, is reached by continuity at $`\tau=0`$, as a statement about integrals; it fixes the normalisation (item (c)).
+
+*The split depends on the radii.* The tori and $`R^\sharp`$ each have a term in $`1/\eta`$ that depends on where the corners are cut; only the sum does not. Example (first edge piece, $`T=1.7`$, $`F=1`$, in units where the edge piece is $`4\pi i/\eta^2`$):
+with the near corner cut at 0.05 the tori have $`-90.0i/\eta`$ and the remainder $`+90.0i/\eta`$; at 0.02 these are $`\mp101.6i/\eta`$. The total has no term in $`1/\eta`$ there. So the single pole of $`R^\sharp`$ must not be read as an intrinsic contribution of the edges.
+
+*Proof.*
+1. Proposition CH asks for $`p\notin\mathbb Z`$ and $`|\operatorname{Re}p|<\min(\eta,\tfrac12-\eta)`$. No condition among (C1) to (C8), and none on $`V`$, $`w`$, $`\delta_1`$, $`h_0`$ or the keyholes, contains $`\eta`$.
+2. Integrate the identity over the chains.
+   - Kind (b) contributes nothing. The (a0) rows are bounded by Lemma K2 with $`\sigma=0`$, uniformly for $`|\operatorname{Re}\eta|\le\eta_0`$. Its integral estimate is uniform near $`\sigma=0`$ because the circles of the keyholes are kept.
+   - Each (a1) row has exactly one factor $`c_\lambda`$, $`\lambda\in\{\eta,2\eta\}`$, times an integral bounded in the same way. For real $`\eta`$, $`|c_\lambda|=1/(2\sin\pi\lambda)\le C/\eta`$, since $`2\eta_0<1`$. Only the tori have two factors.
+   - $`|z^{i\tau}|=e^{-\tau\operatorname{Im}L}`$ is bounded on bounded sets of $`\tau`$, since $`\operatorname{Im}L`$ is bounded on every row (Lemma K2, item 5).
+   - The second edge piece brings the factor $`T^\eta`$, $`L\to-L`$ and $`T\to1/T`$ (Lemma O), which change nothing here.
+3. At fixed $`\eta`$ each integral is continuous at $`\tau=0`$: the supports are fixed, and for $`|\tau|\le1`$ the integrands are dominated.
+   - $`\int_\Sigma`$: by Theorem 13.3 and Lemma 8 of [GATE_6_CONTOUR](GATE_6_CONTOUR.md) for unit powers, since $`e^{i\tau L}`$ is bounded on the strip. Lemma 8′ and the part of Lemma H4 for $`z^p`$ have constants that blow up as
+     $`\operatorname{Re}p\to0`$; they are not used on this line.
+   - The tori are compact, and $`R^\sharp`$ is covered by Lemma K2. At $`p=0`$ the two lips of a keyhole cancel and the circle remains. The forms with the circle shrunk, or with $`\sin\pi p`$ and $`(1-e^{2\pi ip})^{-1}`$, are not used.
+   - The identity of chains is not claimed at $`p=0`$: $`E_b`$ in step 1 of Proposition CH is unique, and so continuous in the base point, only for $`p\notin\mathbb Z`$. $`\blacksquare`$
+
+*The limits, in order.* Rows 1 to 9 are limits at fixed $`\eta`$ and $`p=i\tau`$, and need not be uniform in $`\eta`$. Row 10 is not exchanged with any of them. It needs that the absolute integrals of the rows of $`R^\sharp`$, without their factor $`c_\lambda`$, are bounded uniformly in $`\eta`$ (Lemma K2).
+
+| # | Limit | Justification |
+| --- | --- | --- |
+| 1 | At $`\varepsilon>0`$, from the real domain to $`\Sigma`$: the face $`m=\varepsilon'\to0`$ and the side $`\varrho_0\to\infty`$, in either order | Theorem 13.3 (the bound on the face does not depend on $`\varrho_0`$) |
+| 2 | $`\varepsilon\to0`$ on $`\Sigma`$ | Dominated convergence, Theorem 13.3 with Lemma 8 |
+| 3a | From $`\Sigma`$ to $`\Sigma_1`$ with the regulator: at fixed $`\varepsilon`$ and $`\varrho_0`$ the face $`\varepsilon'\to0`$ and the tubes $`\delta\to0`$ around $`L_{12}`$, $`L_3`$, $`L_4`$; then the side $`\varrho_0\to\infty`$; then $`\varepsilon\to0`$ on both ends | Lemma H3; Theorem 13.3 and Lemma H4 with its unit powers |
+| 3b | The same without the regulator (item (a) asks for this; Propositions CH and OL do not use it): $`\varepsilon'\to0`$, then $`\delta'\to0`$, then the radii of the tubes and $`\varrho\to\infty`$ along sequences | Proposition H at $`\varepsilon=0`$. At fixed tubes and $`\varrho`$ the face $`\varepsilon'`$ is $`O(\varepsilon'^{2\eta})`$ and the one in $`\delta'`$ is $`O(\delta')`$. The sequences come from one majorant by the coarea formula. That majorant does not suffice everywhere: next to the cusps Lemma H7 is needed, and at the edge $`(1,2)`$ the rank-one argument. The sequences may depend on $`\eta`$ |
+| 4 | From $`\Sigma_1`$ to $`K`$: the arcs $`R_0\to\infty`$ at fixed $`\delta`$, then the exhaustion $`\delta\to0`$ | Lemma S; on $`\Sigma_1`$ Lemma H4, on $`K`$ Lemma S′, which also turns the iterated integral into the integral over $`K`$ |
+| 5 | From $`K`$ to $`K'`$: slice by slice, then over the base | Cauchy's theorem on each slice; $`K`$ and $`K'`$ are absolutely integrable (Lemmas S′ and K5) |
+| 6 | Inside the tubes (step 3 of Proposition CH): the lower end $`y\to0`$ of the chord (there $`d=y(1-x)`$) and of the product, and the end $`x\to1`$ | The form is $`\vert y\vert^{\eta-1}\vert1-x\vert^\eta`$ times a bounded function (A″ part 2, Lemma K5). So the face $`\vert y\vert=r`$ is $`O(r^\eta)`$, and the form vanishes at $`x=1`$ |
+| 7 | The inner radius $`r\to0`$ of the rows with one radial coordinate (Lemma T2) | The boundary term is $`O(r^\lambda)`$ |
+| 8 | The two inner radii $`r_1,r_2\to0`$ of the corner rows, in either order | $`O(r_1^{\lambda_1})+O(r_2^\eta)`$, with constants of order $`1/\eta`$ (Lemma T4) |
+| 9 | The improper ends of the rows, among them $`u_3\to\infty`$, $`n\to0`$, $`\alpha_3-\alpha_2\to\infty`$, $`b\to1`$ | Absolute convergence at fixed $`\eta`$ (Lemma K2) |
+| 10 | $`\eta\to0+`$ at fixed $`\tau`$ | Statement 2: $`\eta^2\int_{R^\sharp}=O(\eta)`$. The tori are compact and their integrands continuous up to $`\eta=0`$ |
+| 11 | $`\tau\to0`$, at fixed $`\eta`$ or after row 10 | At fixed $`\eta`$ statement 3. After row 10, statement 2 is uniform for $`|\tau|\le1`$ and $`\eta^2c_c\int_{\tilde T_c}`$ is jointly continuous up to $`\eta=0`$, so rows 10 and 11 commute |
+
+*Checks.* These test the consequence for integrals. They use no row sum of $`R^\sharp`$ and not $`\Sigma`$ itself, and they are not part of the proof.
+- *Run 1* (first edge piece, $`T=1.7`$, $`p=0.3i`$, $`i`$, $`-0.7i`$ and 0, $`\eta`$ from 0.16 to 0.01; criteria first): $`\eta`$ times the difference converges, with successive differences in the ratio 0.54 at the last halving. Its two controls grew by 1.72 and 2.73 per halving, outside the
+  registered window of 1.8 to 2.2. So by its own rule the run did not pass.
+- *Run 2* is a re-analysis of run 1's integrals, with predicted control sizes. Leaving out one far corner, leaving out the near end, or giving the far corners $`c_\eta c_\eta`$ shifts the double pole by $`\tfrac14`$, $`\tfrac12`$ and $`-\tfrac12`$ of itself.
+  Found: 0.254, 0.503 and $`-0.492`$; the correct sum gives 0.006.
+- *Internal review 59* repeated the test with its own code for both edge pieces at $`T=\tfrac14`$, 1.7 and 4 and four values of $`\tau`$, down to $`\eta=10^{-4}`$: no $`\log(1/\eta)`$, and every control fired. It also integrated $`|\Omega_\eta|`$ over 21 rows at three values of $`T`$: each converges as $`\eta\to0`$,
+  and a control with a second factor grows tenfold per decade of $`\eta`$ (floating point, with two simplifications: Lemma M's sweep in F3, and the cut of the joins). (Its first run of the rows failed as registered, by a badly chosen clause; the pass uses an amended one.)
+- `tests/test_order_of_limits.py` repeats the comparison with the library's own tori.
+
 ## What it does not say
 
 - It is not a statement about closed or twisted cycles: $`\tilde T_c`$ is not a twisted cycle for $`\eta\ne0`$, and $`R^\sharp`$ is not closed.
 - The double pole itself is an input (GATE_6_BOUNDS Theorem M; its scope needs $`h_0/w\le0.33`$).
-- It does not close condition 2 of Gate 6. The amendment's items (a) to (d) in GATE_6_PROOF section 6, the resolved complement and its relative data are separate, and so is condition 1.
+- It does not close condition 2 of Gate 6. Proposition OL writes out item (b) of the amendment for this chain on $`\operatorname{Re}p=0`$ only; for $`\operatorname{Re}p\ne0`$ the continuation in $`p`$ of run 41 comes first.
+  Items (a), (c) and (d) have still to be gone through for this chain. The resolved complement and its relative data are separate, and so is condition 1.
 - It says nothing about a timelike diagonal, about other weights than $`z^p`$, or about squares outside $`\tfrac14\le T\le4`$. The bound on $`K'`$ in Lemma K5 is not uniform as $`\eta\to0`$.
 
 ## Evidence, not proof
