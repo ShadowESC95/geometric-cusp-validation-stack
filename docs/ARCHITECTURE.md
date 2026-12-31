@@ -81,6 +81,7 @@ sandboxes with no derived link to the cusp calculation or to each other:
 `quantum.py`, `physics_maps.py`, `linking.py`, `cusp_paths.py`,
 `experiments.py`, `qmc.py`, the `*_bridge.py` adapters and their command
 lines. The adapters in `external/` for FEniCSx, Firedrake, deal.II, FiPy,
-COMSOL, Meep, Kwant, QuTiP, OpenFOAM, VASP, Geant4, FORM, Cadabra, xAct,
-Macaulay2 and Singular are short templates; none bears on the cusp
-integral and none is exercised by the tests. `make full` runs that campaign.
+COMSOL, Meep, Kwant, QuTiP, OpenFOAM, VASP, Geant4, FORM, Cadabra and xAct
+are short templates; none bears on the cusp integral and none is exercised
+by the tests. (Singular, Macaulay2, Sage, pySecDec, Julia and Arb are used:
+see SOFTWARE_MATRIX.) `make full` runs that campaign.
