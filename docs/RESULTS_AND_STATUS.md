@@ -68,27 +68,21 @@ form this needs, through the real oriented blow-up (Proposition RB), and
 the continuation in $`p`$ uses its holomorphy in the exponents. Both were
 reviewed internally, with corrections (RB twice); one registered test of
 the first review failed its ratio rule, and is kept. None of this needs
-the rows below. An internal review of the whole assembled argument (run 41) finds three pieces missing,
-none known to fail:
+the rows below. An internal review of the whole assembled argument (run 41) found three pieces missing:
 - the decomposition with Proposition A″'s tube-local corner chains, since at the near ends the corner chains
   with tails meet a cone for the full integrand;
 - the target as an identity of chains, since the tori are not twisted cycles for $`\eta\ne0`$;
 - avoidance at complex base points in Lemma M's chart next to $`(3,4)`$, with explicit bounds.
 
-Since then (runs 43 and 44): the third is closed by Lemma Q′ (reviewed internally). A restatement of the first two
-was drafted (Proposition K). Its internal review found the form right and the proof not yet valid: Lemma T2 must
-be applied chart by chart, the remainder must be listed once, and the radii need explicit conditions. It also
-found that the $`\alpha`$-chart and part 1 of R and R′ need explicit bounds, as piece 3 did; these are now Lemma Q″
-(run 45, reviewed internally), and a test of the outer stage chart by chart passes (run 46). Run 44 confirms the known
-double-pole coefficient on 20 new cases; it is a consistency check and cannot see pieces 1 and 2. The revised
-restatement (run 47; review 48 accepted it with changes and lists three blockers) passes the test at fixed $`\eta`$
-with every row of the remainder computed separately: at four cases its rows sum to the edge piece to
-$`2.2\times10^{-9}`$ relative or better, before the regulator limit (run 48b). A first run failed at $`10^{-4}`$ on the
-radial rule of one row and is kept (run 48). Review 49 confirmed the pass and corrected the text drafted for the three
-blockers. That the rows cover the chain exactly once, and the bounds of the rows, now have written proofs. Reviews 50 and
-51 accepted them with changes, and the radii are certified for both edge pieces at three squares. The run is a numerical
-test, not a proof, and the restatement is not yet a proof: the lift of the inner stage needs a fresh review, and the
-chains on which the form vanishes must be checked one by one (GATE_6_PROOF section 6). Every box of
+All three are supplied: the third by Lemma Q′, the first two by Proposition CH ([GATE_6_CHAIN](GATE_6_CHAIN.md)). It writes the contour as the six
+corner tori with explicit coefficients, plus an explicit remainder with at most a simple pole, plus a boundary. It is proved
+at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists.
+It is an identity of chains; condition 2 of Gate 6 as stated is still open (GATE_6_PROOF, end of section 6).
+
+The numerical tests of it, which are not part of the proof: at four cases the rows of the remainder and the corner terms, each computed separately,
+sum to the edge piece to $`2.2\times10^{-9}`$ relative or better before the regulator limit (run 48b). A first run failed at $`10^{-4}`$ on the
+radial rule of one row and is kept (run 48). For the second edge piece the rows sum to it to $`8\times10^{-11}`$ relative at two cases (run 48d), after a run that was
+undecided because an auxiliary circle of one row was misplaced (run 48c, kept). Run 44 confirms the known double-pole coefficient on 20 new cases, as a consistency check. Every box of
 the interval covers was rechecked with a second engine (Arb), with the same decisions (run 42).
 
 The normalisation from the contour functional to $`\Gamma_{\rm cusp}`$ is now derived from the definitions

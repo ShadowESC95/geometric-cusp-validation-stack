@@ -243,6 +243,34 @@ def interval_certificate(region: str, angle_lo: float, angle_hi: float) -> dict:
     return out
 
 
+def outer_margin(region: str, angle_lo: float, angle_hi: float) -> float:
+    """A lower bound of `feynman_contour.outer_margin`'s c_out for all squares with angle in [angle_lo, angle_hi]."""
+    C = fc.tuned_contour(region, 0.5 * (angle_lo + angle_hi))
+    omega = _I(0.98 * fc.certificate(C)["omega"])                    # as in `interval_certificate`
+    p = _square(region, iv.mpf([float(angle_lo), float(angle_hi)]))
+    x = [[iv.mpf(0)] * 4]
+    for k in range(3):
+        x.append([x[-1][i] + p[k][i] for i in range(4)])
+    centre = [sum((xi[i] for xi in x), iv.mpf(0)) / 4 for i in range(4)]
+    Delta = _max([_enorm([xi[i] - centre[i] for i in range(4)]) for xi in x])
+    Pn = _max([_enorm(pj) for pj in p])
+    D = _min([_abs(2 * _mdot(p[(j - 1) % 4], p[j])) for j in range(4)])
+    B = _max([_transverse_bound_planar(p[(j - 1) % 4], p[j]) for j in range(4)])
+    kap, nu, d0, R, tau0 = _I(C.kappa), _I(C.nu), _I(C.delta0), _I(C.radius), _I(C.tau0)
+    r17, split = iv.sqrt(17), _I(fc.OUTER_SPLIT)
+    margin = (tau0 - 2 * Delta) * (R / r17 - Delta) - (d0 + Delta * iv.sqrt(d0))
+    c_u = (tau0 - 2 * Delta) * (1 / r17 - Delta / (2 * R)) - Delta * iv.sqrt(omega / (2 * R))
+    excess = (split * (R - Delta) / (2 * Pn) - 1) / 2
+    if not lt(0, excess):
+        return 0.0
+    X0 = iv.sqrt(_min([excess**2, excess**3]) / 3)
+    Y0 = (1 - split) * (R - Delta) / B
+    a, e = 4 * iv.sqrt(2) * kap * Pn, nu * B
+    out = _min([margin / (R + tau0), (c_u - omega) * 2 * R / (2 * R + tau0), kap * D * X0 / (4 * a),
+                nu * a * X0 / (2 * e**2), nu * Y0 / (2 * e), kap * D * e * Y0 / (4 * a**2)])
+    return float(out.a)
+
+
 def cover(region: str, angle_lo: float, angle_hi: float, boxes: int) -> dict:
     """Run the interval certificate on `boxes` adjacent angle intervals."""
     edges = np.linspace(angle_lo, angle_hi, boxes + 1)

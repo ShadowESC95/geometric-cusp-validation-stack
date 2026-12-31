@@ -10,7 +10,7 @@ and proves nothing.
 | NumPy, SciPy | core | arrays, quadrature, special functions, root finding |
 | SymPy | core | exact algebra: charts, residues, blow-ups, fans, the normal-crossings checks |
 | mpmath | core | arbitrary precision (contours where float64 fails, up to 150 digits; the Mellin–Barnes forms; the timelike edge pieces) and interval arithmetic (`mpmath.iv`) for the certificate and the phase bound |
-| python-flint (Arb) | check | rigorous ball enclosures of the Mellin–Barnes values (radius below 1e-24) |
+| python-flint (Arb) | check | rigorous ball enclosures of the Mellin–Barnes values (radius below 1e-24); the conditions on the radii of Proposition CH (`geocusp.chain_radii`) |
 | JAX | check | automatic differentiation of the contour's Jacobian, against finite differences |
 | pySecDec | check | the regulated box by sector decomposition, compared with the proved expansion, and Lemma E1 for unequal edge exponents (`external/pysecdec`) |
 | Julia, HomotopyContinuation.jl | check | the number of critical points on the Baikov complement at 16 values of $`t/s`$ (`external/julia`) |

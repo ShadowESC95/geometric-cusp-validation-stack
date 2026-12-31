@@ -626,6 +626,31 @@ def theta_constant(contour: Contour) -> float:
     return float(max(512 * C.kappa * Pn**2 / Dmin, 8 * C.nu * B**2))
 
 
+OUTER_SPLIT = 0.7               # share of |x - x_j| >= R - Delta given to the longitudinal part in `outer_margin`
+
+
+def outer_margin(contour: Contour) -> dict:
+    """Lemma H2' of GATE_6_GLOBAL: a proved c_out with -V.(x - x_i) >= c_out |V| for r = |x - c| >= R near the cone of x_i.
+
+    `far` is for the far field, from the margins of (C1) and (I); `inner` for each frame field at distance at least
+    R - Delta from every cusp, from Lemma 5 and Lemma 6. The bound holds for real points of R^{1,3+k}.
+    """
+    C, cert = contour, certificate(contour)
+    R, Delta, Pn = C.radius, cert["Delta"], cert["P"]
+    D = min(abs(2 * mdot(C.p[(j - 1) % 4], C.p[j])) for j in range(4))
+    B = max(transverse_norm(C, j) for j in range(4))
+    far = min(cert["C1_margin"] / (R + C.tau0), (cert["c_u"] - cert["omega"]) * 2 * R / (2 * R + C.tau0))
+    reach = R - Delta
+    excess = (OUTER_SPLIT * reach / (2 * Pn) - 1) / 2                # the largest l_k(P) is at least this
+    if excess <= 0:
+        return {"far": float(far), "inner": 0.0, "c_out": 0.0}
+    X0, Y0 = np.sqrt(min(excess**2, excess**3) / 3), (1 - OUTER_SPLIT) * reach / B
+    a, e = 4 * np.sqrt(2) * C.kappa * Pn, C.nu * B                   # |V_j| <= a sqrt(Psi) + e sqrt(rho)
+    inner = min(C.kappa * D * X0 / (4 * a), C.nu * a * X0 / (2 * e**2),
+                C.nu * Y0 / (2 * e), C.kappa * D * e * Y0 / (4 * a**2))
+    return {"far": float(far), "inner": float(inner), "c_out": float(min(far, inner))}
+
+
 def lemma6_check(contour: Contour, n: int, seed: int = 0) -> dict:
     """Sampled check of Lemma 6 in the inner zone.
 

@@ -1,6 +1,6 @@
 # Benchmark validation
 
-The suite has **845 pytest tests and 63 example groups**. This page says how
+The suite has **873 pytest tests and 63 example groups**. This page says how
 to run them, what output to expect, and what the benchmark checks establish.
 
 ## Reproduce
@@ -18,7 +18,7 @@ make test && make examples
 available, the last lines are
 
 ```text
-842 passed, 3 skipped          (about 25 min as three parallel parts on four cores; about an hour in one)
+870 passed, 3 skipped          (about 25 min as three parallel parts on four cores; about an hour in one)
 PASS: all 63 example groups    (about three minutes)
 ```
 
@@ -30,7 +30,7 @@ for a stated reason (`pytest -rs` lists them):
 | Skipped | Needs |
 | --- | --- |
 | 3 | the files of arXiv:1911.10174 (`HKM_ANC`) |
-| 20 | python-flint (`pip install -e '.[rigorous]'`): Arb enclosures of the Mellin–Barnes values (2), the exact linear algebra of the $`D`$-module integration (15), part 17's inequality in every embedding (2), and integration by parts over a finite field at $`\eta=0`$ (1) |
+| 28 | python-flint (`pip install -e '.[rigorous]'`): the radius conditions of Proposition CH (6), Lemma H2′ in two interval engines (2), Arb enclosures of the Mellin–Barnes values (2), the exact linear algebra of the $`D`$-module integration (15), part 17's inequality in every embedding (2), and integration by parts over a finite field at $`\eta=0`$ (1) |
 | 1 | JAX (`pip install -e '.[accel]'`): the Jacobian of the contour map against automatic differentiation |
 | 1 | an extended `long double` (x86-64 Linux has one) |
 | 1 | a display: building every page of Cusp Studio |
@@ -66,5 +66,5 @@ These checks compare numbers. The double pole $`4M[F]`$ is proved in
 [GATE_6_CONTOUR](GATE_6_CONTOUR.md), [GATE_6_BOUNDS](GATE_6_BOUNDS.md) and
 [CUSP_LOCAL_MODEL](CUSP_LOCAL_MODEL.md). The comparison of the geometric and
 Lorentzian integration cycles as chains is in [GATE_6_GLOBAL](GATE_6_GLOBAL.md)
-section 7 and is still open; [GATE_6_PROOF](GATE_6_PROOF.md) section 6 lists
+section 7 and, for spacelike diagonals, in [GATE_6_CHAIN](GATE_6_CHAIN.md). The first is still open in general; [GATE_6_PROOF](GATE_6_PROOF.md) section 6 lists
 what remains. The reviews are internal; no specialist has reviewed the work.

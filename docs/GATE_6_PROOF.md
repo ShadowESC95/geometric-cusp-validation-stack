@@ -74,15 +74,11 @@ diagonals"). In short:
   every spacelike square for $`p=\pm\tfrac14,\pm\tfrac13`$ and for all but finitely many $`p`$
   modulo 1.
 
-An internal review of the whole assembled argument (run 41, end of section 6) finds three pieces missing,
-none known to fail: the decomposition with tube-local corner chains, the target as an identity of chains, and
-complex base points in one chart. The third is now closed (Lemma Q′, run 43, reviewed internally). For the
-first two a restatement was drafted. Its internal review (review 44) found the form right and the proof not yet
-valid, and found two more charts that need explicit bounds; those are now Lemma Q″ (run 45). The test at fixed
-$`\eta`$ of every row of the revised restatement passes at four cases to $`2.2\times10^{-9}`$ (run 48b, after a failed
-first run, run 48, that is kept); it is a numerical test, not a proof. The tiling and the bounds of the rows now have
-written proofs, accepted with changes by reviews 50 and 51. The restatement as a whole is not yet a proof. See *Runs 43 and 44*, *Runs 45 and 46* and
-*Review 48, run 48 and run 48b* at the end of section 6.
+An internal review of the whole assembled argument (run 41, end of section 6) found three pieces missing: the decomposition with
+tube-local corner chains, the target as an identity of chains, and complex base points in one chart. All three are now supplied.
+The third is Lemma Q′. The first two are Proposition CH (GATE_6_CHAIN.md): the contour is the six corner tori with explicit
+coefficients, plus a remainder with at most a simple pole, plus a boundary. It is proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists
+(reviews 44, 47 to 51 and 54 to 56). It is an identity of chains, not yet condition 2: see *Proposition CH and what is left of condition 2* at the end of section 6.
 
 With a timelike diagonal it is not supplied. The end field is now continuous, and the region $`(-,+)`$
 reduces to $`(+,-)`$ (GATE_6_GLOBAL section 7, Lemmas H6′ and MP). So condition 2 remains
@@ -4304,7 +4300,8 @@ stated is not well posed at the near ends (part 13, item 5). In place:
   4's chain-level completion use (Lemma A‴, Lemma O).
 
 Remaining, after the review of the assembled argument (run 41, below):
-- the three pieces listed there;
+- the three pieces listed there. They have since been supplied (Proposition CH, GATE_6_CHAIN.md), at three squares. What is left of
+  condition 2 is at the end of this section;
 - by the earlier route, in the tameness of $`\tilde R`$, six rows of Proposition W′ that are
   argued rather than checked. The periods do not need them (run 41, point A). They are: the J2 faces at the
   corner over $`x_3`$ and
@@ -4359,7 +4356,7 @@ An internal review of the whole (run 41) decided six questions:
 - *The class statement on every form.* Condition 2 does not ask for it; Theorem C and Proposition T\* are
   another route.
 
-**Verdict: not closed for $`z^p`$.** Three pieces are missing. None is known to fail:
+**Verdict of run 41 (28 December 2026): not closed for $`z^p`$.** Three pieces were missing, none known to fail (all three have been supplied since; see the end of this section):
 1. Lemma P's decomposition uses closed corner chains with tails. At the near ends these do not exist for the
    full integrand: their tails meet $`x_{04}^2=0`$ (part 13 of *The Baikov frame*, item 5; run 37). The
    decomposition must be restated with Proposition A″'s tube-local corner chains (Proposition T′'s square,
@@ -4412,8 +4409,8 @@ Of the registered controls:
 The internal review (review 44) found one error, the domination on the moved segment, now corrected. It found no
 counterexample in $`2.4\times10^6`$ samples, and accepted the lemma.
 
-*Pieces 1 and 2, not closed.* A restatement was drafted:
-- Proposition K, $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$ as locally finite chains;
+*Pieces 1 and 2, as they stood then.* A restatement was drafted:
+- Proposition CH (called "Proposition K" in these drafts), $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$ as locally finite chains;
 - T′'s compact square and T″'s rectangles in place of the corner chains with tails;
 - Lemma T2 written as the chain identity $`(0,R]=c_\lambda S_R-\partial(c_\lambda D_R)`$;
 - Proposition F's step 2 re-derived from these.
@@ -4453,8 +4450,7 @@ required (statistic 1.98 to 2.02). Review 44 points out what this means:
 A test that could see pieces 1 and 2 is the identity at fixed $`\eta`$, the edge piece against the corner tori plus
 every piece of $`R^\sharp`$ computed separately.
 
-*So, for spacelike diagonals and $`z^p`$, the chain-level homology is still not closed.* Piece 3 is done. Pieces 1
-and 2 have a reviewed draft with errors to correct (below). Nothing found so far fails.
+*At that point* piece 3 was done, and pieces 1 and 2 had a reviewed draft with errors to correct (below). Nothing had failed.
 
 **Runs 45 and 46, and review 45 (28 December 2026).** Item 4 of review 44, and a test of item 1.
 - *Run 45: Lemma Q″* (GATE_6_GLOBAL, after Lemma Q′). It gives explicit bounds at complex radial values in the
@@ -4486,7 +4482,7 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
   So the integrand of each chart is holomorphic at every node of its fibre on the whole closed disc, the branches
   and the moving ends included. The test does not see the bookkeeping of $`R^\sharp`$, the interface faces (on
   which the form vanishes), or the gluing of the angle at the near end.
-- *Run 47 and review 47: the restatement revised (Proposition K, not yet in this repository).* The revision applies
+- *Run 47 and review 47: the restatement revised (now Proposition CH).* The revision applies
   Lemma T2 region by region and keeps the interface faces. It lists the remainder $`R^\sharp`$ row by row, each row
   of one of three kinds (one circle with a factor $`c_\lambda`$; no circle; a chain on which the form vanishes). It
   replaces the old guard on the radii, which was never proved, by the hypotheses of the lemmas it uses.
@@ -4587,8 +4583,8 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
   - Run 48b's criteria were written after run 48's failure was diagnosed. The change is confined to the
     quadrature over the base in the three groups above (9 of the 24 rows). The corrected value of X0's far part
     was known for case 0 before run 48b was registered, so case 0 was not blind for that row; cases 1 to 3 were.
-  - Proposition K, as revised, stays outside this repository until the blockers are closed and it has had a
-    further review.
+  - The proposition stayed outside this repository until its blockers were closed and it had had a further
+    review (reviews 54 to 56, below).
 - *Review 49 (internal, 30 December 2026), on runs 48 and 48b and on new text for the three blockers.*
   - It confirmed run 48b's pass. It rebuilt the rules from the registration, reproduced every deviation from the
     stored values, and recomputed $`E`$ at 40 digits. It found no route from $`E`$ into the rows and no sign of tuning:
@@ -4605,11 +4601,8 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     - *Proposition F's condition.* It reduces to the bounds already needed for $`z^p`$, taken at $`p=\pm\sigma`$.
     - *Where a tube boundary meets $`x_{03}^2=0`$.* The chain in the statement keeps a circle there and its integrand is
       bounded. The chain the run integrated has no circle there, and its integrand is unbounded but integrable.
-- *Still to do for pieces 1 and 2:*
-  - the changes review 50 asked for: made, and checked by review 51;
-  - the bounds of the rows as written proofs: made, and accepted by review 51 with changes (below);
-  - a fresh review of the lift in the inner stage;
-  - the chains on which the form vanishes, one by one: their list and their signs. No integral can test them.
+- *What was still to do for pieces 1 and 2* after review 49 has been done: the tiling and the bounds of the rows (reviews 50 and 51, below), the
+  lift in the inner stage and the list of chains on which the form vanishes, with signs (reviews 54 to 56, below).
 - *The tiling* (30 December 2026; a drafted proof, accepted with changes by review 50). That the rows cover the chain exactly once now has a
   written argument. Each row's region comes from splitting on one real condition at a time, and the overlaps that
   could remain are excluded by the conditions on the radii.
@@ -4663,6 +4656,25 @@ and 2 have a reviewed draft with errors to correct (below). Nothing found so far
     to $`4\times10^{-13}`$ or better, against a tolerance of $`10^{-10}`$, and it reproduces run 48's copy to $`5\times10^{-16}`$.
   - The earlier rule at 24 nodes is off by up to $`1.4\times10^{-6}`$ (the $`\beta`$ chart at $`p=0.45`$; $`5\times10^{-7}`$ or
     less in the $`\rho`$ chart). Runs 48 and 48b did not use it.
+
+**Proposition CH and what is left of condition 2 (reviews 54 to 56, 31 December 2026).** The restatement is complete and is on its own page,
+[GATE_6_CHAIN](GATE_6_CHAIN.md), with its Lemmas K1 (tiling), K2 (bounds), K3 (chains on which the form vanishes), K4 (lifts) and K5 (integrability of $`K'`$).
+- *Review 54* found three faces missing from the list of chains on which the form vanishes. They were added, and a test of completeness was written that fails without them.
+- *Review 55* read the assembled text and accepted it with four necessary changes. None altered an integral, a radius or a sign that had been stated:
+  - the remainder was defined twice, and the two definitions differed by chains on which the form vanishes;
+  - the faces over $`\beta=0`$ had no sign;
+  - the lemma on lifts did not cover one chart, where its conclusion holds for a slightly different reason;
+  - the list of results it depends on was incomplete. One of them, Proposition H, contained a constant that had only been estimated. It now has a proved lower bound (Lemma H2′).
+- *Review 56* read the corrected text and Lemma H2′. It accepted both once two leftover pointers and one status sentence were corrected, which they are. It also found that the certificate module would have passed over an undefined value
+  without a word. It now stops with an error; no such value occurs at the certified squares.
+- *The status:* proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. No specialist has read it.
+- *What it does not give.* Condition 2 as stated stays open:
+  - the amendment's items (a) to (d) below have to be checked for this chain, the order of the limits among them;
+  - condition 2 asks for the resolved complement and its relative data. Proposition CH is an identity of locally finite chains there, with a remainder that is not closed, so it says nothing about classes for $`\eta\ne0`$;
+  - other squares, a timelike diagonal and other weights are not covered.
+- *Runs 48c and 48d: the rows of the second edge piece, summed at $`T=1.7`$.* Run 48c finished undecided by its registered rule. The auxiliary circle of one row had been left at its place for $`T=1.7`$; at $`T'=1/T`$ it cuts through the disc it should enclose,
+  so the row's circle form was not a deformation of its real form (review 56). Run 48d was registered with that circle moved and that row recomputed, everything else taken from run 48c. It passed:
+  $`8\times10^{-11}`$ relative at two parameter pairs, error estimates below $`10^{-9}`$. Putting run 48c's row back restores its deviations of $`7.9\times10^{-6}`$ and $`4.5\times10^{-5}`$. The proof does not use these runs.
 
 *The certificates in a second interval engine (items A and C of the research plan; review 42).* Every box of the
 contour certificate, of the phase bound and of the scaled and graded covers was evaluated again with Arb in place of
@@ -4750,8 +4762,8 @@ particular construction, the capped lift, becomes one of two routes.
 - (a) is dimensional regularisation, with the $`-i0`$ removed as chains
   (Proposition H at $`\varepsilon=0`$);
 - (b) is the ledger above. Item 1 holds as integrals over one chain (Lemmas S and S′). Proposition W′'s six
-  argued rows are not needed for the periods (Corollary D, Proposition F; run 41). Of the three pieces of run 41,
-  the third is closed (Lemma Q′) and the first two remain (review 44);
+  argued rows are not needed for the periods (Corollary D, Proposition F; run 41). The three pieces of run 41 are
+  supplied: the third by Lemma Q′, the first two by Proposition CH, at three squares;
 - (c) is Propositions T‴ and T⁗ and the orientation check after them:
   each cusp unit covers the tube once, with the same sign of period at
   every cusp, and the near-end compact chain is $`+1`$ times example 36's

@@ -63,48 +63,16 @@ settle that.** What it proves:
     cones, at $`\eta=0`$; and, for weights with branches, as classes on the
     cover where $`\log z`$ is single-valued, at both ends of an edge piece
     (both diagonals spacelike).
-- **Open** (the ledger of GATE_6_PROOF section 6). An internal review of the whole assembled argument for
-  spacelike diagonals (run 41) finds three pieces missing, none known to fail:
-  1. Lemma P's decomposition uses closed corner chains with tails. At the near ends these do not exist for the
-     full integrand: their tails meet $`x_{04}^2=0`$ (part 13 of *The Baikov frame*, item 5; run 37). The
-     decomposition must be restated with Proposition A″'s tube-local corner chains (Proposition T′'s square,
-     T″'s rectangles, the rows with one circle), which are closed only together with the remainder, and
-     Proposition F's step 2 re-derived from them.
-  2. The target must be stated as an identity of locally finite chains,
-     $`\pi_*\Sigma=\sum_cc_c\,T_c+R+\partial W`$, with $`\int_R\Omega_p`$ having at most a simple pole. The
-     tori are not twisted cycles for $`\eta\ne0`$, so $`[\Sigma]-\sum_cc_c[T_c]`$ is not defined there.
-  3. Avoidance at complex base points in Lemma M's chart next to $`(3,4)`$ ($`c\le c_1`$, $`|b|<R_x`$, a Lemma
-     T2 sweep in complex $`b`$ that carries Lemma A‴'s joins) is stated only qualitatively. Lemma Q excludes
-     that chart. Explicit bounds, proved as in Lemma Q, are needed; shrinking $`R_x`$ conflicts with no other
-     condition.
+- **The three pieces found missing by run 41** (an internal review of the whole assembled argument for spacelike diagonals) are supplied:
+  1. Lemma P's decomposition used closed corner chains with tails, which at the near ends do not exist for the full integrand. It is restated with Proposition A″'s tube-local corner chains.
+  2. The target is stated as an identity of locally finite chains, $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$, with $`\int_{R^\sharp}`$ having at most a simple pole. The tori are not twisted cycles for $`\eta\ne0`$, so
+     no statement about their classes is made there.
+  3. Avoidance at complex base points in Lemma M's chart next to $`(3,4)`$ is Lemma Q′; two more charts are Lemma Q″.
 
-  *Since (runs 43 and 44, reviews 44 and 42).*
-  - Piece 3 is closed at the admissible set by Lemma Q′ (after Lemma Q), together with Lemma T4 part 1, corner 2,
-    for the part inside the tube. Reviewed internally: accepted with one change, now made.
-  - For pieces 1 and 2 a restatement was drafted (Proposition K: $`\pi_*\Sigma=\sum_cc_c\tilde T_c+R^\sharp+\partial W`$,
-    with T′'s square and T″'s rectangles as the corner pieces). Its internal review found the statement of the
-    right form, but the proof not yet valid:
-    - Lemma T2 must be applied chart by chart, keeping the side faces at the chart interfaces (as Proposition P′
-      does), not to one joined fibre;
-    - $`R^\sharp`$ must be an explicit list in which each piece appears once;
-    - the radii need explicit conditions;
-    - the holomorphy of the outer sweep needs explicit bounds in two more places, the $`\alpha`$-chart at complex
-      $`\alpha`$ and part 1 of R and R′. These are now Lemma Q″ (run 45; reviewed internally). Run 46 confirms
-      the outer stage chart by chart on the full chart regions.
+  Items 1 and 2 are Proposition CH, on its own page: [GATE_6_CHAIN](GATE_6_CHAIN.md). It is proved at the squares $`T=0.6`$, 1.7 and 4, for $`z^p`$ and both diagonals spacelike, conditional on the internally reviewed results that page lists. The history, with the failed runs and what each review changed, is in GATE_6_PROOF section 6.
+- **Open** (the ledger of GATE_6_PROOF section 6): condition 2 as stated there, other squares, and a timelike diagonal.
 
-    The draft stays outside the repository until these are done.
-  - *Since (runs 47, 48 and 48b, reviews 47 and 48).* The revised draft lists the remainder row by row and has
-    certified radius conditions; review 48 accepted it with changes and lists three blockers (the integrability of
-    $`K'`$, the orientations and signs written out, and Proposition F's condition). The identity at fixed $`\eta`$,
-    with every row computed separately and the circle forms of Lemma T2 checked row by row, holds at four cases to
-    $`2.2\times10^{-9}`$ relative before the regulator limit (run 48b; a first run failed on the radial rule of one row
-    and is kept). Review 49 confirmed the pass and corrected the text drafted for the blockers. Reviews 50 and 51
-    accepted the tiling and the bounds of the rows, with changes. This is a numerical test, not a proof (GATE_6_PROOF section 6, *Review 48, run 48 and run 48b*).
-  - Run 44 confirms the known double-pole coefficient of an edge piece on 20 new cases ($`p`$ real and complex,
-    three spacelike $`T`$), to about $`10^{-7}`$, with negative controls that fail as required. It is a
-    consistency check: it cannot see pieces 1 and 2 (GATE_6_PROOF section 6, *Runs 43 and 44*).
-
-  Otherwise Lemma P's hypotheses are given by Proposition P′ and Lemmas A‴, O and Q, and the identification
+  Lemma P's hypotheses are given by Proposition P′ and Lemmas A‴, O and Q, and the identification
   at $`\eta\ne0`$ by Lemma T3, for weights holomorphic on a strip. The periods do not need Proposition W′'s
   six argued rows.
 
@@ -113,6 +81,7 @@ settle that.** What it proves:
   end field is now continuous (Lemma H6′, with Lemma C′; reviewed
   internally twice). The Stokes step, integrability and Lemma H6's
   conditions with constants are not done (end of section 7).
+  A second construction gives a chain at positive displacement, homotopic to the real domain (Proposition TR).
   The region $`(-,+)`$ is the relabelled $`(+,-)`$ (Lemma MP).
 
 In all three kinematic regions the Lorentzian side rests on the
@@ -3205,13 +3174,35 @@ points. The
 constants $`a_1`$, $`\rho_1`$, $`\min|D|`$ are those of the certificate
 (`feynman_contour.certificate`). $`\blacksquare`$
 
-*Blend and outer zones.* Near the nappes $`-V\cdot n_i\ge c_{\rm out}|V|`$.
-For the far field this follows from (C1) and its form. For the share of
-the inner field in the blend zone, near the cones there $`\rho_j`$ or
-$`\Psi_j`$ is of order $`R^2`$, so $`-V_j\cdot n\ge c|V_j|`$. So (M) needs
-$`(h_0/w)(v_{\max}+2h_0|p_1|)\le c_{\rm out}`$, that is
-$`8\times10^{-11}`$; a review found $`c_{\rm out}\approx2.7`$ on 8 000
-points of the cones from radius 7 to 400. $`\blacksquare`$
+*Blend and outer zones.* Here $`r\ge R`$, and Lemma H2′ gives $`-V\cdot n_i\ge c_{\rm out}|V|`$ on $`N_i`$. So (M) needs
+$`(h_0/w)(v_{\max}+2h_0|p_1|)\le c_{\rm out}`$, that is $`8\times10^{-11}`$, and the lemma gives $`c_{\rm out}\ge3\times10^{-3}`$ at the squares listed there. $`\blacksquare`$
+
+**Lemma H2′ (the constant $`c_{\rm out}`$).** Assume the conditions of GATE_6_CONTOUR section 9. Let $`x`$ be real, $`r=|x-c|\ge R`$, and $`|x_{0i}^2|\le\delta_0`$ if $`r\le2R`$, $`|x_{0i}^2|\le\omega r`$ if $`r\ge2R`$. Then
+$`-V\cdot n_i\ge c_{\rm out}|V|`$ with $`c_{\rm out}=\min(c_{\rm far},c_{\rm in})>0`$, where, with $`M`$ the margin of (C1) and $`c_u,\omega`$ those of (I),
+
+```math
+c_{\rm far}=\min\Big(\frac M{R+\tau_0},\ \frac{2R\,(c_u-\omega)}{2R+\tau_0}\Big),\qquad
+c_{\rm in}=\min\Big(\frac{\kappa DX_0}{4a},\ \frac{\nu aX_0}{2e^2},\ \frac{\nu Y_0}{2e},\ \frac{\kappa DeY_0}{4a^2}\Big),
+```
+
+$`D=\min_j|D_j|`$, $`a=4\sqrt2\,\kappa P`$, $`e=\nu B`$, and for any $`0<s<1`$ with $`\ell_*:=\tfrac12\big(\tfrac{s(R-\Delta)}{2P}-1\big)>0`$: $`X_0^2=\tfrac13\min(\ell_*^2,\ell_*^3)`$, $`Y_0=(1-s)(R-\Delta)/B`$.
+
+*Proof.*
+1. *The far field.* Near the cone $`\Theta=1`$ ((C2) and (I)), so $`V_{\rm out}=-\kappa'(n+u)`$ and $`|V_{\rm out}|=\kappa'|x-c_\mp|\le\kappa'(r+\tau_0)`$.
+   - For $`|n^2|\le\delta_0`$, (C1) gives $`-V_{\rm out}\cdot n=\kappa'(n^2+n\cdot u)\ge\kappa'\big[(\tau_0-2\Delta)(r/\sqrt{17}-\Delta)-\delta_0-\Delta\sqrt{\delta_0}\big]`$. Divided by $`\kappa'(r+\tau_0)`$ this increases with $`r`$. At $`r=R`$ it is $`M/(R+\tau_0)`$. This holds at every $`r\ge R`$. On $`N_i`$, $`|n^2|<\delta_0/2`$, so the set on which Lemma H2 uses the constant is covered.
+   - For $`r\ge2R`$ and $`|n^2|\le\omega r`$, Lemma 9's proof gives $`n^2+n\cdot u\ge(c_u-\omega)r`$, and $`r/(r+\tau_0)\ge2R/(2R+\tau_0)`$.
+2. *One frame field.* For $`R\le r\le2R`$ the frame $`i+2`$ is off near the cone of $`x_i`$, so every active frame controls $`i`$. With $`X=\sqrt{\Psi_j}`$, $`Y=\sqrt{\rho_j}`$, Lemma 5 and the bounds in the proof of Lemma 6 give
+   $`-V_j\cdot n_i\ge\tfrac12\kappa DX^2+\nu Y^2`$ and $`|V_j|\le aX+eY`$.
+   - Every cusp is at distance at least $`R-\Delta`$ from $`x`$, and $`x-x_j=\alpha p_{j-1}+\beta p_j+y_\perp`$ has norm at most $`\sqrt2P|P_j|+BY`$. So either $`Y\ge Y_0`$ or $`|P_j|\ge s(R-\Delta)/(\sqrt2P)`$.
+   - In the second case let $`\ell`$ be the largest of $`\ell_1,\ell_2,\ell_3`$ and 0 at $`P_j`$. Then $`|\alpha|,|\beta|\le1+2\ell`$, so $`|P_j|\le\sqrt2(1+2\ell)`$ and $`\ell\ge\ell_*`$. Since $`\phi(t)=t^3/3`$ on $`[0,1]`$ and $`\phi(t)\ge t^2/3`$ beyond, $`X\ge X_0`$.
+   - If $`X\ge X_0`$, the quotient is at least $`\kappa DX/(4a)`$ where $`aX\ge eY`$, and at least $`\nu Y/(2e)\ge\nu aX/(2e^2)`$ where $`eY\ge aX`$. If $`Y\ge Y_0`$, it is at least $`\nu Y/(2e)`$ where $`eY\ge aX`$, and at least $`\kappa DX/(4a)\ge\kappa DeY/(4a^2)`$ where $`aX\ge eY`$.
+3. *The sum.* $`V=(1-g)\sum_jm_jV_j+gV_{\rm out}`$ with coefficients $`\ge0`$. Add the inequalities, and use the triangle inequality for $`|V|`$. Both sides are linear in $`V`$, so the shrunk field has the same constant. $`\blacksquare`$
+
+- *In $`\mathbb R^{1,3+k}`$* the proof is the same with $`\hat\rho_j`$ in place of $`\rho_j`$, since $`|\hat y_\perp|\le B\sqrt{\hat\rho_j}`$ ($`B\ge1`$).
+- *Values.* With $`s=0.7`$: $`c_{\rm out}\ge0.0043`$ at the default square, and at least 0.0061, 0.0061 and 0.0031 at $`T=0.6`$, 1.7 and 4 and at their reflections (`feynman_contour.outer_margin`). In interval arithmetic $`c_{\rm out}\ge4.9\times10^{-4}`$ for every square with
+  $`0.023\le T\le43`$, with the contour's constants chosen square by square (`certificate_iv.outer_margin`, 200 boxes).
+- *Test* (criteria first): at seven squares, 40 000 cone points each in four dimensions and 20 000 in five, $`r`$ from $`R`$ to 400. The smallest ratio sampled is 2.74; a local search by an internal review (review 56) finds 2.66, and 0.54 for a single frame field against $`c_{\rm in}=0.0032`$. So the bound is far from sharp. For $`r<1.2`$ the ratio falls below the bound, as it must.
+- Until 31 December 2026 $`c_{\rm out}`$ was a numerical estimate only. An internal review of the chain identity asked for this bound (review 55), and review 56 re-derived every step of its proof.
 
 *Without the cutoff.*
 
@@ -3669,8 +3660,8 @@ place of $`E`$, the proof of Lemma H2 then gives $`(h_0/w)K_i\le b_i/2`$.
 - On $`L_{12}`$ and $`L_3`$ the constants 48 and 2 of the cutoff
   condition double. Proposition H assumes the doubled condition.
 - In the blend and outer zones the factor 2 needs
-  $`(h_0/w)(v_{\max}+2h_0|p_1|)\le c_{\rm out}/2`$, which holds with a
-  large margin.
+  $`(h_0/w)(v_{\max}+2h_0|p_1|)\le c_{\rm out}/2`$, which holds by
+  Lemma H2′ with a large margin.
 
 **Lemma H5 (uniform bound along step 2).** Off the edges, at points
 where $`b_i\ge0`$, for $`0\le t\le1`$,
@@ -4291,9 +4282,9 @@ only through $`m`$, so $`k=1`$ covers every $`k`$.
      $`\hat X_{j+1}-\hat X_j=-\alpha D`$ to $`10^{-59}`$. The numbers of the
      proof are unchanged.
    - *The blend and outer zones* use (C1), and the inner field's share
-     uses Lemmas 5 and 6 with $`\hat\rho`$. The constant $`c_{\rm out}`$
-     remains a numerical estimate, as in four dimensions: 2.705 in $`D`$
-     against 2.7 (an internal review, 18 602 cone points, $`r`$ from 7 to
+     uses Lemmas 5 and 6 with $`\hat\rho`$. Lemma H2′ bounds $`c_{\rm out}`$
+     below in every dimension. Sampled, it is 2.705 in $`D`$ against 2.7 in
+     four dimensions (an internal review, 18 602 cone points, $`r`$ from 7 to
      400).
 3. *Three strict signs for $`m>0`$.*
    - *$`\hat b_i>0`$ next to the cone.* Where $`|\hat r_i|\le\delta_0`$ and
@@ -4390,8 +4381,8 @@ run):
 *Status.* Written out, and reviewed internally once, with corrections
 applied. Lemmas H1 and H2 hold with $`\rho\to\hat\rho`$, the frame weights
 in $`\hat r=X-m^2`$, the cusp balls in $`\mathbb R^{4+k}`$, and the
-four-dimensional constants. $`c_{\rm out}`$ remains a numerical estimate,
-as in four dimensions.
+four-dimensional constants. $`c_{\rm out}`$, a numerical estimate at the
+time of that review, is now bounded below by Lemma H2′.
 
 *Scope.*
 - This is a topological statement about classes; it uses no
@@ -9432,10 +9423,8 @@ construction was reviewed, with the corrections above.
   - Proposition A″ and Lemma T3;
   - the periods by Corollary D and Proposition F.
 
-  Its internal review (run 41) left three pieces missing: the decomposition with tube-local corner chains,
-  the target as an identity of chains, and complex base points in Lemma M's chart next to $`(3,4)`$
-  (GATE_6_PROOF section 6). The third is closed by Lemma Q′ (run 43). For the first two, a restatement was
-  drafted; its internal review (review 44) found the proof not yet valid. With a timelike diagonal no comparison chain is constructed. Nothing is done in the capped lift of GATE_6_PROOF sections 2
+  Its internal review (run 41) left three pieces missing. They are now supplied, the third by Lemma Q′ and the first two by Proposition CH
+  ([GATE_6_CHAIN](GATE_6_CHAIN.md)), at the squares $`T=0.6`$, 1.7 and 4. With a timelike diagonal a chain is available at positive displacement only (Proposition TR). Nothing is done in the capped lift of GATE_6_PROOF sections 2
   to 5 with its rim collisions and grouped meridians; in position space
   the collisions are the pinches at the collinear lines, and they are
   resolved by the blow-up, not by grouping contours. GATE_6_PROOF
