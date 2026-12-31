@@ -12,7 +12,8 @@ and proves nothing.
 | mpmath | core | arbitrary precision (contours where float64 fails, up to 150 digits; the Mellin–Barnes forms; the timelike edge pieces) and interval arithmetic (`mpmath.iv`) for the certificate and the phase bound |
 | python-flint (Arb) | check | rigorous ball enclosures of the Mellin–Barnes values (radius below 1e-24) |
 | JAX | check | automatic differentiation of the contour's Jacobian, against finite differences |
-| pySecDec | check | the regulated box by sector decomposition, compared with the proved expansion (`external/pysecdec`) |
+| pySecDec | check | the regulated box by sector decomposition, compared with the proved expansion, and Lemma E1 for unequal edge exponents (`external/pysecdec`) |
+| Julia, HomotopyContinuation.jl | check | the number of critical points on the Baikov complement at 16 values of $`t/s`$ (`external/julia`) |
 | Sage (passagemath) | check | the twisted cohomology of the resolved cusp-local model (`external/sage`) |
 | Singular | check | the normal-crossings resolution of the boundary of the complement, Lemma C (`external/singular`; two tests) |
 | Matplotlib | figures | every figure in `docs/figures`, the window's plots, the default renderer |

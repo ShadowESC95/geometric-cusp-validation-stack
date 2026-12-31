@@ -100,7 +100,7 @@ At order $`g^{2L}`$ the right side of route 2 is the $`x_0`$ integral of the $`(
 dimensions. Its double pole is $`4M[\bar F^{(L-1)}]/(L^2\epsilon^2)`$, not $`/\epsilon^2`$. Near each cusp the
 $`L-1`$ inner integrations multiply $`\bar F^{(L-1)}(z)`$ by a power $`(\text{scale})^{-(L-1)\epsilon}`$, so each of
 the two collinear integrals at a cusp carries the exponent $`L\epsilon`$. This is the $`(L\epsilon)^2`$ of (2.2),
-the rescaling $`\epsilon\to L\epsilon`$ of the BDS form. It is imported, not proved here. Given the one-loop
+the rescaling $`\epsilon\to L\epsilon`$ of the BDS form. It is imported, not proved here (section 7 has the part that is proved). Given the one-loop
 constant, it is equivalent to the formula for $`\Gamma^{(L)}`$ below.
 
 The repository's theorem on the double pole (CUSP_LOCAL_MODEL section 12, GATE_6_BOUNDS Theorem M) is for a fixed
@@ -197,3 +197,66 @@ Criteria were fixed before the run. `tests/test_normalisation.py` reproduces N1b
 An internal review (not a specialist review) checked the derivation, every quoted equation against
 the two sources, and the measure remark. Its corrections are included: the misprint in [DOPTXZ] is (2.30), not
 (2.34)/(6.6); [AHT] has the further disagreements of (2.9) and (1.14); the version read is stated.
+
+## 7. Different exponents on the four edges
+
+This is about the scaling $`\epsilon\to L\epsilon`$ of section 3, which is imported. The lemma below is the one-loop half of a derivation: it says what the double pole is once the exponent of each edge is known. That the
+$`L-1`$ inner integrations give the exponent $`L\epsilon`$ is proved here only for $`L=2`$, next to a cusp and for positive invariants (Lemma H2). The import in section 3 stays. $`D=4+2\eta`$, $`\eta=-\epsilon>0`$.
+
+**Lemma E1 (general edge exponents).** Let $`I`$ be the box with powers $`\nu_i=1\pm p+a_i`$ of $`x_{0i}^2`$ ($`+`$ for $`i`$ odd) and $`e_{ij}=\eta-a_i-a_j`$ for the four edges. When $`\eta`$ and the $`a_i`$ go
+to zero together, with every $`e_{ij}>0`$ and $`|\operatorname{Re}p|<1`$,
+```math
+\Big(\frac{x_{13}^2}{x_{24}^2}\Big)^p\frac{x_{13}^2x_{24}^2\,I}{\pi^{D/2}}=\frac{\sin\pi p}{\pi p}\sum_{\text{cusps }j}\frac1{e_{j-1,j}\,e_{j,j+1}}\,\big(1+O(\eta)\big).
+```
+*Proof.* The one-fold Mellin–Barnes form has $`\Gamma(\nu_1+w)\Gamma(\nu_3+w)\Gamma(\nu_2-\lambda-w)\Gamma(\nu_4-\lambda-w)`$, $`\lambda=\sum\nu_i-2-\eta`$, which pinches at $`w=-1-p`$ with distances
+$`e_{12},e_{23},e_{34},e_{41}`$. The leading term is Barnes's first lemma for the four poles, $`(e_{12}+e_{34})/(e_{12}e_{23}e_{34}e_{41})`$, times
+$`1/\Gamma(D-\sum\nu)\simeq e_{12}+e_{34}`$. Since $`e_{12}+e_{34}=e_{23}+e_{41}`$, $`(e_{12}+e_{34})(e_{23}+e_{41})/\prod e`$ is the sum over cusps. The remaining factors give
+$`1/(\Gamma(1+p)\Gamma(1-p))`$. $`\blacksquare`$
+So each cusp gives one unit of $`M[z^p]`$ over the product of its two edge exponents. With every $`e=L\eta`$ the sum is $`4/(L\eta)^2`$.
+
+The error term needs $`a_i=O(\eta)`$ (at $`a=K\eta(1,-1,1,-1)`$ every $`e=\eta`$, but the deviation is about $`-0.43K\eta`$). It stays bounded when one $`e\to0`$, and grows as $`|\operatorname{Re}p|\to1`$.
+
+At its own cusp $`x_j`$ a factor $`(x_{0,j-1}^2x_{0,j+1}^2)^{(L-1)\eta}`$ acts as $`a_j=-(L-1)\eta`$ there and 0 elsewhere, which makes that cusp's term $`1/(L\eta)^2`$. Lemma H2 is about that factor.
+
+**Lemma H2 ($`L=2`$, positive invariants).** Let $`s,t>0`$, $`m_i=x_{0i}^2>0`$, $`z=\frac{m_2m_4s}{m_1m_3t}`$, $`0<\eta<\tfrac12`$, and
+$`F_\eta=\frac{1}{\pi^{D/2}}\int d^Dy\,\frac{N}{y_1^2y_2^2y_3^2y_4^2\,y_0^2}`$, $`N=s(m_2y_4^2+m_4y_2^2)+t(m_1y_3^2+m_3y_1^2)-st\,y_0^2`$. As $`x_0\to x_2`$ with $`z`$ in a compact subset of $`(0,\infty)`$,
+```math
+F_\eta=\Big(\frac{m_1m_3}s\Big)^{\eta}\,g_\eta(z)\,\big(1+o(1)\big)\quad\text{uniformly in }m_1/m_3,\qquad g_0(z)=\log^2z+\pi^2 .
+```
+*Proof.*
+1. *An exact formula.* $`N`$ is linear in the embedding vector of $`y`$, vanishes at $`y=x_1,\dots,x_4`$ and equals $`Q=2sm_2m_4+2tm_1m_3`$ at $`y=x_0`$. Put $`\Delta=a_1a_3s+a_2a_4t+a_0\sum_ia_im_i`$, $`U=\sum_{0}^4a_i`$,
+   $`A=s(m_2+m_4)+t(m_1+m_3)-st`$. Feynman parameters give (projective integral over $`a_0,\dots,a_4>0`$)
+```math
+F_\eta=\int\Big[\Gamma(3-\eta)\,a_0Q\,\Delta^{\eta-3}U^{-2\eta}+2\eta\,\Gamma(2-\eta)\,A\,\Delta^{\eta-2}U^{-1-2\eta}\Big].
+```
+   The second term collects the $`y^2`$ part of $`N`$: $`(2+\eta)\Gamma(2-\eta)-\Gamma(3-\eta)=2\eta\Gamma(2-\eta)`$.
+2. *The first term.* Substitute $`a_1=m_3b_1`$, $`a_3=m_1b_3`$, $`a_4=m_1m_3b_4`$, and use $`m_2=m_1m_3tz/(m_4s)`$. Then $`\Delta=m_1m_3\hat\Delta`$ with $`\hat\Delta=b_1b_3s+b_2b_4t+b_0\big(b_1+b_3+\tfrac{tz}{m_4s}b_2+m_4b_4\big)`$,
+   $`Q=2m_1m_3t(1+z)`$, and the term is $`(m_1m_3)^\eta`$ times
+   $`2t(1+z)\Gamma(3-\eta)\int b_0\hat\Delta^{\eta-3}U^{-2\eta}`$, $`U=b_0+b_2+m_3b_1+m_1b_3+m_1m_3b_4`$. As $`m_1,m_3\to0`$, $`U`$ decreases to $`b_0+b_2`$, so for fixed $`m_4`$ the integral increases to its limit; the bound is
+   the limit itself, whatever the ratio $`m_1/m_3`$. $`m_4\to t`$ enters continuously. The limit is $`s^{-\eta}g_\eta(z)`$ with
+```math
+g_\eta(z)=2\Gamma(1-\eta)(1+z)\int_0^\infty\frac{db}{(1+b)^{1+2\eta}}\int_0^\infty\frac{(c+bz)^{\eta-1}}{1+c}\,dc .
+```
+3. *The second term.* ("Positive invariants" means real points $`x_0`$ of the Euclidean-type region where $`s,t`$ and all $`m_i`$ are positive.) At such points next to $`x_2`$, $`A=2(s+t)m_2-2\,y_\perp\!\cdot n`$, where $`y_\perp`$ is
+   the part of $`x_0-x_2`$ orthogonal to the two edges at $`x_2`$, $`y_\perp^2=m_2+(m_1-m_2)(m_3-m_2)/s`$, and $`n`$ is fixed with $`n^2=st(s+t)`$. For $`z`$ in a compact set $`m_2\sim m_1m_3`$, so $`|A|\le C\sqrt{m_1m_3}`$. The integral
+   $`\int\Delta^{\eta-2}U^{-1-2\eta}`$ stays bounded as $`m_1,m_2,m_3\to0`$ for each $`\eta>0`$. So the term is $`O((m_1m_3)^{1/2-\eta})`$ relative to the first. $`\blacksquare`$
+
+*Beyond a compact set of $`z`$.*
+- $`z\to0`$: the lemma extends. The limit integral at $`z=0`$, $`g_\eta(0)=\Gamma(1-\eta)\pi/(\eta\sin\pi\eta)`$, dominates.
+- $`z\to\infty`$: the bound $`C(m_1m_3)^\eta g_\eta(z)`$ holds, but the asymptotic form only where $`z\max(m_1,m_3)\to0`$. At $`m_1=m_3=m`$, $`z=m^{-3/2}`$ the ratio stays near 0.6.
+- Real positive $`z`$ is not the contour that is needed: $`g_\eta(0)\ne0`$ and $`g_\eta\sim z^\eta\log z`$, so $`\int g_\eta\,dz/z`$ diverges at both ends.
+
+*What Lemma H2 does not give.* The passage to the Lorentzian $`x_0`$-integral, where the invariants take both signs (numbers near a cusp support it, but the registered threshold was missed; there is no proof); a constant uniform in
+$`\eta\to0`$ in item 3; the region away from the cusp; $`L\ge3`$.
+
+*Checks* (criteria registered before each run).
+- Nine cases at 20 digits. The first run failed, because the statement lacked the factor $`(x_{13}^2/x_{24}^2)^p`$. The internal review passed nine new cases at 40 digits, up to $`p=0.85`$.
+- By sector decomposition, with no Mellin–Barnes (`external/pysecdec/box_edge_exponents.py`): four patterns at two squares, to rounding. Every $`e=2\eta`$ gives 1, every $`e=3\eta`$ gives $`4/9`$, one set of unequal exponents, and $`p=\tfrac15`$. The
+  prediction with every $`e=\eta`$ is off by 100 to 800 per cent.
+- Lemma H2: the exact formula was derived twice, independently. The closed form of $`g_\eta`$ agrees with the limit integral at four points to 9 digits. The exponent along one approach to the cusp is 0.6007 at $`\eta=0.3`$ (0.6 expected) and 0.3000 at
+  $`\eta=0.15`$ (0.3 expected). For Lorentzian signs a registered test of the internal review missed its threshold: total error 0.27, 0.20 and 0.07 at three angles, against 0.05. The errors decrease towards the cusp.
+
+Both lemmas were reviewed internally, with corrections. Without them the soft and collinear behaviour of the integrand of the logarithm is well known (arXiv:1112.6432; arXiv:1203.1915 for more than four particles), and so is the integration over
+the insertion point at four points (arXiv:1301.0149); no novelty is claimed.
+
+*In the repository*, `geocusp.edge_exponents` and `tests/test_edge_exponents.py`.

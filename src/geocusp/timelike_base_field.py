@@ -7,7 +7,8 @@ a sum of dilations about the three points of that sphere where the edges end, wi
 base b + i nu W(b), 0 < nu < nu0 and 0 < beta < 1, no zero with a_i > 0 meets one with a_j < 0, except on the edges.
 
 The two groups are separated from each other. They are not on the two sides of the real line: a contour in alpha still
-has to be displaced, by a graph whose slope is at most 6 nu/nu0 for nu <= nu0/2 (part 4 of the lemma, required_slope).
+has to be displaced, by a graph whose slope is at most 6 nu/nu0 for nu <= nu0/2 (part 4 of the lemma, required_slope). Part 5 gives such a
+graph that is continuous in the base (displacement).
 
 Dilations about the vertices as building blocks for a contour are those of Gong, Nagy and Soper (arXiv:0812.3686).
 """
@@ -97,6 +98,36 @@ def required_slope(T: float, beta, y, nu: float, eps: float = 0.0):
             excess = np.where((a[i] > 0) & (a[j] < 0), zero[j].imag - zero[i].imag, 0.0)
             slope = np.maximum(slope, np.maximum(excess, 0) / np.maximum(abs(zero[j].real - zero[i].real), 1e-300))
     return slope
+
+
+def displacement(T: float, beta, y, alpha, nu: float, eps: float = 0.0, height: float = 0.05):
+    """The height h of part 5 of Lemma TR: the graph alpha + i h separates the two groups over b + i nu W(b).
+
+    For 0 < nu <= nu0/2 (nu = 0 is allowed with eps > 0). beta, y (without its last axis) and alpha broadcast.
+    U is the least of the upward cones, of slope 6 nu/nu0, over the zeros with a_i > 0, D the greatest of the downward
+    ones over those with a_j < 0, and h is 0 moved into [D + g, U - g], g = min((U - D)/4, height). It is continuous in the
+    base, also across beta = 0, T, 1, where a zero is at infinity and is left out. Returns (h, D, U).
+
+    Proposition TR multiplies h by a cut-off in the base: beyond the support of W, h alone does not vanish.
+    """
+    nu0 = constants(T)["nu0"]
+    if not 0 <= nu <= nu0 / 2 or (nu == 0 and eps <= 0):
+        raise ValueError("need 0 < nu <= nu0/2, or nu = 0 with eps > 0")
+    beta, y, alpha = np.asarray(beta, float), np.asarray(y, float), np.asarray(alpha, float)
+    W_beta, W_y, _ = base_field(T, beta, y)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        _, zero = alpha_zeros(T, beta + 1j * nu * W_beta, y + 1j * nu * W_y, eps)
+    signs = np.sign(np.stack([beta, beta, beta - 1, beta - T]))
+    slope = 6 * nu / nu0 if nu else 1.0                     # at nu = 0 the zeros are at +-i eps/|a_i|: any slope will do
+    shape = np.broadcast_shapes(beta.shape, y.shape[:-1], alpha.shape)
+    upper, lower = np.full(shape, np.inf), np.full(shape, -np.inf)
+    for sign, z in zip(signs, zero):
+        z = np.where(sign == 0, 0, z)
+        cone = slope * abs(alpha - z.real)
+        upper = np.where(sign > 0, np.minimum(upper, z.imag + cone), upper)
+        lower = np.where(sign < 0, np.maximum(lower, z.imag - cone), lower)
+    gap = np.minimum((upper - lower) / 4, height)
+    return np.minimum(np.maximum(0.0, lower + gap), upper - gap), lower, upper
 
 
 def _panels(breaks, n: int):

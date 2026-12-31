@@ -87,3 +87,18 @@ their sum, the box.
 The contour, the certificate, or anything in position space: only the
 parametric integral and its continuation. Weights other than powers are not
 compared, and with a timelike diagonal only `p = 0` was run.
+
+## Different exponents on the four edges
+
+`box_edge_exponents.py` tests Lemma E1 (`docs/NORMALISATION.md` section 7): the coefficient of `1/eps^2` when the powers are
+`1 +- p + c_i eta`. At `(s,t) = (-1.0928,-2.9072)` and `(-2.3,-0.7)`, with the factor `s t (s/t)^p` included:
+
+| Case | Edge exponents | pySecDec | Lemma E1 |
+| --- | --- | --- | --- |
+| A | all 2 eta | 1.0000000000 | 1 |
+| B | all 3 eta | 0.4444444444 | 4/9 |
+| C | four different ones | 2.0000000000 | 2 |
+| D | all 2 eta, p = 1/5 | 0.9354892838 | sin(pi/5)/(pi/5) |
+
+The numbers are the same at both squares. With every exponent equal to `eta` the prediction would be off by 100 to 800 per cent. The first build
+failed to compile: with powers that depend on `eps` the package needs `enforce_complex=True`.

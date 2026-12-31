@@ -93,7 +93,9 @@ the interval covers was rechecked with a second engine (Arb), with the same deci
 
 The normalisation from the contour functional to $`\Gamma_{\rm cusp}`$ is now derived from the definitions
 ([NORMALISATION](NORMALISATION.md); reviewed internally): the constant $`-8`$ follows at one loop without using
-$`\Gamma^{(1)}=4`$, and the $`1/L`$ from two loops on is the imported scaling $`\epsilon\to L\epsilon`$. The page
+$`\Gamma^{(1)}=4`$, and the $`1/L`$ from two loops on is the imported scaling $`\epsilon\to L\epsilon`$. Lemma
+E1 there gives the double pole for any exponents of the four edges, confirmed by sector decomposition; that the inner loops
+produce the exponent $`L\epsilon`$ is proved only for $`L=2`$, next to a cusp and for positive invariants (Lemma H2), and is still imported. The page
 records printed equations that disagree with the rest of their own paper: arXiv:2112.06956 (v1) eq. (2.10) (a
 factor 4; its own resummed trees satisfy $`-8`$), (2.9) (a sign) and (1.14) (a factor $`\pi`$), and
 arXiv:2605.28926 eq. (2.30) (a sign). Two repository texts had copied the latter's sign; the code was right.
@@ -177,8 +179,9 @@ all 421 353 relations; four controls of dimension 3 passed). With one
 finite-field sum, part 17 then gives $`(h^2,h^3,h^4)=(1,3,5)`$ there (Theorem P). By
 semicontinuity in the monodromy and Lemma L, it is then 5 at $`t/s=3`$ for all
 but finitely many $`p`$ modulo 1. The same computation gives 5 at $`(-1,-3,\tfrac13)`$ and
-$`(-1,-2,\tfrac13)`$, so also at $`t/s=2`$ for all but finitely many $`p`$ modulo 1. At other $`t/s`$
-that needs a local triviality not proved here. No second program has confirmed the value at $`\eta=0`$: the
+$`(-1,-2,\tfrac13)`$, so also at $`t/s=2`$ for all but finitely many $`p`$ modulo 1. The
+dimensions at the integers do not depend on $`t/s`$ (Proposition LT, part 18; reviewed internally, with corrections), so
+this holds at every square, and $`(1,3,5)`$ at $`p=\pm\tfrac14,\pm\tfrac13`$ at every square. No second program has confirmed the value at $`\eta=0`$: the
 cross-checks registered for it did not finish. The part
 of each period analytic at $`t=0`$ is the period of one such family, and
 among the window's classes it sees only $`z_1z_2\,z^pw`$. So that form is not
@@ -212,8 +215,9 @@ reviewed internally).
 With a timelike diagonal, one edge piece is not treated as a chain. Its end field is now continuous (Lemma
 H6′, with Lemma C′), and the region $`s<0<t`$ is the relabelled $`s>0>t`$ (Lemma MP); both were reviewed
 internally twice. Lemma TR rotates the slice base so that the pinch is separated and the edges are kept (reviewed
-internally, with corrections); it does not give a chain. The Stokes step, integrability and, for the earlier end field,
-Lemma H6's conditions with constants are not done. The ledger is in GATE_6_PROOF section 6.
+internally, with corrections). At positive displacement $`\varepsilon`$ it gives a chain, homotopic to the real domain, for $`z^p`$
+with $`|\operatorname{Re}p|<1-2\eta`$ (Proposition TR; reviewed internally, with corrections). The limit $`\varepsilon\to0`$ and the
+comparison with the geometric cycle are not done. The ledger is in GATE_6_PROOF section 6.
 
 ## Checks that do not go through the argument
 

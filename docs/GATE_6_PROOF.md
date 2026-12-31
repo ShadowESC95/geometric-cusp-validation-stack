@@ -70,8 +70,8 @@ diagonals"). In short:
   Theorem C); the hypothesis is open, and as stated it is not well posed
   at the near ends, whose tail chains meet the far propagator's divisor
   (run 37). Without it the leading coefficient is fixed where
-  $`\dim H^4(0)=5`$ (part 13, Proposition T\*), which part 16 proves at
-  three points and, at $`t/s=3`$ and $`2`$, for all but finitely many $`p`$
+  $`\dim H^4(0)=5`$ (part 13, Proposition T\*), which parts 16 and 18 prove at
+  every spacelike square for $`p=\pm\tfrac14,\pm\tfrac13`$ and for all but finitely many $`p`$
   modulo 1.
 
 An internal review of the whole assembled argument (run 41, end of section 6) finds three pieces missing,
@@ -1278,7 +1278,7 @@ each run).
        (Proposition K). So $`H^4`$ jumps at $`\eta=0`$. The other two
        conditions are not needed for that. $`H^2=0`$ at $`\eta=0`$ would
        give dimension at least 5 there. No upper bound is proved here;
-       part 15 gives at most 20, and part 16 exactly 5 at three points, at two values of $`t/s`$.
+       part 15 gives at most 20, and part 16 exactly 5 at three points; the value does not depend on $`t/s`$ (part 18).
    - *The diagnostic runs.* With the perturbed exponents of the diagnostic
      runs the forms are not invariant under the stabiliser. The
      construction of $`\xi_a`$ fails there, and the drop in rank is 0. This
@@ -1523,7 +1523,7 @@ each run).
           $`r+2`$. That is 5, the window's count, if the generic dimension $`r`$
           is 3.
         - Part 13 (Lemma L) proves at least 5 on the Betti side, where
-          finiteness is automatic, and part 16 exactly 5 at three points, at two values of $`t/s`$.
+          finiteness is automatic, and part 16 exactly 5 at three points; the value does not depend on $`t/s`$ (part 18).
      4. For the frame of part 8:
         - $`v_{p-1}(0)`$ and $`v_p(0)`$ are independent in the full cohomology
           at $`\eta=0`$, and independent of the torsion.
@@ -2369,9 +2369,9 @@ each run).
          - (T); as stated it is not well posed at the near ends (item 5).
          - The chain-level form of condition 2 (the ledger below).
          - The exact dimension at $`\eta=0`$ in general: at least 5 and at
-           most 20 (part 15). It is 5 at three points and, at $`t/s=3`$ and
-           $`2`$, for all but finitely many $`p`$ modulo 1 (part 16); at other $`t/s`$ that
-           needs a local triviality not proved here.
+           most 20 (part 15). It is 5 at
+           $`p=\pm\tfrac14,\pm\tfrac13`$ and for all but finitely many $`p`$ modulo 1, at every $`t/s`$ (parts 16 and 18). The
+           exceptional $`p`$ are not known.
          - Weights other than $`z^p`$, as classes. Proposition F gives
            identities of periods only.
 
@@ -2584,8 +2584,8 @@ each run).
          family of locally finite cycles realises the tube with the torus
          as its value is not addressed; Proposition T\* does not need one.
        - Scope: the points where $`\dim H^4(0)=5`$ (part 16, "Extension in
-         $`p`$" and "What it gives"): three points, and at $`t/s=3`$ and $`2`$
-         all but finitely many $`p`$ modulo 1. Spacelike diagonals only.
+         $`p`$" and "What it gives"): $`p=\pm\tfrac14,\pm\tfrac13`$ and
+         all but finitely many $`p`$ modulo 1, at every $`t/s`$ (part 18). Spacelike diagonals only.
          Where $`\dim H^4(0)>5`$ the common kernel of $`\tau_1,\tau_2`$ is
          larger than the image and the argument does not apply.
        - Not addressed, as before: $`R`$ as chains (section 6), and the
@@ -3449,10 +3449,9 @@ each run).
       $`c\in\Lambda`$ with that value.
     - This holds at $`(s,t,p)=(-1,-3,\tfrac14)`$, $`(-1,-3,\tfrac13)`$ and
       $`(-1,-2,\tfrac13)`$, and at $`t/s=3`$ and $`t/s=2`$ for all but
-      finitely many $`p`$ modulo 1. If the family were locally trivial
-      over the whole spacelike range of $`t/s`$ (not proved; Lemma A has it
-      only near $`t=0`$), it would hold for all spacelike $`(s,t)`$ and all
-      but finitely many $`p`$ modulo 1.
+      finitely many $`p`$ modulo 1. By part 18 (Proposition LT) it holds at
+      $`p=\pm\tfrac14,\pm\tfrac13`$, and for all but finitely many $`p`$ modulo
+      1, at every spacelike $`(s,t)`$.
     - Proposition Φ's five classes $`v_{p-1}`$, $`v_p`$, $`\tau_1`$,
       $`\tau_2`$, $`\Phi_0`$ are then a basis of $`H^4(0)`$, so the
       exactness of $`(K+z)\tilde gw`$ (the remark after Proposition Φ)
@@ -3846,8 +3845,8 @@ each run).
       now gives $`h^4=5`$ there, so $`(h^2,h^3,h^4)=(1,3,5)`$ at
       $`(-1,-3,\tfrac13)`$ as well. The $`h^2`$ and $`h^4-h^3`$ there rest on
       a recomputed sum, which equals run 27's exactly.
-    - Not settled: $`h^3`$ at the other points, and the dimensions at other
-      $`t/s`$.
+    - Not settled: $`h^3`$ at the other values of $`p`$. The dimensions do not
+      depend on $`t/s`$ (part 18).
 
     *Checks* (run 33; criteria fixed before it).
     - *GR-E* (exact, symbolic $`s,t`$; `unit_conditions`).
@@ -3946,6 +3945,61 @@ each run).
         $`\eta=\tfrac12`$ control and a smaller $`r`$ at which the
         inequality does not hold.
 
+18. *The dimensions at the integers do not depend on $`t/s`$.*
+
+    **Proposition LT.** Let $`B=\{x\in\mathbb C:\ x(x+1)\ne0\}`$, $`s=1`$, $`t=x`$, $`\eta\in\mathbb Z`$ and $`p\in\mathbb C`$. The groups $`H^k(U_B(x),L)`$ are the fibres
+    of a local system on $`B`$. So $`\dim H^k(U_B(x),L)`$ depends on $`p`$ modulo 1 and on $`k`$ only, for every $`x\in B`$, and in
+    particular is the same at every spacelike square ($`x>0`$).
+
+    *Proof.*
+    1. Let $`X=\{w^2=16G\}\setminus\{z_1z_2z_3z_4=0\}`$ with the involution $`w\to-w`$, which fixes $`L_z`$ and has quotient $`T=\{z_1z_2z_3z_4\ne0\}`$. The $`(-1)`$-part of $`H^k(X,L_z)`$ is
+       $`H^k(T,L_z\otimes j_!L_G)=H^k(U_B,L)`$ (Proposition M, step 1; $`\eta\in\mathbb Z`$). This holds for every $`p`$. For $`p\notin\mathbb Z`$ the $`(+1)`$-part $`H^k(T,L_z)`$ is zero and the whole
+       of $`H^k(X,L_z)`$ is $`H^k(U_B,L)`$; for $`p\in\mathbb Z`$ it is not.
+    2. Proposition GR, step 3, builds $`\tilde X\to\bar X`$ by blowing up the vertex $`\tilde P`$ and the strict transforms of four planes. It is written over a
+       strictly henselian ring $`R`$ in which $`2st(s+t)`$ is a unit. Take the same centres over $`B`$.
+       - $`\bar X_B\to B`$ is smooth and projective: the determinant of $`w^2-16G`$ is $`-16s^4t^4(s+t)^4`$ (and $`\det16G=+16s^4t^4(s+t)^4`$).
+       - $`\tilde P`$ is a section, and the planes $`w=st\,Z_0-t\,Z_o-s\,Z_e`$ are defined over $`\mathbb Z[s,t]`$. So the centres are families over $`B`$.
+       - At each $`x\in B`$ the fibre is the one treated in GR with $`R`$ replaced by $`\mathbb C`$. Every condition used there is a minor or a Jacobian
+         $`\pm2^as^bt^c(s+t)^d`$, which is non-zero on $`B`$, and the local models are checked over $`\mathbb Z`$ or $`\mathbb Z[\tfrac12]`$ (GR-E, GR-M). $`\sqrt A`$ is $`s`$ or $`t`$.
+         The one place where $`R`$ henselian is used, the diagonal form at the vertex, holds locally analytically over $`B`$.
+       - The coordinates of each model, together with $`x`$, are local coordinates of $`\bar X_B`$. So $`\tilde X_B`$ is smooth, $`\tilde X_B\to B`$ is a proper submersion, and the total
+         transform $`D`$ of $`E_0\cup\dots\cup E_4`$ is a divisor with normal crossings relative to $`B`$: every stratum of $`D`$ is submersive over $`B`$.
+    3. By Ehresmann's theorem for such pairs (lift vector fields of $`B`$ to fields tangent to all strata, with a partition of unity; $`\tilde X_B\to B`$ is proper)
+       $`(\tilde X_B,D)\to B`$ is locally trivial, and so is $`X_B=\tilde X_B\setminus D\to B`$.
+    4. $`L_z`$ is the restriction to fibres of a rank-one local system on $`X_B`$: the one with monodromies $`e^{\pm2\pi ip}`$ of the nowhere-zero functions
+       $`z_1,\dots,z_4`$ on $`X_B`$. So $`x\mapsto H^k(X(x),L_z)`$ is a local system on $`B`$. The involution acts on $`X_B`$ over
+       $`B`$ and fixes $`L_z`$, so the $`(-1)`$-part is a sub-local system, with fibre $`H^k(U_B(x),L)`$ by step 1; and $`B`$ is connected. $`\blacksquare`$
+
+    *What is not claimed.* That the pairs $`(U_B(x),L)`$ themselves are locally trivial. Steps 2 to 4 trivialise the double cover *with* $`w=0`$. The involution does not lift to $`\tilde X`$, and
+    $`\{w=0\}`$ does not cross $`D`$ normally there. That would give constancy at every $`\eta`$, which is not shown.
+
+    *A second route to the same resolution.* $`z_i=(x_\parallel-x_i)^2+r^2`$ maps $`(x_\parallel,r^2)\in\mathbb C^3\times\mathbb C`$ isomorphically onto $`\mathbb C^4`$ (Jacobian
+    $`-2st(s+t)/y_4`$, a constant), and $`G=-\tfrac14st(s+t)\,r^2`$ (both exact, sympy). So $`U_B`$ is Lemma C's $`X/\iota`$ with one transverse direction fewer. The
+    resolution of Lemma C commutes with the reflection of a transverse direction, and boundary divisors that do not contain the fixed locus meet it with
+    normal crossings. This would use Lemma C's resolution, which is an orbifold. It is the likely way to local triviality of the pairs, and has not been carried out.
+
+    *What follows* (each uses the result cited).
+    - $`h^4=5`$ for **every** $`x\in B`$ at $`p=\pm\tfrac14,\pm\tfrac13`$, and for all but finitely many $`p`$ modulo 1. The exceptional set of $`p`$ is one finite set, the same for
+      every $`x`$ (part 16 had it at $`t/s=3`$ and 2 only).
+    - $`(h^2,h^3,h^4)=(1,3,5)`$ for every $`x\in B`$ at $`p=\pm\tfrac14,\pm\tfrac13`$ (Theorem P; part 17).
+    - $`h^2=1`$ and $`h^4=h^3+2`$ for every $`x\in B`$ at $`p=k/N`$, $`N\in\{2,3,4,5,6,12\}`$, $`k`$ prime to $`N`$ (Lemma E at run 27's eight points).
+    - Proposition T\* (the leading coefficient of the class identity) holds at every spacelike square for $`p=\pm\tfrac14,\pm\tfrac13`$ and for all but finitely many $`p`$ modulo 1.
+      (It needs $`h^4=5`$, which is not known at $`N=2,5,6,12`$.)
+    - The step from $`p`$ to $`-p`$: complex conjugation of $`L`$ at a real $`x`$, then the proposition. The computed points are $`(x,p)=(3,\tfrac14),(3,\tfrac13),(2,\tfrac13)`$.
+    - For general $`s`$, $`t`$: $`z\to\lambda z`$ gives $`G(\lambda z;\lambda s,\lambda t)=\lambda^4G`$, so only $`x=t/s`$ matters.
+
+    *What does not follow.* The dimension at the finitely many exceptional $`p`$, which are not known; $`h^2`$ and $`h^3`$ for general $`p`$ (either (1,3) or (0,2) where
+    $`h^4=5`$); anything at the half-integers beyond Proposition K′. The value 5 still rests on one computer-algebra pipeline.
+
+    *Checks* (criteria registered before each run).
+    - *A test that can fail.* At $`\ell=7`$ and all five $`x\in\mathbb F_7\setminus\{0,-1\}`$, $`p=\tfrac13`$ and $`\tfrac16`$, the sum over $`\mathbb F_{343}`$ must exceed the bound that $`h^2=0`$ would impose
+      (Lemma E). It does at all ten points, and the shape of part 15's fit is found with one $`\zeta`$ at each. The internal review repeated the shape at $`\ell=13`$ for $`x=1,\dots,11`$ with $`p=\tfrac13`$ and $`\tfrac5{12}`$; the control $`x=-1`$ fails, as it
+      must. This tests $`h^2=1`$ and the shape of the sums, not $`h^3`$ or $`h^4`$ separately.
+    - *The Euler characteristic, with a program not used before* (HomotopyContinuation.jl; `external/julia`). For generic exponents the number of critical points on $`U_B(x)`$ is $`h^4-h^3+h^2=3`$. It finds 3 at 16
+      values of $`x`$, real of both signs and complex, and 1 at the control $`x=-1`$. That there are at least 3 is certified by interval arithmetic; that there are no more is numerical. This is a necessary condition only.
+
+    Reviewed internally, with corrections: the first version claimed local triviality of the pairs, and Proposition T\* at values of $`p`$ where $`h^4=5`$ is not known.
+
 *Ledger* (spacelike diagonals; GATE_6_GLOBAL section 7):
 
 | Step | Where | Relative faces and their control | Status |
@@ -3964,8 +4018,8 @@ internal review):
 As a statement about classes, condition 2 is reduced to one hypothesis on
 the tube families, (T) (part 13 of *The Baikov frame*, Theorem C). Without
 (T), the leading coefficient of $`[\Sigma]`$ is fixed wherever
-$`\dim H^4(0)=5`$; part 16 proves that at three points and, at
-$`t/s=3`$ and $`2`$, for all but finitely many $`p`$ modulo 1. The items below are for the
+$`\dim H^4(0)=5`$; parts 16 and 18 prove that at every spacelike square for
+$`p=\pm\tfrac14,\pm\tfrac13`$ and for all but finitely many $`p`$ modulo 1. The items below are for the
 chain-level form.
 
 1. *One chain from $`\Sigma_1`$ to $`K`$* (GATE_6_GLOBAL Lemma S). Run 41's review finds this covered, with

@@ -105,9 +105,9 @@ The open steps, roughly in the order they depend on each other:
    cycles for $`\eta\ne0`$, the conclusion must be stated as an identity of chains,
    $`\pi_*\Sigma=\sum_cc_cT_c+R+\partial W`$, with $`R`$'s period at most a simple pole.
 6. **A timelike diagonal** as chains. Lemma TR rotates the slice base so that the pinch is separated and the edges
-   are kept, with a bounded slope in $`\alpha`$. Next: a displacement in $`\alpha`$ that is continuous in the base; the
-   chain, with its passage at $`\beta=T`$ for $`z^p`$; the homotopy from $`\Sigma`$; $`\varepsilon\to0`$ near the edges and the lines
-   over the marked points. With the earlier end field: the Stokes step, integrability, and Lemma H6's conditions with
+   are kept, with a bounded slope in $`\alpha`$. At $`\varepsilon>0`$ the chain and its homotopy to the real domain
+   are done (Proposition TR). Next: $`\varepsilon\to0`$ near the edges and the lines over the marked points; the poles in
+   $`\eta`$; the comparison with the geometric cycle. With the earlier end field: the Stokes step, integrability, and Lemma H6's conditions with
    constants; or the uniform-mass route with its limit $`M\to0`$. The continuous end field is done (Lemma
    H6′, with Lemma C′; reviewed internally twice). The region $`(-,+)`$ reduces to $`(+,-)`$ (Lemma MP).
 7. **Five points**: the edge statement and the cusp units should carry over
